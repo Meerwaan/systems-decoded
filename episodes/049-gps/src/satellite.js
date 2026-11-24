@@ -375,13 +375,13 @@ export function buildSky() {
   const copies = SATS.slice(1).map((s) => {
     const g = makeGhost(ghostParts);
     faceCar(g.root, s);
-    g.root.scale.setScalar(SKY_SCALE);
+    g.root.scale.setScalar(SKY_SCALE * 2); // ghosts read at 270 px (hero stays SKY_SCALE)
     group.add(g.root);
     return g;
   });
   const others = OTHERS.map((s, i) => {
     const g = makeGhost(ghostParts);
-    g.root.scale.setScalar(SKY_SCALE * 0.7);
+    g.root.scale.setScalar(SKY_SCALE * 1.4);
     group.add(g.root);
     // each drifts along its own tilted track (deterministic, slow: ≈ a third of a degree per second)
     const axis = new THREE.Vector3(Math.sin(i * 2.1) * 0.5, 1, Math.cos(i * 1.7) * 0.5).normalize();
@@ -400,8 +400,9 @@ export function buildSky() {
   const cMark = VEILLE.clone().multiplyScalar(2.6);
   const HEADS = 3;
   const TRAILS = [0, 0.022, 0.044];
-  const paths = SATS.map((s) => {
-    const from = V(s).add(TARGET.clone().sub(V(s)).normalize().multiplyScalar(11 * SKY_SCALE)); // leaves the array
+  const paths = SATS.map((s, i) => {
+    // leaves the array, under the body: the ghosts are drawn twice the hero's size (SKY_SCALE × 2)
+    const from = V(s).add(TARGET.clone().sub(V(s)).normalize().multiplyScalar((i ? 24 : 11) * SKY_SCALE));
     const q = new THREE.Quaternion().setFromUnitVectors(ZED, TARGET.clone().sub(from).normalize());
     const mk = (w) => { const l = lineOf(ringGeo, BRAND.veille, w, 1); l.quaternion.copy(q); group.add(l); return l; };
     return {
@@ -418,7 +419,7 @@ export function buildSky() {
   };
   const ringFade = (u) => smooth(0.0, 0.07, u) * (1 - smooth(0.84, 1.0, u));
   // the arrival on the phone: a spark when a marked ring lands
-  const spark = halo(BRAND.veille, 9, 0, 0); // small: the hook sees it from 40 cm
+  const spark = halo(BRAND.veille, 22, 0, 0); // small: the hook sees it from 40 cm
   spark.position.copy(TARGET);
   group.add(spark);
 
@@ -428,6 +429,9 @@ export function buildSky() {
   const cSig = SIG.clone().multiplyScalar(1.8);
   const cVei = VEILLE.clone().multiplyScalar(1.8);
   const cSigH = SIG.clone().multiplyScalar(0.9);
+  const INK = new THREE.Color(BRAND.ink);
+  const cInk = INK.clone().multiplyScalar(2.4);
+  const cInkH = INK.clone().multiplyScalar(0.8);
   const cVeiH = VEILLE.clone().multiplyScalar(0.9);
   const spheres = SATS.map((s) => {
     const mat = sphereMat();
@@ -579,7 +583,7 @@ export function buildSky() {
             tint(line, cMark, a);
             if (a > 0.004) placeRing(line, path, u);
           }
-          arrive = Math.max(arrive, smooth(0.86, 0.97, w) * (1 - smooth(0.975, 1, w)) * seen);
+          arrive = Math.max(arrive, smooth(0.8, 0.95, w) * (1 - smooth(0.975, 1, w)) * seen);
         }
         setHalo(spark, 1.1 * arrive);
 
@@ -594,12 +598,15 @@ export function buildSky() {
           s.m.scale.setScalar(r);
           s.mat.uniforms.uR.value = r;
           s.mat.uniforms.uAmt.value = 0.55 * show;
-          s.mat.uniforms.uColor.value.copy(sig ? SIG : VEILLE);
+          s.mat.uniforms.uColor.value.copy(sig ? (i === 3 ? INK : SIG) : VEILLE);
           const rg2 = r > s.h ? Math.sqrt(r * r - s.h * s.h) : 0;
           s.core.scale.set(rg2, 1, rg2);
           s.glowL.scale.set(rg2, 1, rg2);
-          tint(s.core, sig ? cSig : cVei, rg2 > 0 ? show : 0);
-          tint(s.glowL, sig ? cSigH : cVeiH, rg2 > 0 ? 0.28 * show : 0);
+          const odd = sig && i === 3; // the fourth, while the hour is wrong: ink, thicker, it misses the dot
+          s.core.material.linewidth = odd ? 7 : 3.2;
+          s.glowL.material.linewidth = odd ? 22 : 11;
+          tint(s.core, odd ? cInk : sig ? cSig : cVei, rg2 > 0 ? show : 0);
+          tint(s.glowL, odd ? cInkH : sig ? cSigH : cVeiH, rg2 > 0 ? (odd ? 0.5 : 0.28) * show : 0);
         }
         /* the blue dot, where the phone thinks it is */
         T.lerpVectors(P0, P1, e2);

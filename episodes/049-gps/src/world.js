@@ -120,7 +120,7 @@ export const VIEW = {
   // high over the car: the four satellites, their spheres through you (repos), the constellation around
   high: { ...P, tx: 0, ty: 2400, tz: 0, d: 15000, az: -35, el: 28, fov: 40, shift: 80 },
   // from the sky down to the road: the circles on the ground, their crossing in the field / on the asphalt (zero, reponse)
-  climax: { ...P, tx: 250, ty: 0, tz: -1900, d: 7000, az: -12, el: 62, fov: 40, shift: 100 },
+  climax: { ...P, tx: 450, ty: 0, tz: -200, d: 4200, az: -12, el: 62, fov: 40, shift: 0 },
   branches: { ...P, tx: 0, ty: 0, tz: -1300, d: 2600, az: -10, el: 34, fov: 40, shift: 100 },
   // the junction ahead, the sign in the beams (comment's duel « …ou les panneaux ? »)
   sign: { ...P, tx: 0, ty: 170, tz: -2800, d: 1500, az: -6, el: 1, fov: 30, shift: 40 },

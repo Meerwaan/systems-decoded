@@ -91,4 +91,4 @@ export const BENCH = {
 };
 
 /** The comment's « onze kilomètres de lumière »: a stroke of light unrolling over the road, ahead, into the night. */
-export const STREAK = { y: 450, from: -600, to: -400000 };
+export const STREAK = { y: 230, from: 200, to: -400000 };

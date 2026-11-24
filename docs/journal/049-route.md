@@ -46,3 +46,15 @@ Décor : enveloppe de `025/route.js` (importé tel quel, jamais modifié) + carr
 - Le fossé signal est franc (deux lèvres + lueur) : si le plan le trouve trop fort, `ditch` 0,6.
 
 `npm run check -- 049` passe. Images lues : 30.
+
+## Retouche du 15/11
+
+- « Onze kilomètres de lumière » (fin.js, 78,66 → 80,2) : trait fin qui filait vers le HUD → `makeStreak` : largeur qui croît avec la distance (`uMinPx` 5 → 9 px de rayon, + `uGrowPx` 9 jusqu'à 2 km), cœur `pow(f, 6)` + gaine `0,5·pow(f, 1,5)` (une bande, plus un fil), tête `uMinPx` 34 → 46 ; `STROKE` y 450 → 230 (sous la caméra : il descend vers l'horizon au lieu de monter dans l'en-tête), from −600 → +200 (il part au-dessus de la voiture), fondu d'entrée 32 m → 3 m. Cadrage `STREAK` de fin.js : el 14 → 6, ty 300 → 250, shift 250 → 80 (le trait va de la voiture, y ≈ 1050, à l'horizon, y ≈ 560, dans la zone sujet). Vérifié à 78,63 / 78,66 / 78,69 (coupe nette, trait déjà long), 79,42, 80,02, 80,23 : bande verte épaisse lisible à 270 px, la voiture donne l'échelle.
+- `streak` n'est utilisé que par fin.js (actes 1-3 : aucun) : rien d'autre ne change.
+- Reste à voir : à 80,2 la carte du duel (zone haute) monte par-dessus la tête du trait pendant ≈ 0,2 s avant la coupe vers l'écran.
+
+## À changer ailleurs (retouche du 15/11)
+
+- `src/plan.js` : `export const STREAK = { y: 230, from: 200, to: -400000 };` (route.js le force déjà dans `STROKE`).
+
+Images lues : 4 planches.

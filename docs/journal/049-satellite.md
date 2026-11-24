@@ -46,3 +46,13 @@
 - `world.js` › `VIEW` : remplacer `up`, `satSky`, `satBench`, `clocks` par les poses ci-dessus ; `POSE0` : la première ligne « hook » si la candidate A garde le satellite en haut du cadre (sinon il n'est pas dans le cadre : S1 est à 47° de haut, 30° à droite).
 
 Images lues : 32 (planches a 8, b 8, c 8, d 4, e 4) — deux de plus que le budget.
+
+## Retouche du 15/11
+- « Une quatrième sphère » 58,16 (aucun cercle clair) → le cercle existait (rg2 ≈ 36 m, `spheres` 4 dès 58,01), mais trait fin et gris, en bas à gauche du cadre CROSS, sous les sous-titres : le 4ᵉ cercle, tant que `err` > 0,02, passe en ink ×2,4, cœur 7 px, gaine 22 px à 0,5 (au lieu de 3,2 / 11 / 0,28). Vérifié à 58,2, 58,5, 58,75 : un arc blanc net qui longe la voiture et manque le point. À 62,3 (`err` 0) les quatre sont veille, épaisseurs d'origine.
+- Étincelle d'arrivée (halo 22) : vérifiée à 5,4 et 5,5 — halo vert autour du téléphone, lisible, ne lave pas le cadre. Rien à changer.
+- Anneaux des fantômes (SKY_SCALE × 2) : à 56,8 l'anneau de S4 naissait à travers le caisson → départ à 24·SKY_SCALE pour S2–S4 (11 pour le héros, inchangé). Vérifié à 56,7, 56,8, 56,9, 57,2 : l'anneau naît sous le satellite. 42,2 / 44 : pas d'anneau, rien à voir.
+
+### À changer ailleurs
+- `src/acte3.js`, beat « Une quatrième sphère » (l. 97-98) : l'arc du 4ᵉ cercle tombe en bas à gauche, en partie sous les sous-titres. Une pose recentrée le met au milieu, la voiture et le point au-dessus : `const CROSS4 = { ...CROSS0, tx: 270, tz: 120 }` (et `CROSS4b = { ...CROSS4, d: 4100, az: -10 }`) pour `cut(t.une - lead, …)` / `shot(…)` à la place de CROSS0 / CROSS1. Essayée à 58,5 : arc blanc franc qui passe à côté de la voiture, les trois rouges se croisent sur le point.
+
+Images lues : 5 planches (a, b, c, d, e). `npm run check -- 049` passe.

@@ -46,7 +46,10 @@ const HEDGE = JUNCTION.hedge; //    z −900
 const f1 = (x) => x.toFixed(1);
 /** The stroke runs just above the road, at the lamps' reach (plan.js says 9 m: from behind the car that is a laser
  *  into the sky). Asked in docs/journal/049-route.md › « À changer ailleurs »: STREAK.y 450, from −600. */
-const STROKE = { ...STREAK, y: 450, from: -600 };
+// (retouche 15/11) at 2,3 m — over the car's roof, under the camera of the plan: seen from behind and above, it runs
+// along the road from just ahead of the car and sinks to the horizon in the subject's zone (at 4,5 m, above the
+// camera, it climbed into the header)
+const STROKE = { ...STREAK, y: 230, from: 200 };
 
 /** How much of the headlamps reaches a point of the car's frame (025's beams). */
 const beamAt = (x, z, widen = 1, reach = 2000) => {
@@ -145,9 +148,14 @@ function makeGround() {
           float behind = head - q.y;
           float run = smoothstep(0.0, 0.12, u) * (1.0 - smoothstep(0.75, 1.0, u));
           float trail = behind > 0.0 ? exp(-behind / 900.0) : exp(-behind * behind / 1600.0);
-          float lane = exp(-q.x * q.x / 2200.0); //            the lane's width of light (≈ 50 cm)
-          float core = band(q.x, 9.0); //                       its thread
-          float steady = 0.22 * exp(-max(q.y - 300.0, 0.0) / 4000.0) * smoothstep(-200.0, 400.0, q.y + 300.0);
+          // retouche 15/11: seen from far (act 1's long lens, 100 m) the thread widens with the distance to the
+          // camera, so the T still reads at 270 px; close (25 m or less) it is unchanged
+          float camD = length(cameraPosition - vW);
+          float qx = q.x / clamp(camD / 2500.0, 1.0, 6.0);
+          float farLit = 1.0 + 2.5 * smoothstep(3000.0, 9000.0, camD); // and its steady light holds the whole bar
+          float lane = exp(-qx * qx / 2200.0); //              the lane's width of light (about 50 cm)
+          float core = band(qx, 9.0); //                        its thread
+          float steady = 0.22 * farLit * exp(-max(q.y - 300.0, 0.0) / 4000.0) * smoothstep(-200.0, 400.0, q.y + 300.0);
           float hot = exp(-behind * behind / 9000.0) * run;
           return k * ((core * 0.9 + lane * 0.35) * (steady + 0.9 * trail * run) + 1.4 * hot * lane);
         }
@@ -354,7 +362,7 @@ function makeStreak() {
   const VEILLE = new THREE.Color(BRAND.veille);
   const u = {
     uColor: { value: VEILLE }, uAmount: { value: 0 }, uFrom: { value: STROKE.from }, uL: { value: 1 }, uY: { value: STROKE.y },
-    uFocal: { value: 1600 }, uR: { value: 14 }, uMinPx: { value: 5 },
+    uFocal: { value: 1600 }, uR: { value: 14 }, uMinPx: { value: 9 }, uGrowPx: { value: 9 },
   };
   // a tube along −z: position.y (0 … 1) is how far along it, (x, z) the unit circle around it
   const geo = new THREE.CylinderGeometry(1, 1, 1, 12, 400, true).translate(0, 0.5, 0);
@@ -367,7 +375,7 @@ function makeStreak() {
       blending: THREE.AdditiveBlending,
       side: THREE.DoubleSide,
       vertexShader: /* glsl */ `
-        uniform float uFrom, uL, uY, uFocal, uR, uMinPx;
+        uniform float uFrom, uL, uY, uFocal, uR, uMinPx, uGrowPx;
         varying float vAlong; varying float vFace; varying float vDist;
         void main() {
           float along = position.y;
@@ -375,7 +383,9 @@ function makeStreak() {
           vec3 c = vec3(0.0, uY, uFrom - a * uL);
           vec4 cw = modelMatrix * vec4(c, 1.0);
           float dist = length(cameraPosition - cw.xyz);
-          float r = max(uR, uMinPx * dist / uFocal); // never thinner than ≈ 2.6 px across
+          // (retouche) its width grows with distance, like the T's branches: ≈ 18 px across near the car, ≈ 36 px at the
+          // horizon — seen from afar it stays a band of light, never a thread
+          float r = max(uR, (uMinPx + uGrowPx * smoothstep(3000.0, 200000.0, dist)) * dist / uFocal);
           vec3 p = c + vec3(position.x * r, position.z * r, 0.0);
           vec4 w = modelMatrix * vec4(p, 1.0);
           vec3 n = normalize(mat3(modelMatrix) * vec3(position.x, position.z, 0.0));
@@ -394,11 +404,11 @@ function makeStreak() {
         varying float vAlong; varying float vFace; varying float vDist;
         void main() {
           float f = clamp(vFace, 0.0, 1.0);
-          float core = 1.3 * pow(f, 14.0) + 0.22 * pow(f, 2.0); // a hot thread inside a soft sheath
+          float core = 1.25 * pow(f, 6.0) + 0.5 * pow(f, 1.5); // a hot core inside a bright sheath (retouche: a band, not a thread)
           float toHead = (1.0 - vAlong) * uL;
           float k = 0.55 + 1.1 * exp(-toHead / 1800.0); // brighter toward its head
           k *= 0.35 + 0.65 * exp(-vDist / 90000.0); //      the trail sinks into the night
-          k *= smoothstep(0.0, min(3200.0, 0.5 * uL), vAlong * uL); // it rises out of the dark ahead: nothing bright climbs over the camera into the header
+          k *= smoothstep(0.0, min(300.0, 0.5 * uL), vAlong * uL); // it rises out of the dark just ahead of the car (retouche: 32 m → 3 m, it leaves the car)
           gl_FragColor = vec4(uColor * core * k * uAmount, 1.0);
         }`,
     }),
@@ -406,7 +416,7 @@ function makeStreak() {
   tube.frustumCulled = false;
   tube.renderOrder = 8;
   // its head: a light that has a place (a hot core, a soft halo), never smaller than a few pixels
-  const hu = { uColor: { value: VEILLE }, uAmount: { value: 0 }, uFocal: { value: 1600 }, uR: { value: 90 }, uMinPx: { value: 34 } };
+  const hu = { uColor: { value: VEILLE }, uAmount: { value: 0 }, uFocal: { value: 1600 }, uR: { value: 90 }, uMinPx: { value: 46 } };
   const head = new THREE.Mesh(
     new THREE.PlaneGeometry(2, 2),
     new THREE.ShaderMaterial({
