@@ -33,6 +33,14 @@
       "side": 0,
       "fov": 28,
       "roll": 0
+    },
+    "state": {
+      "explode": 1,
+      "litBelt": 1,
+      "litTanks": 1,
+      "litStem": 1,
+      "tanks": -1,
+      "mood": 0
     }
   },
   "post": {
@@ -311,6 +319,13 @@
       "id": "051-vent-banquise",
       "image": "le vent d'est sur la banquise (scène, commentaire)",
       "reprend": "amb-vent"
+    },
+    {
+      "id": "051-helico-rotor",
+      "image": "l'hélico vole au-dessus de ton navire (commentaire, 81,7 → 84,4)",
+      "duree": 3,
+      "prompt": "Helicopter rotor blades thumping steadily while hovering at a distance over open sea ice, light wind, realistic, isolated, no music",
+      "reserve": true
     }
   ],
   "sfx": [
@@ -320,10 +335,63 @@
     },
     {
       "type": "sample",
+      "file": "amb-vent.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -22,
+      "bus": "under",
+      "fade": 0.3,
+      "curve": [
+        [
+          0,
+          0.9
+        ],
+        [
+          "explode",
+          0.2
+        ],
+        [
+          "torepos",
+          0.75
+        ],
+        [
+          "tozero",
+          0.9
+        ],
+        [
+          "toverdict",
+          0.6
+        ],
+        [
+          "tocta",
+          0.55
+        ],
+        [
+          "vent",
+          1
+        ],
+        [
+          "commentaire",
+          0.6
+        ],
+        [
+          "toloop",
+          0.75
+        ],
+        [
+          "rewind",
+          0.9
+        ]
+      ]
+    },
+    {
+      "type": "sample",
       "file": "amb-tension.wav",
       "loop": true,
       "from": 0,
       "gain": -16,
+      "bus": "under",
+      "fade": 0.05,
       "curve": [
         [
           0,
@@ -331,6 +399,10 @@
         ],
         [
           "explode",
+          0.3
+        ],
+        [
+          "torepos",
           0.5
         ],
         [
@@ -343,11 +415,11 @@
         ],
         [
           "toverdict",
-          0.45
+          0.4
         ],
         [
           "tocta",
-          0.4
+          0.3
         ],
         [
           "rewind",
@@ -361,6 +433,21 @@
       "at": 0.02,
       "gain": -8,
       "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": "accroche$+0.02",
+      "gain": -18,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-lent.wav",
+      "at": "promesse:frapper$+0.12",
+      "dur": 2.1,
+      "gain": -21,
+      "fade": 0.6
     },
     {
       "type": "sample",
@@ -389,18 +476,33 @@
       "file": "sig-ouverture.wav",
       "at": "ouvre$+0.38",
       "offset": 1.75,
-      "gain": -2,
-      "bus": "main",
       "dur": 0.55,
-      "fade": 0.2
+      "fade": 0.2,
+      "gain": -2,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-lent.wav",
+      "at": "eclate:bord$+0.04",
+      "dur": 1.1,
+      "gain": -21,
+      "fade": 0.4
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": "principe$+0.02",
+      "gain": -18,
+      "fade": 0.25
     },
     {
       "type": "sample",
       "file": "riser.wav",
-      "at": "repos$",
+      "at": "repos:Mais",
       "to": "zero-0.02",
-      "offset": 3,
-      "gain": -22
+      "offset": 1.4,
+      "gain": -20
     },
     {
       "type": "sample",
@@ -411,16 +513,28 @@
     },
     {
       "type": "sample",
-      "file": "impact-lourd.wav",
-      "at": "reponse$+0.02",
-      "gain": -15,
-      "bus": "main"
+      "file": "riser.wav",
+      "at": "reponse:recule$+0.15",
+      "to": "trigger-0.02",
+      "gain": -19
     },
     {
       "type": "sample",
       "file": "impact-sec.wav",
-      "at": "chute:Il-0.25",
-      "gain": -15
+      "at": "chute:pas$+0.04",
+      "gain": -13
+    },
+    {
+      "type": "sample",
+      "file": "052-pince-ouvre.wav",
+      "at": "abo:gare$+0.1",
+      "gain": -12
+    },
+    {
+      "type": "sample",
+      "file": "052-pince-ferme.wav",
+      "at": "abo:rattrape-0.06",
+      "gain": -12
     },
     {
       "type": "sample",
@@ -428,97 +542,6 @@
       "at": "boucle$+0.02",
       "gain": -8,
       "offset": 0.6
-    },
-    {
-      "type": "hit",
-      "at": "accroche:Même-0.3",
-      "gain": -15,
-      "pitch": 0.85
-    },
-    {
-      "type": "click",
-      "at": "accroche$+0.06",
-      "gain": -17,
-      "pitch": 0.8
-    },
-    {
-      "type": "hit",
-      "at": "promesse:Alors-0.45",
-      "gain": -14
-    },
-    {
-      "type": "click",
-      "at": "scene:en-0.16",
-      "gain": -18
-    },
-    {
-      "type": "hit",
-      "at": "scene:Les-0.36",
-      "gain": -15,
-      "pitch": 0.8
-    },
-    {
-      "type": "click",
-      "at": "scene:Un-0.24",
-      "gain": -17,
-      "pitch": 0.9
-    },
-    {
-      "type": "hit",
-      "at": "scene:une-0.3",
-      "gain": -15,
-      "pitch": 0.9
-    },
-    {
-      "type": "click",
-      "at": "scene:dans-0.3",
-      "gain": -18,
-      "pitch": 0.75
-    },
-    {
-      "type": "click",
-      "at": "eclate:Dedans-0.34",
-      "gain": -16
-    },
-    {
-      "type": "click",
-      "at": "eclate:Et-0.34",
-      "gain": -16,
-      "pitch": 0.9
-    },
-    {
-      "type": "hit",
-      "at": "eclate:cœur+0.4",
-      "gain": -14,
-      "pitch": 0.8
-    },
-    {
-      "type": "click",
-      "at": "principe:Inclinée-0.3",
-      "gain": -17
-    },
-    {
-      "type": "hit",
-      "at": "repos:se-0.22",
-      "gain": -15,
-      "pitch": 0.85
-    },
-    {
-      "type": "hit",
-      "at": "zero:Des-0.26",
-      "gain": -14,
-      "pitch": 0.8
-    },
-    {
-      "type": "click",
-      "at": "reponse:Il-0.24",
-      "gain": -16
-    },
-    {
-      "type": "hit",
-      "at": "reponse:repart-0.3",
-      "gain": -14,
-      "pitch": 0.85
     }
   ]
 }
