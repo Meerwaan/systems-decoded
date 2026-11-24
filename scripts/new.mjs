@@ -27,6 +27,12 @@ export function newEpisode(id, slug, title, { affaire = false } = {}) {
     }
   };
   copy(from, dir);
+  // the XL labels (docs/recette-actes.md → « Ce qui s'affiche ») were proven on a dossier, not on the Compte à rebours,
+  // whose DA has been validated on its own (05/11): a CR keeps its labels as they were until a board says otherwise
+  if (serie === "compte-a-rebours") {
+    const page = path.join(dir, "index.html");
+    fs.writeFileSync(page, fs.readFileSync(page, "utf8").replace(' data-labels="xl"', ""));
+  }
   // an affaire réelle (docs/recette-long-affaire.md): the long's page and code, its own script skeleton
   if (affaire) {
     const file = path.join(dir, "episode.json");

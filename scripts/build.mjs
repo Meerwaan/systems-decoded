@@ -88,7 +88,7 @@ export async function build(dir, { quiet = false } = {}) {
   fs.writeFileSync(htmlFile, html);
 
   if (!quiet) {
-    const state = sched.estimated ? (sched.stale ? "ESTIMÉ (la voix ne correspond plus au script)" : "ESTIMÉ (pas encore de voix)") : "calé sur la voix";
+    const state = sched.estimated ? (sched.stale ? "ESTIMÉ (la voix ne correspond plus au script)" : "ESTIMÉ (pas encore de voix)") : sched.partial ? `calé sur la voix, sauf ${sched.partial.join(", ")} (ESTIMÉ, sans voix : à reprendre)` : "calé sur la voix";
     console.log(`  ${path.basename(dir)} · ${sched.duration}s · ${sched.beats.length} beats · timing ${state}`);
   }
   return { ep, sched, mix, newBed };

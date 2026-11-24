@@ -150,8 +150,12 @@ export function schedule(ep) {
   const vo = fs.existsSync(voFile) ? JSON.parse(fs.readFileSync(voFile, "utf8")) : null;
   // A comp is valid phrase by phrase (vo.beatHash): each beat must still be the one that was recorded.
   // The single-take voice of the first episodes is valid for its whole script or not at all.
-  const usable =
-    !!vo && (vo.beatHash ? ep.beats.every((b) => beatHashes(ep, b).includes(vo.beatHash[b.id]) && vo.comp?.[b.id] != null) : vo.scriptHash === scriptHash(ep));
+  const fresh = (b) => beatHashes(ep, b).includes(vo.beatHash[b.id]) && vo.comp?.[b.id] != null;
+  // `voPartiel: true` (episode.json): a comp whose phrases were partly rewritten keeps the real timings
+  // of the phrases still recorded; only the rewritten ones are estimated (and stay silent) until retaken.
+  const partial = !!vo?.beatHash && ep.voPartiel === true && !ep.beats.every(fresh) && ep.beats.some(fresh);
+  const usable = partial || (!!vo && (vo.beatHash ? ep.beats.every(fresh) : vo.scriptHash === scriptHash(ep)));
+  const staleIds = partial ? ep.beats.filter((b) => !fresh(b)).map((b) => b.id) : [];
   const beats = [];
   const clips = []; // slices of the voice takes, laid end to end (a "hold" opens a gap between two)
 
@@ -175,19 +179,26 @@ export function schedule(ep) {
 
   let cursor = ep.lead; // where the next slice lands on the film's timeline
   let lastHold = 0;
+  let broken = false; // an estimated phrase sits between two slices: never merge across it
 
   ep.beats.forEach((beat, i) => {
     let words;
-    if (usable) {
+    if (usable && staleIds.includes(beat.id)) {
+      words = estimateBeat(beat.tokens).map((w) => ({ s: w.s + cursor + 0.2, e: w.e + cursor + 0.2 }));
+      cursor = words.at(-1).e + (beat.gap ?? 0.45) + (beat.hold ?? 0);
+      lastHold = 0;
+      broken = true;
+    } else if (usable) {
       const seed = pick(beat);
       const raw = spoken(seed, beat);
       const [cutIn, cutOut] = edges(seed, i);
       words = raw.map((w) => ({ s: cursor + w.s - cutIn, e: cursor + w.e - cutIn }));
       const gain = vo.ride?.[beat.id] ?? 0; // the fader, in dB, for this phrase
       const last = clips.at(-1);
-      if (last && last.seed === seed && last.gain === gain && lastHold === 0 && Math.abs(last.from + last.length - cutIn) < 1e-6) last.length += cutOut - cutIn;
+      if (last && !broken && last.seed === seed && last.gain === gain && lastHold === 0 && Math.abs(last.from + last.length - cutIn) < 1e-6) last.length += cutOut - cutIn;
       else clips.push({ seed, src: takes[seed].file, from: cutIn, length: cutOut - cutIn, at: cursor, gain });
       lastHold = beat.hold ?? 0;
+      broken = false;
       cursor += cutOut - cutIn + lastHold;
     } else {
       words = estimateBeat(beat.tokens).map((w) => ({ s: w.s + cursor, e: w.e + cursor }));
@@ -215,7 +226,7 @@ export function schedule(ep) {
   const lastEnd = usable ? cursor - lastHold : beats.at(-1).end;
   const frame = 1 / ep.fps;
   const duration = Math.ceil((Math.max(lastEnd, beats.at(-1).end) + ep.tail) / frame - 1e-6) * frame;
-  const sched = { estimated: !usable, stale: !!vo && !usable, duration: round(duration), beats, clips };
+  const sched = { estimated: !usable, stale: !!vo && !usable, ...(partial ? { partial: staleIds } : {}), duration: round(duration), beats, clips };
   sched.cues = resolveCues(ep, sched);
   return sched;
 }
