@@ -42,6 +42,142 @@ float sdN(vec2 p) {
   return mix(mix(sdH(i), sdH(i + vec2(1.0, 0.0)), f.x), mix(sdH(i + vec2(0.0, 1.0)), sdH(i + vec2(1.0, 1.0)), f.x), f.y);
 }`;
 
+/* ─────────────── DEPTH (reprise 15/11): a late-afternoon sky in « noir chaud », and the haze that layers the land ───────────────
+   The studio lights only what stands near stage.focus: past it the land went black or ochre-flat. Three things give it depth, all
+   driven by film state only (S.depuis cools them), all read by every matter of this file:
+   · the SKY: a dome that follows the camera, warm black at the zenith, an amber glow along the horizon, strongest toward a low sun
+     in the west-south-west (where the aircraft goes: it stands dark on the glow), a few long stratus streaks lit from below;
+   · the HAZE: every clay matter here is patched (hazeify) — what is far, seen through the low air layer, melts toward the horizon's
+     colour (the same as the sky's). Seen from high (the map), the ray crosses little of the layer: the map stays clear;
+   · the FAR GROUND: a disc around the camera, drawn first and without depth, that carries the patchwork to the horizon.
+   The haze is a colour of the air, not a veil: nothing near the subject is touched (≈ 3 % at 1 000 units). */
+const SUN = new THREE.Vector3(-0.83, 0.105, -0.55).normalize(); // low (6°), west-south-west
+const HZ = {
+  night: { col: new THREE.Color(0.05, 0.022, 0.0085), sun: new THREE.Color(0.21, 0.088, 0.024), zen: new THREE.Color(0.0035, 0.0021, 0.0015) },
+  after: { col: new THREE.Color(0.026, 0.036, 0.034), sun: new THREE.Color(0, 0, 0), zen: new THREE.Color(0.002, 0.003, 0.003) },
+};
+const HZ_U = {
+  uHzCol: { value: HZ.night.col.clone() },
+  uHzSun: { value: HZ.night.sun.clone() },
+  uHzZen: { value: HZ.night.zen.clone() },
+  uHzSunDir: { value: SUN.clone() },
+  uHzK: { value: 2.8e-5 }, // 50 % at ≈ 25 000 units along the ground
+  uHzH: { value: 1400 }, // the air layer's height (≈ 280 m at 1:20)
+  uHzTime: { value: 0 },
+};
+const HAZE_GLSL = /* glsl */ `
+uniform vec3 uHzCol, uHzSun, uHzSunDir;
+uniform float uHzK, uHzH;
+vec3 sdHazeCol(vec3 dv) {
+  vec2 h = dv.xz / max(length(dv.xz), 1e-3);
+  float s = max(dot(h, normalize(uHzSunDir.xz)), 0.0);
+  return uHzCol + uHzSun * (pow(s, 5.0) * 0.85 + pow(s, 24.0) * 0.6);
+}
+float sdHazeF(vec3 w) {
+  vec3 dv = w - cameraPosition;
+  float dist = length(dv);
+  float y0 = min(cameraPosition.y, w.y), y1 = max(cameraPosition.y, w.y);
+  float span = y1 - y0;
+  float inside = span < 1.0 ? step(y0, uHzH) : clamp((min(y1, uHzH) - max(y0, 0.0)) / span, 0.0, 1.0);
+  return clamp(1.0 - exp(-uHzK * dist * inside), 0.0, 0.96);
+}
+vec3 sdHaze(vec3 c, vec3 w) { return mix(c, sdHazeCol(w - cameraPosition), sdHazeF(w)); }`;
+
+/** Patches a MeshStandard matter so that what is far melts into the air (after the scene's fog). Chains any earlier patch. */
+function hazeify(mat) {
+  if (!mat || mat.userData.hazed || !mat.isMeshStandardMaterial) return;
+  mat.userData.hazed = true;
+  const prev = mat.onBeforeCompile;
+  const key = (mat.customProgramCacheKey ? mat.customProgramCacheKey() : "") + "|cr03-haze";
+  mat.onBeforeCompile = (sh, r) => {
+    prev?.call(mat, sh, r);
+    Object.assign(sh.uniforms, HZ_U);
+    sh.vertexShader = sh.vertexShader
+      .replace("#include <common>", "#include <common>\nvarying vec3 vHzW;")
+      .replace(
+        "#include <project_vertex>",
+        `#include <project_vertex>
+        { vec4 hzP = vec4(transformed, 1.0);
+        #ifdef USE_INSTANCING
+          hzP = instanceMatrix * hzP;
+        #endif
+        vHzW = (modelMatrix * hzP).xyz; }`,
+      );
+    sh.fragmentShader = sh.fragmentShader
+      .replace("#include <common>", `#include <common>\nvarying vec3 vHzW;\n${HAZE_GLSL}`)
+      .replace("#include <fog_fragment>", "#include <fog_fragment>\n  gl_FragColor.rgb = sdHaze(gl_FragColor.rgb, vHzW);");
+  };
+  mat.customProgramCacheKey = () => key;
+  mat.needsUpdate = true;
+}
+
+/** The sky dome (radius 82 000, inside the camera's far 90 000), centred on the camera every render: drawn first, no depth. */
+function skyMat() {
+  return new THREE.ShaderMaterial({
+    uniforms: { ...HZ_U },
+    vertexShader: /* glsl */ `
+      varying vec3 vD;
+      void main() { vD = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: /* glsl */ `
+      uniform vec3 uHzCol, uHzSun, uHzSunDir, uHzZen;
+      uniform float uHzTime;
+      varying vec3 vD;
+      ${NOISE}
+      void main() {
+        vec3 d = normalize(vD);
+        vec2 h = d.xz / max(length(d.xz), 1e-4);
+        float s = max(dot(h, normalize(uHzSunDir.xz)), 0.0);
+        vec3 hor = uHzCol + uHzSun * (pow(s, 5.0) * 0.85 + pow(s, 24.0) * 0.6);
+        float e = d.y;
+        // the glow stays low: half of it is gone 3° above the horizon, nearly all of it at 12°
+        vec3 col = mix(uHzZen, hor, exp(-max(e, 0.0) * 13.0));
+        // the warm band that hugs the horizon toward the sun
+        col += uHzSun * 0.55 * pow(s, 3.0) * exp(-max(e, 0.0) * 16.0);
+        // two long stratus streaks (their height wanders with the azimuth; no seam: the noise reads the horizontal direction)
+        vec2 q = h * 7.0 + vec2(uHzTime * 0.004, 0.0);
+        float c1 = exp(-pow((e - 0.055 - 0.035 * sdN(h * 3.0 + 4.0)) / (0.006 + 0.01 * sdN(q * 2.0)), 2.0));
+        float c2 = exp(-pow((e - 0.13 - 0.05 * sdN(h * 2.0 + 9.0)) / (0.008 + 0.012 * sdN(q * 1.3 + 3.0)), 2.0));
+        float cl = clamp(c1 * smoothstep(0.35, 0.7, sdN(q)) + 0.8 * c2 * smoothstep(0.4, 0.75, sdN(q * 0.8 + 7.0)), 0.0, 1.0);
+        vec3 lit = uHzSun * (0.25 + 0.9 * pow(s, 2.0));
+        col = mix(col, col * 0.5 + lit * 0.55, cl * 0.85);
+        // the sun, low and veiled: a small core, a wide glow
+        float c = max(dot(d, normalize(uHzSunDir)), 0.0);
+        col += uHzSun * (smoothstep(0.99975, 0.99995, c) * 1.6 + pow(c, 90.0) * 0.5 + pow(c, 10.0) * 0.1);
+        if (e < 0.0) col = mix(hor, hor * 0.82, clamp(-e * 6.0, 0.0, 1.0));
+        gl_FragColor = vec4(col, 1.0);
+      }`,
+    depthTest: false,
+    depthWrite: false,
+    toneMapped: false,
+    fog: false,
+    side: THREE.BackSide,
+  });
+}
+
+/** The far ground (a disc around the camera, drawn right after the sky, no depth): fields to the horizon, through the haze. */
+function farGroundMat() {
+  return new THREE.ShaderMaterial({
+    uniforms: { ...HZ_U },
+    vertexShader: /* glsl */ `
+      varying vec3 vW;
+      void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragmentShader: /* glsl */ `
+      varying vec3 vW;
+      ${NOISE}
+      ${HAZE_GLSL}
+      void main() {
+        vec2 cell = floor(vW.xz / vec2(1700.0, 1250.0));
+        float t = sdH(cell);
+        vec3 base = mix(vec3(0.026, 0.019, 0.013), vec3(0.062, 0.05, 0.036), t) * (0.85 + 0.3 * sdN(vW.xz / 900.0));
+        gl_FragColor = vec4(sdHaze(base, vW), 1.0);
+      }`,
+    depthTest: false,
+    depthWrite: false,
+    toneMapped: false,
+    fog: false,
+  });
+}
+
 // the asphalt: long patches of repaving, a fine aggregate, the rubber laid down along the centre of both touchdown zones
 const ASPHALT = /* glsl */ `{
   float n = sdN(vGW * vec2(1.0 / 520.0, 1.0 / 70.0)) * 0.6 + sdN(vGW / 37.0) * 0.4;
@@ -51,19 +187,26 @@ const ASPHALT = /* glsl */ `{
   float lane = 1.0 - smoothstep(26.0, 52.0, abs(vGW.y));
   float streak = sdN(vec2(vGW.x / 380.0, vGW.y / 5.0));
   a *= 1.0 - 0.5 * zone * lane * (0.45 + 0.55 * streak) * step(abs(vGW.y), ${HALF.toFixed(1)});
+  float gk = clamp(1.0 - fwidth(vGW.x / 0.18) * 1.2, 0.0, 1.0);
+  float mk = clamp(1.0 - fwidth(vGW.x / 1.1) * 1.2, 0.0, 1.0);
+  a *= mix(1.0, 0.72 + 0.56 * sdN(vGW / 0.18), gk) * mix(1.0, 0.84 + 0.32 * sdN(vGW / 1.1 + 7.0), mk);
   diffuseColor.rgb *= a;
 }`;
 // the fields: rows (aRow: direction xy, depth z) melted into their mean as soon as they would get under two pixels, and a slow mottle
 const FIELD = /* glsl */ `{
   float q = dot(vGW, vRow.xy) / 11.0;
-  float fw = fwidth(q);
-  float rows = (0.5 + 0.5 * cos(6.2831853 * q)) * clamp(1.0 - fw * 1.6, 0.0, 1.0);
+  float keep = clamp(1.0 - fwidth(q) * 1.6, 0.0, 1.0);
+  float rows = (0.5 + 0.5 * cos(6.2831853 * q)) * keep;
+  float face = dot(vRow.xy, normalize(uHzSunDir.xz));
+  float rake = sin(6.2831853 * q) * face * keep;
   float big = sdN(vGW / 640.0);
-  diffuseColor.rgb *= (1.0 - vRow.z * rows) * (0.88 + 0.24 * big);
+  float fk = clamp(1.0 - fwidth(vGW.x / 23.0) * 1.5, 0.0, 1.0);
+  float fine = mix(0.5, sdN(vGW / 23.0), fk);
+  diffuseColor.rgb *= (1.0 - vRow.z * rows) * (1.0 + 1.1 * vRow.z * rake) * (0.8 + 0.34 * big) * (0.92 + 0.16 * fine);
 }`;
 
 /** A ground matter: the clay, matte, that reflects nothing, its colour set by hand (darker than the darkest clay tone). */
-function groundMat(hex, kind) {
+function groundMat(hex, kind, sheen = 1) {
   const mat = clay({ tone: -1 });
   mat.color.set(hex);
   mat.roughness = 1;
@@ -86,8 +229,38 @@ function groundMat(hex, kind) {
         .replace("#include <common>", `#include <common>\nvarying vec3 vRow;\nvarying vec2 vGW;\n${NOISE}`)
         .replace("#include <color_fragment>", `#include <color_fragment>\n${kind === "asphalt" ? ASPHALT : FIELD}`);
     };
-    mat.customProgramCacheKey = () => "cr03-piste-" + kind;
+    mat.customProgramCacheKey = () => "cr03-piste-" + kind + sheen;
+    {
+      const base0 = mat.onBeforeCompile;
+      mat.onBeforeCompile = (sh, r) => {
+        base0(sh, r);
+        sh.fragmentShader = sh.fragmentShader.replace(
+          "#include <emissivemap_fragment>",
+          "#include <emissivemap_fragment>\n  totalEmissiveRadiance += diffuseColor.rgb * (uHzCol * 10.0 + uHzSun * 2.0);",
+        );
+      };
+    }
+    if (kind === "asphalt") {
+      // the low sun's sheen on the far runway: a glare that grows toward the horizon, broken by the aggregate
+      const base = mat.onBeforeCompile;
+      mat.onBeforeCompile = (sh, r) => {
+        base(sh, r);
+        sh.uniforms.uSheen = { value: sheen };
+        sh.fragmentShader = sh.fragmentShader
+          .replace(
+            "#include <emissivemap_fragment>",
+            `#include <emissivemap_fragment>
+          { vec3 sv = normalize(vec3(vGW.x, 0.0, vGW.y) - cameraPosition);
+            vec3 rf = reflect(sv, vec3(0.0, 1.0, 0.0));
+            float shn = pow(max(dot(rf, normalize(uHzSunDir)), 0.0), 14.0);
+            float g = 0.7 + 0.6 * sdN(vGW / vec2(140.0, 18.0));
+            totalEmissiveRadiance += uHzSun * shn * g * 0.5 * uSheen; }`,
+          )
+          .replace("#include <common>", "#include <common>\nuniform float uSheen;");
+      };
+    }
   }
+  hazeify(mat); // also declares the sun and the haze the patches above read
   return mat;
 }
 
@@ -192,7 +365,7 @@ function points(positions, mat) {
 /** The soot along the runway: near black, ragged at its edges, patchy, revealed westward (uShow). */
 function sootMat() {
   return new THREE.ShaderMaterial({
-    uniforms: { uColor: { value: new THREE.Color(0x030201) }, uShow: { value: 0 } },
+    uniforms: { uColor: { value: new THREE.Color(0x040201) }, uShow: { value: 0 } },
     vertexShader: /* glsl */ `
       varying vec2 vUv;
       void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
@@ -212,7 +385,9 @@ function sootMat() {
         float across = 1.0 - smoothstep(edge - fe * 1.5, edge + fe * 0.5, d);
         float along = smoothstep(0.0, 0.006, u) * (1.0 - 0.4 * smoothstep(0.6, 1.0, u));
         float front = 1.0 - smoothstep(uShow - 0.02, uShow, u);
-        float a = across * along * front * (0.82 + 0.18 * n);
+        float streak = sdN(vec2(u * 46.0, v * 16.0)) * 0.65 + sdN(vec2(u * 190.0, v * 38.0)) * 0.35;
+        float core = 1.0 - smoothstep(0.05, 0.3, abs(v - 0.5));
+        float a = across * along * front * clamp(0.3 + 0.55 * smoothstep(0.3, 0.75, streak) + 0.35 * core, 0.0, 1.0);
         gl_FragColor = vec4(uColor, clamp(a, 0.0, 0.97));
       }`,
     transparent: true,
@@ -412,8 +587,15 @@ export function buildPiste() {
   for (let i = 0; i < nFix; i++) fixtures.setMatrixAt(i, m4.makeTranslation(lightPos[i * 3], lightPos[i * 3 + 1] * 0.45, lightPos[i * 3 + 2]));
   fixtures.castShadow = true;
   group.add(fixtures);
-  const edgeLights = points(lightPos, lightsMat(RECON.ambre, { size: 1.1, min: 2.4, max: 22, k: 1.15 }));
+  const edgeLights = points(lightPos, lightsMat(RECON.ambre, { size: 1.7, min: 4.6, max: 28, k: 2.1 }));
   group.add(edgeLights);
+  const edgeGlow = points(lightPos, lightsMat(RECON.ambre, { size: 7, min: 13, max: 70, k: 0.22 }));
+  group.add(edgeGlow);
+  // (reprise 15/11) the centreline lights every 15 m, paper-white and small: with the edge rows they draw the perspective to the end
+  const axisPos = [];
+  for (let x = THR_E - 40; x >= THR_W + 40; x -= 75) axisPos.push(x, 0.25, 0);
+  const axisLights = points(axisPos, lightsMat(RECON.papier, { size: 0.75, min: 3, max: 14, k: 0.85 }));
+  group.add(axisLights);
 
   /* ── the ground around: the airfield's grass, the fields, the N17, the town's ground, Le Bourget's grass ── */
   const AIR = { x: [-24200, 4600], z: [-1800, 1800] };
@@ -437,7 +619,7 @@ export function buildPiste() {
   const airMat = grassMat.clone();
   airMat.onBeforeCompile = grassMat.onBeforeCompile;
   airMat.customProgramCacheKey = grassMat.customProgramCacheKey;
-  airMat.color.set(0x5e564c);
+  airMat.color.set(0x4a443b);
   flatMesh(mergeGeometries(airGeos), airMat, group);
   // the town's ground
   const townMat = groundMat(0x3a332c, "asphalt");
@@ -472,7 +654,7 @@ export function buildPiste() {
   }
   for (const r of cuts) fields = fields.flatMap((c) => subtract(c, r));
   fields = fields.filter((c) => c.x1 - c.x0 > 120 && c.z1 - c.z0 > 120);
-  const TONES = [0x6a6156, 0x5b5349, 0x786d60, 0x51493f, 0x655d53, 0x82776a].map((h) => new THREE.Color(h));
+  const TONES = [0x4f473e, 0x3b342d, 0x62584b, 0x2f2924, 0x564c41, 0x6e6252, 0x433b33].map((h) => new THREE.Color(h));
   const fieldMesh = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), grassMat, fields.length);
   const rowAttr = new Float32Array(fields.length * 3);
   const hedges = [], trees = [];
@@ -524,8 +706,10 @@ export function buildPiste() {
   const ta = 11 * DEG, tca = Math.cos(ta), tsa = Math.sin(ta);
   const WALL = [0x8f8b85, 0x9c9891, 0x85817b].map((h) => new THREE.Color(h));
   const ROOF = [0x7a756f, 0x6e6a65, 0x86817b].map((h) => new THREE.Color(h));
+  const MARKS = { church: [-30900, -150], tower: [-33000, 2900] };
   const clear = (x, z, r) => {
     if (Math.hypot(x - H.at[0], z - H.at[2]) < 240 + r) return false;
+    if (Math.hypot(x - MARKS.church[0], z - MARKS.church[1]) < 150 + r || Math.hypot(x - MARKS.tower[0], z - MARKS.tower[1]) < 90 + r) return false;
     if (x < -28800 && x > -32300 && Math.abs(z - trajZ(-x)) < 150 + r) return false;
     return x < GROUND.gonesse.x[0] - r && x > GROUND.gonesse.x[1] + r && z > GROUND.gonesse.z[0] + r && z < GROUND.gonesse.z[1] - r;
   };
@@ -550,6 +734,41 @@ export function buildPiste() {
   townMatC.color.set(0xffffff);
   townMatC.vertexColors = true;
   solidMesh(mergeGeometries(town), townMatC, group, { edges: 0 });
+  // (reprise 15/11) the town's trees: lines of dark crowns along its streets, they give the roofs a grain and the town its depth
+  {
+    const R2 = rng(77);
+    const crowns = [];
+    for (let a = -3000; a <= 3000; a += 290)
+      for (let b = -3200; b <= 3200; b += 290)
+        for (let k = 0; k < 4; k++) {
+          if (R2() > 0.4) continue;
+          const along = R2() < 0.5;
+          const ua = along ? a + 145 + (R2() - 0.5) * 12 : a + (R2() - 0.5) * 260;
+          const ub = along ? b + (R2() - 0.5) * 260 : b + 145 + (R2() - 0.5) * 12;
+          const x = tc[0] + ua * tca - ub * tsa, z = tc[1] + ua * tsa + ub * tca;
+          const r = 13 + R2() * 9;
+          if (!clear(x, z, r)) continue;
+          crowns.push(bare(treeGeo.clone().scale(r, r * 0.9, r).translate(x, r * 1.15, z)));
+        }
+    if (crowns.length) solidMesh(mergeGeometries(crowns), treeMat, group, { edges: 0 });
+    // the church (its square tower and spire) and the water tower: two marks that stand above the roofs
+    const marks = [];
+    const [cx, cz] = MARKS.church;
+    marks.push(bare(new THREE.BoxGeometry(150, 52, 50)).translate(0, 26, 0));
+    marks.push(bare(roofGeo(152, 52, 26)).translate(0, 52, 0));
+    marks.push(bare(new THREE.BoxGeometry(36, 112, 36)).translate(-92, 56, 0));
+    marks.push(bare(new THREE.ConeGeometry(24, 76, 8)).rotateY(Math.PI / 8).translate(-92, 150, 0));
+    const church = mergeGeometries(marks).rotateY(-ta).translate(cx, Y.field, cz);
+    solidMesh(church, clay({ tone: 0.35 }), group, { edges: 0.3 });
+    const [wx, wz] = MARKS.tower;
+    const wt = mergeGeometries([
+      bare(new THREE.CylinderGeometry(11, 15, 150, 16)).translate(0, 75, 0),
+      bare(new THREE.CylinderGeometry(52, 14, 40, 24)).translate(0, 168, 0),
+      bare(new THREE.CylinderGeometry(52, 52, 14, 24)).translate(0, 195, 0),
+      bare(new THREE.CylinderGeometry(30, 52, 10, 24)).translate(0, 207, 0),
+    ]).translate(wx, Y.field, wz);
+    solidMesh(wt, clay({ tone: 0.55 }), group, { edges: 0.3 });
+  }
 
   // the hotel: low, long, lighter than the town (it must be found from the sky); its flat roof, its bands of (dark) windows
   const hotel = new THREE.Group();
@@ -772,12 +991,75 @@ export function buildPiste() {
   solidMesh(box(1.6, 0.9, 7.5, 0.3).translate(-8.2, 8.75, 0), clay({ tone: -0.3 }), vehicle, { edges: 0.3 });
   const beacon = points([-8.2, 9.6, 0], lightsMat(RECON.ambre, { size: 2.6, min: 9, max: 40, k: 1.6 }));
   vehicle.add(beacon);
-  const washMat = bandMat(RECON.veille, { fill: 0.09, edge: 0.6, cap: 1.0, edgeW: 0.035, capW: 0.006, k: 1.2 });
+  const washMat = bandMat(RECON.veille, { fill: 0.05, edge: 0.4, cap: 1.0, edgeW: 0.035, capW: 0.006, k: 1.2 });
   const wash = new THREE.Mesh(unitQuad(), washMat);
   wash.position.set(THR_E, Y.band + 0.01, 0);
   wash.scale.z = HALF * 2;
   wash.renderOrder = 0;
   group.add(wash);
+
+  /* ── (reprise 15/11) the far layers: woods behind Gonesse, the suburbs' skyline far beyond, a low hill: each one paler in the haze ── */
+  {
+    const R3 = rng(91);
+    const C0 = [-12000, 1500]; // the arc's centre (the runway's west half): the layers wrap the west, from south to north
+    const at = (r, th) => [C0[0] - r * Math.cos(th), C0[1] + r * Math.sin(th)];
+    const woods = [], city = [];
+    for (let th = -1.55; th <= 1.55; th += 0.0065) {
+      const deg = th / DEG;
+      // woods (r 24 000 to 27 000), kept out of the direction of Le Bourget (its lights must read past them)
+      if (!(deg > -3 && deg < 19))
+        for (let k = 0; k < 2; k++) {
+          const [x, z] = at(24000 + R3() * 2400, th + (R3() - 0.5) * 0.004);
+          const r = 80 + R3() * 80;
+          woods.push(bare(treeGeo.clone().scale(r * 2.4, r * 0.35, r * 2.4).translate(x, r * 0.2, z)));
+        }
+      // the suburbs (r 40 000 to 54 000): clusters of low blocks, a few tall slabs
+      const dense = 0.3 + 0.55 * Math.max(0, Math.sin(th * 5.3 + 1.1)) + 0.2 * Math.max(0, Math.sin(th * 13.1 + 0.4));
+      for (let k = 0; k < 3; k++) {
+        if (R3() > dense) continue;
+        const [x, z] = at(40000 + R3() * 14000, th + (R3() - 0.5) * 0.006);
+        const tall = R3() < 0.07;
+        const w = 160 + R3() * 380, d = 140 + R3() * 260, h = tall ? 260 + R3() * 240 : 40 + R3() * 120;
+        city.push(bare(new THREE.BoxGeometry(tall ? w * 0.5 : w, h, tall ? d * 0.45 : d).translate(0, h / 2, 0).rotateY(th + (R3() - 0.5) * 0.3).translate(x, 0, z)));
+      }
+    }
+    const woodMat = clay({ tone: -1 });
+    woodMat.color.set(0x4a4236);
+    woodMat.roughness = 1;
+    solidMesh(mergeGeometries(woods), woodMat, group, { edges: 0, cast: false, receive: false });
+    solidMesh(mergeGeometries(city), clay({ tone: -0.4 }), group, { edges: 0, cast: false, receive: false });
+    // the low hills to the north-west: two long swells beyond the suburbs
+    const dome = (sx, sy, sz, ry, x, z) => bare(new THREE.SphereGeometry(1, 48, 16, 0, Math.PI * 2, 0, Math.PI / 2).scale(sx, sy, sz).rotateY(ry).translate(x, 0, z));
+    const hillMat = clay({ tone: -1 });
+    hillMat.color.set(0x241f1a);
+    solidMesh(mergeGeometries([dome(16000, 1300, 5200, 0.5, -62000, 26000), dome(12000, 900, 4200, -0.2, -70000, 6000)]), hillMat, group, { edges: 0, cast: false, receive: false });
+  }
+
+  // the sky and the far ground follow the camera (drawn first, without depth: everything stands in front of them)
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(82000, 64, 32), skyMat());
+  sky.frustumCulled = false;
+  sky.renderOrder = -1000;
+  const farGround = new THREE.Mesh(new THREE.CircleGeometry(70000, 128).rotateX(-Math.PI / 2), farGroundMat());
+  farGround.frustumCulled = false;
+  farGround.renderOrder = -999;
+  const camW = new THREE.Vector3();
+  sky.onBeforeRender = (r, s, camera) => {
+    camW.setFromMatrixPosition(camera.matrixWorld);
+    sky.position.copy(camW);
+    sky.updateMatrixWorld();
+  };
+  farGround.onBeforeRender = (r, s, camera) => {
+    camW.setFromMatrixPosition(camera.matrixWorld);
+    farGround.position.set(camW.x, 0, camW.z);
+    farGround.updateMatrixWorld();
+  };
+  group.add(sky, farGround);
+  // every clay matter of the ground melts into the air with the distance
+  group.traverse((o) => {
+    if (!o.material) return;
+    if (Array.isArray(o.material)) o.material.forEach(hazeify);
+    else hazeify(o.material);
+  });
 
   /* ── anchors ── */
   const anchor = (parent, x, y, z) => {
@@ -799,7 +1081,7 @@ export function buildPiste() {
     vehicle: anchor(vehicle, -2, INSPECT.size[1], 0),
   };
 
-  const lightMats = [edgeLights.material, bourgetLights.material, trajHead.material, beacon.material];
+  const lightMats = [edgeLights.material, edgeGlow.material, axisLights.material, bourgetLights.material, trajHead.material, beacon.material];
 
   return {
     group,
@@ -807,6 +1089,13 @@ export function buildPiste() {
     haloR: 2.6,
     update(S, time, px) {
       for (let i = 0; i < lightMats.length; i++) lightMats[i].uniforms.uPx.value = px || 1000;
+
+      // the air: the warm late afternoon, then the cool light of depuis
+      const dm = Math.max(0, Math.min(1, S.depuis ?? 0));
+      HZ_U.uHzCol.value.copy(HZ.night.col).lerp(HZ.after.col, dm);
+      HZ_U.uHzSun.value.copy(HZ.night.sun).lerp(HZ.after.sun, dm);
+      HZ_U.uHzZen.value.copy(HZ.night.zen).lerp(HZ.after.zen, dm);
+      HZ_U.uHzTime.value = time;
 
       // the strip: red when it is the culprit
       setAlarm(stripMat, Math.round(S.culprit) === CULPRIT.strip ? S.fault : 0);
@@ -884,7 +1173,7 @@ export function buildPiste() {
       vehicle.position.x = vx;
       wash.scale.x = Math.max(1, THR_E - vx - 14);
       washMat.uniforms.uAmount.value = Math.min(1, ins * 25);
-      edgeLights.material.uniforms.uSweep.value = ins > 0.001 ? vx : 1e9;
+      edgeLights.material.uniforms.uSweep.value = edgeGlow.material.uniforms.uSweep.value = ins > 0.001 ? vx : 1e9;
       beacon.material.uniforms.uAmount.value = 0.75 + 0.25 * Math.cos(time * 2 * Math.PI * 0.8);
     },
   };

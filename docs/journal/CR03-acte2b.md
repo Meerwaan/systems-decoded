@@ -47,3 +47,46 @@ Agent `acte`, 13/11. Lu : recette-agents, recette-actes, regles-image, CR03-acte
 ### À changer ailleurs
 - `kit/lib/overlay.js`, ligne 150 (`line.append(span, " ")`) : réserver la place du coup sur un mot marqué — `if (hit && w.a) span.style.margin = \`0 ${(hit * 0.5).toFixed(2)}em\`;` avant l'append — sinon tout mot long marqué après un mot court se colle à lui pendant le coup. À défaut, pour ce dossier seul : `episodes/CR03-concorde/src/acte1.js:55` `D.captionStyle({ hit: 0.25 })` → `{ hit: 0.12 }`.
 - À vérifier sur le prochain brouillon (relecture à 270 px) : le dard du moteur 2 (le plus bas, plus loin) encore visible, court, à 70,9 alors que n2 = 0 — déjà le cas avant la retouche (décor `concorde.js`, pas acte2b).
+
+## Reprise du 15/11 (agent `acte`, consigne : sujet grand comme la locomotive du CR04, aucun plan vide)
+Lu : CR03-actes-maj (reprise), ma section, world.js (POSE0 neuf, VIEW.bas/arriere), journaux concorde / piste / état (reprise), concorde.js (`chunk` : 0,85 = le contact ; aubes : 9 rad/s à plein régime, 18 aubes → stroboscope : jamais d'entrée d'air en gros plan à n ≈ 1).
+**Le minutage a changé** (script réécrit, voix pas encore reprise : film estimé à 205 s) : `tot3` 61,72 → `tot6` 100,73 (39 s au lieu de 27,5). Tout est lu sur les repères, rien en dur.
+
+### Monté (un plan par ligne)
+- A1 `tot3` → `eclate` − 0,45 : inchangé (téléobjectif au ras du sol devant le bogie, l'avion arrive, pneu 2 rouge sur « pneu », lamelle cerclée). La jambe remplit le cadre.
+- A2 → `tot4` : le bogie éclate SUR « éclate » ; **plus de coupe** vers l'intrados : un seul `path` qui monte avec le morceau (shift 210 → 190 → 50, d 80 → 77 → 84, az −118 → −135) ; choc SUR « frappe » + `jolt` ; panneau cerclé sur « dessous » (y ≈ 540, sous l'en-tête).
+- B1 `tot4` → « Ton » − 0,12 : la famille de POSE0, plus près (d 420 → 390, az 52 → 43, el 3 → 4,5) : l'avion de trois quarts arrière sur toute la largeur, tuyères et dards ; le feu prend SUR « flammes ».
+- B2 → « Là » − 0,12 : coupe sous l'aile (d 300 az 60 el 1 sur [20, 8, 0] → d 258 az 72) : l'aile, la source du feu, la jauge 4 → 60 SUR « soixante », la marque 4 qui plonge sur « quatre ». Le disque de soleil n'y est plus visible.
+- B3 → `tot5` : trois quarts arrière plus haut (d 420 → 460, az 30 → 23, el 8 → 7, visée [80→100, 18, 5]) : l'aile et le feu sur sa longueur, qui gonfle SUR « dix fois ».
+- C `tot5` → `tot6` : une seule approche, de toute l'aile vue de dessous-avant (d 400, az −38, el −14) jusqu'aux deux nacelles SUR « moteur » (d 175) ; moteur 2 rouge et cerclé ; « avale » `surge` 1 ; « coupe » `n2` → 0 ; « s'étouffer » `n1` → 0,35 en trois à-coups ; orbite lente az −29 → −35.
+
+### Rendu à l'acte suivant
+Inchangé : run ≈ 15 400, alt 70, pitch 10, n1 0,35, n2 0, culprit 4, fault 1, fire 1, cutaway 0 (acte2c coupe et repose tout).
+
+### Un cran en dessous (franchement)
+- **C, 96,5 → 100,7** : le feu, au-dessus et derrière les nacelles, remplit le haut du cadre (≈ 470–800 px) d'une nappe orange (langues lisibles, pas rose, mais grande, juste sous l'en-tête). Reculer az de −29 à −35 et viser x 96 ne l'a pas réduit. Piste pour le retoucheur : `el` −11 → −6 sur les trois dernières clés (le feu vu plus par la tranche), ou `fire` 1 → 0,85 de « coupe » à `tot6`.
+- B3 (84,9 → 87,4) : lisible (aile, feu, jauge) mais l'avion reste coupé à gauche ; le moins fort des plans de B.
+- A1 non revu après la reprise de l'avion (vu à 64,5 sur la planche d'essai : bon).
+
+### Planches (`.cache/planches/CR03/acte2b-reprise/`) — 26 images lues
+p1 (8 essais de poses), p2 (8 instants de l'acte), p3 (8, après corrections), p4 (2, B3 et fin de C).
+
+### Sons (pour le monteur-son ; aucun son écrit) — instants estimés
+- 61,72 coupe, grondement de roulement qui monte jusqu'au contact (66,28).
+- 66,3 pneu sur la lamelle ; 67,38 l'éclatement (`CR03-pneu`) dans le souffle après « éclate ».
+- 70,47 impact du morceau sous l'aile (`CR03-debris`), la caméra encaisse ; dans le souffle après « frappe le dessous de l'aile » (≈ 72,2).
+- 76,08 le feu qui prend (`CR03-feu`, une bouffée) après « flammes ».
+- 77,7 et 84,9 deux coupes (B2, B3) ; 79,0 → 79,7 l'aiguille qui file.
+- 89,07 l'alarme feu (`CR03-alarme`) après « L'alarme feu ».
+- 96,5 → 98 le moteur 2 qui ralentit jusqu'à l'arrêt ; 99,0 le moteur 1 en trois à-coups (≈ 0,3 s).
+
+### À changer ailleurs
+- Rien de neuf. (Toujours en suspens du 13/11 : `kit/lib/overlay.js` l. 150, la place du coup sur un mot marqué.)
+
+## Retouche du 15/11 (agent `retoucheur`, reprise 3, passe « cadre plein », barre CR04)
+- **45,3 (A1) bas sombre, train étroit** → le téléobjectif garde la même distance mais le **zoom suit l'approche** : `fov` calculé à chaque clé pour cadrer ≈ 52 unités de haut au train (`fovA`, de ≈ 5,4° à `tot3` à ≈ 12,5° à la coupe), deux clés ajoutées (mi-chemin, `lamelle`), `shift` 0 → −130. Le bogie, la jambe et l'aile remplissent la largeur dès 44,5 s, roues ≈ 1 200 px, lamelle cerclée ≈ 1 280. Vérifié à 44,5 · 45,3 · 46,4 · 47,7 · 47,94.
+- **57–60,5 (B2) moitié basse vide** → plus près (d 300 → 270 … 236) et plus bas (`shift` 0 → −320) : l'aile et le feu remplissent 800–1 500 px, la jauge garde le haut. Vérifié à 57 · 58,5 · 59,8.
+- **60,5–62,3 (B3) delta mince sur fond sombre** → plus haut et plus près (el 8 → 19/18, d 420/460 → 270/295, `shift` 40 → −260) : le delta vu par son plan remplit le bas, le feu sur sa longueur. Vérifié à 60,6 · 61,2 · 61,8 · 62,25.
+- Coupes inchangées (instants et nombres d'état) ; vérifiées à ± 1/30 s : 47,94/48,00 · 55,23/55,29 · 60,43/60,49 · 62,27/62,33, nettes. Couture `tot6` intacte (C non touché). `check` passe.
+- **Reste** : à 55,3–56 (début de B2, avant « fuit »), le haut est un ciel ambre avec le disque de soleil et une bande sombre sous l'aile (≈ 1 150–1 600) jusqu'à ce que la caméra s'approche — hors liste, à revoir sur le brouillon. Le cercle de la lamelle frôle les sous-titres à 45–46 s.
+- Images lues : 5 (`.cache/planches/CR03/reprise/b4/acte2b/` avant, apres1, apres2, coupes ; CR04 relecture p2).

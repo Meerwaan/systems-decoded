@@ -40,3 +40,49 @@ recette-agents, recette-actes, regles-image, CR03-actes-maj (vague 2 comprise), 
 - **121,9 → 123,1 panneau rouge → vert petit** → la coupe d'entrée (`BAY`) inchangée ; la clé de fin du `path` pousse sur le panneau tombé (visée `W("reservoir", [-10, 1, 40])`, d 290, el 12, shift 120). Vérifié à 122,0 / 122,3 (rouge) · 122,6 / 122,7 (vert) · 123,1 (≈ 45 px à 270, le double d'avant).
 - **Heurté à 131,1** → la clé `touche` (130,62) du `path` BEA retirée : le virage az 52 → 82 et le recul d 1 000 → 1 700 s'étalent sur 2,1 s (tocta → aucune) au lieu de 0,7 s. Vérifié à 129,6 · 130,2 · 130,7 · 131,1 · 131,5 · 132,0 : progression régulière. À confirmer par `qa` sur le prochain brouillon.
 - `npm run check -- CR03` passe. Boucle, `POSE0` / `FIRST`, coupes d'entrée et de sortie inchangées.
+
+## Reprise du 15/11 (fin.js réécrit ; planches `.cache/planches/CR03/fin-reprise/p1–p4.jpg`, 26 images lues : budget épuisé)
+Lu : CR03-actes-maj (reprise), CR03-actes (haut, § fin), world.js, main.js, journaux reservoir / concorde / piste (reprise), CR04 fin.js (forme de la fin). Minutage : vrai jusqu'à `comment`, `abo` / `boucle` estimés (`voPartiel`) ; tout est lu sur les repères.
+
+### Monté (un plan par ligne)
+- 121,91 `todepuis` : réservoir 5 tel qu'il a cédé (`BENCHED`), bas (aim W[0,58,8], d 400, az −68, el 9 : l'extrados de chant, la cuvette, le panneau au sol) ; `depuis` 0 → 1 en 0,9 s ; path vers az −61 d 370.
+- 123,14 (« réservoirs » −0,12) : coupe, le même réservoir intact, bas (`depuisR` d 330 az −36 el 8 shift −140) ; « Kevlar » `kevlar` 0 → 1 + punch + `chip-kevlar` ; « pneus » : `hit` 0 → 1 (le morceau quitte la roue, arrive SUR « pneus »), `dent` 0,7, `wave` 0 → 1, `bulge` 0,2 : la paroi tient. Path az −36 → −58.
+- 125,90 (« Et » −0,12) : la camionnette d'inspection de près, vue de derrière (est), basse (d ≈ 125 → 105, az ≈ 78 → 71) : le lavis vert sous l'objectif et autour d'elle, la piste ambre devant vers l'horizon ; `inspect` 0,30 → 0,365 linéaire, lumière fs 70 sur elle ; `chip-inspect`, `#tick-3` vert SUR « 3 » + punch. La camionnette fait ≈ 60 % de la largeur (avant : ≈ 35 px).
+- 129,22 `tocta` : le jour, l'avion en feu de trois quarts arrière bas (d 470 → 580, az 66 → 80 : jamais dans le soleil, az 47–65), `run` 9 300 → 260 /s ; la barre de freinage file devant lui et vire au rouge SUR « aucune » (punch), bande rouge jusqu'à l'horizon ; l'avion descend dans le cadre (shift → −120) pour le duel (`duelCall`, toneA/B null).
+- 135,42 (« Concorde » −0,14) : l'avion propre, `ok` 1, `depuis` 0 (avec `depuis` 1 le ciel tourne au plat froid), de l'avant-gauche bas (az −65 → −45 → −13, d ≈ 790 → 1100) ; il décolle SUR « revole » (punch léger), profil plein cadre à la fin.
+- 138,97 `toabo` : coupe, il monte et s'éloigne, trois quarts arrière un peu dessous (az 70 → 88, d 620 → 700, 50 → 74 sous lui), tuyères allumées sur le ciel chaud ; le train rentre (139,6 → 141,0) ; `nextFile` (fait sur `airbus`, punch).
+- 149,26 (« Toi » −0,12) : coupe sur la boucle — « Lui, dix-neuf minutes » reste sur le panneau (l'Airbus). `FIRST`, l'avion 800 avant sa place (290 /s, `pitch` 0 → 2), caméra d +14/s, az −1,2/s, el −0,4/s depuis POSE0 ; `D.loop({ at: cL, rewindAt: cL, ease: "none" })` : tout arrive linéairement sur POSE0 / FIRST.
+
+### Boucle
+Dernière (152,0) / première (0) côte à côte (p3) : même image (caméra, avion, feu, fumée, soleil) ; seul le libellé « 01 L'HEURE » est allumé à la dernière (`D.loop` → `setAct`, kit). `npm run check` ne signale pas « la dernière image n'est pas la première ».
+
+### Un cran en dessous (franchement)
+- 121,9 → 125,9 réservoir : le sujet est une bande horizontale (la coupe d'aile) avec la roue coupée à gauche et un bas de cadre sombre (grille) ; la coupe 123,14 change peu d'angle (≈ 30°) : on lit surtout le réservoir qui redevient intact. Le panneau vert au sol reste petit.
+- 125,9 → 129,2 : le lavis vert sous la camionnette se lit comme une lueur un peu laiteuse au bas du cadre ; la camionnette elle-même est une boîte (décor « générique »).
+- 129,2 → 135,4 : le feu vu de trois quarts arrière garde des plages orange franches (le même feu que l'image 0).
+- 147,46 → 149,26 : l'en-tête revient à 16:43:13 dès `toloop` (crHud lit ce repère) alors que l'image est encore sur l'abo → voir « À changer ailleurs ».
+- Les réservoirs verts (`ok`) ne se voient pas sur l'avion qui revole (intrados jamais face à l'objectif à ces angles).
+
+### Sons (pour le monteur-son)
+- 121,91 coupe ; 122,0 → 122,9 la lumière qui blanchit, le rouge qui passe au vert (souffle après « 2001 »).
+- 123,14 coupe ; ≈ 124,6 la doublure qui se pose (après « Kevlar ») ; 124,66 → 125,06 le morceau qui monte, choc mat qui ne déchire pas (souffle après « changent », ≈ 125,6).
+- 125,90 coupe : moteur de la camionnette qui passe, gyrophare ; 128,45 la coche verte (après « 3 »).
+- 129,22 coupe : retour du feu (grondement) ; 130,6 → 131,8 la barre qui file et vire au rouge (souffle après « aucune », ≈ 131,5).
+- 135,42 coupe ; ≈ 136,3 l'avion quitte le sol (réacteurs, passage de gauche à droite) ; 138,97 coupe ; 139,6 → 141,0 le train qui rentre ; l'avion qui s'éloigne jusqu'à 149,2.
+- 149,26 coupe sur le feu ; jusqu'à la fin, le grondement de l'image 0.
+
+### À changer ailleurs
+- `episodes/CR03-concorde/episode.json` → `cues` : `"toloop": "boucle:Toi-0.12"` (au lieu de `"boucle-0.12"`) — la coupe de la boucle tombe sur « Toi » ; l'en-tête (crHud, `loopAt` = toloop), `#hud-remain` (main.js) et le monteur-son se calent alors sur elle. Sans ce changement le film reste juste, l'en-tête revient 1,8 s trop tôt.
+- `episodes/CR03-concorde/index.html` (panneau `#next`, comme celui du CR04) : `<div class="panel__h"><span>Prochain compte à rebours · 05</span><span>Classé</span></div>` et `<div id="next-fact"><span>Un Airbus sans carburant plane 19 minutes.</span></div>` (aujourd'hui « · 04 » et « Un train garé démarre tout seul. ») ; le commentaire au-dessus : `<!-- abo : le prochain compte à rebours (CR05, un Airbus sans carburant) ; la voix dit le fait, pas le nom : le titre reste caviardé -->`.
+
+## Retouche du 15/11 (retoucheur, planches `.cache/planches/CR03/fin-retouche2/p1–p2.jpg`, 11 images lues)
+- **121,9 → 123,1 coupe d'aile en bande, roue coupée à gauche** → A0 serré sur la section (visée W[-4, 80, 14], d 250 → 235, az −70 → −66, el 14 → 13, shift 0) : la baie remplit la largeur (y ≈ 400 → 1200), le trou et sa lèvre rouge à droite du centre, la roue entièrement hors champ. Vérifié à 122,4. Reste : le bas du cadre (sol) sombre sous la section sur ce plan.
+- **123,1 → 125,9 même défaut** → B0 de l'autre côté (visée W[-20, 70, -30], d 330 → 312, az −60 → −55, el 10 → 9, shift 0, deux clés seulement) : la baie en haut (dès y ≈ 560, sous l'étiquette), la roue ENTIÈRE dessous jusqu'au bas du cadre, l'impact entre les deux ; la doublure Kevlar se lit (panneaux clairs). La coupe 123,14 change maintenant de côté (−66 → −60, visée de la roue). Vérifié à 124,0 · 124,8.
+- **125,9 → 129,2 camionnette dans un lavis laiteux** → caméra DEVANT la camionnette (ouest), basse, regard vers l'est (`vanCam` [−118, 15, 44] → [−100, 17, 56]) : la cabine, le pare-brise, le gyrophare, les roues ; la piste ambre et ses feux sous l'objectif, le vert seulement derrière elle jusqu'à l'horizon. Vérifié à 126,5 · 128,6. Le lavis lui-même n'est pas touché (piste.js).
+- **Heurté 124,7** → le morceau de pneu monte en 0,7 s `power1.in` (au lieu de 0,4 s `power2.in`), toujours au contact SUR « pneus » ; la clé de caméra sur « pneus » (changement de visée + virage) supprimée. À confirmer par `qa` sur le prochain brouillon.
+- **Heurté 120,2** → non corrigé ici : 120,2 précède `todepuis` (121,91), c'est le plan roue d'`acte3.js` (« Et ça »).
+- `npm run check -- CR03` passe. Coupes d'entrée (`todepuis`) et de sortie (`tocta`), boucle, `POSE0` / `FIRST` inchangées.
+
+### À changer ailleurs
+- `episodes/CR03-concorde/src/acte3.js` : le heurté à 120,2 (qa ≈ 10) est dans le dernier `path` de l'acte (clés avant `todepuis − 0.02`, ligne ≈ 124) — à confier au retoucheur d'acte3.
+- `episodes/CR03-concorde/src/piste.js`, ligne `const washMat = bandMat(RECON.veille, { fill: 0.09, edge: 0.6, … })` : si le halo vert autour de la camionnette paraît encore laiteux sur le brouillon, `fill: 0.05, edge: 0.4`.

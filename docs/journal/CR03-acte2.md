@@ -52,3 +52,54 @@ Repère `t1:centimètres+0.4` ; pose `{ tx: STRIP.at[0], ty: 0.4, tz: STRIP.at[2
 - **Heurté 42,5** (« V1 ») — la caméra passait de d 380 à 1 000 entre « V1 » et « non-retour » (≈ 1,1 s) puis ralentissait : recul réparti jusqu'à `tot3` (d 760 sur « non-retour », 1 400 à `tot3`, inchangé). Couture à l'acte 2b inchangée. **Vérifié** à 42,467 / 42,5 : continu. Non mesuré au `qa` (brouillon à refaire).
 - Heurté 38,5 : plus de variation de lumière à cet instant ; reste le `punch` de « titane » (38,06) et le feutre — à relire au `qa`.
 - Images lues : 3 planches. À changer ailleurs : pour la peinture autour de la lamelle, `plan.js` `STRIP.at` → placer la lamelle à côté d'un tiret de l'axe (z ≈ 4 à 6, x entre −8 905 et −8 755), ce qui déplace aussi la trace du pneu 2 : décision de l'orchestrateur, pas de cette retouche.
+
+## Reprise du 15/11 (agent `acte`, fichier réécrit en entier ; planches `.cache/planches/CR03/acte2r/` r1 à r4)
+
+Consigne : sujet GRAND (barre : la locomotive du CR04), aucun plan vide ocre ou noir, aucun fond plat ; ne pas refaire la lamelle vue de haut sur l'aplat ambre (images parasites 36–39 s). Lu : CR03-actes-maj, CR03-actes (haut + ma section), world.js, journaux concorde / piste / réservoir (reprise), API direct.js.
+
+**Attention, minutage** : `episode.json` (abo, boucle) a changé de texte → `audio/vo.json` ne correspond plus → TOUT le film tourne sur le minutage ESTIMÉ (205 s ; `toreservoir` 28,69 au lieu de 21,18). Mon acte n'écrit que des repères : il se recalera seul sur la vraie voix. Les secondes de mes planches et de `camera` sont des secondes estimées.
+
+### Ce qui est monté (trois lieux, une coupe + un `D.path` chacun)
+- **A · `toreservoir` → `tot1`** — fini l'avion en l'air vu d'en dessous sur ciel noir (r1 a). L'avion **au seuil, au sol** (`run` 0 : son repère local = le monde), la caméra à hauteur des roues, à gauche, sous l'aile : le fuselage en haut du cadre, l'intrados en travers, le bogie gauche en premier plan, la lueur ambre de l'horizon derrière. Orbite continue az 4 → 47, d 140 → 78, el −5 → −9 (caméra toujours ≥ 2,6 au-dessus du sol). « ailes » `ok` 1 (les baies vertes à travers l'intrados) ; « roues » cercle sur `concorde.A.tank5` ; « Six » `chip-six` ; « percé » le 5 rouge, `ok` 0, `leak` 0,08 (le filet blanc jusqu'au sol, bien lisible de près), punch ; « pire » la jauge, « 4 » l'aiguille, punch, « seconde » la marque. Lumière `fs` 130 constante (aucune flaque qui saute).
+- **B · `tot1` → `tot2`** — coupe sur le même avion, derrière lui, bas (az 81 → 64, d 320 → 330) : la dérive, le delta, les quatre tuyères ; « Top » `n` 0,3 → 1, punch, `run` 0 → 600 (`power1.in`), la caméra le suit. **« Sur » − 0,1 : coupe sur la lamelle au ras du bitume**, de côté (az −87 → −68, el 6 → 7, d 13 → 10,6, `shift` −150 : l'horizon, sa lueur et la ligne de bord dans le cadre, le Concorde au bout de la piste en point lumineux). **`fs` 12 tout le plan** : la flaque du sol est sous l'asphalte (y = 0,001125 · fs < 0,03), plus d'aplat ambre ; la lamelle claire sur le bitume sombre (≈ 55 % de la largeur). « titane » rouge + cercle + punch ; « 43 » → « centimètres » la règle.
+- **C · `tot2` → `tot3`** — coupe sur le train avant, devant lui et bas à gauche, la caméra roule avec lui (clés toutes les ≈ 1,3 s sur `on(runC(t), …)`) : le fuselage en haut sur toute la largeur, la jambe de train avant, la ligne V1 lumineuse ; le train avant sur la ligne SUR « V1 » (`run` 6 200), la barre vire au rouge d'elle-même, punch ; « non-retour » la caméra monte un peu et recule (el 14, d 260). `fs` 60 constant.
+
+### Planches (26 images lues sur 26)
+- r1 (8) : candidates. Avion en l'air vu d'en dessous = ciel noir (rejeté) ; sous l'aile au sol = riche (gardé) ; tuyères de derrière = bon ; lamelle `fs` 45 = aplat jaune (rejeté) ; V1 de devant = grand.
+- r2 (8) : l'acte monté. « percé » et « seconde » : le 5 rouge, le filet, le bogie, la jauge — bons. « Top » : quatre tuyères allumées, dérive, ciel ambre — bon. Lamelle avec `fs` 400 : aplat jaune → refait. « Et » / « roues » : intrados vu trop à plat (baies vertes = un trait) → caméra plus basse et plus près.
+- r3 (8) : sous l'aile d 140 el −5 et d 110 el −7 (les baies vertes lisibles) ; lamelle `fs` 12 / 20 / 400 : 12 sans aplat ; V1 `fs` 120 / 60.
+- r4 (2) : lamelle grise à `lamelle1` + 0,3 (éclairée, sur bitume sombre) ; « non-retour » (fuselage, train avant passé, barre rouge).
+- Non revus à l'image après retouche : les az élargis de A (4 → 47), de B (81 → 64) et de la lamelle (−87 → −68) — `npm run camera` : plus aucune plage fixe dans l'acte.
+
+### Plans un cran en dessous
+- `t1:Sur` → `tot2` (la lamelle) : lisible et propre, mais sobre — une barre claire sur un bitume sombre ; le grain de l'asphalte ne se lit pas à 270 px ; le Concorde au loin n'est qu'un point. Caméra lente (≈ 4 °/s).
+- `t2:non` → `tot3` : la barre rouge couvre la moitié basse du cadre en une nappe rouge-orange (c'est le sens : la piste devant lui est perdue, mais c'est un aplat).
+- `toreservoir` → `reservoir:ailes` : la moitié basse est du sol sombre sous l'avion ; les baies vertes sont une bande, pas des cellules.
+- C roule à 270 / s au ras du sol : surveiller au `qa` le défilement du balisage (images parasites possibles 40–44 s réelles).
+
+### Sons (pour le monteur-son)
+- `toreservoir` : la coupe sous l'aile (souffle avant « Et »). « ailes » → les baies s'allument (`click` dans le souffle après « roues »). « percé » : la goutte (`CR03-fuite`) dans le souffle qui suit. `quatre1` : l'aiguille ; « seconde » : la marque.
+- `top` : les quatre post-combustions s'allument (grondement qui monte après « Top »). « Sur » : coupe sèche sur la lamelle. « titane » : le cercle (`hit` dans le souffle). « 43 → centimètres » : la règle qui se déroule.
+- `tot2` : le roulement (avion qui passe près). « V1 » : la barre vire au rouge (`hit` dans le souffle avant « Le point »).
+
+### Couture rendue à l'acte 2b
+Piste, `run` ≈ 6 710 (≈ 270 / s), `v1` 1, `stop` 1, `ruler` 1, `culprit` 0, `fault` 0, `n1…n4` 1, `gear` 1, `ok` 0, `mark` 1 (jauge cachée), `fs` 60.
+
+### Couverture
+Rien dans mon acte ne tient à `el` ≥ 28 (tout se joue au ras du sol). Proposition : garder `cover` sur le réservoir — `VIEW.couverture` avec `el` 28, état `hit dent wave bulge` 1, `tear` 0,55, `gush` 1, `culprit` 2, `fault` 1, `kero` 1 (repère `defaut$`) — non tirée par moi.
+
+### À changer ailleurs
+- `audio/vo.json` / la voix : `abo` et `boucle` réécrits dans `episode.json` → le film entier est en minutage estimé tant que la voix n'est pas réenregistrée (ou `abo`/`boucle` repris seuls avec `--retake`).
+
+## Retouche du 15/11 (agent `retoucheur`, minutage réel `voPartiel` ; planches `.cache/planches/CR03/acte2-retouche/` p1 à p3)
+- **22,5–25 s, plage lente** → A : vraie poussée sous l'aile sur « roues » (nouvelle clé `t.roues` : cible sur le réservoir 5, d 108 → 84, az 16 → 26), puis d 76 → 60 et az 33 → 54 jusqu'à `tot1` (A0 et la coupe intactes). Vérifié à 22,8 / 23,8 / 24,9 : la roue et le bogie viennent au premier plan, la vue change à chaque mot.
+- **≈ 36 s, lamelle petite** → longue focale : fov 10, d 27 → 25,5, az −90,6 → −89,6 (dans l'axe : le Concorde reste dans le cadre), el 3 → 3,2, cible sur la lamelle (ty 0,08), `shift` −200. La lamelle ≈ 80 % de la largeur à y ≈ 1 160 (biseau et cintrage lisibles), la piste tassée derrière jusqu'à l'horizon, le Concorde de face sur l'horizon qui grandit (`run` 600 + 720/s au lieu de 430/s : ≈ 2,5 → 1,4 km). Cercle `feutre-a2-strip` 560 × 260 → 920 × 220. Vérifié à 35,4 / 36 / 37,6 / 39,6 (avec `shift` −120 ; −200 ensuite = même image descendue de 80 px, pour sortir le Concorde du compte à rebours du HUD).
+- **40–43 s, nappe verte puis rouge** → C : `stop` 0 à la coupe `tot2` (la barre d'arrêt, 120 de large, `fill` 0,2, faisait l'aplat vue d'aussi bas) ; reste la ligne V1 ambre, nette, qui passe sous le train avant sur « V1 ». Vérifié à 40,6 / 42,6 / 43,8. La couture vers 2b ne change pas (sa coupe pose `stop` 0).
+- Encore à voir au brouillon : le sol entre la lamelle et l'horizon reste uni (aucun marquage lisible à cette focale) ; la lueur ambre du sol en bas à droite à 43,8 (le `fs` 60, pas la barre).
+- 13 vignettes lues (budget 12 : une de trop).
+
+## Retouche du 15/11 — passe « cadre plein » (agent `retoucheur` ; planches `.cache/planches/CR03/acte2-cadre/` e1, e2, v1, v2)
+- **21,5 s, fuselage en bande haute, bas vide** → A0 serré sur le train gauche (cible [−6, 8, 18], d 60, az 14, el −5, `shift` −150) : la jambe et les roues remplissent la moitié basse, l'intrados et le fuselage au-dessus ; « ailes » d 80 `shift` −70, « roues » inchangé (`shift` 0). **Vérifié** à 21,233 / 21,267 (continu), 21,5, 22,86, 23,72.
+- **35,8–38,2 s, lamelle fine sur l'ocre, Concorde point à l'horizon** → gros plan : fov 30, d 7,2 → 6,4, az −58 → −54, el 12 → 13,5, `shift` −210 ; la lamelle de trois quarts ≈ 75 % de la largeur entre y ≈ 1 000 et 1 250, dessus, épaisseur, cintrage et biseau lisibles, le Concorde hors cadre, la ligne de bord et la lueur sous le HUD. Feutre 920 × 330. **Vérifié** à 37,54 / 37,567 (continu), 38,36 (rouge cerclé), 39,44 (règle graduée). Essais rejetés : vue en travers au téléobjectif (lamelle de chant sur un aplat ocre).
+- **40,6–42,9 s, petit train avant, bas vide** + **heurté 42,3 (14,3)** → C0 plus long foyer, plus bas, plus de face (fov 22, d 160, az −70, el 3, `shift` −160, cible `NG` y 6) : le fuselage sur toute la largeur en haut, le train avant et le bogie gauche grands au milieu, moins de piste qui défile ; un seul mouvement linéaire `tot2 → tot3` (az −70 → −60, el 3 → 6, d 160 → 190) : plus de recul brusque après « V1 ». **Vérifié à l'image** à 40,6, 42,3 / 42,333 (continu), 43,8. **Le score heurté n'est pas mesuré** (brouillon à refaire, `qa`).
+- Instants de la voix et coupes inchangés ; couture vers 2b inchangée (posée par sa coupe). `npm run check -- CR03` : passe. Images lues : 6 (deux planches d'avant, e1, e2, v1, v2).

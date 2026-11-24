@@ -147,18 +147,22 @@ export const VIEW = {
   preuve: pose([FOUND.panel[0], 0.3, FOUND.panel[2]], { d: 10, az: -58, el: 30, fov: 30, shift: 40, ...CLOSE }),
   // depuis: the runway from above, the inspection vehicle running along it
   inspection: pose([-10500, 0, 0], { d: 15000, az: 78, el: 52, fov: 30, shift: 0 }),
-  // RESERVOIR — the bay in section, three-quarter (the master shot of `defaut`, depuis)
-  bay: pose(W("reservoir", [18, 76, -4]), { d: 470, az: -62, el: 5, fov: 30, shift: 40 }),
-  // close on the impact under the intrados
-  impact: pose(W("reservoir", [-2, 70, -36]), { d: 120, az: -48, el: 2, fov: 30, shift: 40, ...CLOSE }),
-  // close on the panel that gives way
-  panneau: pose(W("reservoir", [-2, 66, 30]), { d: 130, az: -64, el: -6, fov: 30, shift: 40, ...CLOSE }),
-  cede: pose(W("reservoir", [10, 66, 8]), { d: 380, az: -58, el: 4, fov: 30, shift: 40 }),
-  couverture: pose(W("reservoir", [10, 60, 6]), { d: 350, az: -56, el: 5, fov: 30, shift: 60 }),
+  // RESERVOIR — reprise 15/11 (docs/journal/CR03-reservoir.md): the wing section, its wheel below
+  bay: pose(W("reservoir", [8, 76, -8]), { d: 330, az: -58, el: 20, fov: 30, shift: 0 }),
+  pile: pose(W("reservoir", [-16, 50, -30]), { d: 260, az: -54, el: 6, fov: 30, shift: 0 }),
+  roue: pose(W("reservoir", [-40, 22, -26]), { d: 210, az: -48, el: 22, fov: 30, shift: 0 }),
+  impact: pose(W("reservoir", [-6, 64, -36]), { d: 150, az: -50, el: 6, fov: 30, shift: 0, ...CLOSE }),
+  plein: pose(W("reservoir", [4, 82, -6]), { d: 240, az: -56, el: 10, fov: 30, shift: 0 }),
+  cede: pose(W("reservoir", [4, 72, 14]), { d: 230, az: -60, el: 14, fov: 30, shift: 0 }),
+  panneau: pose(W("reservoir", [-2, 64, 30]), { d: 155, az: -68, el: -4, fov: 30, shift: 40, ...CLOSE }),
+  couverture: pose(W("reservoir", [8, 66, 0]), { d: 360, az: -58, el: 22, fov: 30, shift: 0 }),
+  depuisR: pose(W("reservoir", [4, 72, -4]), { d: 320, az: -60, el: 16, fov: 30, shift: 0 }),
+  // CONCORDE — reprise 15/11: low three-quarter, the whole fire under the wing (first-image candidate)
+  bas: pose(onPlane(AT.first, [90, 22, 0]), { d: 650, az: 58, el: 2, fov: 30, shift: 40 }),
   arriere: pose(onPlane(AT.first, [60, 25, 0]), { d: 1300, az: 48, el: 5, fov: 30, shift: 20 }), // the fire along its whole length
 };
 /** The first frame (candidate c « arrière », d 900). Sharp. */
-export const POSE0 = { ...VIEW.arriere, d: 900, drift: 0 }; // chosen 13/11 on the board of four (.cache/planches/CR03/image0b.jpg, « c d900 »): three-quarter rear, the fire trailing the whole length
+export const POSE0 = { ...pose(onPlane(AT.first, [70, 20, 0]), { d: 480, az: 50, el: 1, fov: 30, shift: 40 }), drift: 0 }; // reprise 15/11, board .cache/planches/CR03/reprise/image0/p4.jpg « b2 »: low three-quarter rear, the delta and fin on 100 % of the width, the fire tearing behind, black smoke above
 
 // the flow gauge (index.html #gauge): 0 … 70 kg/s over 180°, written only when it changes
 const GAUGE = { max: 70 };

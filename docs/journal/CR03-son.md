@@ -1,53 +1,70 @@
-# CR03 Concorde : le son (monteur-son, 13/11)
+# CR03 Concorde : le son (monteur-son)
 
-`episode.json → sfx` réécrit en entier : 28 éléments, **18 sons ponctuels** (le plafond), 8 boucles, 1 `hush`, `space`. Compte à rebours, donc ni `aspiration`, ni blanc sur « on l'ouvre », ni `sig-ouverture`. À la place, la signature du format : **l'horloge ambre qui saute fait un clic à chaque étape**. Lu : la recette, la banque et ses fiches, la table du script, les « Sons » et « À changer ailleurs » des six journaux d'actes, et une planche de 8 instants (8,10 · 8,45 · 48,30 · 48,50 · 50,62 · 100,20 · 109,80 · 110,20) pour caler le panneau, le pneu, le morceau et la paroi sur l'image.
+## Reprise du 15/11 (après la reprise de l'image et la passe « cadre plein »)
 
-Niveaux : voix −23,1 LUFS, lit (×0,8) −30,7 LUFS (048 : −31,5 ; 047 : −32,5), crête du mélange −4,8 dBFS. Le lit est un peu plus présent que sur le 048 : c'est un film de menace presque d'un bout à l'autre (le feu brûle de t4 à l'issue).
+`episode.json → sfx` réécrit en entier : 32 éléments, **18 sons ponctuels** (le plafond, compté à la main : `npm run script` ne vérifie toujours pas le son d'un CR), 12 boucles, 1 `hush`, `space`. Voix inchangée (`voPartiel` : `abo` et `boucle` estimées ; rien de fin n'y est posé — seulement la fin d'une boucle de réacteurs sur `toloop` et `sig-boucle` sur `rewind`, qui suivront la voix réenregistrée par leurs repères). Lu : la recette, la banque et ses fiches, la table du script, les sections de reprise et de retouche des six journaux d'actes, et une planche de 8 instants (15,0 · 21,4 · 92,4 · 94,3 · 100,05 · 100,3 · 121,0 · 125,1).
 
-Extrait à écouter : `episodes/CR03-concorde/audio/essais/CR03-son-ecoute.mp3`. Il n'y a pas de « on l'ouvre » dans ce format, donc deux tranches mises bout à bout : 0 → 12,7 s (accroche, promesse et la coupe vers `principe`), puis 0,8 s de silence, puis 44,0 → 66,8 s (t3 à t5 : trois sauts d'horloge, le pneu, le morceau, le feu, la fuite, l'alarme). C'est un mélange voix + lit fait à la main (pas de brouillon rendu), normalisé à −16 LUFS.
+Ce qui a changé par rapport au 13/11 :
+
+- **21,18, coupe sur le train à l'arrêt** : la course de décollage (promesse, principe) avait son feu et sa fuite mais aucun moteur. `CR03-reacteurs` (fabriqué depuis, sur la réserve) y entre en boucle de `promesse − 0,12` à `toreservoir`, monte avec l'avion qui accélère (`apres`), et **s'arrête net sur la coupe** : l'avion au seuil, immobile, n'a plus que le vent (−14 dB mesurés entre 20,8–21,15 et 21,25–21,6). La coupe se fait par le vide, sans son ponctuel.
+- **91,37 → 94,55, la chute sur l'hôtel** : le feu (`CR03-torche-feu`) ne s'arrête plus à `toissue` ; il court jusqu'à la coupe vers la lamelle (`issue:113 − 0,17` = 94,55) et **enfle** pendant que l'avion plonge sur l'hôtel (0,4 sur « tombe », 0,5 à 91,37, 0,75 sur la coupe hôtel 93,23, 1 juste avant 94,55), puis coupé sec (fondu 0,12 s). `amb-tension` tombe à 0,25 sur 94,55 au lieu de 91,37 : la piste vide commence dans un vrai blanc (−21 dB mesurés de part et d'autre de 94,55). Les coupes 91,37 et 93,23 sont portées par cette montée, sans son ponctuel.
+- **100,1–100,3, le morceau sur l'intrados** : la planche montre le morceau encore en l'air à 100,05 et plaqué sur l'intrados, la bosse lisible, à 100,3 : `CR03-debris-aile` reste à `frappe2 + 0,21` (100,31), dans le creux de 80 ms entre « frappe » et « le ».
+- **119,8–121,9, la montée vers le trou** : reste dans le `hush` de la chute (« Et ça, personne ne l'avait prévu », −67,7 dB de lit mesuré) ; le saut d'horloge à 2001 (121,97) tombe juste après le vide.
+- **125,27, le morceau frappe la paroi doublée de Kevlar** (nouveau) : le même `CR03-debris-aile` que les deux chocs du drame, plus bas (−9), et rien après — pas d'arrachement. C'est la réponse du film à l'oreille : le même coup, la paroi tient. Placé à `depuis:pneus + 0,21`, dans le creux entre « pneus » et « changent », comme à 100,31 (même retard sur le contact, même son).
+- **Pour lui faire de la place**, le saut d'horloge de t2 (40,02) est retiré : t2 → t3 ne dure que 4,5 s, deux clics s'y suivaient. Les huit autres sauts restent.
+- **Le reste suit l'image reprise sans ponctuel de plus** : la boucle des réacteurs (t1 → issue) part au ralenti sur `tot1` (les dards à 0,3), s'ouvre sur « Top » / « gaz », **retombe à 0,35 sur la coupe vers la lamelle** (34,82 : l'avion est au bout de la piste), revient à 0,9 sur le train avant qui roule (`tot2`), puis suit les moteurs comme avant. Le feu reprend sous l'aile sur « l'intérieur » (8,96 → 10,67, −22). Le Concorde de 2001 qui revole a ses réacteurs (`comment:Concorde − 0,14` → `toloop`, −25, plein sur « revole », retombant en s'éloignant).
+
+Niveaux : voix −23,1 LUFS ; lit −29,4 LUFS brut, × 0,8 (`bedVolume`) ≈ −31,4 (048 : −31,5) ; crête du lit −6,6 dBFS.
+
+Extrait à écouter : `episodes/CR03-concorde/audio/essais/CR03-son-ecoute.mp3` (remplace celui du 13/11). Pas de « on l'ouvre » dans ce format : deux tranches bout à bout — 0 → 22,6 s (accroche, promesse, principe, la coupe sur le train à 21,18), 0,8 s de silence, puis 88,5 → 101,8 s (t8, la chute, l'hôtel, le blanc de la piste vide, le réservoir et le choc à 100,31). Mélange voix + lit à la main (aucun brouillon rendu), normalisé à −16 LUFS.
 
 ## Table de cohérence
 
 | Instant | Ce qui bouge à l'image | Matière | Geste | Son choisi | Pourquoi il colle |
 | --- | --- | --- | --- | --- | --- |
-| 0 → 4,47 (boucle) | la traînée de feu derrière l'avion qui avance et cabre, image 0 | feu, air | grondement continu | `CR03-torche-feu` en boucle, −16, monte sur `choc` | c'est le feu de ce film (son sujet), déjà en cours à l'image 1 |
-| 0,02 | la première image | (signature) | coup | `sig-dossier`, main −8 | signature du compte sur l'image 0 |
-| 8,06 | le panneau d'intrados s'ouvre en rouge sous l'aile, le jet sort | aluminium, liquide | arrachement, puis jaillissement | `CR03-panneau-arrache` −10 | fabriqué pour ce panneau : pop, rivets, giclée ; la planche le montre ouvert dès 8,10 |
-| 8,34 → 10,67 (boucle) | le jet de kérosène orange sous l'aile | liquide, air | jaillissement continu | `CR03-kerosene-fuite` en boucle, −18 | la fuite du film, tenue jusqu'à la coupe vers la piste |
-| 30,90 · 39,94 · 44,42 · 51,84 · 62,34 · 71,92 · 78,98 · 84,66 · 91,43 | l'horloge ambre saute à l'heure de l'étape (0,08 s avant, t1 à t8, puis issue) | (affichage) | déclic | `relais` −9, 0,3 s | ce n'est pas un objet de la scène : un générique sec, le même à chaque saut, celui d'un afficheur qui bascule ; il tombe dans le seul creux avant l'heure dite |
-| 48,40 | le pneu n° 2 éclate sur la lamelle | caoutchouc | explosion, lambeaux | `CR03-pneu-eclate` −8 | son du sujet ; la planche montre le pneu intact à 48,30 et éclaté à 48,50 |
-| 50,76 | le morceau frappe le dessous de l'aile, la caméra encaisse | caoutchouc contre aluminium plein de kérosène | choc sourd | `CR03-debris-aile` −6 | fait pour ce choc (un coup creux sur une paroi pleine de liquide) ; posé dans le creux entre « frappe » et « le » |
-| 54,26 → 91,37 (boucle) | le feu prend derrière l'avion et brûle jusqu'à la chute | feu, réacteurs | grondement continu | `CR03-torche-feu` en boucle, −17, entrée en 0,6 s | le feu qui prend (« flammes ») ; sa `curve` retombe au moteur 2 coupé (68,82), au moteur 1 étouffé (70,78) et quand la poussée s'effondre (86,29), puisque ce son mêle le feu au grondement des réacteurs ; il s'éteint en 0,6 s sur « tombe » et s'arrête net à `toissue` |
-| 56,02 → 62,30 (boucle) | la fuite à 60 kg/s, l'aiguille de la jauge qui file | liquide | jaillissement | `CR03-kerosene-fuite` en boucle, −22 | ce que dit la jauge, entendu sous le feu |
-| 63,40 | l'alarme feu (étiquette, la nacelle s'ouvre sur « sonne ») | cloche du poste | sonnerie | `CR03-alarme-feu` −17, 2,4 s, fondu 0,8 | l'alarme feu du Concorde, faite pour ce plan ; basse, sous la phrase qui la nomme |
-| 91,37 → 97,84 | coupe sur la piste vide | air | vent | `amb-vent` seul ; `amb-tension` tombe d'un coup à 0,25 | « aucune image du crash » : le silence d'une piste vide, puis l'horloge saute (16:44:31) dans ce vide |
-| 100,31 | le morceau de pneu frappe l'intrados (coupe du réservoir) | caoutchouc contre aluminium | choc sourd | `CR03-debris-aile` −6 | le même choc qu'à 50,76, le même son : on le reconnaît |
-| 108,25 → 110,06 | le front traverse le kérosène | (pression) | montée | `amb-tension`, `curve` à 1 sur `trigger` | aucun son ponctuel ne dit juste une onde de pression dans un liquide : c'est la nappe qui monte |
-| 110,08 | **climax** : la paroi cède ailleurs, les rivets sautent, le jet sort | aluminium, liquide | arrachement, jaillissement | `CR03-panneau-arrache`, main −5 | le même panneau qu'à 8,06 : la promesse « de l'intérieur » est payée par le même son, plus fort et dans la pièce |
-| 119,60 → 121,95 | **chute** : « Et ça, personne ne l'avait prévu », recul sur la piste | — | vide | `hush` −14 | la chute sans aucun coup, dans un vide |
-| 121,97 | l'horloge saute à 2001, la lumière blanchit | (affichage) | déclic | `relais` −9 | le dixième saut, juste après le vide (« un son qui tombe après un silence compte double ») |
-| 129,22 → 135,52 (boucle) | retour sur le feu (réponse du BEA, appel au commentaire) | feu | grondement | `CR03-torche-feu` en boucle, −24 | c'est l'image ; tenu bas, puisqu'on est dans les appels à l'action |
-| 145,96 → fin (boucle) | coupe sur le feu de l'image 0 | feu | grondement | `CR03-torche-feu` en boucle, −16 | la dernière image est la première : le même son qu'à 0 |
-| 146,36 | la boucle | (signature) | aspiration | `sig-boucle` −10, à partir de 0,6 s | signature de la boucle |
-| tout le film (boucles) | — | air | vent ; nappe | `amb-vent` −28 (le lieu, à ciel ouvert, presque coupé dans le réservoir) · `amb-tension` −16 (monte jusqu'à t5, retombe sur la piste vide, remonte avec le front) | les ambiances : un lieu, une tension |
+| 0 → 4,47 (boucle) | l'avion en feu qui roule et cabre, puis son train qui quitte le sol | feu, réacteurs | grondement | `CR03-torche-feu`, −16, monte sur `choc` | le feu de ce film (feu + réacteurs), déjà en cours à l'image 1 |
+| 0,02 | la première image | (signature) | coup | `sig-dossier`, main −8 | signature du compte |
+| 4,47 → 21,18 (boucle) | l'avion sous l'aile en l'air, puis sa course de décollage qui accélère, nez levé | réacteurs | grondement qui monte | `CR03-reacteurs`, −21, 0,45 → 1 sur « Après », coupé net à 21,18 | les quatre réacteurs de ce Concorde ; la coupe sur le train à l'arrêt se fait par leur silence |
+| 8,06 | le panneau d'intrados s'ouvre en rouge sous l'aile | aluminium, liquide | arrachement, jaillissement | `CR03-panneau-arrache`, −10 | fait pour ce panneau |
+| 8,34 → 10,67 (boucle) | le jet de kérosène sous l'aile | liquide | jaillissement | `CR03-kerosene-fuite`, −18 | la fuite du film |
+| 8,96 → 10,67 (boucle) | le feu prend sous l'aile, la caméra tourne vers le flanc | feu | grondement | `CR03-torche-feu`, −22 | le même feu, qui prend |
+| 21,18 → 30,86 | l'avion au seuil, immobile, la caméra tourne sous l'aile | air | vent | `amb-vent` seul (0,75) | rien ne tourne : le lieu |
+| 30,86 → 91,37 (boucle) | les quatre tuyères : ralenti, « Top », la course, la lamelle au loin, le train avant qui roule, puis les moteurs coupés un à un | réacteurs | grondement | `CR03-reacteurs`, −19, `curve` (0,3 ralenti → 1 sur « gaz » → 0,35 sur la lamelle → 0,9 sur le train avant → 1 à l'éclatement → retombe à « coupe », « s'étouffer », « s'effondre », « tombe ») | ce qu'on voit des moteurs, à chaque plan |
+| 30,90 · 44,42 · 51,84 · 62,34 · 71,92 · 78,98 · 84,66 · 91,43 | l'horloge ambre saute (t1, t3 à t8, issue) | (affichage) | déclic | `relais`, −9, 0,3 s | un afficheur qui bascule, le même à chaque saut ; t2 retiré (voir plus haut) |
+| 48,40 | le pneu n° 2 éclate sur la lamelle | caoutchouc | explosion, lambeaux | `CR03-pneu-eclate`, −8 | son du sujet, sur l'image de l'éclatement |
+| 50,76 | le morceau frappe le dessous de l'aile, la caméra encaisse | caoutchouc contre aluminium plein | choc sourd | `CR03-debris-aile`, −6 | fait pour ce choc |
+| 54,26 → 94,55 (boucle) | le feu derrière l'avion, jusqu'au plongeon sur l'hôtel | feu | grondement | `CR03-torche-feu`, −17, retombe avec les moteurs puis enfle de « tombe » à 94,55, coupé sec | le feu qu'on voit ; il grossit quand l'avion vient sur l'hôtel et sur nous |
+| 56,02 → 62,30 (boucle) | la fuite à 60 kg/s, l'aiguille qui file | liquide | jaillissement | `CR03-kerosene-fuite`, −22 | ce que dit la jauge |
+| 63,40 | l'alarme feu | cloche du poste | sonnerie | `CR03-alarme-feu`, −17, 2,4 s | l'alarme du Concorde |
+| 94,55 → 97,84 | coupe sur la lamelle, piste vide | air | vent | `amb-vent` ; `amb-tension` tombe à 0,25 | le blanc après l'hôtel, coupe avant l'impact |
+| 100,31 | le morceau plaqué sur l'intrados, la bosse (planche 100,05 / 100,3) | caoutchouc contre aluminium | choc sourd | `CR03-debris-aile`, −6 | le même choc qu'à 50,76, on le reconnaît |
+| 108,25 → 110,06 | le front traverse le kérosène | (pression) | montée | `amb-tension` à 1 sur `trigger` | aucun ponctuel ne dit juste une onde dans un liquide |
+| 110,08 | **climax** : la paroi cède ailleurs, le panneau part | aluminium, liquide | arrachement | `CR03-panneau-arrache`, main −5 | le panneau de la promesse, payé par le même son |
+| 119,60 → 121,95 | **chute** : la caméra monte de la roue au trou rouge | — | vide | `hush` −14 | la chute sans aucun coup |
+| 121,97 | l'horloge saute à 2001 | (affichage) | déclic | `relais`, −9 | le saut, juste après le vide |
+| 125,27 | le morceau frappe la paroi doublée de Kevlar, elle tient | caoutchouc contre paroi doublée | choc sourd, sans suite | `CR03-debris-aile`, −9 | le même coup que dans le drame, et rien ne s'arrache |
+| 129,22 → 135,52 (boucle) | retour sur le feu (BEA, commentaire) | feu | grondement | `CR03-torche-feu`, −24 | c'est l'image, tenue basse (appel au commentaire) |
+| 135,52 → 149,26 (boucle) | le Concorde de 2001 décolle sur « revole », monte, rentre son train, s'éloigne | réacteurs | grondement | `CR03-reacteurs`, −25, plein sur « revole », retombe jusqu'à `toloop` | ses réacteurs, qu'on entend partir |
+| 149,26 → fin (boucle) | coupe sur le feu de l'image 0 | feu | grondement | `CR03-torche-feu`, −16 | dernière image = première image, même son |
+| 149,38 (estimé) | la boucle | (signature) | aspiration | `sig-boucle`, −10, à partir de 0,6 s | signature de la boucle (sur `rewind`, se recale avec la voix) |
+| tout le film | — | air ; nappe | vent ; tension | `amb-vent` −28, `amb-tension` −16 | un lieu à ciel ouvert, une tension qui monte jusqu'à l'hôtel |
 
-Compte : 1 `sig-dossier` + 2 `panneau-arrache` + 10 sauts d'horloge + 1 pneu + 2 morceaux + 1 alarme + 1 `sig-boucle` = **18**.
+Compte : `sig-dossier` + 2 `panneau-arrache` + 9 sauts d'horloge + pneu + 3 morceaux + alarme + `sig-boucle` = **18**.
 
-## Sons à fabriquer (réserve, `episode.json → sons`, `"reserve": true`)
+## Sons à fabriquer
 
-- **`CR03-reacteurs`**, 6 s, à jouer en boucle : les quatre réacteurs à pleine poussée, post-combustion allumée. Ils manquent à l'image : de « Top » (32,10, les quatre dards ambre s'allument) jusqu'à t3, l'avion roule sans aucun bruit de moteur. Aucun son de la banque ne convient (`moteur-fusee` est une fusée, `amb-cabine-avion` s'entend de l'intérieur). En attendant, ce passage reste sans moteur. Une fois le son fabriqué, la ligne à poser (une boucle, elle ne compte pas parmi les 18) :
-  `{ "type": "sample", "file": "CR03-reacteurs.wav", "loop": true, "from": "top", "to": "toissue", "gain": -20, "bus": "under", "fade": 0.4, "curve": [["top", 0.2], ["t1:gaz", 1], ["coupe", 0.75], ["etouffer", 0.55], ["effondre", 0.15], ["tombe", 0]] }`
-  et, pour le décollage de 2001 (≈ 135,5 → 139) : `{ … "from": "comment:Concorde-0.14", "to": "toabo", "gain": -24, "fade": 0.5 }`.
+Aucun. `CR03-reacteurs` (réserve du 13/11) est fabriqué et posé ; sa fiche dans `episode.json → sons` porte encore `"reserve": true` (laissé tel quel). Réserve restante : 3 s, rien à demander.
 
 ## Ce qui n'est pas au niveau
 
-- **Le plafond de 18 est atteint**, et la moitié va à l'horloge (dix sauts). Plusieurs mouvements restent donc muets, faute de place ou de bon son : le train qui retombe (74,4), les trois moteurs qui s'éteignent un par un (86,29, rendu seulement par la `curve` du feu), les feux du Bourget (83,3), la doublure en Kevlar (124,26), le morceau qui rebondit sur la paroi doublée (125,6), la coche verte (128,30), le train qui rentre en 2001 (139,6), et toute la partie `principe` / `reservoir` (10,7 → 30,9 : la ligne V1, la barre qui vire au rouge, la goutte). Si l'oreille trouve l'horloge trop présente, on peut ne garder le clic qu'à t1, t3, t5, t8 et issue, et rendre ces places au train ou au Kevlar.
-- **Les sons ponctuels tombent sur des mots.** La voix ne laisse presque aucun souffle (aucun creux de plus de 0,22 s entre 44 et 62 s). J'ai calé le pneu, le morceau, le panneau et l'alarme sur l'image, dans le plus petit creux disponible : ils passent sous la phrase, sur le bus `fx` (−7 dB). Le panneau de la promesse (8,06) tombe sur « ouvert… », comme l'image.
-- **L'alarme** est une cloche continue sous « sonne neuf secondes après l'appel du contrôleur » : elle est basse (−17, puis −7 dB sous la phrase). À l'oreille de Merwan de dire si elle gêne.
-- `sig-boucle` démarre sur « joué à la seconde… », pas dans un souffle (il n'y en a pas). Je l'ai repris tel que dans le 048 (`rewind`, à partir de 0,6 s).
-- Le lit est ≈ 1 dB plus fort que celui du 048 (−30,7 contre −31,5 LUFS).
-- `npm run script` ne vérifie pas le son sur un CR (`Number("CR03")` n'est pas un nombre) : j'ai compté à la main.
+- **Encore muets, faute de place** : le roulement des roues sous le train (0,2 → 3,7 ; aucun son de pneu qui roule dans la banque, et le feu le couvre), le train qui retombe sur « rentrer » (≈ 74), les feux du Bourget (83,3), la camionnette (125,9), le train qui rentre en 2001 (139,6), le filet de la fuite au seuil (« percé »).
+- **Le saut d'horloge de t2 manque** : si l'oreille préfère la règle « un clic à chaque saut », remettre `relais` à `t2-0.08` et retirer le choc Kevlar (ou l'inverse).
+- La coupe hôtel (93,23) n'a pas son propre son : la montée du feu la porte. Si elle s'entend mal sur téléphone, c'est elle qu'il faut regarder en premier.
+- Les ponctuels tombent toujours dans des creux de moins de 0,1 s, donc en partie sur la voix (bus `fx`, −7 dB).
+- Fin et boucle sur la voix estimée : `sig-boucle` et la fin des réacteurs de 2001 se recaleront d'eux-mêmes, mais à réécouter après l'enregistrement d'`abo` / `boucle`.
+- Rien rendu : l'extrait est un mélange voix + lit fait à la main ; le brouillon suivant (`render --draft`) est la vraie écoute.
 
 ## À changer ailleurs
 
-- `scripts/lib/ecriture.mjs`, § 11 : le test `Number(ep.id) >= 43` saute les Comptes à rebours (CRnn). Il faudrait appliquer le plafond de 18 et l'interdiction des synthés aux CR, sans la vérification « on l'ouvre » / `sig-ouverture` qu'ils n'ont pas.
+- `scripts/lib/ecriture.mjs`, l. 158 et 168 : `Number(ep.id) >= 43` saute toujours les CRnn (plafond de 18, synthés interdits, sons du sujet non vérifiés). Inchangé depuis le 13/11.
+- `episodes/CR03-concorde/episode.json → sons`, `CR03-reacteurs` : `"reserve": true` à retirer (le son est fabriqué), si l'outil `sons` ne le fait pas.

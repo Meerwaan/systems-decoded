@@ -56,3 +56,25 @@ recette-agents, regles-image, CR03-decors (haut + section piste), reconstitution
 
 ## À changer ailleurs (retouche du 13/11)
 - `world.js`, `VIEW.vide` : `vide: pose([-10200, 9, 26], { d: 1310.03, az: 90.31, el: 2, fov: 24, shift: 240 }), // fs ≈ 60` — la caméra monte à ≈ 55 au-dessus de la lamelle, qui sort du cadre jusqu'à ce que le `path` d'acte2c redescende sur elle (`t.top`, d 26) : la descente de la traînée vers la lamelle devient le mouvement du plan.
+
+## Reprise du 15/11 (agent `decor`, 22 vignettes lues ; planches `.cache/planches/CR03/reprise/piste/` r1 à r4)
+Défaut visé : fonds plats ou vides (≈ 46 s noir, 78–90 s mur ocre), Gonesse sans profondeur. L'API et les clés de S lues sont inchangées ; `S.depuis` est lu en plus (déjà dans `FIRST`).
+- **Le ciel** (dôme r 82 000 qui suit la caméra, dessiné en premier, sans profondeur) : zénith noir chaud, lueur ambre basse (moitié partie à 3°, tout à 12°), plus forte vers un soleil bas (6°) à l'ouest-sud-ouest — là où va l'avion : il se découpe sombre sur la lueur ; deux bancs de stratus allongés éclairés par dessous ; soleil voilé (petit cœur). `depuis` → ciel froid éteint.
+- **La brume** (`hazeify`, sur toutes les matières argile du fichier, après le brouillard de la scène) : le loin fond vers la couleur de l'horizon (50 % à ≈ 25 000 le long du sol ; couche d'air de 1 400 de haut, donc la carte vue d'en haut reste nette). C'est elle qui étage Gonesse, les bois, Le Bourget, la banlieue.
+- **Le sol lointain** : disque r 70 000 autour de la caméra (damier + brume) jusqu'à l'horizon, sous tout.
+- **Plans étagés** : bois en ceinture (r ≈ 24 000 depuis (−12 000, 1 500), hors de l'axe du Bourget), banlieue (blocs bas + quelques barres, r 40 000–54 000), deux collines basses au nord-ouest. Gonesse : arbres d'alignement le long des rues, église (tour + flèche) et château d'eau.
+- **Le sol lui-même** : lumière du ciel sur les champs et le bitume (albédo × ciel : la matière reste hors du spot), sillons rasants (le flanc tourné vers le soleil s'éclaire), champs plus sombres et plus contrastés (7 tons), grain de bitume de près (granulat 0,18, marbrure 1,1, fondus avant le pixel), reflet du soleil rasant sur le bitume lointain.
+- **Balisage** : feux de bord plus forts + une lueur douce autour de chacun (lisibles à 270 px), feux d'axe tous les 15 m (papier) : trois rangées qui fuient vers le point de fuite.
+- **Suie** : traînées de brûlé le long de la course, plus dense sur l'axe, le bitume entre elles (plus une dalle noire).
+
+## Poses qui cadrent (reprise)
+Inchangées (voir plus haut). Le ciel se voit dès que `el` < ≈ 8 : `VIEW.first`, `charge`, `profil`, `vol`, `chute`, `vide`, `arriere` le montrent ; au plus beau entre az 40 et 90 (vers le soleil). Gonesse : `{ tx: -25500, ty: 280, tz: 1173, d: 900, az: 70, el: 6, fov: 30 }` (run 25 500, alt 300) : la ville, l'église, les bois, la banlieue en trois plans derrière l'avion.
+
+## Pas encore au niveau (reprise)
+- `preuve` et `vol` : la flaque ambre du sol (kit, `fs`) fait encore un aplat ocre sous le sujet ; le grain du bitume n'y perce pas. Réglage d'acte (`fs` plus petit) ou de `world.js`.
+- `carte` : les bois au nord-ouest restent des taches sombres vues d'en haut (éclaircis, aplatis ; non revérifiés après la dernière retouche).
+- `VIEW.first` met l'avion minuscule au bout de la piste : c'est la pose, pas le décor.
+- Pas vérifié dans le film monté : `fin.js` appelle un repère `locomotive` qui n'existe plus dans `episode.json` (réécrit ce soir) — la page lève une erreur ; j'ai regardé sur une copie temporaire (fin corrigée), supprimée depuis.
+
+## À changer ailleurs (reprise)
+- `fin.js` l. 67 : `locomotive: "locomotive"` → le repère neuf de l'annonce (`airbus`), sinon `npm run check -- CR03` échoue (page_error, toutes les autres ✗ en découlent).
