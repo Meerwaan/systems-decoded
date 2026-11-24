@@ -825,6 +825,306 @@
         "vues3s": 3262,
         "dureeMoyenne": 29
       }
+    },
+    "030": {
+      "titre": "Prise de terre",
+      "facebook": {
+        "releve": "2026-11-26",
+        "publie": "2026-10-29T16:19",
+        "spectateurs": 5981,
+        "vues3s": 4393,
+        "dureeMoyenne": 23
+      }
+    },
+    "031": {
+      "titre": "Tcas",
+      "facebook": {
+        "releve": "2026-11-26",
+        "publie": "2026-10-30T20:44",
+        "spectateurs": 7012,
+        "vues3s": 4284,
+        "dureeMoyenne": 27
+      }
+    },
+    "032": {
+      "titre": "Barre anti panique",
+      "facebook": {
+        "releve": "2026-11-26",
+        "publie": "2026-10-31T21:33",
+        "spectateurs": 8232,
+        "vues3s": 5899,
+        "dureeMoyenne": 29
+      }
+    },
+    "033": {
+      "titre": "Porte avion",
+      "facebook": {
+        "releve": "2026-11-26",
+        "publie": "2026-11-01T22:31",
+        "spectateurs": 6189,
+        "vues3s": 4447,
+        "dureeMoyenne": 30
+      }
+    },
+    "034": {
+      "titre": "Boite noire",
+      "facebook": {
+        "releve": "2026-11-26",
+        "publie": "2026-11-02T18:39",
+        "spectateurs": 5946,
+        "vues3s": 3302,
+        "dureeMoyenne": 20
+      }
+    },
+    "035": {
+      "titre": "Passage a niveau",
+      "facebook": {
+        "releve": "2026-11-26",
+        "publie": "2026-11-03T17:56",
+        "spectateurs": 5190,
+        "vues3s": 3228,
+        "dureeMoyenne": 25
+      }
+    },
+    "HS05": {
+      "titre": "Hudson",
+      "facebook": {
+        "releve": "2026-11-26",
+        "publie": "2026-11-03T20:45",
+        "spectateurs": 7101,
+        "vues3s": 4501,
+        "dureeMoyenne": 18
+      }
+    },
+    "036": {
+      "titre": "Eolienne",
+      "facebook": {
+        "releve": "2026-11-26",
+        "publie": "2026-11-04T21:14",
+        "spectateurs": 5437,
+        "vues3s": 3170,
+        "dureeMoyenne": 21
+      }
+    },
+    "037": {
+      "titre": "Parachute",
+      "facebook": {
+        "releve": "2026-11-26",
+        "publie": "2026-11-05T18:19",
+        "spectateurs": 40413,
+        "vues3s": 27780,
+        "dureeMoyenne": 29
+      }
+    },
+    "CR01": {
+      "titre": "Tchernobyl",
+      "facebook": {
+        "releve": "2026-11-26",
+        "publie": "2026-11-05T19:19",
+        "spectateurs": 96834,
+        "vues3s": 63415,
+        "dureeMoyenne": 39
+      }
+    },
+    "038": {
+      "titre": "Sous marin",
+      "facebook": {
+        "releve": "2026-11-26",
+        "publie": "2026-11-06T17:11",
+        "spectateurs": 10982,
+        "vues3s": 7927,
+        "dureeMoyenne": 30
+      }
+    },
+    "039": {
+      "titre": "Cendrier reacteur",
+      "facebook": {
+        "releve": "2026-11-26",
+        "publie": "2026-11-07T22:21",
+        "spectateurs": 36805,
+        "vues3s": 23145,
+        "dureeMoyenne": 30
+      }
+    },
+    "040": {
+      "titre": "Abri anti feu",
+      "facebook": {
+        "releve": "2026-11-26",
+        "publie": "2026-11-08T22:13",
+        "spectateurs": 12127,
+        "vues3s": 8767,
+        "dureeMoyenne": 29
+      }
+    },
+    "041": {
+      "titre": "Bouclier iss",
+      "facebook": {
+        "releve": "2026-11-26",
+        "publie": "2026-11-09T21:48",
+        "spectateurs": 6857,
+        "vues3s": 4823,
+        "dureeMoyenne": 28
+      }
+    },
+    "042": {
+      "titre": "Toit du char",
+      "facebook": {
+        "releve": "2026-11-26",
+        "publie": "2026-11-10T17:55",
+        "spectateurs": 4733,
+        "vues3s": 2899,
+        "dureeMoyenne": 22
+      }
+    },
+    "043": {
+      "titre": "Faisceau cern",
+      "facebook": {
+        "releve": "2026-11-26",
+        "publie": "2026-11-11T18:00",
+        "spectateurs": 5116,
+        "vues3s": 2739,
+        "dureeMoyenne": 13
+      }
+    },
+    "044": {
+      "titre": "Gilet pare balles",
+      "facebook": {
+        "releve": "2026-11-26",
+        "publie": "2026-11-12T19:11",
+        "spectateurs": 5820,
+        "vues3s": 4544,
+        "dureeMoyenne": 25
+      }
+    },
+    "045": {
+      "titre": "Autodestruction fusee",
+      "facebook": {
+        "releve": "2026-11-26",
+        "publie": "2026-11-13T17:50",
+        "spectateurs": 5115,
+        "vues3s": 2701,
+        "dureeMoyenne": 19
+      }
+    },
+    "047": {
+      "titre": "Lave vaisselle",
+      "facebook": {
+        "releve": "2026-11-26",
+        "publie": "2026-11-15T22:07",
+        "spectateurs": 9861,
+        "vues3s": 6281,
+        "dureeMoyenne": 27
+      }
+    },
+    "048": {
+      "titre": "Tunnelier",
+      "facebook": {
+        "releve": "2026-11-26",
+        "publie": "2026-11-16T18:45",
+        "spectateurs": 5112,
+        "vues3s": 2958,
+        "dureeMoyenne": 16
+      }
+    },
+    "049": {
+      "titre": "Gps",
+      "facebook": {
+        "releve": "2026-11-26",
+        "publie": "2026-11-17T18:14",
+        "spectateurs": 5010,
+        "vues3s": 2758,
+        "dureeMoyenne": 16
+      }
+    },
+    "CR03": {
+      "titre": "Concorde",
+      "facebook": {
+        "releve": "2026-11-26",
+        "publie": "2026-11-18T18:32",
+        "spectateurs": 5917,
+        "vues3s": 3300,
+        "dureeMoyenne": 35
+      }
+    },
+    "050": {
+      "titre": "Induction",
+      "facebook": {
+        "releve": "2026-11-26",
+        "publie": "2026-11-18T20:02",
+        "spectateurs": 5535,
+        "vues3s": 3834,
+        "dureeMoyenne": 18
+      }
+    },
+    "051": {
+      "titre": "Brise glace",
+      "facebook": {
+        "releve": "2026-11-26",
+        "publie": "2026-11-19T23:50",
+        "spectateurs": 4798,
+        "vues3s": 2822,
+        "dureeMoyenne": 21
+      }
+    },
+    "052": {
+      "titre": "Telesiege",
+      "facebook": {
+        "releve": "2026-11-26",
+        "publie": "2026-11-21T12:30",
+        "spectateurs": 3888,
+        "vues3s": 2644,
+        "dureeMoyenne": 24
+      }
+    },
+    "CR04": {
+      "titre": "Lac megantic",
+      "facebook": {
+        "releve": "2026-11-26",
+        "publie": "2026-11-22T22:49",
+        "spectateurs": 23648,
+        "vues3s": 14523,
+        "dureeMoyenne": 31
+      }
+    },
+    "053": {
+      "titre": "Carte sans contact",
+      "facebook": {
+        "releve": "2026-11-26",
+        "publie": "2026-11-23T21:51",
+        "spectateurs": 2318,
+        "vues3s": 1068,
+        "dureeMoyenne": 17
+      }
+    },
+    "054": {
+      "titre": "Demolition",
+      "facebook": {
+        "releve": "2026-11-26",
+        "publie": "2026-11-25T01:35",
+        "spectateurs": 2728,
+        "vues3s": 1758,
+        "dureeMoyenne": 27
+      }
+    },
+    "055": {
+      "titre": "Roulette dentiste",
+      "facebook": {
+        "releve": "2026-11-26",
+        "publie": "2026-11-25T19:23",
+        "spectateurs": 1725,
+        "vues3s": 906,
+        "dureeMoyenne": 19
+      }
+    },
+    "CR05": {
+      "titre": "Air transat",
+      "facebook": {
+        "releve": "2026-11-26",
+        "publie": "2026-11-25T21:56",
+        "spectateurs": 4055,
+        "vues3s": 2420,
+        "dureeMoyenne": 42
+      }
     }
   },
   "//youtube": "`youtube` : l'export de YouTube Studio (Shorts). `ontContinue` = la part qui n'a pas balayé (« Ont continué de regarder ») ; `vues` compte chaque lecture et relecture, `vuesEngagees` l'ancienne façon de compter.",
@@ -912,5 +1212,5 @@
       }
     }
   },
-  "//meta": "`instagram` et `facebook` : Meta Business Suite, Statistiques → Contenu, filtres « Fil Instagram » / « Fil Facebook ». La colonne « Vues » d'un reel croisé est celle d'Instagram ; pour Facebook on garde la couverture et les vues de 3 s. `abonnes` = la colonne « Followers en plus » du reel (presque nulle depuis le 009 alors que le compte en gagne des milliers : à vérifier dans l'appli)."
+  "//meta": "`instagram` et `facebook` : Meta Business Suite, Statistiques → Contenu, filtres « Fil Instagram » / « Fil Facebook ». La colonne « Vues » d'un reel croisé est celle d'Instagram ; pour Facebook on garde la couverture et les vues de 3 s. `abonnes` = la colonne « Followers en plus » du reel (presque nulle depuis le 009 alors que le compte en gagne des milliers : à vérifier dans l'appli). Depuis le 26/11 : Meta a retiré la couverture (31/10), `spectateurs` la remplace ; la colonne « Vues » d’un reel croisé n’est pas celle de Facebook (la somme dépasse le total de la Page) : les vues Facebook d’un film ≈ 1,7 × ses vues de 3 s. Relevé complet : metrics/exports/2026-11-26/facebook.md."
 }
