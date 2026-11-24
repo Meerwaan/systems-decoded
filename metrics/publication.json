@@ -222,10 +222,67 @@
     },
     "046-torchere": {
       "tiktok": "2026-11-14T12:44",
-      "instagram": "2026-11-14T12:50"
+      "instagram": "2026-11-14T12:50",
+      "youtube": "2026-11-15T00:46"
+    },
+    "047-lave-vaisselle": {
+      "tiktok": "2026-11-15T22:11",
+      "instagram": "2026-11-15T22:11",
+      "youtube": "2026-11-15T22:14"
+    },
+    "048-tunnelier": {
+      "tiktok": "2026-11-16T18:43",
+      "instagram": "2026-11-16T18:49",
+      "youtube": "2026-11-16T18:50"
+    },
+    "049-gps": {
+      "tiktok": "2026-11-18T18:15",
+      "instagram": "2026-11-18T18:15",
+      "youtube": "2026-11-18T18:15"
+    },
+    "050-induction": {
+      "tiktok": "2026-11-18T20:00",
+      "instagram": "2026-11-19T19:44",
+      "youtube": "2026-11-19T19:44"
+    },
+    "051-brise-glace": {
+      "tiktok": "2026-11-19T23:48",
+      "instagram": "2026-11-21T12:25",
+      "youtube": "2026-11-21T12:25"
+    },
+    "052-telesiege": {
+      "tiktok": "2026-11-21T12:28",
+      "instagram": "2026-11-22T22:44",
+      "youtube": "2026-11-22T22:45"
+    },
+    "053-carte-sans-contact": {
+      "youtube": "2026-11-25T01:30",
+      "instagram": "2026-11-25T01:30",
+      "tiktok": "2026-11-25T01:31"
+    },
+    "054-demolition": {
+      "tiktok": "2026-11-25T01:34",
+      "instagram": "2026-11-25T19:09",
+      "youtube": "2026-11-25T19:10"
+    },
+    "055-roulette-dentiste": {
+      "tiktok": "2026-11-25T19:21",
+      "instagram": "2026-11-25T20:47",
+      "youtube": "2026-11-25T20:47"
+    },
+    "056-canadair": {
+      "tiktok": "2026-11-26T18:34",
+      "instagram": "2026-11-26T18:34",
+      "youtube": "2026-11-26T19:04"
     },
     "C01-ta-voiture": {
       "youtube": "2026-11-05T21:04"
+    },
+    "C02-ta-maison": {
+      "youtube": "2026-11-16T18:50"
+    },
+    "C03-dans-le-ciel": {
+      "youtube": "2026-11-25T21:52"
     },
     "CR01-tchernobyl": {
       "instagram": "2026-11-05T21:04",
@@ -236,6 +293,21 @@
       "tiktok": "2026-11-11T10:27",
       "instagram": "2026-11-11T15:23",
       "youtube": "2026-11-11T15:23"
+    },
+    "CR03-concorde": {
+      "tiktok": "2026-11-18T18:25",
+      "instagram": "2026-11-18T18:33",
+      "youtube": "2026-11-18T19:56"
+    },
+    "CR04-lac-megantic": {
+      "tiktok": "2026-11-22T22:47",
+      "youtube": "2026-11-23T21:24",
+      "instagram": "2026-11-23T21:24"
+    },
+    "CR05-air-transat": {
+      "tiktok": "2026-11-25T21:54",
+      "instagram": "2026-11-25T21:58",
+      "youtube": "2026-11-26T18:28"
     },
     "HS01-pare-brise": {
       "tiktok": "2026-10-16T17:37",
@@ -279,6 +351,9 @@
     },
     "L06-blackout": {
       "youtube": "2026-11-12T19:05"
+    },
+    "L07-fibre-optique": {
+      "youtube": "2026-11-19T21:02"
     }
   }
 }
