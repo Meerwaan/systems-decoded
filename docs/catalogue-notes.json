@@ -1049,6 +1049,41 @@
       "quoi": "Lumières fixes au sol vues de loin (lightField : fermes, villes lointaines), projecteurs de chantier, ville jusqu’à l’horizon, horloge de la pièce figée à 22 h 10.",
       "forces": "donne de la profondeur sans charger la première image ; lightField peut monter dans details.js à côté de nightLights.",
       "defauts": "les points se lisent mal en vignette ; ni voitures, ni arbres, ni brume."
+    },
+    "episodes/054-demolition/src/tour.js": {
+      "cat": "lieux",
+      "rang": 40,
+      "nom": "La tour qui tombe sur place",
+      "quoi": "Tour de logements de 95 m (28 étages) aux rayons X avec son poteau-héros plein, dix niveaux minés, charges et anneaux de retard, rangées de flashs, chute dans sa propre emprise (fall, jolt), jupe de poussière, tas, fantôme qui bascule sur le voisin.",
+      "forces": "la chute entière lisible ; tir étage par étage ; le tas et la poussière qui retombe.",
+      "defauts": "la fumée du tir fait une colonne de coton ; à 270 px la façade de verre est molle en mouvement."
+    },
+    "episodes/054-demolition/src/site.js": {
+      "cat": "lieux",
+      "rang": 41,
+      "nom": "Le site d’une intervention",
+      "quoi": "Le quartier du L06 réutilisé, deux voisins en verre (safe = contour veille), cercle de 200 m qui se trace, barrières Vauban et rubalise, policiers, boutefeu et sa table, toi de dos, 22 habitants (quatre filment), câble de tir avec sa tête de lumière.",
+      "forces": "périmètre et foule lisibles de loin (traits d’architecte) ; réutilisable pour tout tir, feu ou évacuation en ville.",
+      "defauts": "une ligne claire au pied des barrières de près (reflet du tube bas)."
+    },
+    "episodes/054-demolition/src/model.js": {
+      "cat": "systemes",
+      "rang": 40,
+      "nom": "Poteau miné (démolition)",
+      "quoi": "Poteau porteur en béton coupé par l’axe des trous de mine : charges, bourrage, détonateurs à retard, boîte de raccordement, ligne de tir, exploseur séquentiel ; éclaté, cisaillement et dalle qui s’affaisse."
+    },
+    "episodes/054-demolition/src/habillage.js": {
+      "cat": "lieux",
+      "rang": 42,
+      "nom": "Habillage de la tour",
+      "quoi": "Cloisons et portes des logements (gut les vide), balcons qui tombent avec la tour, pavillons évacués autour du site.",
+      "importe": [
+        "dressDemolition"
+      ],
+      "poses": false
+    },
+    "episodes/054-demolition/src/acte2b.js": {
+      "cat": "ignore"
     }
   },
   "effetsCopies": [

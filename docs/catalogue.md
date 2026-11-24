@@ -1,6 +1,6 @@
 # Catalogue des décors
 
-Généré par `npm run catalogue` le 2026-11-10 à partir du code et de `docs/catalogue-notes.json` — **ne pas éditer à la main** (les notes se corrigent dans le JSON). Vignettes : `docs/catalogue/`.
+Généré par `npm run catalogue` le 2026-11-21 à partir du code et de `docs/catalogue-notes.json` — **ne pas éditer à la main** (les notes se corrigent dans le JSON). Vignettes : `docs/catalogue/`.
 
 **À lire avant de modéliser quoi que ce soit.** Un décor neuf coûte 400 à 580 k jetons et 20 à 57 min ; un décor importé, presque rien (018 : la cuisine entière en 57 lignes d'assemblage ; 019 : la voiture du 011 telle quelle ; 024 : le mur du 016 ; 028 : la chambre du 022 ; L01 : la voiture du 011 et la rue du 014).
 
@@ -20,7 +20,7 @@ Vignettes : `docs/catalogue/planche-maison.jpg`
   ◎ VIEW 008 : house, window, roof, sans, wide, outside
   `import { buildHouse } from "../../008-paratonnerre/src/house.js";`
 - **La cuisine** `009/kitchen.js` — Cuisine de verre : colonne et niche du four (laissée libre), plan de travail, évier, plaque, hotte, placards ; deux personnages de verre, dont toi avec une vraie tête sculptée penchée vers la vitre.
-  entrée buildKitchen({ hob = true, floorAt = [YOU.x, YOU.z + 20] } = {}) · état `shell you near pull open eyes hand pain` · lit ./plan · 688 l. · **repris par 012, 018**
+  entrée buildKitchen({ hob = true, floorAt = [YOU.x, YOU.z + 20] } = {}) · état `shell you near pull open eyes hand pain` · lit ./plan · 688 l. · **repris par 012, 018, 047, 050**
   + le décor domestique le plus réutilisé ; options `hob: false` (laisse la place à la plaque du 012) et `floorAt`.
   − rien de plein : elle s'efface pour laisser lire l'appareil (c'est voulu) ; la main sur la poignée fait mannequin de près.
   ◎ VIEW 009 ; et ceux de 012 / 018 pour la plaque
@@ -44,7 +44,7 @@ Vignettes : `docs/catalogue/planche-maison.jpg`
   ◎ VIEW : hook room plugs fault board system whole exploded …(+5)
   `import { buildWall } from "../../016-disjoncteur/src/wall.js";`
 - **La chambre de nuit** `022/chambre.js` — Chambre aux rayons X : lit sans dessus plein, couette en relief, table de nuit, prise ; toi couché ; plus les « rangs » de téléphones jumeaux sur l'établi.
-  entrée buildChambre() · état `room fade shell you cloth pillow trapped plug charge place heat ranks recall` · lit ./plan, ./habillage · 1154 l. · **repris par 028**
+  entrée buildChambre() · état `room fade shell you cloth pillow trapped plug charge place heat ranks recall` · lit ./plan, ./habillage · 1154 l. · **repris par 028, 048**
   + la chambre type, avec son appartement autour chez 028 (028/foyer).
   − la couette ne se lit presque pas, l'oreiller replié fait feuille ; de face et de bas ton buste est une boîte.
   ◎ VIEW : hook bed pillow under cable table away whole …(+10)
@@ -115,12 +115,27 @@ Vignettes : `docs/catalogue/planche-lieux.jpg`
 - **Chicago 1942** `005/pile.js` — La pile de graphite sous les gradins, la barre pendue à une corde, l'homme à la hache : une scène historique aux rayons X.
   entrée buildPile() · 202 l.
   `import { buildPile } from "../../005-arret-urgence/src/pile.js";`
+- **La tour qui tombe sur place** `054/tour.js` — Tour de logements de 95 m (28 étages) aux rayons X avec son poteau-héros plein, dix niveaux minés, charges et anneaux de retard, rangées de flashs, chute dans sa propre emprise (fall, jolt), jupe de poussière, tas, fantôme qui bascule sur le voisin.
+  entrée buildTour() · lit ./plan · 992 l.
+  + la chute entière lisible ; tir étage par étage ; le tas et la poussière qui retombe.
+  − la fumée du tir fait une colonne de coton ; à 270 px la façade de verre est molle en mouvement.
+  ◎ VIEW : hook stand barrier circle front base crate xray …(+18)
+  `import { buildTour } from "../../054-demolition/src/tour.js";`
+- **Le site d’une intervention** `054/site.js` — Le quartier du L06 réutilisé, deux voisins en verre (safe = contour veille), cercle de 200 m qui se trace, barrières Vauban et rubalise, policiers, boutefeu et sa table, toi de dos, 22 habitants (quatre filment), câble de tir avec sa tête de lumière.
+  entrée buildSite() · lit ./plan, L06/terrain · 836 l.
+  + périmètre et foule lisibles de loin (traits d’architecte) ; réutilisable pour tout tir, feu ou évacuation en ville.
+  − une ligne claire au pied des barrières de près (reflet du tube bas).
+  ◎ VIEW : hook stand barrier circle front base crate xray …(+18)
+  `import { buildSite } from "../../054-demolition/src/site.js";`
+- **Habillage de la tour** `054/habillage.js` — Cloisons et portes des logements (gut les vide), balcons qui tombent avec la tour, pavillons évacués autour du site.
+  entrée dressDemolition() · lit ./plan · 293 l.
+  `import { dressDemolition } from "../../054-demolition/src/habillage.js";`
 
 ## Route et véhicules terrestres
 Vignettes : `docs/catalogue/planche-transports.jpg`
 
 - **La voiture aux rayons X et le mur** `011/car.js` — Berline de verre (une peau lissée par sections, vitres, roues, sièges, volant), le mur et la route qui viennent à elle (`crush` replie l'avant), les airbags, celui qui ouvre ta portière.
-  entrée buildCar() · état `shell wall you crush debris bags rescuer reach live` · lit ./plan · 1268 l. · **repris par 019, 035, L01**
+  entrée buildCar() · état `shell wall you crush debris bags rescuer reach live` · lit ./plan · 1268 l. · **repris par 019, 035, 048, L01**
   + LE véhicule du compte : repère fixe de la voiture (les poses restent vraies pendant le choc) ; même `CAR` que 014 ; déjà importé par 019 et L01.
   − rien de plein dedans par défaut : ce qui compte s'ajoute à côté (011/pack, 019/cabine).
   ◎ VIEW : fuse whole exploded barPart pistonPart chargePart section macro …(+15)
@@ -132,7 +147,7 @@ Vignettes : `docs/catalogue/planche-transports.jpg`
   ◎ VIEW : hook wheel pedal hands chase top lockedFront sideWide …(+10)
   `import { buildStreet } from "../../014-abs/src/street.js";`
 - **La route de campagne de nuit** `025/route.js` — Copie élargie de 014/street : deux voies, bas-côtés et fossés, lisière, sanglier et élan, la voiture à quatre roues de verre, moteur et transmissions, flèches cap / trajectoire, la fusée du 026 au loin.
-  entrée buildRoute() · état `shell gap lane yaw aim steer kmh rolled rain boar moose mooseAt you slide …(+7)` · lit ./plan, ./habillage · 1844 l. · **repris par copie de 014/street, 035, 036**
+  entrée buildRoute() · état `shell gap lane yaw aim steer kmh rolled rain boar moose mooseAt you slide …(+7)` · lit ./plan, ./habillage · 1844 l. · **repris par copie de 014/street, 035, 036, 049**
   + la plus complète des routes ; habillage (balises, panneau, fermes).
   − les bêtes dans les phares tirent vers le gris plein ; de dessus le coin de roue n'est qu'une tache.
   ◎ VIEW : hook chase top wide front rear verge tip …(+13)
@@ -283,11 +298,11 @@ Vignettes : `docs/catalogue/planche-lieux.jpg (L01, L02)`
   ◎ VIEW : hook hook1 hook2 hook3 hook4 web lunge tool …(+63)
   `import { buildDossier } from "../../L01-pare-brise/src/dossier.js";`
 - **Kit d'usine 1 : ce qui porte** `kit/lib/usine.js` — `makeFurnace` (four, étenderie, fours de bombage et de trempe), `makeVat` (bain d'étain plat, autoclave cylindre), `makeConveyor` (tapis à rouleaux), `xray()` (une coque de verre à partir de n'importe quelle géométrie, chauffée de dedans).
-  entrée makeFurnace({ … }), makeVat({ shape = "flat", ...o } = {}), makeConveyor({ … }) · lit ./brand, ./build3d, ./rng · 1273 l. · utilisé par 1 dossiers
+  entrée makeFurnace({ … }), makeVat({ shape = "flat", ...o } = {}), makeConveyor({ … }) · lit ./brand, ./build3d, ./rng · 1273 l. · utilisé par 2 dossiers
   + paramétrés, ne lisent aucun épisode ; régler autrement, jamais un gabarit (catalogue des réglages : docs/journal/L01-usine.md).
   `import { xray, makeFurnace, makeVat, makeConveyor } from "@kit/usine.js";`
 - **Kit d'usine 2 : ce qui agit et ce qui teste** `kit/lib/postes.js` — Portique (coupe, sérigraphie, ventouses), salle blanche, soufflerie de trempe, tour de chute et billes, tête factice, banc optique, percuteur ; lampe et traînées (`makeLamp`, `makeStreaks`).
-  entrée makeLamp({ length = 200, r0 = 3, r1 = 36, k = 0.6 } = {}), makeStreaks({ … }), makeGantry({ … }), makeCleanRoom({ … }), makeBlower({ … }), makeDropTower({ … }), makeHeadRig({ … }), makeOpticBench({ … }), makeStriker({ y = 100, size = 50, squareAt = [12, 10], spring = true } = {}) · lit ./brand, ./build3d, ./usine, ./rng · 1354 l. · utilisé par 3 dossiers
+  entrée makeLamp({ length = 200, r0 = 3, r1 = 36, k = 0.6 } = {}), makeStreaks({ … }), makeGantry({ … }), makeCleanRoom({ … }), makeBlower({ … }), makeDropTower({ … }), makeHeadRig({ … }), makeOpticBench({ … }), makeStriker({ y = 100, size = 50, squareAt = [12, 10], spring = true } = {}) · lit ./brand, ./build3d, ./usine, ./rng · 1354 l. · utilisé par 4 dossiers
   + déjà repris par L04 ; réglages dans docs/journal/L01-postes.md.
   `import { makeGantry, makeCleanRoom, makeBlower, makeDropTower, makeHeadRig, makeOpticBench, makeStriker, makeLamp, makeStreaks } from "@kit/postes.js";`
 
@@ -325,7 +340,7 @@ Vignettes : `docs/catalogue/planche-lieux.jpg (L01, L02)`
   ◎ VIEW : hook1 hook2 hook3 hook4 hook5 hook6 mapWide mapTop …(+69)
   `import { buildEurope } from "../../L06-blackout/src/europe.js";`
 - **Plaine de nuit, ligne 380 kV sur l’Ems, et rue aux rayons X** `L06/terrain.js` — buildEms : couloir de pylônes Donau, conducteurs en ruban (coupure par circuit, noir qui court), fleuve sombre, hall de chantier naval et paquebot de verre au gabarit pointillé, parc éolien. buildQuartier : immeubles de verre délestés par départ, pièce habitée, ascenseur, poste source, départs sous la rue.
-  entrée buildEms(), buildQuartier() · lit ./plan, ./habillage, L02/ligne · 1282 l.
+  entrée buildEms(), buildQuartier() · lit ./plan, ./habillage, L02/ligne · 1282 l. · **repris par 054**
   + première image du L06 (sous la ligne, l’éclair au bout du couloir) ; délestage rang par rang lisible.
   − le paquebot ne se lit qu’en silhouette pointillée ; les éoliennes sont petites ; windowC de près fait une dalle blanche.
   ◎ VIEW : hook1 hook2 hook3 hook4 hook5 hook6 mapWide mapTop …(+69)
@@ -334,7 +349,7 @@ Vignettes : `docs/catalogue/planche-lieux.jpg (L01, L02)`
 ## Personnages
 
 - **« Toi » : le personnage de verre** `kit/lib/figure.js` — Un corps de verre d'1,76 m posé comme une marionnette (`reach`, `leg`, `lean`, `hold`) ; mains `ball`, `flat` (moufle) ou `real` (phalanges).
-  entrée makeFigure({ … }) · lit ./brand, ./build3d, ./atmo · 353 l. · utilisé par 43 dossiers
+  entrée makeFigure({ … }) · lit ./brand, ./build3d, ./atmo · 353 l. · utilisé par 50 dossiers
   + utilisé dans presque tous les dossiers ; on le couche, l'agenouille, le fait courir en bougeant son groupe (006/hall).
   − mannequin articulé de près : jamais en gros plan, les mains jamais seules ; de près il passe en verre de la tête aux mains.
   `import { makeFigure } from "@kit/figure.js";`
@@ -435,6 +450,8 @@ Vignettes : `docs/catalogue/planche-lieux.jpg (L01, L02)`
   `import { buildModel } from "../../029-airbag-avalanche/src/model.js";`
 - **Chaîne de terre (régime TT)** `030/model.js` · *en chantier* — Vis de masse, conducteur PE, fiche et prise 2P+T, différentiel, borne principale, barrette, boucle à fond de fouille. (1395 l.)
   `import { buildModel } from "../../030-prise-de-terre/src/model.js";`
+- **Poteau miné (démolition)** `054/model.js` — Poteau porteur en béton coupé par l’axe des trous de mine : charges, bourrage, détonateurs à retard, boîte de raccordement, ligne de tir, exploseur séquentiel ; éclaté, cisaillement et dalle qui s’affaisse. (845 l.)
+  `import { buildSystem } from "../../054-demolition/src/model.js";`
 - **Appareils haute tension** `L02/model.js` — Disjoncteur SF6 (trois pôles), sectionneurs, cadenas, perches, pinces de terre. (1367 l.)
   `import { buildModel } from "../../L02-poste-haute-tension/src/model.js";`
 - **Toboggan, siège 16 g, documents** `L03/model.js` · *en chantier* — Pack du toboggan (bouteille, aspirateurs, barre), siège, coussin et brûleur, pages de la règle, figurines. (1475 l.)
@@ -451,29 +468,29 @@ Vignettes : `docs/catalogue/planche-lieux.jpg (L01, L02)`
 ## Le kit (`kit/lib/`) : briques communes
 
 - **Atmosphère** `kit/lib/atmo.js` — Sol en grille qui s'efface (`makeSurface`, `lift` pour espacer), ombre de contact, flaque de lumière (`makePool`), poussières (`makeMotes`, en traînées quand elles filent).
-  entrée makeSurface({ radius = 260, cell = 5, fade = 46, lift = 1 } = {}), makeContact({ amount = 0.5 } = {}), makePool({ radius = 17, color = BRAND.veille } = {}), makeMotes({ … }) · lit ./brand, ./rng · 217 l. · utilisé par 22 dossiers
+  entrée makeSurface({ radius = 260, cell = 5, fade = 46, lift = 1 } = {}), makeContact({ amount = 0.5 } = {}), makePool({ radius = 17, color = BRAND.veille } = {}), makeMotes({ … }) · lit ./brand, ./rng · 217 l. · utilisé par 27 dossiers
   `import { makeSurface, makeContact, makePool, makeMotes } from "@kit/atmo.js";`
 - **Blocs des films** `kit/lib/blocks.js` — L'établi (`makeBench`), l'ambiance (`setMood`), le raccord décor → établi (`benchCut`), le titre barré, les appels à l'action, le prochain dossier, le cartouche d'un long.
-  entrée makeBench(size = 10) · lit ./brand, ./atmo, ./overlay, ./direct · 236 l. · utilisé par 53 dossiers
+  entrée makeBench(size = 10) · lit ./brand, ./atmo, ./overlay, ./direct · 236 l. · utilisé par 78 dossiers
   `import { makeBench, setMood, benchCut } from "@kit/blocks.js";`
 - **Modelage** `kit/lib/build3d.js` — Matières maison (`solid`, `glow`, `glass`, `asShell`, `lineMat`, `fatLine`), formes chanfreinées (`box`, `cyl`, `plate`, `lathe`), pièces qui s'éclatent (`makePart`, `addMesh`, `explode`, `setPartOpacity`).
-  entrée makePart(name, { lift = 0, delay = 0, span = 0.6 } = {}) · lit ./brand · 417 l. · utilisé par 55 dossiers
+  entrée makePart(name, { lift = 0, delay = 0, span = 0.6 } = {}) · lit ./brand · 417 l. · utilisé par 79 dossiers
 - **Le réalisateur** `kit/lib/direct.js` — `createDirector` : état `S`, `st`, `shot`, `cut`, `chip`, `panel`, `ride`, `loop`, `commit`.
-  lit ./timing, ./overlay, ./long · 422 l. · utilisé par 53 dossiers
+  lit ./timing, ./overlay, ./long · 422 l. · utilisé par 78 dossiers
   `import { createDirector } from "@kit/direct.js";`
 - **Le plateau** `kit/lib/stage.js` — Studio : boîtes à lumière, ombres douces, obturateur, bloom, étalonnage ; options `dof`, `air`, `finish`.
-  lit ./brand, ./build3d, ./finish · 546 l. · utilisé par 60 dossiers
+  lit ./brand, ./build3d, ./finish · 546 l. · utilisé par 85 dossiers
   `import { createStage } from "@kit/stage.js";`
 - **Matière des pièces** `kit/lib/finish.js` — Grain d'usinage et traces de main procéduraux (`finishScene`), via `createStage({ finish })`.
   80 l.
 - **Calque 2D** `kit/lib/overlay.js` — Sous-titres mot à mot, cartes d'accroche, callouts, en-tête, chevrons.
-  entrée buildCaptions({ … }), buildHook(container, EP, tl, { beats, maxChars = 19, loopAt } = {}) · lit ./brand · 481 l. · utilisé par 60 dossiers
+  entrée buildCaptions({ … }), buildHook(container, EP, tl, { beats, maxChars = 19, loopAt } = {}) · lit ./brand · 481 l. · utilisé par 85 dossiers
 - **Format long** `kit/lib/long.js` — Cartes de chapitre, mots-clés, en-tête étape / température.
-  entrée buildChapters(container, EP, tl, { lead = 0.9, hold = 2.6, skip = [], kicker = (), buildKeywords(container, EP, tl, { hold = 2.6, skip = [], quiet = [] } = {}) · 171 l. · utilisé par 6 dossiers
+  entrée buildChapters(container, EP, tl, { lead = 0.9, hold = 2.6, skip = [], kicker = (), buildKeywords(container, EP, tl, { hold = 2.6, skip = [], quiet = [] } = {}) · 171 l. · utilisé par 8 dossiers
 - **Cadre 16:9** `kit/lib/landscape.js` — À importer en premier dans le main.js d'un long.
   lit ./brand · 10 l.
 - **Le décorateur (`makeDresser`)** `kit/lib/details.js` — Petites choses d'un lieu habité, en verre et traits : rail et ustensiles, bocaux, bouteilles, planche, bouilloire, prise, torchon, horloge, fenêtre et ville, chariot, perfusion, bras, lueur, lavis, lamelles, poussières, lumières de la ville la nuit (`nightLights`).
-  entrée makeDresser({ order = 26, tone = 1, seed = 11 } = {}) · lit ./brand, ./build3d, ./atmo, ./rng · 563 l. · utilisé par 11 dossiers
+  entrée makeDresser({ order = 26, tone = 1, seed = 11 } = {}) · lit ./brand, ./build3d, ./atmo, ./rng · 563 l. · utilisé par 17 dossiers
   + habille un décor réutilisé à moindre coût (docs/recette-decorateur.md).
   `import { makeDresser } from "@kit/details.js";`
 
@@ -482,19 +499,19 @@ Vignettes : `docs/catalogue/planche-lieux.jpg (L01, L02)`
 Ces fonctions ne s'importent pas (elles ne sont pas exportées) : on recopie **la version indiquée en premier** (la plus récente du plus gros groupe), ou mieux, on la fait monter dans le kit (voir « Recommandations »). Détecté automatiquement (trois épisodes ou plus) ; les crochets groupent les copies identiques à plus de 75 %.
 
 - `makeEmbers` (13 ép.) — braises qui tombent de ce qui chauffe, périodiques : [043/anneau 004/room 003/shaft] [010/shop 008/house] [L03/avion 013/rail] [007/model] [027/camion] [039/batiment] [040/feu] [042/caisson] [042/feu] [L04/bord]
-- `skin` (10 ép.) — peau lissée par sections (fuselages, coques) : [L05/avion L04/bord L03/avion 038/sousmarin 034/fond 026/launcher 023/avion 021/train 015/rafale 007/jet]
-- `makeStreaks` (9 ép.) — traînées d'air et de vitesse (ciel, chute) : [037/ciel 026/sky 023/avion 007/jet] [036/vent 020/tour] [011/car] [041/station] [045/fusee]
-- `makeBall` (8 ép.) — une boule de lumière (cœur blanc + teinte), le point qui « a un endroit » : [L04/model 043/sortie 022/model 020/model 018/model 017/model 015/model] [039/corium]
+- `skin` (11 ép.) — peau lissée par sections (fuselages, coques) : [L05/avion L04/bord L03/avion 051/banquise 038/sousmarin 034/fond 026/launcher 023/avion 021/train 015/rafale 007/jet]
+- `makeStreaks` (10 ép.) — traînées d'air et de vitesse (ciel, chute) : [037/ciel 026/sky 023/avion 007/jet] [036/vent 020/tour] [011/car] [041/station] [045/fusee] [046/flamme]
+- `makeBall` (9 ép.) — une boule de lumière (cœur blanc + teinte), le point qui « a un endroit » : [L07/fibre L04/model 043/sortie 022/model 020/model 018/model 017/model 015/model] [039/corium]
+- `makeGlow` (8 ép.) — boule de lumière sans bord face à l'œil (dérivée de 008) : [L06/terrain L02/ligne 054/site] [041/station 026/sky] [028/foyer] [029/pente] [045/kourou]
+- `makeRibbon` (8 ép.) — ruban posé sur des points (ceinture, sangle, câble plat) : [025/route 014/street 011/car] [019/cabine] [029/pente] [CR03/concorde] [L04/bord] [L07/voyage]
 - `makeSparks` (8 ép.) — étincelles lentes de ce qui frotte : [015/rafale 013/f1] [003/model] [011/pack] [013/model] [013/rail] [016/wall] [026/launcher] [039/corium] [L02/ligne]
-- `makeGlow` (7 ép.) — boule de lumière sans bord face à l'œil (dérivée de 008) : [041/station 026/sky] [L06/terrain L02/ligne] [028/foyer] [029/pente] [045/kourou]
+- `headGeometry` (7 ép.) — la tête de verre sculptée (front, nez, menton, oreilles) : [022/chambre 017/suite 016/wall 012/hob 009/kitchen] [055/habillage 028/foyer]
 - `makeSprites` (7 ép.) — lumières ponctuelles à longue traîne (phares, feux) : [025/route 019/cabine 014/street 013/f1 011/car 008/house] [027/camion]
-- `headGeometry` (6 ép.) — la tête de verre sculptée (front, nez, menton, oreilles) : [022/chambre 017/suite 016/wall 012/hob 009/kitchen] [028/foyer]
-- `makeRibbon` (6 ép.) — ruban posé sur des points (ceinture, sangle, câble plat) : [025/route 014/street 011/car] [019/cabine] [029/pente] [L04/bord]
+- `gridMaterial` (6 ép.) — sol qui n'est que sa grille, qui s'efface en rasant : [054/tour 028/foyer 022/chambre 020/tour 017/suite] [039/batiment]
 - `makeSet` (6 ép.) — verre et traits d'une pièce (murs, plafond) : [017/suite 016/wall] [028/foyer 022/chambre] [012/hob] [020/tour]
-- `gridMaterial` (5 ép.) — sol qui n'est que sa grille, qui s'efface en rasant : [028/foyer 022/chambre 020/tour 017/suite] [039/batiment]
+- `glassFigure` (4 ép.) — un personnage de verre de la tête aux mains, tête sculptée : [028/foyer 022/chambre 017/suite] [055/habillage]
 - `makeSpray` (4 ép.) — gerbe d'eau des pneus, embruns : [025/route 014/street] [010/model] [023/avion]
 - `bodyLines` (3 ép.) — traits de carrosserie qui s'effacent avec la profondeur : [025/route 014/street 011/car]
-- `glassFigure` (3 ép.) — un personnage de verre de la tête aux mains, tête sculptée : [028/foyer 022/chambre 017/suite]
 - `makeRain` (3 ép.) — pluie en traînées, suspendue ou qui tombe : [025/route 014/street] [008/bolt]
 
 ## Fichiers presque identiques d'un épisode à l'autre
@@ -541,7 +558,7 @@ Ajouter une entrée dans `docs/catalogue-notes.json` → `entries` (au moins `ca
   ◎ VIEW : hook doorIn handle floor deep you edge aisle …(+12)
   `import { buildVol } from "../../033-porte-avion/src/vol.js";`
 - **fond** `034/fond.js` — *(à décrire)*
-  entrée buildFond() · lit ./plan, 023/plan · 864 l. · **repris par 038**
+  entrée buildFond() · lit ./plan, 023/plan · 864 l. · **repris par 038, L07**
   ◎ VIEW : hook beacon sink range ocean floor alone crushed …(+13)
   `import { buildFond } from "../../034-boite-noire/src/fond.js";`
 - **model** `034/model.js` — *(à décrire)*
@@ -707,10 +724,195 @@ Ajouter une entrée dans `docs/catalogue-notes.json` → `entries` (au moins `ca
   entrée buildSauvegarde() · lit ./plan · 582 l.
   ◎ VIEW : hook low side rip prevu det wide padView …(+30)
   `import { buildSauvegarde } from "../../045-autodestruction-fusee/src/sauvegarde.js";`
+- **flamme** `046/flamme.js` — *(à décrire)*
+  entrée buildFlamme() · lit ./plan · 667 l.
+  ◎ VIEW : hook tip compressor columns header foot flare pane …(+8)
+  `import { buildFlamme } from "../../046-torchere/src/flamme.js";`
+- **habillage** `046/habillage.js` — *(à décrire)*
+  entrée dressRaffinerie() · état `amount lamp motes` · 124 l.
+  ◎ VIEW : hook tip compressor columns header foot flare pane …(+8)
+  `import { dressRaffinerie } from "../../046-torchere/src/habillage.js";`
 - **model** `046/model.js` — *(à décrire)*
+  entrée buildSystem() · lit ./plan · 1056 l.
+  ◎ VIEW : hook tip compressor columns header foot flare pane …(+8)
+  `import { buildSystem } from "../../046-torchere/src/model.js";`
+- **raffinerie** `046/raffinerie.js` — *(à décrire)*
+  entrée buildRaffinerie() · état `amount` · lit ./plan, ./habillage · 960 l.
+  ◎ VIEW : hook tip compressor columns header foot flare pane …(+8)
+  `import { buildRaffinerie } from "../../046-torchere/src/raffinerie.js";`
+- **acte2b** `047/acte2b.js` — *(à décrire)*
+  lit ./world · 91 l.
+  ◎ VIEW : hook kitchen door tub system dispenser hub crust …(+8)
+- **cuisine** `047/cuisine.js` — *(à décrire)*
+  entrée buildCuisine() · lit ./plan, 009/kitchen · 529 l.
+  ◎ VIEW : hook kitchen door tub system dispenser hub crust …(+8)
+  `import { buildCuisine } from "../../047-lave-vaisselle/src/cuisine.js";`
+- **cuve** `047/cuve.js` — *(à décrire)*
+  entrée buildCuve() · lit ./plan · 784 l.
+  ◎ VIEW : hook kitchen door tub system dispenser hub crust …(+8)
+  `import { buildCuve } from "../../047-lave-vaisselle/src/cuve.js";`
+- **habillage** `047/habillage.js` — *(à décrire)*
+  entrée dressScene(stage) · état `amount motes` · lit ./plan, ./world · 91 l.
+  ◎ VIEW : hook kitchen door tub system dispenser hub crust …(+8)
+  `import { dressScene } from "../../047-lave-vaisselle/src/habillage.js";`
+- **model** `047/model.js` — *(à décrire)*
+  entrée buildSystem() · lit ./plan · 682 l.
+  ◎ VIEW : hook kitchen door tub system dispenser hub crust …(+8)
+  `import { buildSystem } from "../../047-lave-vaisselle/src/model.js";`
+- **habillage** `048/habillage.js` — *(à décrire)*
+  entrée dressStreet() · état `amount` · lit ./plan · 129 l.
+  ◎ VIEW : hook section kerb face profile gauge principle rear …(+7)
+  `import { dressStreet } from "../../048-tunnelier/src/habillage.js";`
+- **model** `048/model.js` — *(à décrire)*
+  entrée buildSystem() · état `bench explode wheel screw earth press rams ring cutaway arrows hold solo cote litHead …(+4)` · lit ./plan · 661 l.
+  ◎ VIEW : hook section kerb face profile gauge principle rear …(+7)
+  `import { buildSystem } from "../../048-tunnelier/src/model.js";`
+- **rue** `048/rue.js` — *(à décrire)*
+  entrée buildStreet() · état `street carX settle ruler lights sleeper town trace sat` · lit ./plan, ./habillage, 011/car, 022/chambre, 022/plan · 887 l.
+  ◎ VIEW : hook section kerb face profile gauge principle rear …(+7)
+  `import { buildStreet } from "../../048-tunnelier/src/rue.js";`
+- **sol** `048/sol.js` — *(à décrire)*
+  entrée buildGround() · état `soil face loose water depth tunnel rams` · lit ./plan · 511 l.
+  ◎ VIEW : hook section kerb face profile gauge principle rear …(+7)
+  `import { buildGround } from "../../048-tunnelier/src/sol.js";`
+- **habillage** `049/habillage.js` — *(à décrire)*
+  entrée dressRoad() · état `shell` · lit ./plan · 94 l.
+  ◎ VIEW : hook phone quartzCar up satSky plunge chase high …(+11)
+  `import { dressRoad } from "../../049-gps/src/habillage.js";`
+- **model** `049/model.js` — *(à décrire)*
+  entrée buildPhone() · état `bench explode peek quartz qBeat tremble screen map strike err eta litChip litQuartz` · lit ./plan · 511 l.
+  ◎ VIEW : hook phone quartzCar up satSky plunge chase high …(+11)
+  `import { buildPhone } from "../../049-gps/src/model.js";`
+- **route** `049/route.js` — *(à décrire)*
+  entrée buildRoad() · état `shell gap yaw lane steer rolled you branchL branchR ditch sign streak holder` · lit ./plan, ./habillage, 025/route · 543 l.
+  ◎ VIEW : hook phone quartzCar up satSky plunge chase high …(+11)
+  `import { buildRoad } from "../../049-gps/src/route.js";`
+- **satellite** `049/satellite.js` — *(à décrire)*
+  entrée buildSky() · état `bench sats others satGlass satExplode core twin beatSat beatGnd rings w1 w2 w3 w4 …(+9)` · lit ./plan · 649 l.
+  ◎ VIEW : hook phone quartzCar up satSky plunge chase high …(+11)
+  `import { buildSky } from "../../049-gps/src/satellite.js";`
+- **casserole** `050/casserole.js` — *(à décrire)*
+  entrée buildCasserole() · état `boil steam xray eddy panHeat litPan cut` · lit ./plan · 549 l.
+  ◎ VIEW : hook glassLow boil twoZones emptyZone panLow hotRing display …(+9)
+  `import { buildCasserole } from "../../050-induction/src/casserole.js";`
+- **cuisine** `050/cuisine.js` — *(à décrire)*
+  entrée buildCuisine() · état `shell you palm hover away grip lift child` · lit ./plan, 009/kitchen · 179 l.
+  ◎ VIEW : hook glassLow boil twoZones emptyZone panLow hotRing display …(+9)
+  `import { buildCuisine } from "../../050-induction/src/cuisine.js";`
+- **model** `050/model.js` — *(à décrire)*
+  entrée buildHob() · état `see on field coil flow glassHeat sensor blink power hot explode cut fan litBoard …(+3)` · lit ./plan · 631 l.
+  ◎ VIEW : hook glassLow boil twoZones emptyZone panLow hotRing display …(+9)
+  `import { buildHob } from "../../050-induction/src/model.js";`
+- **acte2b** `051/acte2b.js` — *(à décrire)*
+  lit ./world, ./plan · 77 l.
+  ◎ VIEW : hook deck flank top high bowSide bow quarter …(+8)
+- **banquise** `051/banquise.js` — *(à décrire)*
+  entrée buildBanquise() · lit ./plan, ./habillage · 1020 l.
+  ◎ VIEW : hook deck flank top high bowSide bow quarter …(+8)
+  `import { buildBanquise } from "../../051-brise-glace/src/banquise.js";`
+- **glace** `051/glace.js` — *(à décrire)*
+  entrée buildGlace() · lit ./plan · 822 l.
+  ◎ VIEW : hook deck flank top high bowSide bow quarter …(+8)
+  `import { buildGlace } from "../../051-brise-glace/src/glace.js";`
+- **habillage** `051/habillage.js` — *(à décrire)*
+  entrée dressBanquise() · lit ./plan · 144 l.
+  ◎ VIEW : hook deck flank top high bowSide bow quarter …(+8)
+  `import { dressBanquise } from "../../051-brise-glace/src/habillage.js";`
+- **model** `051/model.js` — *(à décrire)*
+  entrée buildShip() · lit ./plan · 684 l.
+  ◎ VIEW : hook deck flank top high bowSide bow quarter …(+8)
+  `import { buildShip } from "../../051-brise-glace/src/model.js";`
+- **gare** `052/gare.js` — *(à décrire)*
+  entrée buildStation() · lit ./plan · 669 l.
+  ◎ VIEW : hook wheel jaws quay tyres exit grip principle …(+12)
+  `import { buildStation } from "../../052-telesiege/src/gare.js";`
+- **habillage** `052/habillage.js` — *(à décrire)*
+  entrée dressLine() · état `line` · lit ./plan · 101 l.
+  ◎ VIEW : hook wheel jaws quay tyres exit grip principle …(+12)
+  `import { dressLine } from "../../052-telesiege/src/habillage.js";`
+- **ligne** `052/ligne.js` — *(à décrire)*
+  entrée buildLine() · lit ./plan, ./habillage · 776 l.
+  ◎ VIEW : hook wheel jaws quay tyres exit grip principle …(+12)
+  `import { buildLine } from "../../052-telesiege/src/ligne.js";`
+- **model** `052/model.js` — *(à décrire)*
+  entrée buildGrip() · lit ./plan · 326 l.
+  ◎ VIEW : hook wheel jaws quay tyres exit grip principle …(+12)
+  `import { buildGrip } from "../../052-telesiege/src/model.js";`
+- **carte** `053/carte.js` — *(à décrire)*
+  entrée buildCard() · état `explode see coil flow chip pulse dip litCoil litModule litChip` · lit ./plan · 579 l.
+  ◎ VIEW : hook hip under aisle orbit bagUp screen wide …(+13)
+  `import { buildCard } from "../../053-carte-sans-contact/src/carte.js";`
+- **habillage** `053/habillage.js` — *(à décrire)*
+  entrée dressTram(U) · état `shell brake quay` · lit ./plan · 336 l.
+  ◎ VIEW : hook hip under aisle orbit bagUp screen wide …(+13)
+  `import { dressTram } from "../../053-carte-sans-contact/src/habillage.js";`
+- **terminal** `053/terminal.js` — *(à décrire)*
+  entrée buildTerminal({ reader = false } = {}) · état `term see screen digits typing field reach wave tone pulse dip ruler gap lit` · lit ./plan, ./carte · 612 l.
+  ◎ VIEW : hook hip under aisle orbit bagUp screen wide …(+13)
+  `import { buildTerminal } from "../../053-carte-sans-contact/src/terminal.js";`
+- **tram** `053/tram.js` — *(à décrire)*
+  entrée buildTram() · état `shell crowd you pocket stranger bag cards run brake gap press typing leave doors …(+4)` · lit ./plan, ./habillage · 1192 l.
+  ◎ VIEW : hook hip under aisle orbit bagUp screen wide …(+13)
+  `import { buildTram } from "../../053-carte-sans-contact/src/tram.js";`
+- **acte2b** `055/acte2b.js` — *(à décrire)*
+  lit ./world · 153 l.
+  ◎ VIEW : hook free bur section pulp head pedal chair …(+7)
+- **bouche** `055/bouche.js` — *(à décrire)*
+  entrée buildMouth() · lit ./plan · 705 l.
+  ◎ VIEW : hook free bur section pulp head pedal chair …(+7)
+  `import { buildMouth } from "../../055-roulette-dentiste/src/bouche.js";`
+- **habillage** `055/habillage.js` — *(à décrire)*
+  entrée dressCabinet(), dressMouth() · lit ./plan · 774 l.
+  ◎ VIEW : hook free bur section pulp head pedal chair …(+7)
+  `import { dressCabinet, dressMouth } from "../../055-roulette-dentiste/src/habillage.js";`
+- **model** `055/model.js` — *(à décrire)*
+  entrée buildPiece() · lit ./plan · 811 l.
+  ◎ VIEW : hook free bur section pulp head pedal chair …(+7)
+  `import { buildPiece } from "../../055-roulette-dentiste/src/model.js";`
+- **model** `056/model.js` — *(à décrire)*
   entrée buildModel() · 39 l.
   ◎ VIEW : system exploded whole
-  `import { buildModel } from "../../046-torchere/src/model.js";`
+  `import { buildModel } from "../../056-canadair/src/model.js";`
+- **model** `057/model.js` — *(à décrire)*
+  entrée buildModel() · 39 l.
+  ◎ VIEW : system exploded whole
+  `import { buildModel } from "../../057-machine-a-laver/src/model.js";`
+- **model** `058/model.js` — *(à décrire)*
+  entrée buildModel() · 39 l.
+  ◎ VIEW : system exploded whole
+  `import { buildModel } from "../../058-hors-jeu/src/model.js";`
+- **model** `059/model.js` — *(à décrire)*
+  entrée buildModel() · 39 l.
+  ◎ VIEW : system exploded whole
+  `import { buildModel } from "../../059-canon-a-neige/src/model.js";`
+- **model** `060/model.js` — *(à décrire)*
+  entrée buildModel() · 39 l.
+  ◎ VIEW : system exploded whole
+  `import { buildModel } from "../../060-heures-creuses/src/model.js";`
+- **model** `061/model.js` — *(à décrire)*
+  entrée buildModel() · 39 l.
+  ◎ VIEW : system exploded whole
+  `import { buildModel } from "../../061-sirene/src/model.js";`
+- **model** `062/model.js` — *(à décrire)*
+  entrée buildModel() · 39 l.
+  ◎ VIEW : system exploded whole
+  `import { buildModel } from "../../062-appel-112/src/model.js";`
+- **model** `063/model.js` — *(à décrire)*
+  entrée buildModel() · 39 l.
+  ◎ VIEW : system exploded whole
+  `import { buildModel } from "../../063-distributeur/src/model.js";`
+- **model** `064/model.js` — *(à décrire)*
+  entrée buildModel() · 39 l.
+  ◎ VIEW : system exploded whole
+  `import { buildModel } from "../../064-autorotation/src/model.js";`
+- **model** `065/model.js` — *(à décrire)*
+  entrée buildModel() · 39 l.
+  ◎ VIEW : system exploded whole
+  `import { buildModel } from "../../065-antivol/src/model.js";`
+- **model** `066/model.js` — *(à décrire)*
+  entrée buildModel() · 39 l.
+  ◎ VIEW : system exploded whole
+  `import { buildModel } from "../../066-pneus-hiver/src/model.js";`
 - **acte2b** `CR01/acte2b.js` — *(à décrire)*
   lit ./world · 144 l.
   ◎ VIEW : coeurLow coeur coeurBottom slab canal canalLow canalTop fuel …(+12)
@@ -745,6 +947,46 @@ Ajouter une entrée dans `docs/catalogue-notes.json` → `entries` (au moins `ca
   entrée buildPuits() · lit ./plan · 714 l.
   ◎ VIEW : floorLow rig under line table seabed sink puits …(+17)
   `import { buildPuits } from "../../CR02-deepwater/src/puits.js";`
+- **acte2b** `CR03/acte2b.js` — *(à décrire)*
+  lit ./world, ./plan · 205 l.
+  ◎ VIEW : first charge profil aile runway v1 pneu lamelle …(+21)
+- **acte2c** `CR03/acte2c.js` — *(à décrire)*
+  lit ./world, ./plan · 202 l.
+  ◎ VIEW : first charge profil aile runway v1 pneu lamelle …(+21)
+- **concorde** `CR03/concorde.js` — *(à décrire)*
+  entrée buildConcorde() · lit ./plan · 1312 l.
+  ◎ VIEW : first charge profil aile runway v1 pneu lamelle …(+21)
+  `import { buildConcorde } from "../../CR03-concorde/src/concorde.js";`
+- **piste** `CR03/piste.js` — *(à décrire)*
+  entrée buildPiste() · lit ./plan · 1181 l.
+  ◎ VIEW : first charge profil aile runway v1 pneu lamelle …(+21)
+  `import { buildPiste } from "../../CR03-concorde/src/piste.js";`
+- **reservoir** `CR03/reservoir.js` — *(à décrire)*
+  entrée buildReservoir({ strip = true } = {}) · lit ./plan · 955 l.
+  ◎ VIEW : first charge profil aile runway v1 pneu lamelle …(+21)
+  `import { buildReservoir } from "../../CR03-concorde/src/reservoir.js";`
+- **acte2b** `CR04/acte2b.js` — *(à décrire)*
+  lit ./world, ./plan · 150 l.
+  ◎ VIEW : roue file profilBas face coupe compresseur cylindre volant …(+19)
+- **acte2c** `CR04/acte2c.js` — *(à décrire)*
+  lit ./world, ./plan · 150 l.
+  ◎ VIEW : roue file profilBas face coupe compresseur cylindre volant …(+19)
+- **convoi** `CR04/convoi.js` — *(à décrire)*
+  entrée buildConvoi() · lit ./plan · 729 l.
+  ◎ VIEW : roue file profilBas face coupe compresseur cylindre volant …(+19)
+  `import { buildConvoi } from "../../CR04-lac-megantic/src/convoi.js";`
+- **locomotive** `CR04/locomotive.js` — *(à décrire)*
+  entrée buildLocomotive({ lead = false } = {}) · lit ./plan · 870 l.
+  ◎ VIEW : roue file profilBas face coupe compresseur cylindre volant …(+19)
+  `import { buildLocomotive } from "../../CR04-lac-megantic/src/locomotive.js";`
+- **ville** `CR04/ville.js` — *(à décrire)*
+  entrée buildVille() · lit ./plan · 648 l.
+  ◎ VIEW : roue file profilBas face coupe compresseur cylindre volant …(+19)
+  `import { buildVille } from "../../CR04-lac-megantic/src/ville.js";`
+- **model** `CR05/model.js` — *(à décrire)*
+  entrée buildModel() · 39 l.
+  ◎ VIEW : system exploded whole
+  `import { buildModel } from "../../CR05-air-transat/src/model.js";`
 - **model** `CR90/model.js` — *(à décrire)*
   entrée buildModel() · 39 l.
   ◎ VIEW : system exploded whole
@@ -773,8 +1015,24 @@ Ajouter une entrée dans `docs/catalogue-notes.json` → `entries` (au moins `ca
   entrée buildSystemes() · lit ./plan · 1388 l.
   ◎ VIEW : hook1 hook2 hook3 hook4 hook5 hook6 wide profile …(+44)
   `import { buildSystemes } from "../../L05-hudson/src/systemes.js";`
+- **fabrique** `L07/fabrique.js` — *(à décrire)*
+  entrée buildFabrique() · lit ./plan, ./habillage · 1101 l.
+  ◎ VIEW : hook1 hook2 hook3 hook4 hook5 hook6 cableWide exploded …(+51)
+  `import { buildFabrique } from "../../L07-fibre-optique/src/fabrique.js";`
+- **fibre** `L07/fibre.js` — *(à décrire)*
+  entrée buildFibre() · lit ./plan · 1351 l.
+  ◎ VIEW : hook1 hook2 hook3 hook4 hook5 hook6 cableWide exploded …(+51)
+  `import { buildFibre } from "../../L07-fibre-optique/src/fibre.js";`
+- **habillage** `L07/habillage.js` — *(à décrire)*
+  entrée dressTerre(), dressUsine() · lit ./plan · 192 l.
+  ◎ VIEW : hook1 hook2 hook3 hook4 hook5 hook6 cableWide exploded …(+51)
+  `import { dressTerre, dressUsine } from "../../L07-fibre-optique/src/habillage.js";`
+- **voyage** `L07/voyage.js` — *(à décrire)*
+  entrée buildVoyage() · état `depth rush wreck ping range beam shell pool mood` · lit ./plan, ./habillage, 034/fond · 1744 l.
+  ◎ VIEW : hook1 hook2 hook3 hook4 hook5 hook6 cableWide exploded …(+51)
+  `import { buildVoyage } from "../../L07-fibre-optique/src/voyage.js";`
 - **reconstitution** `kit/lib/reconstitution.js` — *(à décrire)*
-  lit ./brand, ./build3d, ./atmo, ./direct · 412 l. · utilisé par 2 dossiers
+  lit ./brand, ./build3d, ./atmo, ./direct · 412 l. · utilisé par 4 dossiers
   `import "@kit/reconstitution.js";`
 
 ## Recommandations
