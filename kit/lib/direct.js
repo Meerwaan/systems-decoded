@@ -294,6 +294,9 @@ export function createDirector({ EP = window.__EPISODE, stage, first, pose0, rid
     seen.add(sel);
   };
   const chips = []; // [element, anchor, dx, dy]: placed every frame on a point of the scene (or fixed, without an anchor)
+  // kit/brand.css · LES ÉTIQUETTES XL — the vertical short only (the bounds below are the 1080 × 1920 frame)
+  const rootEl = document.getElementById("root");
+  const labelsXL = rootEl?.dataset.labels === "xl" && rootEl.dataset.width === "1080";
   /** A `.chip--live` placed on a point of the scene (`anchor`: Object3D or Vector3), or at (dx, dy) when `anchor` is null. */
   const follow = (id, anchor, dx, dy) => chips.push([$(id), anchor, dx, dy]);
   /** follow + show + hide. While the camera travels, give a chip a fixed place in the top slot: chip(id, null, 96, 470, from, to). */
@@ -348,7 +351,15 @@ export function createDirector({ EP = window.__EPISODE, stage, first, pose0, rid
   stage.onProject((time) => {
     for (const [el, anchor, dx, dy] of chips) {
       const p = anchor ? stage.project(anchor) : { x: 0, y: 0 };
-      el.style.transform = `translate(${(p.x + dx).toFixed(1)}px, ${(p.y + dy).toFixed(1)}px)`;
+      let x = p.x + dx;
+      let y = p.y + dy;
+      if (labelsXL) {
+        // THE XL LABELS (2026-11-25) stay inside the safe frame: never under the buttons (right margin 190), the header
+        // (above 420) nor the hook cards and captions (from 1186). A film without data-labels="xl" is placed as before.
+        x = Math.min(Math.max(x, 88), 1080 - 190 - el.offsetWidth);
+        y = Math.min(Math.max(y, 420), 1180 - el.offsetHeight);
+      }
+      el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
     }
     for (const m of meters) {
       const text = m[1](time);

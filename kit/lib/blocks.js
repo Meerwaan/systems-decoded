@@ -233,3 +233,49 @@ export function threadCall(tl, { from, to, text, kicker = "Fil ouvert", tone = "
   tl.to(node, { opacity: 0, duration: 0.22, ease: "power2.in" }, to - 0.22);
   return node;
 }
+
+/**
+ * THE KEY FIGURE (2026-11-25, « des trucs qui sont affichés », Facebook watched without sound): the number the voice says,
+ * GIANT in the top slot (436 → 790) — it counts up to its value and LANDS on the word, the unit in words beside or
+ * under it, a short mono line above. Read at 270 px without the sound (236 px Barlow Condensed ≈ 50 px on a phone,
+ * the mono chip it replaces ≈ 10). The rule of any panel holds: one in the top slot at a time, gone before the cut, a
+ * figure only if the voice says it (sourced), and only one that the picture cannot show by itself.
+ *   at       the word that says the number (a time: D.times) — the count ends there and the figure hits
+ *   hideAt   when it leaves (before the next panel or the cut)
+ *   value    the number; `from` (0) where the count starts, `count` (0.5 s) how long it runs, 0 = no count
+ *   decimals digits after the comma (French: 1,5) · `prefix` « ≈ », « − » · `unit` in words (« tonnes », « km » never:
+ *            « kilomètres ») · `kicker` the mono line above (« En douze secondes ») · tone "ink" | "veille" | "signal"
+ * Returns the node. Markup and look: built here, .fig in kit/brand.css — no line in index.html.
+ */
+export function keyFigure(tl, { at, hideAt, value, from = 0, count = 0.5, decimals = 0, prefix = "", unit = "", kicker = "", tone = "ink" }) {
+  const fmt = (v) =>
+    prefix +
+    Number(v)
+      .toFixed(decimals)
+      .replace(".", ",")
+      .replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  const node = document.createElement("div");
+  // beside the figure if it fits the slot (≈ 802 px: figure ≈ 110 px a character, unit ≈ 36 — guessed, the fonts may not be
+  // loaded yet), under it in smaller letters otherwise: the block never runs down past the slot (790)
+  const stack = 102 * fmt(value).length + 20 + 35 * unit.length > 800;
+  node.className = `fig${stack ? " fig--stack" : ""}${tone === "veille" ? " is-veille" : tone === "signal" ? " is-signal" : ""}`;
+  const k = Object.assign(document.createElement("div"), { className: "kicker fig__k", textContent: kicker });
+  const n = Object.assign(document.createElement("div"), { className: "fig__n" });
+  const v = Object.assign(document.createElement("b"), { className: "fig__v", textContent: fmt(count > 0 ? from : value) });
+  const u = Object.assign(document.createElement("span"), { className: "fig__u", textContent: unit });
+  n.append(v, u);
+  if (kicker) node.append(k);
+  node.append(n);
+  // under the captions and the hook cards (they are built later, into their own layers): before #callouts when the page has it
+  const root = document.getElementById("root");
+  root.insertBefore(node, document.getElementById("callouts") ?? null);
+  const start = at - Math.max(0, count);
+  tl.fromTo(node, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.24, ease: "power3.out", immediateRender: false }, start - 0.06);
+  if (count > 0) {
+    const o = { v: from };
+    tl.fromTo(o, { v: from }, { v: value, duration: count, ease: "power2.out", immediateRender: false, onUpdate: () => (v.textContent = fmt(o.v)) }, start);
+  }
+  tl.fromTo(n, { scale: 1.14 }, { scale: 1, duration: 0.34, ease: "power3.out", immediateRender: false }, at);
+  tl.to(node, { opacity: 0, y: -24, duration: 0.24, ease: "power2.in" }, hideAt - 0.24);
+  return node;
+}
