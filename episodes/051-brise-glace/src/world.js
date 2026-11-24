@@ -110,7 +110,7 @@ export const VIEW = {
   // the whole ship from its port quarter, in the ice, three quarters — act 2b's plain-ice shot, the chute
   quarter: { ...P, tx: 0, ty: 300, tz: -800, d: 28000, az: -50, el: 12, fov: 30, shift: 140 },
   // the transverse cutaway seen from astern-port: the two tanks, the water changing side, the ridges at the flanks
-  section: { ...P, tx: 0, ty: -100, tz: 0, d: 7600, az: -22, el: 8, fov: 30, shift: 120 },
+  section: { ...P, tx: 0, ty: 0, tz: 0, d: 17000, az: -24, el: 13, fov: 30, shift: 100 },
   // the stern, just above the water: the propellers' boil (« l'hélice brasse encore ») — the camera stays above y = 50
   stern: { ...P, tx: 0, ty: 200, tz: 5200, d: 4200, az: -40, el: 10, fov: 32, shift: 140 },
   /* ── the bench (the same coordinates: the floor is at the keel) ── */
@@ -119,13 +119,13 @@ export const VIEW = {
   // the exploded view: belt off the hull, tanks out, stem forward — in ONE vertical frame
   exploded: { ...P, tx: 0, ty: 1600, tz: -2200, d: 42000, az: -140, el: 20, fov: 28, shift: -60 },
   // the belt along the port waterline
-  belt: { ...P, ...CLOSE, tx: -1300, ty: 0, tz: -2600, d: 7000, az: -112, el: 6, fov: 28, shift: 130 },
+  belt: { ...P, ...CLOSE, tx: -1300, ty: -100, tz: -1800, d: 17000, az: -118, el: 8, fov: 28, shift: 40 },
   // the tanks inside, port side (the hull ghosted), from above the port quarter
-  tanks: { ...P, ...CLOSE, tx: 0, ty: -200, tz: 300, d: 22000, az: -50, el: 40, fov: 28, shift: 60 },
+  tanks: { ...P, ...CLOSE, tx: 0, ty: -300, tz: 0, d: 29000, az: -76, el: 36, fov: 28, shift: 20 },
   // THE STEM — the heart: the bow from its port bow, close
-  stem: { ...P, ...CLOSE, tx: 0, ty: 0, tz: -4800, d: 6200, az: -128, el: 8, fov: 28, shift: 130 },
+  stem: { ...P, ...CLOSE, tx: 0, ty: 0, tz: -4600, d: 15000, az: -114, el: 10, fov: 28, shift: 60 },
   // the principle: the stem and its plate in profile, at waterline level (the bench plate, `slab`)
-  principle: { ...P, ...CLOSE, tx: 0, ty: -50, tz: -5150, d: 4200, az: -90, el: 9, fov: 28, shift: 140 },
+  principle: { ...P, ...CLOSE, tx: 0, ty: 0, tz: -5100, d: 9000, az: -92, el: 9, fov: 28, shift: 30 },
 };
 
 /** What a cut to the bench sets, whatever came before. */

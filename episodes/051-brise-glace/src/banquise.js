@@ -25,6 +25,7 @@ import { glass, asShell, edgesOf, fatLine, anchor, box, cyl, lathe, plate, solid
 import { rng } from "@kit/rng.js";
 import { makeFigure } from "@kit/figure.js";
 import { SHOK, HELI, ICE, PATCH, SHIP, WIND, PROPS } from "./plan.js";
+import { dressBanquise } from "./habillage.js"; // the life of the place: icebergs, spindrift
 
 const TAU = Math.PI * 2;
 const YAW = SHOK.yaw; // 50 wanted (docs/journal/051-banquise.md, « À changer ailleurs »): the hook sees its port bow quarter
@@ -882,6 +883,8 @@ export function buildBanquise() {
   root.add(pack);
   const floes = makeFloes(U);
   ice.add(floes.mesh);
+  const dress = dressBanquise();
+  root.add(dress.group);
 
   // the trapped ship
   const shok = makeShok();
@@ -890,7 +893,7 @@ export function buildBanquise() {
 
   // the helicopter of the duel, over the trapped ship, its nose toward the icebreaker (+z)
   const heli = makeHeli();
-  heli.group.rotation.y = Math.PI;
+  heli.group.rotation.y = Math.PI / 2; heli.group.scale.setScalar(2.5);
   ice.add(heli.group);
 
   // the map: the distance line (a dark bed under a bright line, over everything) and the two beacons
@@ -946,6 +949,7 @@ export function buildBanquise() {
       U.uShok.value.set(SHOK.x, sz);
       U.uFocus.value.set(S.fx, S.fz, S.fs, 0);
       floes.set(S.apart, S.close, S.shok > 0.01 ? 1 : 0);
+      dress.update(S, time);
 
       // the trapped ship and its people
       const a = S.shell * S.shok;

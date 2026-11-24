@@ -501,7 +501,30 @@ export function buildGlace() {
   ];
   for (const [a, b, flag, every, amp] of corners) ragged(a, b, flag, every, amp);
   const sheetP = prism(sheetPts, sheetFlags, TOP, BOT, 100000);
-  const sheet = new THREE.Mesh(sheetP.geo, iceMat());
+  const sheetMat = iceMat();
+  // Retouche 15/11: seen from 300 m, the patch read as a beige square, lighter than banquise.js's pack, with sharp
+  // borders. The sheet now takes the pack's tone (a darker grey) and its haze toward its own border, far from the
+  // eye, and whole once the eye is ≥ 300 m off — the ice round the bow, seen from close, is unchanged.
+  sheetMat.onBeforeCompile = (sh) => {
+    sh.vertexShader = sh.vertexShader
+      .replace("#include <common>", "#include <common>\nvarying vec3 vSheetL;\nvarying vec3 vSheetW;\nvarying float vSheetEye;")
+      .replace("#include <project_vertex>", "#include <project_vertex>\nvSheetL = position;\nvSheetW = (modelMatrix * vec4(position, 1.0)).xyz;\nvSheetEye = length(cameraPosition - modelMatrix[3].xyz);");
+    sh.fragmentShader = sh.fragmentShader
+      .replace("#include <common>", "#include <common>\nvarying vec3 vSheetL;\nvarying vec3 vSheetW;\nvarying float vSheetEye;")
+      .replace("#include <opaque_fragment>", `{
+        float db = min(${H.toFixed(1)} - abs(vSheetL.x), min(vSheetL.z - (${PATCH.ahead.toFixed(1)}), ${Z1.toFixed(1)} - vSheetL.z));
+        float far = length(vSheetW - cameraPosition);
+        float w = max(1.0 - smoothstep(0.0, 1800.0, db), max(smoothstep(15000.0, 35000.0, far), smoothstep(20000.0, 30000.0, vSheetEye)));
+        float lum = dot(outgoingLight, vec3(0.2126, 0.7152, 0.0722));
+        outgoingLight = mix(outgoingLight, lum * 0.4 * vec3(1.0, 0.97, 0.88), w);
+        float hz = 1.0 - exp(-pow(far * 0.5 / max(cameraPosition.y * 14.0, 150000.0), 2.0));
+        outgoingLight = mix(outgoingLight, vec3(0.29, 0.25, 0.25), clamp(hz, 0.0, 1.0) * w);
+      }
+      #include <opaque_fragment>`);
+  };
+  // its own program: kit/finish.js wraps onBeforeCompile, and the default key (that function's text) would be shared
+  sheetMat.customProgramCacheKey = () => "051-glace-sheet";
+  const sheet = new THREE.Mesh(sheetP.geo, sheetMat);
   sheet.receiveShadow = true;
   sheet.frustumCulled = false;
   sheet.add(segLines(sheetP.segs.outer, lineMat(EDGE_INK, 1.8, { opacity: 0.55 })));
