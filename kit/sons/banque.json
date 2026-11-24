@@ -512,6 +512,542 @@
       "famille": "sujet",
       "sujet": "052",
       "image": "tout le télésiège s'arrête d'un coup, les sièges se balancent"
+    },
+    {
+      "id": "CR05-reacteur-s-eteint",
+      "duree": 5,
+      "prompt": "Large high-bypass turbofan airliner engine at cruise altitude running out of fuel: the steady deep jet roar coughs, sags and dies away, the big fan winding down into a slow windmilling whoosh, heard from just outside the nacelle in rushing night wind, isolated, no music",
+      "famille": "sujet",
+      "sujet": "CR05",
+      "image": "un réacteur de l'A330 s'éteint en croisière, faute de carburant : le grondement retombe, la soufflante ralentit (t6, et l'accroche)"
+    },
+    {
+      "id": "CR05-vanne-crossfeed",
+      "duree": 2,
+      "prompt": "Aircraft fuel crossfeed valve opening: short electric actuator motor whir, then a solid metallic clunk as the valve opens, followed by liquid fuel starting to rush through a metal pipe, close-mic, isolated, no music",
+      "famille": "sujet",
+      "sujet": "CR05",
+      "image": "la vanne de crossfeed s'ouvre au centre de l'avion, le carburant se met à courir dans le tuyau (t4)"
+    },
+    {
+      "id": "CR05-eolienne-sort",
+      "duree": 4,
+      "prompt": "Ram air turbine dropping out of the belly of an airliner in flight: a heavy mechanical thump as its door opens and the arm swings down and locks, then a small two-blade propeller spinning up in the rushing airstream to a steady high whine, close, isolated, no music",
+      "famille": "sujet",
+      "sujet": "CR05",
+      "image": "l'éolienne de secours sort du ventre de l'avion et ses pales prennent de la vitesse (t6)"
+    },
+    {
+      "id": "CR05-toucher-dur",
+      "duree": 4,
+      "prompt": "Heavy wide-body airliner landing very hard and fast on a concrete runway with no engine noise: a violent thud of the main landing gear, airframe creaking, a short bounce, then a second heavy impact, outdoors at night, close, isolated, no music",
+      "famille": "sujet",
+      "sujet": "CR05",
+      "image": "l'A330 sans moteurs touche la piste très vite, rebondit et retouche (t7)"
+    },
+    {
+      "id": "CR05-pneus-bloques",
+      "duree": 4,
+      "prompt": "Airliner main wheels locked under maximum braking on a concrete runway: long harsh rubber screech and grinding, tyres wearing through and deflating with bursts of escaping air and flapping rubber, close, outdoors, isolated, no music",
+      "famille": "sujet",
+      "sujet": "CR05",
+      "image": "roues bloquées, les pneus frottent la piste, s'usent et se dégonflent (t7)"
+    },
+    {
+      "id": "CR05-tuyau-frotte",
+      "duree": 3,
+      "prompt": "Inside a running jet engine nacelle: a stiff braided hydraulic hose vibrating and rubbing against a thin metal fuel pipe with a fast rattling metallic buzz, then a sharp small crack and a sudden hiss of liquid spraying, close, isolated, no music",
+      "famille": "sujet",
+      "sujet": "CR05",
+      "image": "dans la nacelle, le flexible hydraulique vibre contre le tuyau de carburant, qui se fissure (t2, gros plan)"
+    },
+    {
+      "id": "L08-goutte-dose",
+      "duree": 1,
+      "prompt": "A single tiny drop of clear viscous liquid dispensed from a precision nozzle into a small plastic cup: a soft, wet, intimate drip with a faint suction pop as the nozzle lifts, very close-mic, clean lab, isolated, no reverb, no music",
+      "famille": "sujet",
+      "sujet": "L08",
+      "image": "la buse dépose une goutte de liquide dans la demi-coque creuse (étape 2)"
+    },
+    {
+      "id": "L08-moules-ferment",
+      "duree": 1.5,
+      "prompt": "Two small lightweight plastic mold halves pressed together inside a vacuum chamber: a short soft hiss of air being pumped out, then one muted plastic click as the halves seat, very close-mic, isolated, no music",
+      "famille": "sujet",
+      "sujet": "L08",
+      "image": "la coque bombée descend sous vide et se pose sur la coque creuse, le surplus déborde (étape 2)"
+    },
+    {
+      "id": "L08-tunnel-uv",
+      "duree": 2,
+      "prompt": "Bank of ultraviolet curing lamps switching on: a quick electrical ignition tick followed by a steady thin high-pitched electric hum with a faint fluorescent buzz, industrial lab, close, isolated, no music",
+      "famille": "sujet",
+      "sujet": "L08",
+      "image": "les moules entrent dans le tunnel de lumière ultraviolette, les lampes s'allument (étape 3)"
+    },
+    {
+      "id": "L08-demoulage",
+      "duree": 1,
+      "prompt": "Two thin plastic mold halves pried apart: one crisp light plastic snap with a tiny sticky peel, very close-mic, isolated, no reverb, no music",
+      "famille": "sujet",
+      "sujet": "L08",
+      "image": "on sépare les deux coques, la lentille reste sur la coque avant (étape 4)"
+    },
+    {
+      "id": "L08-bain-plouf",
+      "duree": 1,
+      "prompt": "A tiny soft object dropped into a small bath of water: one delicate high little plop with a few fine bubbles, very close-mic, clean, isolated, no music",
+      "famille": "sujet",
+      "sujet": "L08",
+      "image": "la lentille plonge dans le bain d'eau (étape 4)"
+    },
+    {
+      "id": "L08-rejet-souffle",
+      "duree": 1,
+      "prompt": "A short sharp pneumatic air jet puff ejecting a small object from a conveyor: one quick crisp pssht burst of compressed air, close-mic, isolated, no music",
+      "famille": "sujet",
+      "sujet": "L08",
+      "image": "une lentille défectueuse est chassée de la ligne par un jet d'air (le test)"
+    },
+    {
+      "id": "L08-opercule-scelle",
+      "duree": 1.5,
+      "prompt": "A heated sealing press pressing an aluminium foil lid onto a small plastic blister: a firm muffled mechanical press thunk with a brief soft sizzle of hot foil, close-mic, isolated, no music",
+      "famille": "sujet",
+      "sujet": "L08",
+      "image": "l'opercule d'aluminium est scellé à chaud sur le blister (étape 5)"
+    },
+    {
+      "id": "L08-douche",
+      "duree": 5,
+      "prompt": "A home shower running in a small tiled bathroom: a steady soft spray of water falling on skin and on a tiled floor, even and continuous with no start or stop, close, indoor, isolated, no voices, no music",
+      "famille": "sujet",
+      "sujet": "L08",
+      "image": "la douche coule sur ton visage et ta lentille (le liquide du début : 532,65 → 540,8 ; 560,13 → 565,6 ; 574,43 → 575,28)"
+    },
+    {
+      "id": "059-canon-souffle",
+      "duree": 5,
+      "prompt": "Fan-type snow cannon running at night on a ski slope: a powerful electric fan roaring steadily and a fine high-pressure water mist hissing out of many small nozzles, medium distance, outdoors, isolated, no music",
+      "famille": "sujet",
+      "sujet": "059",
+      "image": "le canon en marche : l'hélice souffle et la gerbe d'eau pulvérisée siffle vers la caméra (accroche, scène, principe, comment, boucle)"
+    },
+    {
+      "id": "059-air-comprime",
+      "duree": 2,
+      "prompt": "Compressed air bursting through a tiny metal nozzle mixed with water: a sharp steady high hiss with a fine spray texture, close, isolated, no music",
+      "famille": "sujet",
+      "sujet": "059",
+      "image": "la buse de nucléation : l'air comprimé fuse avec l'eau et gèle les premiers grains (éclaté)"
+    },
+    {
+      "id": "059-goutte-herbe",
+      "duree": 2,
+      "prompt": "Large cold water drops falling and splattering onto short wet grass at night, a few distinct wet pats and small splashes, close, isolated, no music",
+      "famille": "sujet",
+      "sujet": "059",
+      "image": "une goutte restée en eau s'écrase sur l'herbe sous la gerbe (scène, réponse)"
+    },
+    {
+      "id": "059-vannes-ferment",
+      "duree": 2,
+      "prompt": "Industrial solenoid water valves snapping shut one after another on a pressurized pipe: three sharp metallic clacks, each followed by a short hiss of water pressure cut off, close, isolated, no music",
+      "famille": "sujet",
+      "sujet": "059",
+      "image": "les électrovannes du canon claquent fermées une à une, l'eau coupée (réponse)"
+    },
+    {
+      "id": "059-helice-ralentit",
+      "duree": 4,
+      "prompt": "Large electric fan of a snow cannon winding down from full speed to a complete stop: falling motor whine and slowing blade whoosh, last slow rotations, medium distance, outdoors, isolated, no music",
+      "famille": "sujet",
+      "sujet": "059",
+      "image": "l'hélice du canon ralentit jusqu'à l'arrêt dans le brouillard (réponse)"
+    },
+    {
+      "id": "060-contacteur-ferme",
+      "duree": 2,
+      "prompt": "Modular DIN-rail contactor in a home electrical panel switching on: one sharp dry plastic-and-metal clack as the armature pulls in, then a faint steady 50 Hz coil hum, close, indoors, isolated, no music",
+      "famille": "sujet",
+      "sujet": "060",
+      "image": "la bobine colle : le contacteur jour-nuit claque fermé dans le tableau (accroche, principe, boucle)"
+    },
+    {
+      "id": "060-resistance-chauffe",
+      "duree": 4,
+      "prompt": "Electric water heater starting to heat inside a closed steel tank: faint ticking of expanding metal, a soft rising hiss and tiny bubbles of water around the immersed heating element, close, muffled, isolated, no music",
+      "famille": "sujet",
+      "sujet": "060",
+      "image": "dans la cuve du ballon, la résistance se met à chauffer l'eau (accroche, scène)"
+    },
+    {
+      "id": "060-contacteur-retombe",
+      "duree": 1.5,
+      "prompt": "Modular DIN-rail contactor releasing in a home electrical panel: a lighter dry clack as the spring pushes the contacts open, the faint coil hum stops instantly, close, indoors, isolated, no music",
+      "famille": "sujet",
+      "sujet": "060",
+      "image": "le contact sec s'ouvre, la bobine lâche, le contacteur retombe (réponse)"
+    },
+    {
+      "id": "060-vague-contacteurs",
+      "duree": 3,
+      "prompt": "Thousands of small electrical contactors releasing one after another in a rolling cascade: a dense crackle of dry clicks sweeping from far to near, then fading out, isolated, no music",
+      "famille": "sujet",
+      "sujet": "060",
+      "image": "des millions de contacteurs qui retombent sur la carte de France, en vague (réponse)"
+    },
+    {
+      "id": "060-contact-sec",
+      "duree": 1,
+      "prompt": "Tiny signal relay inside an electricity meter switching: one very small, soft, precise click in a plastic housing, very close, isolated, no music",
+      "famille": "sujet",
+      "sujet": "060",
+      "image": "le petit relais du Linky, le contact sec, qui se ferme (éclaté)"
+    },
+    {
+      "id": "061-sirene-montee",
+      "duree": 5,
+      "prompt": "Large electromechanical civil defense siren on a rooftop starting from silence: three-phase motor whine spinning up, the rotor chopping the air, a rising mechanical wail that settles into a loud low steady howl, outdoors over a city at dawn, medium distance, isolated, no music",
+      "famille": "sujet",
+      "sujet": "061",
+      "image": "la sirène se lance : le moteur prend ses tours, le rotor devient flou, le hurlement monte (accroche ; reponse « repart »)"
+    },
+    {
+      "id": "061-sirene-descente",
+      "duree": 5,
+      "prompt": "Large electromechanical air-raid siren winding down at the end of its cycle: the low howl sliding slowly down in pitch as the rotor loses speed, fading into silence with a faint mechanical whir, outdoors, medium distance, isolated, no music",
+      "famille": "sujet",
+      "sujet": "061",
+      "image": "fin du cycle : le rotor ralentit, la note glisse vers le grave et s'éteint (zero)"
+    },
+    {
+      "id": "061-fin-alerte",
+      "duree": 5,
+      "prompt": "Electromechanical civil defense siren holding one long steady continuous low tone, no rise and fall, no warble, outdoors over rooftops, medium distance, isolated, no music",
+      "famille": "sujet",
+      "sujet": "061",
+      "image": "la fin d'alerte : un son continu, sans hululer (comment)"
+    },
+    {
+      "id": "061-pigeons",
+      "duree": 2,
+      "prompt": "A flock of pigeons bursting off a tiled rooftop all at once, loud flapping wings and a few startled coos, close, outdoors, isolated, no music",
+      "famille": "sujet",
+      "sujet": "061",
+      "image": "les pigeons du toit s'envolent quand la sirène hurle (accroche, image 1)"
+    },
+    {
+      "id": "061-porte",
+      "duree": 1.5,
+      "prompt": "Apartment front door pushed shut from inside, a solid wooden thud and the metal latch clicking into place, close, indoors, isolated, no music",
+      "famille": "sujet",
+      "sujet": "061",
+      "image": "la silhouette rentre à l'abri, la porte se ferme (reponse « l'abri »)"
+    },
+    {
+      "id": "062-roue-tourne",
+      "duree": 4,
+      "prompt": "Car wheel still spinning freely in the air on an overturned car at night: soft whirring of the wheel hub bearing with a faint rhythmic ticking, slowly winding down, close, outdoors, isolated, no music",
+      "famille": "sujet",
+      "sujet": "062",
+      "image": "la roue de la voiture retournée qui tourne encore dans le vide (accroche, chute, boucle)"
+    },
+    {
+      "id": "062-clavier-112",
+      "duree": 1.5,
+      "prompt": "Three short smartphone dial pad touch tones pressed one after another on a touchscreen, heard from a small phone speaker, close, isolated, no music",
+      "famille": "sujet",
+      "sujet": "062",
+      "image": "le pouce tape 1, 1, 2 sur l'écran fissuré du téléphone (scène, repos)"
+    },
+    {
+      "id": "062-appel-passe",
+      "duree": 3,
+      "prompt": "Mobile phone call connecting: two cycles of European ringback tone heard through a small smartphone earpiece, then a soft click as the line picks up, close, isolated, no music",
+      "famille": "sujet",
+      "sujet": "062",
+      "image": "l'appel au 112 passe : la tonalité dans l'écouteur, puis la ligne qui décroche (scène, zéro)"
+    },
+    {
+      "id": "062-deux-tons",
+      "duree": 4,
+      "prompt": "French fire brigade two-tone siren (high-low pin-pon) approaching from far away on an empty country road at night, distant, outdoors, isolated, no music",
+      "famille": "sujet",
+      "sujet": "062",
+      "image": "les secours arrivent : la sirène deux-tons des pompiers au loin sur la route vide (réponse : « Ils savent où tu es »)"
+    },
+    {
+      "id": "063-facade-eclate",
+      "duree": 4,
+      "prompt": "Night street, the front panel of a cash machine bursting outward: one sharp blast, then sheet metal and glass shards clattering onto concrete pavement and settling, medium distance, outdoors, isolated, no music",
+      "famille": "sujet",
+      "sujet": "063",
+      "image": "la façade du distributeur éclate, tôle et verre retombent sur le trottoir (accroche, scène, zéro)"
+    },
+    {
+      "id": "063-cassette",
+      "duree": 1.5,
+      "prompt": "Heavy metal cash cassette sliding out along steel rails inside a safe and stopping: smooth metallic slide, then a firm latch clack, close, isolated, no music",
+      "famille": "sujet",
+      "sujet": "063",
+      "image": "la cassette de billets qui sort du coffre sur ses rails (ouvre, éclaté)"
+    },
+    {
+      "id": "063-encre-jaillit",
+      "duree": 2.5,
+      "prompt": "A small capsule of liquid ink bursting and spraying hard through a tight stack of paper banknotes: a sharp wet hiss and spatter, then a soft crackle of soaking paper, very close, isolated, no music",
+      "famille": "sujet",
+      "sujet": "063",
+      "image": "l'encre jaillit dans la cassette et traverse la liasse, billet après billet (réponse)"
+    },
+    {
+      "id": "063-monnaie",
+      "duree": 2.5,
+      "prompt": "Shop checkout counter: a few paper banknotes counted out and handed over, crisp paper rustle and soft flicks, then a cash drawer sliding shut, close, indoors, isolated, no music",
+      "famille": "sujet",
+      "sujet": "063",
+      "image": "la monnaie rendue au comptoir, le billet taché glissé dans la main (promesse, commentaire, like)"
+    },
+    {
+      "id": "064-rotor-descente",
+      "duree": 5,
+      "prompt": "Helicopter main rotor turning in autorotation with the engine off: deep rhythmic blade thumping and rushing air, no turbine whine, heard from below at medium distance, outdoors in the mountains, isolated, no music",
+      "famille": "sujet",
+      "sujet": "064",
+      "image": "le rotor qui tourne sans moteur pendant la descente : battement des pales, air qui siffle (accroche, principe, réponse)"
+    },
+    {
+      "id": "064-turbine-detonation",
+      "duree": 4,
+      "prompt": "Small helicopter turboshaft engine failing in flight: a sharp metallic bang inside the engine, then the high turbine whine winding down to silence, close, isolated, no music",
+      "famille": "sujet",
+      "sujet": "064",
+      "image": "une détonation au moteur, puis la turbine qui s'éteint (zéro)"
+    },
+    {
+      "id": "064-roue-libre",
+      "duree": 2,
+      "prompt": "Roller freewheel clutch disengaging inside a helicopter gearbox: a quick metallic ratcheting click as the rollers release, then a smooth free-spinning hum, close, isolated, no music",
+      "famille": "sujet",
+      "sujet": "064",
+      "image": "la roue libre qui débraie : les rouleaux se libèrent, la bague du rotor continue seule (repos, zéro)"
+    },
+    {
+      "id": "064-levier",
+      "duree": 1.5,
+      "prompt": "Helicopter collective pitch lever pushed down firmly in a cockpit: a short smooth mechanical slide ending in a solid clunk against its stop, close, isolated, no music",
+      "famille": "sujet",
+      "sujet": "064",
+      "image": "la main gauche baisse le levier de pas collectif jusqu'en bas (promesse, réponse)"
+    },
+    {
+      "id": "064-patins-glissent",
+      "duree": 3,
+      "prompt": "Helicopter landing skids touching down and sliding a few meters on mountain grass and gravel: a heavy thud, scraping and crunching, then stopping, close, isolated, no music",
+      "famille": "sujet",
+      "sujet": "064",
+      "image": "les patins touchent le col et glissent dans l'herbe et les cailloux (réponse)"
+    },
+    {
+      "id": "065-portique-alarme",
+      "duree": 3,
+      "prompt": "Retail store anti-theft security gate alarm at a shop exit: loud repeating electronic two-tone beeping from two pedestals, medium distance, indoor store acoustics with glass doors, isolated, no music",
+      "famille": "sujet",
+      "sujet": "065",
+      "image": "les deux bornes passent au rouge et l'alarme du portique retentit (accroche « sonne », réponse « sonne »)"
+    },
+    {
+      "id": "065-amb-magasin",
+      "duree": 5,
+      "prompt": "Busy supermarket checkout area before Christmas: distant crowd murmur without intelligible words, shopping trolley wheels, faint checkout scanner beeps far away, indoor, isolated, no music",
+      "famille": "sujet",
+      "sujet": "065",
+      "image": "le magasin plein avant Noël, autour des caisses (accroche, scène, comment)"
+    },
+    {
+      "id": "065-sac-courses",
+      "duree": 2,
+      "prompt": "Paper and plastic shopping bag with boxed items swinging and rustling as someone walks past, close, isolated, no music",
+      "famille": "sujet",
+      "sujet": "065",
+      "image": "le sac de courses qui passe entre les bornes au premier plan (accroche, repos, zéro, boucle)"
+    },
+    {
+      "id": "065-diapason",
+      "duree": 4,
+      "prompt": "A small steel tuning fork struck lightly once: clear pure high ring that slowly decays to silence, close, quiet room, isolated, no music",
+      "famille": "sujet",
+      "sujet": "065",
+      "image": "le diapason qui vibre à côté de la lamelle, puis la lamelle qui « chante » encore après la salve (principe, réponse « encore »)"
+    },
+    {
+      "id": "065-caisse",
+      "duree": 1.5,
+      "prompt": "Cardboard box sliding across a supermarket checkout counter over a scanner glass, followed by one short checkout scanner beep, close, isolated, no music",
+      "famille": "sujet",
+      "sujet": "065",
+      "image": "la boîte glisse sur le plateau de la caisse et passe sur le désactivateur (chute)"
+    },
+    {
+      "id": "065-pas-vigile",
+      "duree": 2,
+      "prompt": "Two or three firm footsteps of hard-soled shoes on a polished shop floor, approaching, indoor, isolated, no music",
+      "famille": "sujet",
+      "sujet": "065",
+      "image": "le vigile fait un pas vers le client (scène « s'avance »)"
+    },
+    {
+      "id": "066-glisse-neige",
+      "duree": 3,
+      "prompt": "Car braking hard on packed snow and sliding: tires skidding with a crunchy squeaking scrape, snow spraying from the front wheel, close at road level, outdoors, isolated, no music",
+      "famille": "sujet",
+      "sujet": "066",
+      "image": "ta voiture en pneus été freine et glisse sur la neige tassée, la roue avant racle et projette de la neige (accroche, promesse, scène)"
+    },
+    {
+      "id": "067-freinage-mouille",
+      "duree": 3,
+      "prompt": "A passenger car doing a full emergency stop on wet asphalt from city speed: tires hissing through standing water, rapid ABS brake pulsing judder, suspension dipping, the car coming to a sudden halt, close, outdoor in light rain, isolated, no music",
+      "famille": "sujet",
+      "sujet": "067",
+      "image": "le nez plonge et la voiture pile sur l'asphalte mouillé, l'ABS qui tressaute (accroche « pile », réponse « serrent » → « pile »)"
+    },
+    {
+      "id": "067-ballon",
+      "duree": 2,
+      "prompt": "A child's inflatable rubber football bouncing twice on wet asphalt then rolling away with small water splashes, close, outdoor street, isolated, no music",
+      "famille": "sujet",
+      "sujet": "067",
+      "image": "le ballon qui rebondit puis roule sur la chaussée mouillée entre les voitures garées (scène « roule », zéro « passe »)"
+    },
+    {
+      "id": "067-alerte-collision",
+      "duree": 1.5,
+      "prompt": "Car dashboard forward collision warning: a rapid series of urgent high-pitched electronic beeps heard from inside a car cabin, close, isolated, no music",
+      "famille": "sujet",
+      "sujet": "067",
+      "image": "l'alerte de collision au tableau de bord, juste avant le freinage (réponse « Une alerte »)"
+    },
+    {
+      "id": "067-pas-enfant",
+      "duree": 2,
+      "prompt": "Small child's sneakers running fast on wet pavement and splashing through a shallow puddle, close, outdoor in rain, isolated, no music",
+      "famille": "sujet",
+      "sujet": "067",
+      "image": "l'enfant qui sort en courant d'entre les voitures garées (scène « court », zéro « court »)"
+    },
+    {
+      "id": "068-rafale-vol",
+      "duree": 5,
+      "prompt": "Exterior sound of a twin-engine fighter jet flying in close formation behind a large tanker aircraft at reduced throttle: steady deep jet engine roar blended with a strong high-speed wind rush, heard from just outside the cockpit, close, isolated, no music",
+      "famille": "sujet",
+      "sujet": "068",
+      "image": "le Rafale vole juste derrière le panier, moteurs réduits, dans le vent de vitesse (accroche, scène, zéro, chute)"
+    },
+    {
+      "id": "068-panier-tremble",
+      "duree": 3,
+      "prompt": "A metal and canvas funnel-shaped refueling drogue buffeting in a violent high-speed airstream: fast fabric flutter, rattling thin metal ribs and a whistling wind, close, isolated, no music",
+      "famille": "sujet",
+      "sujet": "068",
+      "image": "le panier au bout du tuyau secoué par les turbulences (accroche, scène « secouent », zéro « danse »)"
+    },
+    {
+      "id": "068-tuyau-fouet",
+      "duree": 2,
+      "prompt": "A thick heavy rubber hose whipping violently in a strong airstream: a sharp whip crack and a slapping snap of rubber against a metal funnel, close, isolated, no music",
+      "famille": "sujet",
+      "sujet": "068",
+      "image": "le tuyau perd sa tension et part en fouet, le panier claque (scène « fouet », comment « tu le rates »)"
+    },
+    {
+      "id": "068-enrouleur",
+      "duree": 3,
+      "prompt": "Motorized hose reel drum inside a metal aircraft wing pod winding a thick rubber hose: electric motor whir, rolling drum rumble and a brief brake squeal at the end, close, isolated, no music",
+      "famille": "sujet",
+      "sujet": "068",
+      "image": "le tambour de l'enrouleur déroule le tuyau, puis le ravale (éclaté « enrouleur », réponse « avale le mou »)"
+    },
+    {
+      "id": "068-contact-valves",
+      "duree": 2,
+      "prompt": "A metal refueling probe nozzle pushing into a coupling: one solid metallic clunk of the latch locking, then a short pressurized hiss as two valves open together, close, isolated, no music",
+      "famille": "sujet",
+      "sujet": "068",
+      "image": "la perche entre dans le raccord du panier, verrouillage, puis les deux valves s'ouvrent (réponse « Contact », « s'ouvrent »)"
+    },
+    {
+      "id": "068-carburant-coule",
+      "duree": 4,
+      "prompt": "Liquid fuel rushing under pressure through a thick rubber hose into a metal pipe: steady dense gurgling flow with a soft hiss, close, isolated, no music",
+      "famille": "sujet",
+      "sujet": "068",
+      "image": "le carburant coule à flot dans le tuyau et la perche (réponse « coule », like)"
+    },
+    {
+      "id": "069-electrovanne",
+      "duree": 1,
+      "prompt": "Washing machine water inlet solenoid valve snapping shut at the end of filling: a sharp electric clack of the plunger inside a plastic valve body, water flow cut instantly, close-mic, isolated, no music",
+      "famille": "sujet",
+      "sujet": "069",
+      "image": "l'électrovanne du lave-linge claque en fin de remplissage (accroche, principe, zéro « claque »)"
+    },
+    {
+      "id": "069-belier-mur",
+      "duree": 2,
+      "prompt": "Domestic water hammer: one loud dull thud of a copper water pipe banging inside a plaster wall right after a valve shuts, short metallic shudder of the pipe, heard from inside a small tiled laundry room, isolated, no music",
+      "famille": "sujet",
+      "sujet": "069",
+      "image": "le coup dans le mur juste après la fermeture : le tube d'arrivée cogne dans la cloison (accroche « cogne », promesse)"
+    },
+    {
+      "id": "069-raccord-colliers",
+      "duree": 1.5,
+      "prompt": "Copper pipe rattling hard in its plastic wall clips: three quick knocks and a brief metallic buzz of a brass elbow fitting, close-mic inside a wall cavity, isolated, no music",
+      "famille": "sujet",
+      "sujet": "069",
+      "image": "le raccord qui saute dans ses colliers à chaque passage de l'onde (scène « saute », like)"
+    },
+    {
+      "id": "069-remplissage",
+      "duree": 4,
+      "prompt": "Front-loading washing machine filling with water: steady rush of water through the inlet hose into the detergent drawer and drum, soft hiss and splashing, medium distance in a small tiled laundry room, isolated, no music",
+      "famille": "sujet",
+      "sujet": "069",
+      "image": "le lave-linge qui remplit, l'eau qui file dans le flexible et le tube (accroche, scène, comment)"
+    },
+    {
+      "id": "066-pneu-mord",
+      "duree": 2.5,
+      "prompt": "Car tire braking to a firm stop on packed snow: deep dense crunching as the rubber compacts the snow, ending in one solid final crunch, very close to the wheel, outdoors, isolated, no music",
+      "famille": "sujet",
+      "sujet": "066",
+      "image": "le pneu hiver écrase la neige et mord, la voiture pique du nez et s'arrête net (accroche, réponse)"
+    },
+    {
+      "id": "066-pas-neige",
+      "duree": 3,
+      "prompt": "Footsteps of one person walking briskly across a road on packed snow: crisp crunching steps, medium-close, outdoors, isolated, no music",
+      "famille": "sujet",
+      "sujet": "066",
+      "image": "quelqu'un traverse le passage piéton enneigé (scène, réponse)"
+    },
+    {
+      "id": "066-roule-neige",
+      "duree": 4,
+      "prompt": "Car tires rolling at steady speed on a packed snowy road: soft continuous crunching hiss with a muffled rumble, close to the wheel, outdoors, isolated, no music",
+      "famille": "sujet",
+      "sujet": "066",
+      "image": "le pneu qui tourne sur la route enneigée, ses lamelles qui s'ouvrent au contact (repos, like)"
+    },
+    {
+      "id": "066-gomme-neige",
+      "duree": 2,
+      "prompt": "A hard rubber block pressed and dragged on icy packed snow with a dry squeak, then a soft rubber block pressed into snow with a muffled compressing crunch, close, isolated, no music",
+      "famille": "sujet",
+      "sujet": "066",
+      "image": "deux pavés de gomme pressés sur la neige : le dur crisse et glisse, le souple s'écrase (principe)"
     }
   ]
 }

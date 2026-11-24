@@ -574,5 +574,541 @@
     "annonce": 44,
     "fait": "2026-11-13T22:47",
     "prompt": "Large chairlift emergency stop: motor winding down, a heavy brake clunk, then the steel cable creaking and the chairs swinging and squeaking on their hangers, outdoors, isolated, no music"
+  },
+  "CR05-reacteur-s-eteint": {
+    "duree": 4.25,
+    "lufs": -12.08,
+    "crete": -1,
+    "annonce": 55,
+    "fait": "2026-11-21T21:31",
+    "prompt": "Large high-bypass turbofan airliner engine at cruise altitude running out of fuel: the steady deep jet roar coughs, sags and dies away, the big fan winding down into a slow windmilling whoosh, heard from just outside the nacelle in rushing night wind, isolated, no music"
+  },
+  "CR05-vanne-crossfeed": {
+    "duree": 2,
+    "lufs": -10.83,
+    "crete": -1,
+    "annonce": 22,
+    "fait": "2026-11-21T21:32",
+    "prompt": "Aircraft fuel crossfeed valve opening: short electric actuator motor whir, then a solid metallic clunk as the valve opens, followed by liquid fuel starting to rush through a metal pipe, close-mic, isolated, no music"
+  },
+  "CR05-eolienne-sort": {
+    "duree": 4,
+    "lufs": -13.48,
+    "crete": -1,
+    "annonce": 44,
+    "fait": "2026-11-21T21:32",
+    "prompt": "Ram air turbine dropping out of the belly of an airliner in flight: a heavy mechanical thump as its door opens and the arm swings down and locks, then a small two-blade propeller spinning up in the rushing airstream to a steady high whine, close, isolated, no music"
+  },
+  "CR05-toucher-dur": {
+    "duree": 3.99,
+    "lufs": -10.46,
+    "crete": -1,
+    "annonce": 44,
+    "fait": "2026-11-21T21:32",
+    "prompt": "Heavy wide-body airliner landing very hard and fast on a concrete runway with no engine noise: a violent thud of the main landing gear, airframe creaking, a short bounce, then a second heavy impact, outdoors at night, close, isolated, no music"
+  },
+  "CR05-pneus-bloques": {
+    "duree": 3.89,
+    "lufs": -14.51,
+    "crete": -1,
+    "annonce": 44,
+    "fait": "2026-11-21T21:32",
+    "prompt": "Airliner main wheels locked under maximum braking on a concrete runway: long harsh rubber screech and grinding, tyres wearing through and deflating with bursts of escaping air and flapping rubber, close, outdoors, isolated, no music"
+  },
+  "CR05-tuyau-frotte": {
+    "duree": 3,
+    "lufs": -8.37,
+    "crete": -1,
+    "annonce": 33,
+    "fait": "2026-11-21T21:32",
+    "prompt": "Inside a running jet engine nacelle: a stiff braided hydraulic hose vibrating and rubbing against a thin metal fuel pipe with a fast rattling metallic buzz, then a sharp small crack and a sudden hiss of liquid spraying, close, isolated, no music"
+  },
+  "L08-goutte-dose": {
+    "duree": 0.51,
+    "lufs": -20.66,
+    "crete": -1,
+    "annonce": 11,
+    "fait": "2026-11-25T21:08",
+    "prompt": "A single tiny drop of clear viscous liquid dispensed from a precision nozzle into a small plastic cup: a soft, wet, intimate drip with a faint suction pop as the nozzle lifts, very close-mic, clean lab, isolated, no reverb, no music"
+  },
+  "L08-moules-ferment": {
+    "duree": 0.11,
+    "lufs": null,
+    "crete": -1,
+    "annonce": 17,
+    "fait": "2026-11-25T21:08",
+    "prompt": "Two small lightweight plastic mold halves pressed together inside a vacuum chamber: a short soft hiss of air being pumped out, then one muted plastic click as the halves seat, very close-mic, isolated, no music"
+  },
+  "L08-tunnel-uv": {
+    "duree": 2,
+    "lufs": -13.14,
+    "crete": -1,
+    "annonce": 22,
+    "fait": "2026-11-25T21:08",
+    "prompt": "Bank of ultraviolet curing lamps switching on: a quick electrical ignition tick followed by a steady thin high-pitched electric hum with a faint fluorescent buzz, industrial lab, close, isolated, no music"
+  },
+  "L08-demoulage": {
+    "duree": 0.89,
+    "lufs": -37.9,
+    "crete": -1,
+    "annonce": 11,
+    "fait": "2026-11-25T21:08",
+    "prompt": "Two thin plastic mold halves pried apart: one crisp light plastic snap with a tiny sticky peel, very close-mic, isolated, no reverb, no music"
+  },
+  "L08-bain-plouf": {
+    "duree": 0.47,
+    "lufs": -18.95,
+    "crete": -1,
+    "annonce": 11,
+    "fait": "2026-11-25T21:08",
+    "prompt": "A tiny soft object dropped into a small bath of water: one delicate high little plop with a few fine bubbles, very close-mic, clean, isolated, no music"
+  },
+  "L08-rejet-souffle": {
+    "duree": 1,
+    "lufs": -9.36,
+    "crete": -1,
+    "annonce": 11,
+    "fait": "2026-11-25T21:08",
+    "prompt": "A short sharp pneumatic air jet puff ejecting a small object from a conveyor: one quick crisp pssht burst of compressed air, close-mic, isolated, no music"
+  },
+  "L08-opercule-scelle": {
+    "duree": 1.09,
+    "lufs": -23.98,
+    "crete": -1,
+    "annonce": 17,
+    "fait": "2026-11-25T21:08",
+    "prompt": "A heated sealing press pressing an aluminium foil lid onto a small plastic blister: a firm muffled mechanical press thunk with a brief soft sizzle of hot foil, close-mic, isolated, no music"
+  },
+  "L08-douche": {
+    "duree": 5,
+    "lufs": -9.21,
+    "crete": -1,
+    "annonce": 55,
+    "fait": "2026-11-26T02:40",
+    "prompt": "A home shower running in a small tiled bathroom: a steady soft spray of water falling on skin and on a tiled floor, even and continuous with no start or stop, close, indoor, isolated, no voices, no music"
+  },
+  "059-canon-souffle": {
+    "duree": 5,
+    "lufs": -10.34,
+    "crete": -1,
+    "annonce": 55,
+    "fait": "2026-11-26T17:34",
+    "prompt": "Fan-type snow cannon running at night on a ski slope: a powerful electric fan roaring steadily and a fine high-pressure water mist hissing out of many small nozzles, medium distance, outdoors, isolated, no music"
+  },
+  "059-air-comprime": {
+    "duree": 2,
+    "lufs": -8.11,
+    "crete": -1,
+    "annonce": 22,
+    "fait": "2026-11-26T17:34",
+    "prompt": "Compressed air bursting through a tiny metal nozzle mixed with water: a sharp steady high hiss with a fine spray texture, close, isolated, no music"
+  },
+  "059-goutte-herbe": {
+    "duree": 2,
+    "lufs": -24.42,
+    "crete": -1,
+    "annonce": 22,
+    "fait": "2026-11-26T17:34",
+    "prompt": "Large cold water drops falling and splattering onto short wet grass at night, a few distinct wet pats and small splashes, close, isolated, no music"
+  },
+  "059-vannes-ferment": {
+    "duree": 2,
+    "lufs": -11.84,
+    "crete": -1,
+    "annonce": 22,
+    "fait": "2026-11-26T17:34",
+    "prompt": "Industrial solenoid water valves snapping shut one after another on a pressurized pipe: three sharp metallic clacks, each followed by a short hiss of water pressure cut off, close, isolated, no music"
+  },
+  "059-helice-ralentit": {
+    "duree": 4,
+    "lufs": -10.33,
+    "crete": -1,
+    "annonce": 44,
+    "fait": "2026-11-26T17:34",
+    "prompt": "Large electric fan of a snow cannon winding down from full speed to a complete stop: falling motor whine and slowing blade whoosh, last slow rotations, medium distance, outdoors, isolated, no music"
+  },
+  "060-contacteur-ferme": {
+    "duree": 1.34,
+    "lufs": -26.02,
+    "crete": -1,
+    "annonce": 22,
+    "fait": "2026-11-26T17:35",
+    "prompt": "Modular DIN-rail contactor in a home electrical panel switching on: one sharp dry plastic-and-metal clack as the armature pulls in, then a faint steady 50 Hz coil hum, close, indoors, isolated, no music"
+  },
+  "060-resistance-chauffe": {
+    "duree": 2.9,
+    "lufs": -31.18,
+    "crete": -1,
+    "annonce": 44,
+    "fait": "2026-11-26T17:35",
+    "prompt": "Electric water heater starting to heat inside a closed steel tank: faint ticking of expanding metal, a soft rising hiss and tiny bubbles of water around the immersed heating element, close, muffled, isolated, no music"
+  },
+  "060-contacteur-retombe": {
+    "duree": 0.93,
+    "lufs": -27.27,
+    "crete": -1,
+    "annonce": 17,
+    "fait": "2026-11-26T17:35",
+    "prompt": "Modular DIN-rail contactor releasing in a home electrical panel: a lighter dry clack as the spring pushes the contacts open, the faint coil hum stops instantly, close, indoors, isolated, no music"
+  },
+  "060-vague-contacteurs": {
+    "duree": 2.26,
+    "lufs": -31.48,
+    "crete": -1,
+    "annonce": 33,
+    "fait": "2026-11-26T17:35",
+    "prompt": "Thousands of small electrical contactors releasing one after another in a rolling cascade: a dense crackle of dry clicks sweeping from far to near, then fading out, isolated, no music"
+  },
+  "060-contact-sec": {
+    "duree": 0.91,
+    "lufs": -23.15,
+    "crete": -1,
+    "annonce": 11,
+    "fait": "2026-11-26T17:35",
+    "prompt": "Tiny signal relay inside an electricity meter switching: one very small, soft, precise click in a plastic housing, very close, isolated, no music"
+  },
+  "061-sirene-montee": {
+    "duree": 5,
+    "lufs": -5.59,
+    "crete": -1,
+    "annonce": 55,
+    "fait": "2026-11-26T17:36",
+    "prompt": "Large electromechanical civil defense siren on a rooftop starting from silence: three-phase motor whine spinning up, the rotor chopping the air, a rising mechanical wail that settles into a loud low steady howl, outdoors over a city at dawn, medium distance, isolated, no music"
+  },
+  "061-sirene-descente": {
+    "duree": 5,
+    "lufs": -6.13,
+    "crete": -1,
+    "annonce": 55,
+    "fait": "2026-11-26T17:36",
+    "prompt": "Large electromechanical air-raid siren winding down at the end of its cycle: the low howl sliding slowly down in pitch as the rotor loses speed, fading into silence with a faint mechanical whir, outdoors, medium distance, isolated, no music"
+  },
+  "061-fin-alerte": {
+    "duree": 5,
+    "lufs": -5.16,
+    "crete": -1,
+    "annonce": 55,
+    "fait": "2026-11-26T17:36",
+    "prompt": "Electromechanical civil defense siren holding one long steady continuous low tone, no rise and fall, no warble, outdoors over rooftops, medium distance, isolated, no music"
+  },
+  "061-pigeons": {
+    "duree": 2,
+    "lufs": -22.31,
+    "crete": -1,
+    "annonce": 22,
+    "fait": "2026-11-26T17:36",
+    "prompt": "A flock of pigeons bursting off a tiled rooftop all at once, loud flapping wings and a few startled coos, close, outdoors, isolated, no music"
+  },
+  "061-porte": {
+    "duree": 1.48,
+    "lufs": -26.1,
+    "crete": -1,
+    "annonce": 17,
+    "fait": "2026-11-26T17:36",
+    "prompt": "Apartment front door pushed shut from inside, a solid wooden thud and the metal latch clicking into place, close, indoors, isolated, no music"
+  },
+  "062-roue-tourne": {
+    "duree": 3.94,
+    "lufs": -12.1,
+    "crete": -1,
+    "annonce": 44,
+    "fait": "2026-11-26T17:37",
+    "prompt": "Car wheel still spinning freely in the air on an overturned car at night: soft whirring of the wheel hub bearing with a faint rhythmic ticking, slowly winding down, close, outdoors, isolated, no music"
+  },
+  "062-clavier-112": {
+    "duree": 1.48,
+    "lufs": -8.96,
+    "crete": -1,
+    "annonce": 17,
+    "fait": "2026-11-26T17:37",
+    "prompt": "Three short smartphone dial pad touch tones pressed one after another on a touchscreen, heard from a small phone speaker, close, isolated, no music"
+  },
+  "062-appel-passe": {
+    "duree": 3,
+    "lufs": -3.58,
+    "crete": -1,
+    "annonce": 33,
+    "fait": "2026-11-26T17:37",
+    "prompt": "Mobile phone call connecting: two cycles of European ringback tone heard through a small smartphone earpiece, then a soft click as the line picks up, close, isolated, no music"
+  },
+  "062-deux-tons": {
+    "duree": 3.64,
+    "lufs": -11.46,
+    "crete": -1,
+    "annonce": 44,
+    "fait": "2026-11-26T17:37",
+    "prompt": "French fire brigade two-tone siren (high-low pin-pon) approaching from far away on an empty country road at night, distant, outdoors, isolated, no music"
+  },
+  "063-facade-eclate": {
+    "duree": 2.93,
+    "lufs": -16.42,
+    "crete": -1,
+    "annonce": 44,
+    "fait": "2026-11-26T17:38",
+    "prompt": "Night street, the front panel of a cash machine bursting outward: one sharp blast, then sheet metal and glass shards clattering onto concrete pavement and settling, medium distance, outdoors, isolated, no music"
+  },
+  "063-cassette": {
+    "duree": 1.31,
+    "lufs": -19.1,
+    "crete": -1,
+    "annonce": 17,
+    "fait": "2026-11-26T17:38",
+    "prompt": "Heavy metal cash cassette sliding out along steel rails inside a safe and stopping: smooth metallic slide, then a firm latch clack, close, isolated, no music"
+  },
+  "063-encre-jaillit": {
+    "duree": 2.48,
+    "lufs": -22.67,
+    "crete": -1,
+    "annonce": 28,
+    "fait": "2026-11-26T17:38",
+    "prompt": "A small capsule of liquid ink bursting and spraying hard through a tight stack of paper banknotes: a sharp wet hiss and spatter, then a soft crackle of soaking paper, very close, isolated, no music"
+  },
+  "063-monnaie": {
+    "duree": 2.32,
+    "lufs": -22.24,
+    "crete": -1,
+    "annonce": 28,
+    "fait": "2026-11-26T17:38",
+    "prompt": "Shop checkout counter: a few paper banknotes counted out and handed over, crisp paper rustle and soft flicks, then a cash drawer sliding shut, close, indoors, isolated, no music"
+  },
+  "064-rotor-descente": {
+    "duree": 5,
+    "lufs": -15.2,
+    "crete": -1,
+    "annonce": 55,
+    "fait": "2026-11-26T17:39",
+    "prompt": "Helicopter main rotor turning in autorotation with the engine off: deep rhythmic blade thumping and rushing air, no turbine whine, heard from below at medium distance, outdoors in the mountains, isolated, no music"
+  },
+  "064-turbine-detonation": {
+    "duree": 4,
+    "lufs": -7.92,
+    "crete": -1,
+    "annonce": 44,
+    "fait": "2026-11-26T17:39",
+    "prompt": "Small helicopter turboshaft engine failing in flight: a sharp metallic bang inside the engine, then the high turbine whine winding down to silence, close, isolated, no music"
+  },
+  "064-roue-libre": {
+    "duree": 1.34,
+    "lufs": -26.8,
+    "crete": -1,
+    "annonce": 22,
+    "fait": "2026-11-26T17:39",
+    "prompt": "Roller freewheel clutch disengaging inside a helicopter gearbox: a quick metallic ratcheting click as the rollers release, then a smooth free-spinning hum, close, isolated, no music"
+  },
+  "064-levier": {
+    "duree": 1.48,
+    "lufs": -14.04,
+    "crete": -1,
+    "annonce": 17,
+    "fait": "2026-11-26T17:39",
+    "prompt": "Helicopter collective pitch lever pushed down firmly in a cockpit: a short smooth mechanical slide ending in a solid clunk against its stop, close, isolated, no music"
+  },
+  "064-patins-glissent": {
+    "duree": 2.91,
+    "lufs": -8.5,
+    "crete": -1,
+    "annonce": 33,
+    "fait": "2026-11-26T17:39",
+    "prompt": "Helicopter landing skids touching down and sliding a few meters on mountain grass and gravel: a heavy thud, scraping and crunching, then stopping, close, isolated, no music"
+  },
+  "065-portique-alarme": {
+    "duree": 3,
+    "lufs": -6.96,
+    "crete": -1,
+    "annonce": 33,
+    "fait": "2026-11-26T17:40",
+    "prompt": "Retail store anti-theft security gate alarm at a shop exit: loud repeating electronic two-tone beeping from two pedestals, medium distance, indoor store acoustics with glass doors, isolated, no music"
+  },
+  "065-amb-magasin": {
+    "duree": 5,
+    "lufs": -16.31,
+    "crete": -1,
+    "annonce": 55,
+    "fait": "2026-11-26T17:40",
+    "prompt": "Busy supermarket checkout area before Christmas: distant crowd murmur without intelligible words, shopping trolley wheels, faint checkout scanner beeps far away, indoor, isolated, no music"
+  },
+  "065-sac-courses": {
+    "duree": 2,
+    "lufs": -11.86,
+    "crete": -1,
+    "annonce": 22,
+    "fait": "2026-11-26T17:40",
+    "prompt": "Paper and plastic shopping bag with boxed items swinging and rustling as someone walks past, close, isolated, no music"
+  },
+  "065-diapason": {
+    "duree": 4,
+    "lufs": -12.44,
+    "crete": -1,
+    "annonce": 44,
+    "fait": "2026-11-26T17:40",
+    "prompt": "A small steel tuning fork struck lightly once: clear pure high ring that slowly decays to silence, close, quiet room, isolated, no music"
+  },
+  "065-caisse": {
+    "duree": 1.48,
+    "lufs": -11.74,
+    "crete": -1,
+    "annonce": 17,
+    "fait": "2026-11-26T17:40",
+    "prompt": "Cardboard box sliding across a supermarket checkout counter over a scanner glass, followed by one short checkout scanner beep, close, isolated, no music"
+  },
+  "065-pas-vigile": {
+    "duree": 1.65,
+    "lufs": -23.66,
+    "crete": -1,
+    "annonce": 22,
+    "fait": "2026-11-26T17:40",
+    "prompt": "Two or three firm footsteps of hard-soled shoes on a polished shop floor, approaching, indoor, isolated, no music"
+  },
+  "066-glisse-neige": {
+    "duree": 2.85,
+    "lufs": -5.76,
+    "crete": -1,
+    "annonce": 33,
+    "fait": "2026-11-26T17:40",
+    "prompt": "Car braking hard on packed snow and sliding: tires skidding with a crunchy squeaking scrape, snow spraying from the front wheel, close at road level, outdoors, isolated, no music"
+  },
+  "067-freinage-mouille": {
+    "duree": 2.68,
+    "lufs": -8.84,
+    "crete": -1,
+    "annonce": 33,
+    "fait": "2026-11-26T17:41",
+    "prompt": "A passenger car doing a full emergency stop on wet asphalt from city speed: tires hissing through standing water, rapid ABS brake pulsing judder, suspension dipping, the car coming to a sudden halt, close, outdoor in light rain, isolated, no music"
+  },
+  "067-ballon": {
+    "duree": 1.56,
+    "lufs": -20.1,
+    "crete": -1,
+    "annonce": 22,
+    "fait": "2026-11-26T17:41",
+    "prompt": "A child's inflatable rubber football bouncing twice on wet asphalt then rolling away with small water splashes, close, outdoor street, isolated, no music"
+  },
+  "067-alerte-collision": {
+    "duree": 0.37,
+    "lufs": null,
+    "crete": -1,
+    "annonce": 17,
+    "fait": "2026-11-26T17:41",
+    "prompt": "Car dashboard forward collision warning: a rapid series of urgent high-pitched electronic beeps heard from inside a car cabin, close, isolated, no music"
+  },
+  "067-pas-enfant": {
+    "duree": 1.88,
+    "lufs": -22.48,
+    "crete": -1,
+    "annonce": 22,
+    "fait": "2026-11-26T17:41",
+    "prompt": "Small child's sneakers running fast on wet pavement and splashing through a shallow puddle, close, outdoor in rain, isolated, no music"
+  },
+  "068-rafale-vol": {
+    "duree": 5,
+    "lufs": -5.02,
+    "crete": -1,
+    "annonce": 55,
+    "fait": "2026-11-26T17:42",
+    "prompt": "Exterior sound of a twin-engine fighter jet flying in close formation behind a large tanker aircraft at reduced throttle: steady deep jet engine roar blended with a strong high-speed wind rush, heard from just outside the cockpit, close, isolated, no music"
+  },
+  "068-panier-tremble": {
+    "duree": 2.91,
+    "lufs": -17.21,
+    "crete": -1,
+    "annonce": 33,
+    "fait": "2026-11-26T17:42",
+    "prompt": "A metal and canvas funnel-shaped refueling drogue buffeting in a violent high-speed airstream: fast fabric flutter, rattling thin metal ribs and a whistling wind, close, isolated, no music"
+  },
+  "068-tuyau-fouet": {
+    "duree": 2,
+    "lufs": -15.67,
+    "crete": -1,
+    "annonce": 22,
+    "fait": "2026-11-26T17:42",
+    "prompt": "A thick heavy rubber hose whipping violently in a strong airstream: a sharp whip crack and a slapping snap of rubber against a metal funnel, close, isolated, no music"
+  },
+  "068-enrouleur": {
+    "duree": 3,
+    "lufs": -11.81,
+    "crete": -1,
+    "annonce": 33,
+    "fait": "2026-11-26T17:42",
+    "prompt": "Motorized hose reel drum inside a metal aircraft wing pod winding a thick rubber hose: electric motor whir, rolling drum rumble and a brief brake squeal at the end, close, isolated, no music"
+  },
+  "068-contact-valves": {
+    "duree": 0.87,
+    "lufs": -19.45,
+    "crete": -1,
+    "annonce": 22,
+    "fait": "2026-11-26T17:42",
+    "prompt": "A metal refueling probe nozzle pushing into a coupling: one solid metallic clunk of the latch locking, then a short pressurized hiss as two valves open together, close, isolated, no music"
+  },
+  "068-carburant-coule": {
+    "duree": 3.83,
+    "lufs": -22.57,
+    "crete": -1,
+    "annonce": 44,
+    "fait": "2026-11-26T17:42",
+    "prompt": "Liquid fuel rushing under pressure through a thick rubber hose into a metal pipe: steady dense gurgling flow with a soft hiss, close, isolated, no music"
+  },
+  "069-electrovanne": {
+    "duree": 0.68,
+    "lufs": -20.65,
+    "crete": -1,
+    "annonce": 11,
+    "fait": "2026-11-26T17:43",
+    "prompt": "Washing machine water inlet solenoid valve snapping shut at the end of filling: a sharp electric clack of the plunger inside a plastic valve body, water flow cut instantly, close-mic, isolated, no music"
+  },
+  "069-belier-mur": {
+    "duree": 1.36,
+    "lufs": -12.74,
+    "crete": -1,
+    "annonce": 22,
+    "fait": "2026-11-26T17:43",
+    "prompt": "Domestic water hammer: one loud dull thud of a copper water pipe banging inside a plaster wall right after a valve shuts, short metallic shudder of the pipe, heard from inside a small tiled laundry room, isolated, no music"
+  },
+  "069-raccord-colliers": {
+    "duree": 0.51,
+    "lufs": -15.19,
+    "crete": -1,
+    "annonce": 17,
+    "fait": "2026-11-26T17:43",
+    "prompt": "Copper pipe rattling hard in its plastic wall clips: three quick knocks and a brief metallic buzz of a brass elbow fitting, close-mic inside a wall cavity, isolated, no music"
+  },
+  "069-remplissage": {
+    "duree": 3.85,
+    "lufs": -12.78,
+    "crete": -1,
+    "annonce": 44,
+    "fait": "2026-11-26T17:43",
+    "prompt": "Front-loading washing machine filling with water: steady rush of water through the inlet hose into the detergent drawer and drum, soft hiss and splashing, medium distance in a small tiled laundry room, isolated, no music"
+  },
+  "066-pneu-mord": {
+    "duree": 1.91,
+    "lufs": -18.64,
+    "crete": -1,
+    "annonce": 28,
+    "fait": "2026-11-26T17:44",
+    "prompt": "Car tire braking to a firm stop on packed snow: deep dense crunching as the rubber compacts the snow, ending in one solid final crunch, very close to the wheel, outdoors, isolated, no music"
+  },
+  "066-pas-neige": {
+    "duree": 2.84,
+    "lufs": -22.83,
+    "crete": -1,
+    "annonce": 33,
+    "fait": "2026-11-26T17:44",
+    "prompt": "Footsteps of one person walking briskly across a road on packed snow: crisp crunching steps, medium-close, outdoors, isolated, no music"
+  },
+  "066-roule-neige": {
+    "duree": 3.69,
+    "lufs": -13.61,
+    "crete": -1,
+    "annonce": 44,
+    "fait": "2026-11-26T17:44",
+    "prompt": "Car tires rolling at steady speed on a packed snowy road: soft continuous crunching hiss with a muffled rumble, close to the wheel, outdoors, isolated, no music"
+  },
+  "066-gomme-neige": {
+    "duree": 1.75,
+    "lufs": -20.23,
+    "crete": -1,
+    "annonce": 22,
+    "fait": "2026-11-26T17:45",
+    "prompt": "A hard rubber block pressed and dragged on icy packed snow with a dry squeak, then a soft rubber block pressed into snow with a muffled compressing crunch, close, isolated, no music"
   }
 }
