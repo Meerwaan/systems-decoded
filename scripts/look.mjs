@@ -17,6 +17,26 @@ import { build } from "./build.mjs";
 import { frameOf } from "./lib/frame.mjs";
 import { resolveMoment } from "../kit/lib/ref.mjs";
 import { ZONES } from "./review.mjs";
+import { spawnSync } from "node:child_process";
+import { tool } from "./lib/ffmpeg.mjs";
+
+/* THE SUBJECT, LIT (2026-11-25): the share of the subject's band (y 440 → 1160) brighter than 70/255, on a 72 × 128 grey
+   copy of the frame. Measured on the renders of 007 to 035, it is the one measure of the picture that follows the views
+   on TikTok (ρ = 0.44 over the film, 0.40 on the first second; motion, cuts, still stretches: ρ ≤ 0.27) — films over 15 k
+   views 37 % on their first second, films under 2.5 k 20 % (docs/scale/1M-30j/upgrade-diagnostic.md). Shown under each
+   trial frame of a vertical film: the first image is chosen at 25 % or more. */
+export const LIT_MIN = 0.25;
+export function litShare(file) {
+  const ff = tool("ffmpeg");
+  if (!ff) return null;
+  const W = 72, H = 128;
+  const r = spawnSync(ff, ["-v", "error", "-i", file, "-vf", `scale=${W}:${H}:flags=area,format=gray`, "-frames:v", "1", "-f", "rawvideo", "-"], { maxBuffer: 1 << 24 });
+  if (r.stdout.length < W * H) return null;
+  const y0 = Math.round((440 / 1920) * H), y1 = Math.round((1160 / 1920) * H);
+  let n = 0;
+  for (let y = y0; y < y1; y++) for (let x = 0; x < W; x++) if (r.stdout[y * W + x] > 70) n++;
+  return n / ((y1 - y0) * W);
+}
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
@@ -108,12 +128,13 @@ export async function look(dir, { shots, cols = 4, width = 270, zones = true, ba
       if (errors.length) throw new Error(`Erreur à ${s.t} s: ${errors[0]}`);
       s.file = path.join(folder, `${String(i).padStart(2, "0")}.jpg`);
       await page.screenshot({ path: s.file, type: "jpeg", quality: 90, clip: { x: 0, y: 0, width: F.w, height: F.h } });
+      if (!F.long && s.t < 1) s.lit = litShare(s.file); // the first second: where the measure decides (the first image)
     }
 
     // the zones are drawn for a frame 270 px wide (the contact sheet): one scaled layer puts them on ours
     const layer = zones ? `<div class="zones">${ZONES}</div>` : "";
     const cells = list
-      .map((s) => `<figure><div><img src="${pathToFileURL(s.file).href}">${layer}</div><figcaption><b>${esc(s.label ?? s.at)}</b><i>${s.t.toFixed(2)} s</i></figcaption></figure>`)
+      .map((s) => `<figure><div><img src="${pathToFileURL(s.file).href}">${layer}</div><figcaption><b>${esc(s.label ?? s.at)}</b>${s.lit == null ? "" : `<i class="${s.lit < LIT_MIN ? "low" : "ok"}">éclairé ${Math.round(s.lit * 100)} %</i>`}<i>${s.t.toFixed(2)} s</i></figcaption></figure>`)
       .join("");
     const html = `<!doctype html><meta charset="utf-8"><style>
       body { margin: 0; padding: 16px; background: #070a0c; color: #e9e4d8; font: 500 15px/1.25 "Segoe UI", system-ui, sans-serif; width: ${cols * (width + 12) + 32}px; box-sizing: border-box; }
@@ -122,7 +143,7 @@ export async function look(dir, { shots, cols = 4, width = 270, zones = true, ba
       figure > div { position: relative; overflow: hidden; }
       .zones { position: absolute; left: 0; top: 0; width: 270px; height: 480px; transform-origin: 0 0; transform: scale(${(width / 270).toFixed(4)}); }
       .zones i { position: absolute; background: rgba(255, 91, 46, 0.14); outline: 1px dashed rgba(255, 91, 46, 0.6); }
-      figcaption { padding: 5px 2px 0; display: flex; justify-content: space-between; gap: 8px; } figcaption i { opacity: 0.55; font-style: normal; }
+      figcaption { padding: 5px 2px 0; display: flex; justify-content: space-between; gap: 8px; } figcaption i { opacity: 0.55; font-style: normal; } figcaption i.low { opacity: 1; color: #ff5b2e; } figcaption i.ok { opacity: 0.8; color: #5cffb0; }
     </style><main>${cells}</main>`;
     const htmlFile = path.join(folder, "essais.html");
     fs.writeFileSync(htmlFile, html);

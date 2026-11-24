@@ -56,6 +56,12 @@ export function rhythm(dir, mp4, ep, sched) {
   }
   const mean = (f0, f1) => diff.slice(f0, f1).reduce((a, b) => a + b, 0) / Math.max(1, Math.min(f1, n) - f0);
   const first = mean(1, 15);
+  // THE SUBJECT, LIT, on the first second (2026-11-25): the share of the band y 440 → 1160 brighter than 70/255 — the one
+  // measure of the picture that follows the views (scripts/look.mjs · litShare; ≥ 15 k views 37 %, < 2.5 k 20 %)
+  const y0 = Math.round((440 / 1920) * H), y1 = Math.round((1160 / 1920) * H);
+  let litN = 0, litF = 0;
+  for (let f = 0; f < Math.min(n, 30); f++, litF++) for (let y = y0; y < y1; y++) for (let x = 0; x < W; x++) if (v.stdout[f * W * H + y * W + x] > 70) litN++;
+  const lit = litF ? litN / (litF * (y1 - y0) * W) : null;
   const halves = Array.from({ length: Math.floor(n / 15) }, (_, h) => mean(Math.max(1, h * 15), h * 15 + 15));
   const slow = [];
   for (let h = 0, h0 = -1; h <= halves.length; h++) {
@@ -96,12 +102,13 @@ export function rhythm(dir, mp4, ep, sched) {
       if (hitWords.length) over.push(`${x.type} ${span[0].toFixed(2)} s sur « ${hitWords.map((w) => w.t).join(" ")} »`);
     }
   }
-  return { first, halves, slow, attacks, over };
+  return { first, lit, halves, slow, attacks, over };
 }
 export function printRhythm(r) {
   if (!r) return;
   console.log(`  rythme · les deux fuites de la courbe TikTok : la première seconde, puis la fin de l'accroche → ${RHYTHM_END} s`);
   console.log(`    première demi-seconde : mouvement ${r.first.toFixed(1)}   (015, le meilleur film : 9,8 · 010 à 014 : 3,3 à 3,7 · 012 : 1,3)`);
+  if (r.lit != null) console.log(`    première seconde : sujet éclairé ${Math.round(r.lit * 100)} %${r.lit < 0.25 ? "  ⚠ sous 25 % : une autre première image (look → « éclairé »)" : ""}   (films > 15 k vues : 37 % · < 2,5 k : 20 % · 015 : 35 %)`);
   console.log(`    par seconde : ${r.halves.filter((_, i) => i % 2 === 0).map((m, i) => `${i}:${m.toFixed(1)}`).join(" ")}`);
   console.log(`    plages lentes (≥ 2 s sous 1) avant ${RHYTHM_END} s : ${r.slow.length ? r.slow.map(([a, b]) => `${a.toFixed(1)}–${b.toFixed(1)} s`).join(", ") : "aucune"}`);
   if (r.attacks) console.log(`    attaques que joue un téléphone (habillage seul, 0 → ${RHYTHM_END} s) : ${r.attacks.length}   (010 : 18 · 015 : 3 · 025 avant le 21/10 : 2)`);

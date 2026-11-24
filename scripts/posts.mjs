@@ -683,6 +683,228 @@ const POSTS = {
       hashtags: ["#shorts", "#lacmegantic", "#train", "#histoire", "#science"],
     },
   },
+  "053-carte-sans-contact": {
+    instagram: {
+      caption: "Ta carte paie. Sans sortir de ta poche.\n\nDossier 053 : la carte sans contact ouverte. Pas de pile : une bobine qui fait le tour de la carte, le module doré, la puce. Le terminal l'allume avec son champ magnétique, plus de treize millions de fois par seconde, et elle lui répond sans rien émettre.\n\nTa carte sans contact : dans un étui… ou nue ?",
+      hashtags: ["#cartebancaire", "#sanscontact", "#nfc", "#commentcamarche", "#lesaviezvous"],
+    },
+    youtube: {
+      title: "Ta carte paie… sans sortir de ta poche : la carte sans contact ouverte",
+      description: "Dossier 053 — la carte sans contact ouverte : pas de pile, une bobine (un fil qui fait le tour de la carte), le module doré, la puce. Le terminal fait osciller un champ magnétique à 13,56 MHz ; ce champ qui varie fait naître un courant dans la bobine de la carte, comme dans un transformateur coupé en deux dont le terminal serait le primaire et la carte le secondaire : de quoi réveiller la puce. C'est toujours le terminal qui parle en premier ; la carte, elle, n'a pas d'émetteur : elle répond en freinant le champ par à-coups (la modulation de charge), et le terminal lit ces à-coups comme des bits. Service-Public : moins de 4 cm du terminal, 50 € au plus par paiement sans code. Une reconstitution : la scène du tram est un scénario, inspiré des cas rapportés à Montpellier en 2021 (Que Choisir) ; le mécanisme suit la norme ISO/IEC 14443 et l'étude de Galloway et Yunusov (Black Hat Europe 2019).\n\nÉlectriciens, techniciens du paiement : qu'est-ce qu'on a simplifié ? Et toi : ta carte sans contact, dans un étui… ou nue ?",
+      hashtags: ["#shorts", "#cartebancaire", "#sanscontact", "#nfc", "#science"],
+    },
+  },
+  "054-demolition": {
+    instagram: {
+      caption: "Devant toi, la tour plie. Elle tombe… sur elle-même.\n\nDossier 054 : le foudroyage ouvert. Une tour de quatre-vingt-quinze mètres à Loos, huit cents kilos d'explosif, dix niveaux minés : l'exploseur, les lignes de tir, les charges au fond des trous de mine, et des détonateurs à retard qui partent du bas vers le haut. En quelques secondes, elle descend sur place.\n\nLe jour du tir : tu regardes… ou tu pars ?",
+      hashtags: ["#demolition", "#foudroyage", "#btp", "#commentcamarche", "#lesaviezvous"],
+    },
+    youtube: {
+      title: "Devant toi, une tour de 95 mètres plie… et tombe sur elle-même : le foudroyage ouvert",
+      description: "Dossier 054 — la démolition par foudroyage ouverte : l'exploseur séquentiel, les lignes de tir, les charges logées dans des trous de mine percés dans les poteaux et les voiles porteurs, et les détonateurs à retard qui partent du rez-de-chaussée vers le haut, à quelques millièmes de seconde d'écart (vingt-cinq entre deux charges à Amiens, en 2010). L'explosif ne pousse pas la tour : il lui retire ses appuis, et c'est son poids qui la fait descendre dans sa propre emprise — huit cents kilos d'explosif pour dix-neuf mille tonnes de gravats. La scène est réelle : la tour Kennedy à Loos (Nord), quatre-vingt-quinze mètres, vingt-huit étages, foudroyée le dimanche 20 juillet 2025 à 11 h 30, dans un périmètre de deux cents mètres. L'intérieur de la tour et la place des charges sont reconstitués ; sources : Batiweb, Démotivateur, préfecture du Cher, Wikipédia.\n\nBoutefeux, gens du BTP : qu'est-ce qu'on a simplifié ? Et toi : le jour du tir, tu regardes… ou tu pars ?",
+      hashtags: ["#shorts", "#demolition", "#foudroyage", "#btp", "#science"],
+    },
+  },
+  "056-canadair": {
+    instagram: {
+      caption: "Un avion fonce sur ton bateau. Il touche l'eau… sans se poser.\n\nDossier 056 : le Canadair ouvert. Une coque de bateau avec des ailes, des réservoirs sous le plancher, deux écopes derrière une marche de la coque, des flotteurs au bout des ailes, quatre trappes à eau. En douze secondes, à cent trente kilomètres-heure, environ six tonnes d'eau entrent dans son ventre.\n\nToi : un Canadair peut aspirer un plongeur… vrai, ou faux ?",
+      hashtags: ["#canadair", "#pompiers", "#avion", "#commentcamarche", "#lesaviezvous"],
+    },
+    youtube: {
+      title: "Un avion fonce sur ton bateau et touche l'eau sans se poser : le Canadair ouvert",
+      description: "Dossier 056 — le Canadair ouvert, l'avion bombardier d'eau : sa coque de bateau volant, ses réservoirs sous le plancher, les deux écopes qui sortent derrière le redan, les flotteurs au bout des ailes et les quatre trappes à eau. Il touche la mer à environ cent trente kilomètres-heure, glisse sur environ quatre cents mètres et embarque 6 137 litres, environ six tonnes, en douze secondes, sans jamais s'arrêter ; puis les écopes rentrent, il redécolle, et les quatre trappes s'ouvrent au-dessus du feu. Il lui faut plus d'un kilomètre de plan d'eau libre : en mer, on se tient loin de son axe. Une reconstitution : la scène (un bateau dans l'axe d'écopage, une colline qui brûle) est un scénario ; le mécanisme est celui décrit par De Havilland Canada (fiche DHC-515), le BEAD-air (rapport S-2005-013-A) et feuxdeforet.fr.\n\nPilotes, mécaniciens de la Sécurité civile : qu'est-ce qu'on a simplifié ? Et toi : un Canadair peut aspirer un plongeur… vrai, ou faux ?",
+      hashtags: ["#shorts", "#canadair", "#pompiers", "#avion", "#science"],
+    },
+  },
+  "055-roulette-dentiste": {
+    instagram: {
+      caption: "Ton nerf chauffe. Et la roulette ne le touche même pas.\n\nDossier 055 : la roulette du dentiste ouverte. Pas de moteur : de l'air qui souffle sur une petite roue, la turbine, jusqu'à quatre cent mille tours par minute à vide, la moitié au travail. Autour de la fraise, trois jets d'eau. Et quand le dentiste lâche la pédale, elle ne s'arrête pas tout de suite.\n\nSon sifflement : il te glace… ou il te laisse froid ?",
+      hashtags: ["#dentiste", "#dents", "#sante", "#commentcamarche", "#lesaviezvous"],
+    },
+    youtube: {
+      title: "Ton nerf chauffe… et la roulette ne le touche même pas : la roulette du dentiste ouverte",
+      description: "Dossier 055 — la roulette du dentiste ouverte : une turbine à air, pas un moteur. L'air comprimé, à quelques bars, souffle sur une petite roue montée sur roulements à billes, qui tient la fraise : jusqu'à 400 000 tours par minute à vide, plus de vingt fois le régime d'un moteur de Formule 1, mais presque sans force, et environ la moitié au travail. Le frottement chauffe la dent, et la chaleur file vers la pulpe, derrière l'émail et la dentine. Trois jets d'eau, de l'ordre de 50 ml par minute, l'emportent : en laboratoire, sur des dents extraites, la pulpe ne prend qu'environ un degré et demi. L'air et l'eau ne se rejoignent qu'à la sortie de la tête. Et quand le dentiste lâche la pédale, l'air se coupe, pas la rotation : la fraise tourne encore une fraction de seconde, parfois deux. Une reconstitution : la scène est un scénario typique ; les chiffres viennent de W&H, Morita, Wikipedia et d'une revue sur l'échauffement des dents (rde.ac, 2013).\n\nDentistes, assistantes dentaires : qu'est-ce qu'on a simplifié ? Et toi : son sifflement, il te glace… ou il te laisse froid ?",
+      hashtags: ["#shorts", "#dentiste", "#dents", "#sante", "#science"],
+    },
+  },
+  "057-machine-a-laver": {
+    instagram: {
+      caption: "Ta machine avance. Pourtant, elle cache environ vingt-cinq kilos de béton.\n\nDossier 057 : le lave-linge ouvert. Le tambour, la cuve qui pend sur ses ressorts et ses amortisseurs, et ses contrepoids : deux blocs de béton vissés dessus et devant. À l'essorage, un kilo de linge mal placé tire comme cinq cents kilos.\n\nDerrière ta machine, les boulons de transport : retirés… ou encore là ?",
+      hashtags: ["#machinealaver", "#lavelinge", "#maison", "#commentcamarche", "#lesaviezvous"],
+    },
+    youtube: {
+      title: "Ta machine avance… avec environ 25 kilos de béton dedans : le lave-linge ouvert",
+      description: "Dossier 057 — la machine à laver ouverte : le tambour inox, la cuve qui le contient, suspendue sur des ressorts et freinée par des amortisseurs, et ses contrepoids, deux blocs de béton d'environ vingt-cinq kilos en tout, vissés dessus et devant. À 1 400 tours par minute, vingt-trois tours par seconde, un kilo de linge mal placé tire comme cinq cents kilos : plus la cuve est lourde, moins ce coup la bouge, et ses ressorts encaissent le reste. Si les boulons de transport sont restés en place, la cuve est bloquée : c'est toute la machine qui tape et avance. Une reconstitution : la scène (un premier essorage après un déménagement) est un scénario ; le mécanisme est celui décrit par GE Appliances, Siemens, Whitegoods Help et Electrolux Professional.\n\nRéparateurs, techniciens de l'électroménager : qu'est-ce qu'on a simplifié ? Et toi : derrière ta machine, les boulons de transport, retirés… ou encore là ?",
+      hashtags: ["#shorts", "#machinealaver", "#lavelinge", "#maison", "#science"],
+    },
+  },
+  "059-canon-a-neige": {
+    instagram: {
+      caption: "Plus deux degrés : ce canon neige. Moins deux, parfois : ta piste reste verte.\n\nDossier 059 : le canon à neige ouvert. Ses vannes, une couronne de buses, des buses de nucléation qui gèlent les premiers grains, l'hélice qui lance les gouttes dans la nuit… et des sondes qui lisent l'air. Un gramme d'eau qui s'évapore suffit à en geler environ sept.\n\nToi : tu préfères la neige du canon… ou celle du ciel ?",
+      hashtags: ["#canonaneige", "#ski", "#montagne", "#commentcamarche", "#lesaviezvous"],
+    },
+    youtube: {
+      title: "Plus deux degrés et ce canon neige… moins deux et il s'arrête : le canon à neige ouvert",
+      description: "Dossier 059 — le canon à neige ouvert, un enneigeur à ventilateur : ses électrovannes, sa couronne de buses, des buses de nucléation où de l'air comprimé, en se détendant, gèle les premiers grains de glace, et l'hélice qui lance les gouttes. Le reste gèle en vol : l'air arrache de l'eau à chaque goutte, et cette évaporation la refroidit — un gramme évaporé suffit à en geler environ sept. Ses sondes mesurent la température et l'humidité de l'air pour en tirer la température humide ; un canon démarre vers moins deux et demi. Une reconstitution : la scène (une nuit avant l'ouverture, le brouillard qui monte) est un scénario ; le mécanisme suit Wikipédia (Snowmaking, Canon à neige), le brevet US 2 676 471 déposé en 1950, l'article de Rougeaux (Revue générale du froid, 2010) et TechnoAlpin.\n\nPisteurs, techniciens de l'enneigement : qu'est-ce qu'on a simplifié ? Et toi : tu préfères la neige du canon… ou celle du ciel ?",
+      hashtags: ["#shorts", "#canonaneige", "#ski", "#montagne", "#science"],
+    },
+  },
+  "058-hors-jeu": {
+    instagram: {
+      caption: "Tu marques. Un orteil te l'annule. Et ce n'est même pas le tien.\n\nDossier 058 : le hors-jeu semi-automatique ouvert. Sous le toit, des caméras font des vingt-deux joueurs des squelettes de vingt-neuf points ; au cœur du ballon, un capteur suspendu mesure chaque mouvement cinq cents fois par seconde. Euro 2024, Allemagne-Danemark : ce but-là a existé.\n\nCinq centimètres de marge pour l'attaquant : tu les rends… ou jamais ?",
+      hashtags: ["#horsjeu", "#football", "#var", "#commentcamarche", "#lesaviezvous"],
+    },
+    youtube: {
+      title: "Un orteil annule ton but… et ce n'est même pas le tien : le hors-jeu semi-automatique ouvert",
+      description: "Dossier 058 — le hors-jeu semi-automatique ouvert : des caméras de suivi sous le toit du stade (une dizaine à l'Euro 2024) font de chacun des vingt-deux joueurs un squelette de vingt-neuf points, cinquante fois par seconde ; au cœur du ballon de l'Euro, un capteur inertiel suspendu mesure chaque mouvement cinq cents fois par seconde. La loi 11 juge la position à l'instant où un coéquipier touche le ballon ; or entre deux images de caméra, un attaquant lancé avance d'environ seize centimètres. Ce que le capteur fait de ces seize centimètres, et qui a vraiment refusé ce but, le film te le montre. La scène est réelle, reconstituée : Allemagne-Danemark, huitième de finale de l'Euro 2024 (29 juin 2024), le but de Joachim Andersen annulé parce que Thomas Delaney était hors-jeu d'une pointe de pied quand Andreas Christensen a prolongé le ballon ; selon ESPN, l'ancien système, avec sa marge de cinq centimètres pour l'attaquant, l'aurait validé. Sources : FIFA, UEFA, loi 11 (The FA), ESPN, heise.\n\nArbitres, joueurs : qu'est-ce qu'on a simplifié ? Et toi : cinq centimètres de marge pour l'attaquant, tu les rends… ou jamais ?",
+      hashtags: ["#shorts", "#horsjeu", "#football", "#var", "#science"],
+    },
+  },
+  "060-heures-creuses": {
+    instagram: {
+      caption: "Ton tableau électrique fait clac. Personne n'y a touché.\n\nDossier 060 : les heures creuses ouvertes. Dans ton Linky, un contact sec ; dans ton tableau, un disjoncteur de deux ampères et le contacteur jour-nuit, sa bobine et son circuit de vingt ampères. Un petit courant en commande un gros. Et le calendrier, c'est Enedis qui l'écrit : dès décembre, il déplace les heures creuses de 9,3 millions de foyers.\n\nLa manette de ton contacteur : auto… ou marche forcée ?",
+      hashtags: ["#heurescreuses", "#electricien", "#electricite", "#commentcamarche", "#lesaviezvous"],
+    },
+    youtube: {
+      title: "Ton tableau électrique fait clac… personne n'y a touché : les heures creuses ouvertes",
+      description: "Dossier 060 — les heures creuses ouvertes : ton compteur Linky suit un calendrier d'heures creuses fixé par Enedis, le gestionnaire du réseau. À l'heure dite, il ferme un relais interne, le contact sec, sans tension propre ; ce contact commande la bobine du contacteur jour-nuit, dans ton tableau, sur un circuit protégé par un disjoncteur de deux ampères ; la bobine ferme deux contacts de vingt ampères, et le courant part vers la résistance du chauffe-eau. Un petit courant en commande un gros : le contact du compteur ne voit jamais le courant du chauffe-eau. Huit heures creuses par jour, dont au moins cinq d'affilée la nuit. À partir du 1er décembre 2026, et progressivement jusqu'à fin octobre 2027, Enedis déplace à distance celles de 9,3 millions de foyers ; en hiver, elles se placent entre 11 h et 17 h et entre 21 h et 7 h, et le fournisseur prévient au moins un mois avant. Ce levier a déjà servi : de l'automne 2022 au printemps 2023, à la demande de RTE, Enedis a suspendu par Linky la chauffe des ballons de 4,3 millions de clients de midi à 14 h, jusqu'à 2,4 GW de moins à 12 h 30. Sur le contacteur, la manette : en auto, le ballon suit le compteur ; en marche forcée, il chauffe aussi en heures pleines. Une reconstitution : la scène (un ballon qui démarre à midi pile) est un scénario ; les faits viennent d'Enedis, de la CRE, de Choisir, Selectra et TotalEnergies.\n\nÉlectriciens : qu'est-ce qu'on a simplifié ? Et toi : la manette de ton contacteur, auto… ou marche forcée ?",
+      hashtags: ["#shorts", "#heurescreuses", "#electricien", "#electricite", "#science"],
+    },
+  },
+  "062-appel-112": {
+    instagram: {
+      caption: "Ta voiture est sur le toit. Ton téléphone parle à ta place.\n\nDossier 062 : l'appel au 112 ouvert. Une puce qui écoute les satellites, une puce Wi-Fi qui écoute les bornes autour, et un message que tu n'as pas écrit, parti seul vers les secours en vingt secondes au plus. En Lituanie, en 2017, l'antenne situait l'appel à quatorze kilomètres près. Le téléphone, à six mètres.\n\nSous ton pouce, le bouton vert, c'est le téléphone… ou WhatsApp ?",
+      hashtags: ["#112", "#securiteroutiere", "#smartphone", "#commentcamarche", "#lesaviezvous"],
+    },
+    youtube: {
+      title: "Ta voiture est sur le toit… et ton téléphone parle à ta place : l'appel au 112 ouvert",
+      description: "Dossier 062 — l'appel au 112 ouvert : quand tu composes un numéro d'urgence depuis l'application Téléphone, ton smartphone déclenche l'AML (Advanced Mobile Location). Il rallume seul sa localisation et son Wi-Fi s'ils étaient coupés, cherche sa position pendant vingt secondes au plus avec sa puce satellites et les bornes Wi-Fi autour, puis envoie aux secours un message de données, sans que tu aies rien à faire. Ce n'est pas une application : c'est une fonction du système, sur Android comme sur iPhone, active en France depuis 2020 et obligatoire sur les smartphones vendus dans l'Union européenne depuis mars 2022. Sans elle, les secours ne voient que la zone de l'antenne : en Lituanie, en janvier 2017, un rayon de quatorze kilomètres par l'antenne, de six mètres par le téléphone. Au Royaume-Uni (2018), environ 85 % des positions tombaient à cinquante mètres ou moins. Il faut un téléphone allumé, du réseau, et l'appel passé par l'application Téléphone. Une reconstitution : la scène (une sortie de route de nuit) est un scénario ; le mécanisme suit l'EENA (l'association européenne du numéro d'urgence), l'ETSI et Google (Android).\n\nPompiers, opérateurs du 112 : qu'est-ce qu'on a simplifié ? Et toi : sous ton pouce, le bouton vert, c'est le téléphone… ou WhatsApp ?",
+      hashtags: ["#shorts", "#112", "#securiteroutiere", "#smartphone", "#science"],
+    },
+  },
+  "063-distributeur": {
+    instagram: {
+      caption: "Ton distributeur explose. Et ses billets se tachent d'encre. Tout seuls.\n\nDossier 063 : le distributeur de billets ouvert. Une cassette, sa liasse, un boîtier qui décide seul… et un réservoir d'encre indélébile qui couvre au moins vingt pour cent de chaque billet, avant que la fumée retombe.\n\nTa monnaie : tu la vérifies… ou jamais ?",
+      hashtags: ["#distributeur", "#argent", "#billet", "#commentcamarche", "#lesaviezvous"],
+    },
+    youtube: {
+      title: "Ton distributeur explose… et ses billets se tachent tout seuls : le distributeur de billets ouvert",
+      description: "Dossier 063 — le distributeur de billets ouvert : certains distributeurs, et des coffres de fourgons, portent un système antivol de neutralisation des billets. Quand une attaque est détectée, sans intervention humaine, une encre indélébile marque toute la liasse, au moins vingt pour cent de la surface de chaque billet (norme citée par le fabricant OCP) : le butin devient inutilisable avant même d'être emporté, et l'encre ne s'enlève pas sans abîmer le papier. Un distributeur peut contenir jusqu'à cent mille euros (franceinfo). Un billet taché par cette encre n'est pas un billet abîmé : c'est un billet présumé volé. La Banque centrale européenne ne le remplace qu'à la demande de son premier détenteur, la victime, et il peut servir de preuve. La scène est reconstituée d'après un cas réel : à Houssen (Haut-Rhin), dans la nuit du 13 au 14 novembre 2025, un distributeur a explosé et ses billets ont été marqués à l'encre, selon une source proche du dossier (France 3 Grand Est). L'intérieur de la cassette est une reconstitution : aucune source ouverte ne le détaille. Sources : BCE, Banque de France, SICPA, Enderi, Wikipédia, France 3, franceinfo.\n\nConvoyeurs, techniciens des distributeurs : qu'est-ce qu'on a simplifié ? Et toi : ta monnaie, tu la vérifies… ou jamais ?",
+      hashtags: ["#shorts", "#distributeur", "#argent", "#billet", "#science"],
+    },
+  },
+  "061-sirene": {
+    instagram: {
+      caption: "Ta sirène hurle. Une usine brûle. Le feu a cinq heures d'avance.\n\nDossier 061 : la sirène d'alerte ouverte. L'armoire qui reçoit l'ordre de la préfecture, le moteur, le rotor, un disque percé de huit trous, et le stator, percé lui aussi, mais fixe : trois cent quatre-vingts bouffées d'air par seconde, c'est sa note. Le test du premier mercredi, c'est un seul cycle d'une minute quarante et une. La vraie alerte en fait trois.\n\nDemain, chez toi : tu l'entends… ou rien ?",
+      hashtags: ["#sirene", "#alerte", "#securite", "#commentcamarche", "#lesaviezvous"],
+    },
+    youtube: {
+      title: "Ta sirène hurle… et le feu a cinq heures d'avance : la sirène d'alerte ouverte",
+      description: "Dossier 061 — la sirène d'alerte ouverte, une sirène électromécanique : l'ordre part du logiciel de la préfecture vers l'armoire de commande, qui lance le moteur ; le moteur fait tourner le rotor, un disque percé, en général de huit trous, face au stator, un disque percé fixe. À chaque trou qui passe devant un trou fixe, une bouffée d'air : la note, trois cent quatre-vingts hertz, c'est la vitesse de rotation fois le nombre de trous, soit près de trois mille tours par minute. Le signal national d'alerte : un cycle d'une minute quarante et une secondes, répété trois fois, avec cinq secondes de silence entre deux. Le test du premier mercredi du mois, à midi ou autour, n'en joue qu'un. La fin d'alerte : un son continu de trente secondes. À Rouen, le 26 septembre 2019, l'incendie de Lubrizol et de NL Logistique a commencé vers 2 h 40 ; les sirènes ont sonné environ cinq heures plus tard. Une reconstitution : Rouen et l'incendie sont réels, la rue, le chrono et le décompte du silence sont reconstitués ; le signal suit l'arrêté du 23 mars 2007, la chronologie Santé publique France et le rapport du Sénat n° 480.\n\nÉlectriciens, pompiers, agents des préfectures : qu'est-ce qu'on a simplifié ? Et toi : demain, chez toi, tu l'entends… ou rien ?",
+      hashtags: ["#shorts", "#sirene", "#alerte", "#securite", "#science"],
+    },
+  },
+  "065-antivol": {
+    instagram: {
+      caption: "Ton sac passe. Le portique sonne. Et tu as tout payé.\n\nDossier 065 : le portique antivol ouvert. Dans les bornes, une antenne qui appelle et une autre qui écoute. Dans certaines étiquettes, une bande aimantée et une lamelle de métal qui vibre cinquante-huit mille fois par seconde, comme un diapason. Le portique ne sait pas si tu as payé : il n'entend que sa note.\n\nLe portique sonne : tu t'arrêtes… ou tu continues ?",
+      hashtags: ["#antivol", "#magasin", "#noel", "#commentcamarche", "#lesaviezvous"],
+    },
+    youtube: {
+      title: "Tu as tout payé… et le portique sonne : le portique antivol ouvert",
+      description: "Dossier 065 — le portique antivol ouvert : les deux bornes à la sortie du magasin ne cherchent pas un voleur et ne savent pas si tu as payé. Une antenne envoie de brèves salves de champ magnétique, une autre écoute juste après. Il existe deux grandes familles d'étiquettes ; dans la famille acousto-magnétique, sous une coque de plastique, une bande aimantée règle une lamelle de métal amorphe, libre dans sa cavité. Aimanté, ce métal change de longueur (la magnétostriction) : comme un diapason, la lamelle a sa note, 58 000 vibrations par seconde. Quand la salve s'arrête, elle vibre encore un instant ; c'est cet écho, à la bonne fréquence et au bon moment, qui déclenche l'alarme. À la caisse, l'étiquette ne quitte pas l'article : un champ démagnétise la bande de réglage, la lamelle n'est plus accordée et ne répond plus. L'autre famille, dite RF, est un petit circuit accordé vers 8,2 MHz, mis hors d'usage à la caisse par un champ fort. Une alarme sans vol vient le plus souvent d'une étiquette mal ou pas désactivée, parfois d'une étiquette d'un autre magasin. Une reconstitution : la scène est un scénario ; le mécanisme suit le brevet US7626502, Wikipédia (Electronic article surveillance), Futura-sciences et Hellopro.\n\nCaissiers, agents de sécurité : qu'est-ce qu'on a simplifié ? Et toi : le portique sonne, tu t'arrêtes… ou tu continues ?",
+      hashtags: ["#shorts", "#antivol", "#magasin", "#noel", "#science"],
+    },
+  },
+  "064-autorotation": {
+    instagram: {
+      caption: "Ton moteur lâche. Et ton hélico ne tombe pas comme une pierre.\n\nDossier 064 : l'autorotation ouverte. Un levier, le pas collectif, qui change l'angle de toutes les pales d'un coup ; une boîte de transmission ; et entre elle et le moteur, une roue libre qui laisse le rotor tourner seul. En descendant, l'air qui traverse le rotor le fait tourner, comme un moulin. Savoie, 2019 : quatre personnes à bord, pas un blessé.\n\nToi, après ça : tu remontes en hélico… ou plus jamais ?",
+      hashtags: ["#helicoptere", "#aviation", "#pilote", "#commentcamarche", "#lesaviezvous"],
+    },
+    youtube: {
+      title: "Ton moteur lâche… et ton hélico ne tombe pas comme une pierre : l'autorotation décodée",
+      description: "Dossier 064 — l'autorotation, ou comment un hélicoptère se pose sans moteur. Entre le moteur et la boîte de transmission principale, une roue libre débraie dès que le moteur tourne moins vite que le rotor : le rotor continue de tourner seul. Le pilote baisse aussitôt le levier de pas collectif, qui change l'angle de toutes les pales d'un coup : l'hélicoptère descend, typiquement de sept à dix mètres par seconde, et l'air qui traverse le rotor de bas en haut entretient sa rotation. Près du sol, il cabre, remet à plat, puis tire le levier : la seule énergie qui reste pour freiner, c'est celle qui tourne dans les pales. La certification suppose environ une seconde de réaction en croisière ; les pilotes en mettent souvent deux à trois. La scène est réelle, reconstituée : le 26 septembre 2019, un AS350 B2 avec un pilote et trois passagers perd son moteur au-dessus des Alpes et se pose en glissant au col de Véry, en Savoie, vers 2 000 mètres ; aucun blessé, l'hélicoptère endommagé (BEA, rapport BEA2019-0585). Sources : BEA, FAA Helicopter Flying Handbook (ch. 7 et 11), Robinson Safety Notice SN-10, SKYbrary et AOPA.\n\nPilotes d'hélicoptère, mécaniciens : qu'est-ce qu'on a simplifié ? Et toi : après ça, tu remontes en hélico… ou plus jamais ?",
+      hashtags: ["#shorts", "#helicoptere", "#aviation", "#pilote", "#science"],
+    },
+  },
+  "066-pneus-hiver": {
+    instagram: {
+      caption: "Tu freines à cinquante : ta voiture continue. Pneus été, sur la neige. En pneus hiver ? Arrêtée.\n\nDossier 066 : le pneu hiver ouvert. Une bande de roulement, des pavés, des rainures, des lamelles qui s'ouvrent en arêtes… et une gomme qui reste souple quand le froid durcit celle d'un pneu été. Sur la neige, à cinquante : environ trente mètres pour s'arrêter, contre près de cinquante.\n\nSur tes pneus : le flocon dans la montagne… ou rien ?",
+      hashtags: ["#pneushiver", "#loimontagne", "#voiture", "#commentcamarche", "#lesaviezvous"],
+    },
+    youtube: {
+      title: "Sur la neige, tu freines à cinquante… et ta voiture continue : le pneu hiver ouvert",
+      description: "Dossier 066 — le pneu hiver ouvert : sa bande de roulement, ses pavés de gomme séparés par des rainures qui évacuent l'eau et la neige fondue, ses lamelles, ces fentes fines qui s'ouvrent au contact du sol et font des arêtes qui agrippent la neige et la glace, et son mélange de gomme (caoutchouc, silice, résines) formulé pour rester souple au froid. Le froid durcit la gomme d'un pneu été, qui épouse moins bien la route : pour un pneu, disent les fabricants, l'hiver commence à sept degrés (un repère de fabricant, pas une loi physique). Sur la neige, de cinquante à zéro, un essai Autobild de 2025 (Audi Q3 Sportback quattro, piste de Vidsel, en Suède) donne environ trente mètres aux meilleurs pneus hiver et près de cinquante à un pneu été. Quand la voiture en pneus hiver s'arrête, celle en pneus été roule encore à environ trente kilomètres-heure (notre calcul, à décélération constante). Pour la loi Montagne, du 1er novembre au 31 mars, dans les communes de 34 départements de massifs, seuls comptent les pneus marqués du flocon dans une montagne à trois pics (3PMSF), ou des chaînes ou chaussettes sur deux roues motrices au moins ; depuis le 1er novembre 2024, un pneu marqué seulement M+S ne suffit plus. Une reconstitution : la scène (un passage piéton sur une route de montagne enneigée) est un scénario ; les distances viennent de l'essai Autobild relayé par testpneus.fr, le mécanisme de Michelin, de Continental, du TCS et de Service-Public.\n\nGaragistes, moniteurs d'auto-école : qu'est-ce qu'on a simplifié ? Et toi : sur tes pneus, le flocon… ou rien ?",
+      hashtags: ["#shorts", "#pneushiver", "#loimontagne", "#voiture", "#science"],
+    },
+  },
+  "CR05-air-transat": {
+    instagram: {
+      caption: "Air Transat 236, 24 août 2001, 6 h 26 : au-dessus de l'Atlantique, le deuxième moteur d'un Airbus A330 s'éteint. Il n'a rien : l'avion n'a plus de carburant.\n\nCompte à rebours 05 : la nuit minute par minute, d'après le rapport d'enquête du GPIAA portugais. Le moteur changé quelques jours plus tôt, le bulletin qui ne s'ouvre pas, le tuyau qui frotte, le seul message blanc de l'écran, la vanne qu'on ouvre comme le dit la procédure — et dix-neuf minutes de plané vers les Açores. Tout est vrai, reconstitué en maquette.\n\nToi : un seul message, déséquilibre… tu ouvres le crossfeed, ou tu cherches une fuite ?",
+      hashtags: ["#airtransat", "#aviation", "#histoire", "#ingenierie", "#comptearebours"],
+    },
+    youtube: {
+      title: "Air Transat 236, 6 h 26 : le deuxième moteur s'éteint… et l'Airbus n'a plus de carburant",
+      description: "Compte à rebours 05 — la nuit du 24 août 2001 à bord du vol Air Transat 236, Toronto → Lisbonne, reconstituée minute par minute (heures UTC du rapport) d'après le rapport final 22/ACCID/2001 du GPIAA portugais : le moteur droit changé quelques jours plus tôt sans que le bulletin de service puisse être ouvert, le tuyau hydraulique d'ancien modèle qui frotte contre le tuyau de carburant et le fissure vers 4 h 38, une fuite qui monte à environ treize tonnes par heure, le seul message blanc de l'écran à 5 h 33, la vanne de crossfeed ouverte à 5 h 36, les deux moteurs éteints à 6 h 13 et 6 h 26, l'éolienne de secours, et dix-neuf minutes de plané jusqu'à Lajes, aux Açores. Comment un A330 répartit son carburant entre ses ailes, à quoi sert le crossfeed, et ce qui a changé depuis. 306 personnes à bord, aucun mort.\n\nToi : un seul message, déséquilibre… tu ouvres le crossfeed, ou tu cherches une fuite ?",
+      hashtags: ["#shorts", "#airtransat", "#aviation", "#histoire", "#science"],
+    },
+  },
+  "HS08-lentille-de-contact": {
+    "instagram": {
+      "caption": "Lentilles de contact, comment on les fabrique : ton œil respire, et tu poses un plastique dessus. Ta cornée n'a aucun vaisseau sanguin : elle prend son oxygène directement dans l'air.\n\nLe plus souvent, ta lentille naît d'une goutte de 60 microlitres, entre deux coques de plastique. Une seule bulle d'air prise entre les deux, et elle naît trouée.\n\nLe film complet, dix minutes, du moule au blister, t'attend sur notre chaîne YouTube : le lien est en bio.\n\nChez toi, un liquide ne doit jamais toucher ta lentille. Tu le croises tous les jours… ou presque jamais ?",
+      "hashtags": [
+        "#lentillesdecontact",
+        "#lentilles",
+        "#commentcestfait",
+        "#fabrication",
+        "#lesaviezvous"
+      ]
+    },
+    "youtube": {
+      "keyword": "lentilles de contact",
+      "title": "Lentilles de contact : un liquide de chez toi ne doit jamais les toucher… tu sais lequel ?",
+      "description": "Lentilles de contact : ton œil respire à travers ce plastique, souvent plus fin qu'une feuille de papier au centre. Le plus souvent, il naît d'une goutte, entre deux coques, sans une seule bulle d'air, puis passe devant une caméra qui ne laisse rien passer. Le film complet (9 min 50), du moule au blister, est lié juste sous ce Short.\n\nChez toi, un liquide ne doit jamais toucher ta lentille : tu le croises tous les jours… ou presque jamais ?",
+      "hashtags": [
+        "#shorts",
+        "#lentillesdecontact",
+        "#lentilles",
+        "#fabrication",
+        "#commentcestfait"
+      ]
+    }
+  },
+  "069-coup-de-belier": {
+    instagram: {
+      caption: "Ton mur cogne. Personne n'y touche : ta machine coupe l'eau.\n\nDossier 069 : le coup de bélier ouvert. En fin de remplissage, l'électrovanne de ta machine arrête net l'eau qui roulait dans le tuyau. L'eau ne se comprime presque pas : sa vitesse devient pression, et une onde remonte tes tuyaux à plus de trois mille kilomètres-heure. Sur le robinet, un petit cylindre de laiton l'attend.\n\nChez toi, quand la machine finit de remplir : ça cogne… ou pas ?",
+      hashtags: ["#plomberie", "#maison", "#bricolage", "#commentcamarche", "#lesaviezvous"],
+    },
+    youtube: {
+      title: "Ton mur cogne… et personne n'y touche : le coup de bélier ouvert",
+      description: "Dossier 069 — le coup de bélier ouvert : pourquoi ton mur cogne quand le lave-linge ou le lave-vaisselle finit de remplir. En fin de remplissage, l'électrovanne de la machine se ferme en une fraction de seconde et arrête net l'eau qui roulait dans le tuyau. L'eau ne se comprime presque pas : sa vitesse devient pression (la relation de Joukowsky, 1898), environ dix bars de plus pour chaque mètre par seconde d'eau arrêtée net, une valeur idéalisée. Cette surpression part de la vanne et remonte la tuyauterie à la vitesse d'une onde : environ 885 mètres par seconde dans du PER, environ 1 400 dans du cuivre, soit plus de 3 000 km/h. La fermeture est dite brusque quand elle dure moins que l'aller-retour de l'onde (environ 14 millièmes de seconde pour 10 m de cuivre, dans l'exemple du fabricant) : le coup part alors en entier. L'anti-bélier se visse sur l'arrivée d'eau de la machine : un corps en laiton, un piston à deux joints toriques, d'un côté l'eau du réseau, de l'autre une chambre fermée avec de l'air et un ressort. Quand l'onde arrive, le piston recule et comprime l'air : plus de 60 % du coup absorbé, selon l'essai KIWA cité par le fabricant. Une reconstitution : la scène est un scénario ; le mécanisme suit les fiches Caleffi (série 525), Wikipédia (Coup de bélier, Water hammer), lmnoeng.com et ISTA.\n\nPlombiers, chauffagistes : qu'est-ce qu'on a simplifié ? Et toi : chez toi, quand la machine finit de remplir, ça cogne… ou pas ?",
+      hashtags: ["#shorts", "#plomberie", "#maison", "#bricolage", "#science"],
+    },
+  },
+  "067-freinage-urgence": {
+    instagram: {
+      caption: "Ta voiture pile. Ton pied n'a pas bougé. Elle a freiné sans toi.\n\nDossier 067 : le freinage d'urgence automatique ouvert. Dans la calandre, un radar qui mesure la distance et la vitesse. Derrière le pare-brise, une caméra qui trie ce qu'elle voit. Au milieu, un calculateur qui divise la distance par ta vitesse : le temps avant le choc. Depuis juillet, dans l'Union européenne, plus aucune voiture neuve ne s'immatricule sans lui.\n\nDans le menu de ta voiture, l'aide au freinage d'urgence : activée… ou coupée ?",
+      hashtags: ["#freinagedurgence", "#voiture", "#securiteroutiere", "#commentcamarche", "#lesaviezvous"],
+    },
+    youtube: {
+      title: "Ta voiture pile… et ton pied n'a pas bougé : le freinage d'urgence automatique ouvert",
+      description: "Dossier 067 — le freinage d'urgence automatique ouvert (l'AEB, « AEBS » dans le règlement ONU n° 152) : dans la calandre ou le pare-chocs, un radar mesure la distance et la vitesse ; en haut du pare-brise, une caméra détecte et classe les piétons et les cyclistes, même partiellement masqués, avec des algorithmes de traitement d'image et des méthodes d'intelligence artificielle ; entre les deux, un calculateur rapproche les deux flux et compare la trajectoire de la voiture à celle du piéton. Il calcule le temps avant le choc (la distance divisée par la vitesse de rapprochement) et le compare à ce qu'il faut pour s'arrêter : à 50 km/h, en freinant à 5 m/s², la demande minimale fixée par le règlement, environ 19 mètres (notre calcul). Il alerte le conducteur au plus tard au début du freinage d'urgence, puis freine si personne ne réagit ; le conducteur peut reprendre la main à tout moment. Devant un piéton, le règlement l'exige de 20 à 60 km/h, et reconnaît qu'il ne marche pas dans toutes les conditions (météo, adhérence). Depuis le 7 juillet 2026, une voiture neuve ne peut plus être immatriculée dans l'Union européenne sans freinage d'urgence piétons et cyclistes (règlement 2019/2144) ; les voitures déjà en circulation n'y sont pas tenues. Il se coupe dans le menu, avec deux gestes, jamais au-dessus de 10 km/h, un voyant allumé, et se rallume à chaque démarrage. Une reconstitution : la scène est un scénario, celui de l'essai Euro NCAP de l'enfant qui sort de derrière deux voitures garées ; le mécanisme suit le règlement ONU n° 152, le règlement (UE) 2019/2144, Bosch Mobility, Euro NCAP et Service-Public.\n\nGaragistes, moniteurs d'auto-école : qu'est-ce qu'on a simplifié ? Et toi : dans le menu de ta voiture, l'aide au freinage d'urgence… activée, ou coupée ?",
+      hashtags: ["#shorts", "#freinagedurgence", "#voiture", "#securiteroutiere", "#science"],
+    },
+  },
+  "068-ravitaillement": {
+    instagram: {
+      caption: "Ta perche vise un panier. En plein vol, derrière un avion de ligne.\n\nDossier 068 : le ravitaillement en vol ouvert. Au bout de l'aile du Phénix, l'A330 ravitailleur de l'armée de l'Air, une nacelle déroule vingt-sept mètres de tuyau. Au bout, un panier que personne ne tient : l'air le tire en arrière, comme un parachute. Ton Rafale y prend environ six cents kilos de carburant par minute… à condition d'y entrer presque au pas.\n\nTu rates le panier : tu insistes… ou tu recules ?",
+      hashtags: ["#rafale", "#aviation", "#armeedelair", "#commentcamarche", "#lesaviezvous"],
+    },
+    youtube: {
+      title: "Ta perche vise un panier… en plein vol : le ravitaillement en vol ouvert",
+      description: "Dossier 068 — le ravitaillement en vol ouvert, par tuyau et panier : celui que prend le Rafale. Le Phénix, l'A330 MRTT de l'armée de l'Air, porte deux nacelles en bout d'aile ; chacune déroule un tuyau souple de 27 mètres terminé par un panier, l'entonnoir que vise la perche du chasseur. Dans la nacelle, un enrouleur freiné reprend le mou du tuyau ; au bout, personne ne tient le panier : l'air le tire en arrière, comme un parachute, et garde le tuyau tendu. À 250-300 nœuds, environ 500 km/h, le chasseur ne fonce pas : il rattrape le panier à environ deux nœuds, la vitesse d'un piéton. Trop doucement, le contact reste incomplet et rien ne passe ; trop fort, le tuyau part en fouet et peut abîmer la perche. En approchant, l'onde de proue, l'air que le nez du chasseur pousse devant lui, peut repousser le panier. Au contact, l'embout et le panier s'ouvrent ensemble et le carburant passe : une nacelle peut donner jusqu'à 1,3 tonne par minute ; lors d'un exercice, chaque Rafale en a pris environ trois tonnes en cinq minutes, près de 600 kilos par minute. La grande perche rigide du Phénix, elle, sert aux avions qui ne peuvent pas prendre les nacelles. Une reconstitution : la scène est un scénario ; sources : fiche technique A330 Phénix de l'armée de l'Air, Airbus (A330 MRTT), Public Sénat, Le Petit Journal Jakarta, Outremers 360, brevets américains sur les paniers de ravitaillement.\n\nPilotes, mécaniciens, ravitailleurs : qu'est-ce qu'on a simplifié ? Et toi : tu rates le panier, tu insistes… ou tu recules ?",
+      hashtags: ["#shorts", "#rafale", "#aviation", "#armeedelair", "#science"],
+    },
+  },
 };
 
 const problems = [];
