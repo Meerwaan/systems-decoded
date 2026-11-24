@@ -17,22 +17,33 @@
     "language": "fr"
   },
   "cover": {
-    "at": "eclate$",
+    "at": "principe:dit+0.8",
     "title": [
       "Le GPS",
       "au millionième"
     ],
     "cam": {
       "tx": 0,
-      "ty": 60,
-      "tz": -8,
-      "d": 250,
-      "az": -36,
-      "el": 10,
-      "shift": -430,
+      "ty": 44,
+      "tz": -7,
+      "d": 300,
+      "az": -40,
+      "el": 30,
+      "fov": 34,
+      "shift": -620,
       "side": 0,
-      "fov": 30,
       "roll": 0
+    },
+    "state": {
+      "set": 0,
+      "explode": 1,
+      "satExplode": 1,
+      "thread": 1,
+      "travel": 0.4,
+      "ruler": 1,
+      "litChip": 1,
+      "litOsc": 1,
+      "litClock": 0.6
     }
   },
   "post": {
@@ -305,10 +316,40 @@
     },
     {
       "type": "sample",
+      "file": "amb-voiture.wav",
+      "loop": true,
+      "from": 0,
+      "to": "ouvre-0.04",
+      "gain": -22,
+      "bus": "under",
+      "fade": 0.3,
+      "curve": [
+        [
+          0,
+          0.85
+        ],
+        [
+          "promesse",
+          0.6
+        ],
+        [
+          "scene",
+          1
+        ],
+        [
+          "tobench",
+          0.8
+        ]
+      ]
+    },
+    {
+      "type": "sample",
       "file": "amb-tension.wav",
       "loop": true,
       "from": 0,
       "gain": -16,
+      "bus": "under",
+      "fade": 0.05,
       "curve": [
         [
           0,
@@ -316,7 +357,11 @@
         ],
         [
           "explode",
-          0.5
+          0.4
+        ],
+        [
+          "repos",
+          0.55
         ],
         [
           "tozero",
@@ -327,12 +372,16 @@
           1
         ],
         [
+          "snap",
+          0.6
+        ],
+        [
           "toverdict",
           0.45
         ],
         [
           "tocta",
-          0.4
+          0.35
         ],
         [
           "rewind",
@@ -342,10 +391,69 @@
     },
     {
       "type": "sample",
+      "file": "amb-voiture.wav",
+      "loop": true,
+      "from": "tozero",
+      "to": "tocta",
+      "gain": -23,
+      "bus": "under",
+      "fade": 0.3,
+      "curve": [
+        [
+          "tozero",
+          1
+        ],
+        [
+          "toverdict",
+          0.7
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "amb-voiture.wav",
+      "loop": true,
+      "from": 78.6,
+      "to": "like-0.1",
+      "gain": -28,
+      "bus": "under",
+      "fade": 0.4
+    },
+    {
+      "type": "sample",
+      "file": "amb-voiture.wav",
+      "loop": true,
+      "from": "toloop",
+      "gain": -22,
+      "bus": "under",
+      "fade": 0.3
+    },
+    {
+      "type": "sample",
       "file": "sig-dossier.wav",
       "at": 0.02,
       "gain": -8,
       "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "045-telemetrie.wav",
+      "at": 6.37,
+      "gain": -16,
+      "dur": 1.3,
+      "fade": 0.5
+    },
+    {
+      "type": "sample",
+      "file": "clic-mecanisme.wav",
+      "at": 9.56,
+      "gain": -12
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": 10.4,
+      "gain": -16
     },
     {
       "type": "sample",
@@ -381,11 +489,31 @@
     },
     {
       "type": "sample",
-      "file": "riser.wav",
-      "at": "repos$",
-      "to": "tozero",
-      "offset": 1.5,
-      "gain": -22
+      "file": "pieces-glissent.wav",
+      "at": 27.4,
+      "gain": -12,
+      "dur": 1.5,
+      "fade": 0.5
+    },
+    {
+      "type": "sample",
+      "file": "clic-mecanisme.wav",
+      "at": 30.06,
+      "gain": -12
+    },
+    {
+      "type": "sample",
+      "file": "045-telemetrie.wav",
+      "at": 38.33,
+      "gain": -15,
+      "dur": 1,
+      "fade": 0.4
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": 40.22,
+      "gain": -16
     },
     {
       "type": "sample",
@@ -396,16 +524,38 @@
     },
     {
       "type": "sample",
-      "file": "impact-lourd.wav",
+      "file": "045-telemetrie.wav",
+      "at": 50.6,
+      "gain": -14,
+      "dur": 1.2,
+      "fade": 0.4
+    },
+    {
+      "type": "sample",
+      "file": "045-telemetrie.wav",
+      "at": 57.21,
+      "gain": -13,
+      "dur": 1.2,
+      "fade": 0.4
+    },
+    {
+      "type": "sample",
+      "file": "clic-mecanisme.wav",
+      "at": 60.66,
+      "gain": -11
+    },
+    {
+      "type": "sample",
+      "file": "bip.wav",
       "at": "snap",
-      "gain": -15,
+      "gain": -10,
       "bus": "main"
     },
     {
       "type": "sample",
       "file": "impact-sec.wav",
       "at": "stamp",
-      "gain": -15
+      "gain": -13
     },
     {
       "type": "sample",
