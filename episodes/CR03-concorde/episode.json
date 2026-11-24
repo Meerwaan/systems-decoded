@@ -5,6 +5,7 @@
   "title": "Concorde",
   "fps": 30,
   "lead": 0.2,
+  "voPartiel": true,
   "tail": 0.45,
   "voice": {
     "name": "Eric",
@@ -94,7 +95,7 @@
     "« Aucune manœuvre de l'équipage n'aurait pu empêcher l'accident » — BEA, synthèse [P]",
     "Épinglé : la lamelle avait été remplacée à Houston le 9 juillet 2000, seize jours avant l'accident — BEA 2001 § 16.6.3 [P]",
     "Annonce du CR04 : cinquante-neuf minutes après l'arrêt de sa locomotive, un train garé démarre tout seul (Lac-Mégantic) — fait validé, dossier CR04",
-    "Reconstitution : la forme du feu, la trajectoire du débris de pneu et l'allure de l'onde dans le kérosène ne sont décrites par aucune source, l'image les reconstitue ; ni cabine, ni passager, ni image du crash",
+    "Reconstitution : la forme du feu, la trajectoire du débris de pneu et l'allure de l'onde dans le kérosène ne sont décrites par aucune source, l'image les reconstitue ; ni cabine, ni passager, ni impact : l'avion plonge sur l'hôtel et l'image coupe avant",
     "Image (architecte, 13/11) : maquettes d'argile reconstituées — le Concorde au 1:20 d'après son trois-vues publié (longueur 61,66 m, envergure 25,6 m, voie 7,72 m, empattement 18,19 m), la piste 26R (4 215 × 45 m) au 1:20, distances à l'ouest de la piste COMPRESSÉES (Gonesse, l'hôtel et la piste du Bourget beaucoup plus près qu'en vrai) ; positions sur la piste de V1 (≈ 1 240 m), de la lamelle (≈ 1 780 m) et de la rotation reconstituées depuis les heures du CVR, non lues ; le réservoir n° 5 en coupe au 1:2 (une baie entre deux nervures, le panneau grossi), la jauge de débit (0 à 70 kg/s) est un indicateur du film, pas un instrument de bord ; le véhicule d'inspection est générique ; aucune cabine, aucun passager, aucune image du crash."
   ],
   "beats": [
@@ -183,7 +184,7 @@
       "hold": 0.3,
       "text": "[16:44:31|Trente et une secondes]. Ton Concorde s'écrase sur un hôtel. [113|Cent treize] morts. Deux minutes pile après le top.",
       "vo": "[calm] Trente et une secondes. Ton Concorde s'écrase sur un hôtel. Cent treize morts. Deux minutes pile après le top.",
-      "voir": "Aucune image du crash : l'horloge se fige à 16:44:31 et le T− tombe à zéro ; retour sur la piste vide de Roissy, au ras du bitume, la lamelle seule au premier plan, la traînée de suie qui s'éloigne."
+      "voir": "L'avion plonge sur l'hôtel, coupe avant l'impact ; puis la lamelle en gros plan sur la piste vide."
     },
     {
       "id": "defaut",
@@ -221,14 +222,14 @@
     },
     {
       "id": "abo",
-      "text": "+Abonne-toi+ : prochain compte à rebours. [59|Cinquante-neuf] minutes après l'arrêt de sa locomotive, un train garé démarre tout *seul*.",
-      "vo": "[warm, conversational] Abonne-toi : [short pause] prochain compte à rebours. Cinquante-neuf minutes après l'arrêt de sa locomotive, un train garé démarre tout seul.",
-      "voir": "Panneau « S'abonner » et chevrons vers la colonne de boutons ; derrière, dans le noir chaud, une locomotive en maquette, phares éteints, et l'horloge ambre qui tourne de cinquante-neuf minutes."
+      "text": "+Abonne-toi+ : prochain compte à rebours. Un Airbus sans carburant, qui plane [19|dix-neuf] minutes au-dessus de l'*Atlantique*.",
+      "vo": "[warm, conversational] Abonne-toi : [short pause] prochain compte à rebours. Un Airbus sans carburant, qui plane dix-neuf minutes au-dessus de l'Atlantique.",
+      "voir": "Panneau « S'abonner » et chevrons vers la colonne de boutons ; derrière, dans le noir chaud, un biréacteur en maquette, moteurs éteints, qui plane au-dessus d'une mer sombre, et l'horloge ambre qui égrène dix-neuf minutes."
     },
     {
       "id": "boucle",
-      "text": "Tout s'est joué à la seconde…",
-      "vo": "[calm] Tout s'est joué à la seconde,",
+      "text": "Lui, dix-neuf minutes. Toi, deux… parce que",
+      "vo": "[calm] Lui, dix-neuf minutes. Toi, deux. Parce que,",
       "voir": "L'horloge rembobine vers 16:43:13 ; la caméra redescend au ras de la piste de Roissy et retrouve exactement la première image : le Concorde qui passe au-dessus, le feu sous l'aile gauche, la lamelle au premier plan."
     }
   ],
@@ -250,7 +251,7 @@
     "todepuis": "depuis-0.14",
     "tocta": "comment-0.12",
     "toabo": "abo-0.14",
-    "toloop": "boucle-0.12",
+    "toloop": "boucle:Toi-0.12",
     "interieur1": "promesse:l'intérieur",
     "vun": "principe:V1",
     "apres": "principe:Après",
@@ -286,8 +287,8 @@
     "inspections": "depuis:inspections",
     "remontes": "comment:remontes",
     "duelB": "comment:pas",
-    "locomotive": "abo:locomotive",
-    "rewind": "boucle:joué"
+    "airbus": "abo:Airbus",
+    "rewind": "boucle:Toi"
   },
   "bedVolume": 0.8,
   "sons": [
@@ -331,8 +332,7 @@
       "id": "CR03-reacteurs",
       "image": "les quatre réacteurs à pleine poussée, post-combustion allumée, du « Top » (t1) à l'issue ; ils retombent au moteur 2 coupé (t5) et quand la poussée s'effondre (t8) ; le décollage de 2001 (comment)",
       "duree": 6,
-      "prompt": "Four Concorde turbojet engines at full takeoff power with afterburners lit: steady deep thundering roar with crackle, heard outdoors from close behind the aircraft on the runway, continuous and loopable, isolated, no music",
-      "reserve": true
+      "prompt": "Four Concorde turbojet engines at full takeoff power with afterburners lit: steady deep thundering roar with crackle, heard outdoors from close behind the aircraft on the runway, continuous and loopable, isolated, no music"
     }
   ],
   "sfx": [
@@ -358,15 +358,15 @@
           0.4
         ],
         [
+          "toreservoir",
+          0.75
+        ],
+        [
           "tot1",
           0.8
         ],
         [
           "tot3",
-          1
-        ],
-        [
-          "toissue",
           1
         ],
         [
@@ -429,11 +429,11 @@
           1
         ],
         [
-          "toissue-0.05",
+          "issue:113-0.22",
           1
         ],
         [
-          "toissue",
+          "issue:113-0.17",
           0.25
         ],
         [
@@ -488,6 +488,38 @@
     },
     {
       "type": "sample",
+      "file": "CR03-reacteurs.wav",
+      "loop": true,
+      "from": "promesse-0.12",
+      "to": "toreservoir",
+      "gain": -21,
+      "bus": "under",
+      "fade": 0.08,
+      "curve": [
+        [
+          "promesse-0.12",
+          0.45
+        ],
+        [
+          "toprincipe-0.05",
+          0.45
+        ],
+        [
+          "toprincipe",
+          0.7
+        ],
+        [
+          "apres",
+          0.9
+        ],
+        [
+          "toreservoir",
+          1
+        ]
+      ]
+    },
+    {
+      "type": "sample",
       "file": "CR03-kerosene-fuite.wav",
       "loop": true,
       "from": "promesse:ouvert+0.3",
@@ -500,11 +532,93 @@
       "type": "sample",
       "file": "CR03-torche-feu.wav",
       "loop": true,
-      "from": "flammes",
+      "from": "interieur1+0.2",
+      "to": "toprincipe",
+      "gain": -22,
+      "bus": "under",
+      "fade": 0.3
+    },
+    {
+      "type": "sample",
+      "file": "CR03-reacteurs.wav",
+      "loop": true,
+      "from": "tot1",
       "to": "toissue",
+      "gain": -19,
+      "bus": "under",
+      "fade": 0.3,
+      "curve": [
+        [
+          "tot1",
+          0.3
+        ],
+        [
+          "top",
+          0.35
+        ],
+        [
+          "t1:gaz",
+          1
+        ],
+        [
+          "t1:Sur-0.14",
+          0.95
+        ],
+        [
+          "t1:Sur-0.08",
+          0.35
+        ],
+        [
+          "tot2-0.04",
+          0.4
+        ],
+        [
+          "tot2",
+          0.9
+        ],
+        [
+          "tot3",
+          0.6
+        ],
+        [
+          "eclate",
+          1
+        ],
+        [
+          "flammes",
+          0.8
+        ],
+        [
+          "coupe",
+          0.65
+        ],
+        [
+          "etouffer",
+          0.5
+        ],
+        [
+          "tot8",
+          0.45
+        ],
+        [
+          "effondre",
+          0.25
+        ],
+        [
+          "tombe",
+          0.12
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "CR03-torche-feu.wav",
+      "loop": true,
+      "from": "flammes",
+      "to": "issue:113-0.17",
       "gain": -17,
       "bus": "under",
-      "fade": 0.6,
+      "fade": 0.12,
       "curve": [
         [
           "flammes",
@@ -540,7 +654,19 @@
         ],
         [
           "tombe",
-          0.35
+          0.4
+        ],
+        [
+          "toissue",
+          0.5
+        ],
+        [
+          "issue:s'écrase-0.1",
+          0.75
+        ],
+        [
+          "issue:113-0.2",
+          1
         ]
       ]
     },
@@ -556,54 +682,6 @@
     },
     {
       "type": "sample",
-      "file": "CR03-reacteurs.wav",
-      "loop": true,
-      "from": "t1:gaz",
-      "to": "toissue",
-      "gain": -19,
-      "bus": "under",
-      "fade": 0.6,
-      "curve": [
-        [
-          "t1:gaz",
-          0.55
-        ],
-        [
-          "t2",
-          0.85
-        ],
-        [
-          "t3",
-          1
-        ],
-        [
-          "flammes",
-          0.8
-        ],
-        [
-          "coupe",
-          0.65
-        ],
-        [
-          "etouffer",
-          0.5
-        ],
-        [
-          "tot8",
-          0.45
-        ],
-        [
-          "effondre",
-          0.25
-        ],
-        [
-          "tombe",
-          0.12
-        ]
-      ]
-    },
-    {
-      "type": "sample",
       "file": "CR03-torche-feu.wav",
       "loop": true,
       "from": "tocta",
@@ -611,6 +689,34 @@
       "gain": -24,
       "bus": "under",
       "fade": 0.4
+    },
+    {
+      "type": "sample",
+      "file": "CR03-reacteurs.wav",
+      "loop": true,
+      "from": "comment:Concorde-0.14",
+      "to": "toloop",
+      "gain": -25,
+      "bus": "under",
+      "fade": 0.4,
+      "curve": [
+        [
+          "comment:Concorde-0.14",
+          0.55
+        ],
+        [
+          "comment:revole",
+          1
+        ],
+        [
+          "toabo",
+          0.75
+        ],
+        [
+          "toloop",
+          0.2
+        ]
+      ]
     },
     {
       "type": "sample",
@@ -638,14 +744,6 @@
       "type": "sample",
       "file": "relais.wav",
       "at": "t1-0.08",
-      "gain": -9,
-      "dur": 0.3,
-      "fade": 0.1
-    },
-    {
-      "type": "sample",
-      "file": "relais.wav",
-      "at": "t2-0.08",
       "gain": -9,
       "dur": 0.3,
       "fade": 0.1
@@ -752,6 +850,12 @@
       "gain": -9,
       "dur": 0.3,
       "fade": 0.1
+    },
+    {
+      "type": "sample",
+      "file": "CR03-debris-aile.wav",
+      "at": "depuis:pneus+0.21",
+      "gain": -9
     },
     {
       "type": "sample",
