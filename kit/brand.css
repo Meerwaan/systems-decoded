@@ -288,6 +288,31 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 .chip--live { left: 0; top: 0; color: var(--signal); font-size: 26px; }
 .chip--live b { font: 700 42px/1 var(--mono); letter-spacing: -0.02em; }
 
+/* LES ÉTIQUETTES XL (25/11, « tout nommer » lu sans le son, sur Facebook) — opt-in : <div id="root" data-labels="xl">
+   (le modèle l'a ; un film monté avant ne change pas). Le nom en Barlow Condensed 62 px (≈ 16 px à 270 px de large,
+   contre 10 en mono 42), le petit mot au-dessus, une plaque plus dense ; direct.js garde l'étiquette dans le cadre sûr. */
+[data-labels="xl"] .chip--live {
+  flex-direction: column; align-items: flex-start; gap: 7px; padding: 11px 20px 13px;
+  border-width: 3px; background: rgba(7, 10, 12, 0.84); font: 500 23px/1 var(--mono); letter-spacing: 0.14em;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.55);
+}
+[data-labels="xl"] .chip--live b { font: 700 62px/0.92 var(--display); letter-spacing: 0.012em; }
+
+/* LE CHIFFRE (25/11) — blocks.js · keyFigure : le chiffre-clé que dit la voix, géant dans la zone haute (436 → 790),
+   qui compte jusqu'à sa valeur et se pose SUR le mot ; l'unité en toutes lettres. Une à la fois, comme tout panneau. */
+.fig {
+  position: absolute; left: var(--safe-l); right: var(--clear-r); top: calc(var(--slot-top) + 4px);
+  opacity: 0; pointer-events: none; color: var(--ink);
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.55), 0 0 26px rgba(0, 0, 0, 0.9);
+}
+.fig__k { color: var(--ink); }
+.fig__n { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 20px; transform-origin: 0 0; } /* the landing pop grows away from the line above */
+.fig__v { font: 800 204px/1.18 var(--display); letter-spacing: -0.005em; font-variant-numeric: tabular-nums; }
+.fig__u { font: 800 84px/1.2 var(--display); letter-spacing: 0.01em; text-transform: uppercase; }
+.fig--stack .fig__u { flex-basis: 100%; font-size: 60px; } /* a unit too long to stand beside the figure */
+.fig.is-veille .fig__v, .fig.is-veille .fig__u { color: var(--veille); }
+.fig.is-signal .fig__v, .fig.is-signal .fig__u { color: var(--signal); }
+
 /* the long's open thread (blocks.js · threadCall): the question a chapter leaves open, under the chapter card after a mid-roll */
 .thread { position: absolute; z-index: 2; opacity: 0; pointer-events: none; } /* above the cards, whenever they are built */
 .thread__k { display: flex; align-items: center; gap: 12px; font: 500 18px/1 var(--mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--signal); }
