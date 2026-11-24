@@ -22,7 +22,9 @@
   const HOUR = 20; // l'heure fixe de sortie (docs/plan-scale-novembre.md)
   const LONG_DAYS = [2, 4, 6]; // mardi, jeudi, samedi : les longs (docs/plan-rush-youtube.md)
   const CR_DAYS = [3, 0]; // mercredi, dimanche : les Comptes à rebours, en plus du court (règle du 05/11)
-  const CR_HOUR = 18; // deux heures avant le court : jamais deux sorties TikTok l'une sur l'autre
+  const CR_HOUR = 22; // deux heures après le court (docs/scale/1M-30j/plan.md, 18/11 : rien avant 19 h, jamais deux sorties TikTok à moins de deux heures)
+  const EARLIEST = 19; // avant 19 h, médiane 2,1 k vues contre 18 k après (diagnostic du 18/11)
+  const LATEST = 23; // les films qui ont percé sont sortis entre 19 h et 23 h
   const hourOf = (d) => (/^CR[0-9]/.test(d.id) ? CR_HOUR : HOUR);
   const MEM_KEY = "sd.bureau.v2";
   const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -149,7 +151,7 @@
     if (diff > 1 && diff < 7) return DAYS_LONG[parseDay(k).getDay()];
     return dayLabel(k);
   };
-  /** Le temps qui reste avant l'heure de sortie aujourd'hui (20 h, 18 h pour un Compte à rebours), ou null s'il est passé. */
+  /** Le temps qui reste avant l'heure de sortie aujourd'hui (20 h, 22 h pour un Compte à rebours), ou null s'il est passé. */
   function untilTonight(hour = HOUR) {
     const now = new Date();
     const at = new Date(now);
@@ -297,7 +299,7 @@
   /* ---------------------------------------------------------------- le calendrier, calculé */
 
   // Un court par jour ; les longs (L, compilations) le mardi, le jeudi, le samedi ; une promo (HS) le
-  // jour de son long ; un Compte à rebours le mercredi et le dimanche à 18 h, en plus du court. Un numéro
+  // jour de son long ; un Compte à rebours le mercredi et le dimanche à 22 h, en plus du court. Un numéro
   // de 90 à 99 (CR90…) est un essai : il n'a de jour que si on lui en donne un.
   const slotOf = (d) => (/^[A-Z]+9\d\b/.test(d.id) ? "essai" : /^CR\d/.test(d.id) ? "cr" : /^HS\d/.test(d.id) ? "promo" : d.long || /^C\d/.test(d.id) ? "long" : "short");
 
@@ -351,7 +353,7 @@
       if (!byDay.has(e.day)) byDay.set(e.day, []);
       byDay.get(e.day).push(e);
     }
-    const rank = (e) => ({ cr: 0, short: 1, long: 2, promo: 3, essai: 4 })[slotOf(e.d)];
+    const rank = (e) => ({ short: 0, cr: 1, long: 2, promo: 3, essai: 4 })[slotOf(e.d)]; // dans l'ordre de la soirée : le court à 20 h, le Compte à rebours à 22 h
     for (const list of byDay.values()) list.sort((a, b) => rank(a) - rank(b));
     // les jours à venir sans court prêt : ce qu'il ne faut pas découvrir le soir même
     const gaps = [];
@@ -969,6 +971,34 @@
 
   /* ---------------------------------------------------------------- Publier */
 
+  /** Un film qui a manqué son heure : le prochain créneau TikTok libre, jamais avant 19 h ni après 23 h, à 20 h ou à 22 h
+   *  (deux heures entre deux sorties). Il ne prend jamais la place d'un autre film : s'il y a déjà un court à 20 h, c'est 22 h. */
+  function catchUp(d) {
+    const now = new Date();
+    const onTikTok = (e) => e.d !== d && ["short", "cr", "promo"].includes(slotOf(e.d)) && (e.d.platforms || ["tiktok"]).includes("tiktok");
+    for (let i = 0; i < 14; i++) {
+      const day = addDays(today(), i);
+      if (i === 0 && now.getHours() >= LATEST) continue;
+      const taken = [...new Set((state.cal.byDay.get(day) || []).filter(onTikTok).map((e) => hourOf(e.d)))];
+      const hour = [HOUR, CR_HOUR].find((x) => !taken.includes(x));
+      if (hour == null) continue;
+      const nowOk = i === 0 && now.getHours() >= Math.max(hour, EARLIEST);
+      // posté maintenant, il peut tomber à moins de deux heures d'une sortie de ce soir : elle attend
+      const mins = now.getHours() * 60 + now.getMinutes();
+      const clash = nowOk && taken.some((x) => x * 60 >= mins && x * 60 - mins < 120);
+      return { day, hour, now: nowOk, clash };
+    }
+    return null;
+  }
+  function catchUpLine(d) {
+    const slot = catchUp(d);
+    const rule = `Pas avant ${EARLIEST}${SP}h`;
+    if (!slot) return [`${rule}, jamais deux sorties TikTok à moins de deux heures.`];
+    if (slot.now) return [h("b", { text: "Poste-le maintenant" }), `, avant ${LATEST}${SP}h.`, slot.clash ? " Ce qui sort ensuite ce soir attend deux heures." : ""];
+    const when = `${slot.day === today() ? "ce soir" : relDay(slot.day)} à ${slot.hour}${SP}h`;
+    return [`${rule} : `, h("b", { text: when }), slot.hour === CR_HOUR && !/^CR[0-9]/.test(d.id) ? ", deux heures après le court." : "."];
+  }
+
   /** Le titre de l'onglet : où en est le film du jour. */
   function publierHead(d) {
     const day = state.cal.dayOf.get(d.dir);
@@ -977,9 +1007,10 @@
     if (onlineSomewhere(d)) return ["En cours", ["Reste ", h("b", { text: waiting(d).map((p) => p.name).join(", ") }), ` pour ${d.id}.`]];
     if (day === today()) {
       const left = untilTonight(hourOf(d));
-      return [hourOf(d) < HOUR ? "Aujourd'hui" : "Ce soir", left ? [h("b", { text: `${hourOf(d)}${SP}h` }), ` · dans ${left}`] : [h("b", { text: `${hourOf(d)}${SP}h passée` }), " · à publier dès que possible"]];
+      if (left) return [hourOf(d) < HOUR ? "Aujourd'hui" : "Ce soir", [h("b", { text: `${hourOf(d)}${SP}h` }), ` · dans ${left}`]];
+      return [`${hourOf(d)}${SP}h passée`, catchUpLine(d)];
     }
-    if (day && day < today()) return ["En retard", [`Prévu ${relDay(day)}, `, h("span", { class: "warn", text: "pas encore publié" }), "."]];
+    if (day && day < today()) return ["En retard", [`Prévu ${relDay(day)}, `, h("span", { class: "warn", text: "pas encore publié" }), ". ", ...catchUpLine(d)]];
     if (day) return ["Prochain", ["Prévu ", h("b", { text: `${relDay(day)} à ${hourOf(d)}${SP}h` }), "."]];
     return ["À publier", null];
   }
@@ -1279,7 +1310,7 @@
             ),
           )
         : null,
-      h("p", { class: "note" }, `La règle : un court par jour à ${HOUR}${SP}h ; un Compte à rebours en plus le mercredi et le dimanche à ${CR_HOUR}${SP}h ; les longs et les compilations le mardi, le jeudi et le samedi ; une promo le jour de son long. Jamais plus de deux sorties TikTok le même jour. Une date proposée suit la file toute seule ; une date que tu fixes ne bouge plus.`),
+      h("p", { class: "note" }, `La règle : un court par jour à ${HOUR}${SP}h ; un Compte à rebours en plus le mercredi et le dimanche à ${CR_HOUR}${SP}h ; les longs et les compilations le mardi, le jeudi et le samedi ; une promo le jour de son long. Rien sur TikTok avant ${EARLIEST}${SP}h, jamais deux sorties à moins de deux heures : un film qui a manqué son soir prend le prochain créneau libre, il ne sort pas le lendemain midi. Une date proposée suit la file toute seule ; une date que tu fixes ne bouge plus.`),
     );
   }
 
