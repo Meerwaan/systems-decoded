@@ -29,6 +29,8 @@ Tu n'écris que dans ton fichier et ton journal. Les sons ne sont plus les tiens
 
 **Les exigences de Merwan, toujours** : zéro image parasite, rien qui scintille ; un quart de tour en une seconde est une coupe ; une coupe se pose quelques images avant la phrase qui la motive ; de 10 à 25 s, un changement toutes les 2 à 3 s, aucune plage lente ; un sujet par plan.
 
+**Ce qui s'affiche se lit sans le son** (`docs/recette-actes.md` → « Ce qui s'affiche ») : un chiffre que dit la voix et que ton plan donne à retenir passe en **chiffre géant** (`keyFigure`). Il en faut trois à cinq par film : la section de ton acte dit lesquels ; s'il n'y a rien, choisis-les et dis-le. Le chiffre est seul dans la zone haute, le sujet cadré dessous, et il est sorti avant la coupe. Les étiquettes sont XL : un ou deux mots, jamais l'une sur l'autre ni sur le sujet.
+
 ## Ton message final, douze lignes au plus
 
 Ce qui est monté (un plan par ligne, très court) ; la pose et l'état rendus à l'acte suivant ; les plans un cran en dessous, dits franchement, avec leur repère ; « À changer ailleurs » (lignes exactes) ; tes images lues. L'acte 2 propose la couverture (repère, pose `el` ≥ 28, état où tout le système est éclairé et où quelque chose luit). `fin.js` dit si la dernière image est la première (tirées côte à côte, et `D.first` relu).
