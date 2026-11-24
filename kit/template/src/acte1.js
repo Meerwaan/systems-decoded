@@ -21,7 +21,9 @@ export default function acte1({ D, world }) {
   // B · C — …
   shot(t.promesse, t.scene - t.promesse, { d: 190, az: -26, el: 14, fov: 34 }, "sine.inOut", 300);
 
-  // the scene: the danger grows, the clock runs
+  // the scene: the danger grows, the clock runs. The stake the voice puts in a number (a speed, a distance, a mass)
+  // stands giant in the top slot while it is said — keyFigure(tl, { at, hideAt, value, unit, kicker, tone: "signal" })
+  // from @kit/blocks.js: 3 to 5 in a film, one at a time, gone before the cut; the subject framed under it.
   st(t.scene, t.tard - t.scene + 0.4, { threat: 1 }, "sine.in");
   // …and the camera closes on the one thing that can stop it: act 2 cuts to the bench from VIEW.system
   shot(t.seule - 0.2, t.tobench - t.seule + 0.2, VIEW.system, "sine.inOut", 190);

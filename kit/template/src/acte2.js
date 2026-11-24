@@ -26,7 +26,10 @@ export default function acte2({ D, world, co }) {
   cTop.hide(tl, t.coeur - 0.4);
 
   // "pourquoi ça marche ?" — the principle: the heart again, close, and the law shown on the part itself
-  // (a force, a flow, a heat), never a diagram pasted beside it. Its number goes in a chip if the image can't show it.
+  // (a force, a flow, a heat), never a diagram pasted beside it. The number we remember is said by the voice and shown
+  // GIANT in the top slot, counting up and landing on its word (blocks.js · keyFigure, docs/recette-actes.md):
+  //   keyFigure(tl, { at: t.chiffre, hideAt: t.repos - 0.1, value: 6, unit: "tonnes", kicker: "En douze secondes", tone: "veille" });
+  // the subject is framed under it (y > 800) while it stands, and no chip enters the top slot meanwhile.
   st(t.principe, 0.6, { heart: 1.6 }, "sine.inOut");
   shot(t.principe - 0.1, t.repos - t.principe + 0.1, { d: 48, az: -46, el: 14 }, "sine.inOut");
 
