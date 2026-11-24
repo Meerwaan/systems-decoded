@@ -19,7 +19,7 @@ Ce que reçoit tout agent qui monte un acte (`acte1.js`, `acte2.js`, `acte3.js`,
 - **`POSE0` et `FIRST` sont choisis avant le montage** (une planche de quatre candidates, lue par celui qui orchestre) et collés dans `world.js` : personne ne les change — la fin compare la dernière image à la première. Si tu penses qu'il le faut, dis-le dans ton message final.
 - Tu n'écris que dans ton fichier et ton journal (`docs/journal/<ep>-<ton fichier>.md`). Ni `world.js`, ni `main.js`, ni `index.html`, ni `episode.json`, ni un décor : s'il manque une étiquette, un repère ou un nombre, écris la ligne exacte sous « À changer ailleurs » et dis-le dans ton message final. Ne lance aucun script du dossier temporaire que tu n'as pas écrit.
 - Les autres actes sont montés en même temps que le tien : si le build casse dans un autre fichier, attends trente secondes et relance.
-- **26 images lues au plus**, par planches de 8, AVEC l'en-tête et les zones de TikTok (sans `--bare`) : le sujet entre y ≈ 440 et 1160, rien d'important sous 1600 ni sous les boutons (x > 905 de y 880 à 1760), une seule étiquette à la fois en zone haute (436–790).
+- **26 images lues au plus**, par planches de 8, AVEC l'en-tête et les zones de TikTok (sans `--bare`) : le sujet entre y ≈ 440 et 1160, rien d'important sous 1600 ni sous les boutons (x > 905 de y 880 à 1760), une seule chose à la fois en zone haute (436–790) : un chiffre géant, une étiquette ou un panneau.
 
 ## La barre
 
@@ -29,6 +29,18 @@ Ce que reçoit tout agent qui monte un acte (`acte1.js`, `acte2.js`, `acte3.js`,
 - Acte 3 : en coupes. La voix y est hachée, par souffles courts : un plan par souffle, lisible en une demi-seconde ; deux pièces nommées à moins d'une seconde d'écart tiennent dans UN cadre. Le relâchement tombe sur la phrase où le système a gagné : `mood` passe à 0 là, pas avant.
 - Fin : chute → ce qui est dû et le commentaire → like → prochain dossier → boucle. Plus rien du sujet ne revient après l'annonce ; « Abonne-toi : prochain dossier… » est la seule demande d'abonnement du film, le panneau la montre. Rien d'un plan ne déborde sur le suivant : un titre a fini de sortir avant la coupe. **La dernière image est la première** : tire les deux côte à côte ; `D.commit` prévient dans la console si un nombre n'est pas revenu — `look` ne l'affiche pas, relis `D.first`.
 - Mouvements longs en `sine.inOut` ; une plongée ou un long recul par rapport (`shot(at, durée, pose, ease, fromD)`) ; un quart de tour en une seconde est une coupe ; ce que la caméra frôle est invisible, pas seulement éteint.
+
+## Ce qui s'affiche : le chiffre géant et les étiquettes XL (depuis le 26/11)
+
+Merwan, 25/11 : « des vidéos avec du dynamisme, des trucs qui sont affichés ». Sur Facebook, une partie du fil défile sans le son. Or une étiquette mono de 42 px fait ≈ 10 px sur un téléphone (vignette de 270 px), et les chiffres de la voix étaient des étiquettes de cette taille : sans le son, on ne les voyait pas. Preuve sur une copie du 056 : `docs/scale/1M-30j/upgrade-diagnostic.md`.
+
+- **Le chiffre géant** — `keyFigure(tl, { at, hideAt, value, from, count, decimals, prefix, unit, kicker, tone })` (`@kit/blocks.js`) : le chiffre que dit la voix, en Barlow Condensed 204 px dans la zone haute. Il compte pendant `count` s (0,5 par défaut ; 0 : posé d'un coup) et se pose à `at`, sur le mot : un repère `beat:mot`, 0,1 à 0,2 s avant pour qu'il soit posé quand le mot sonne. `unit` en toutes lettres (« kilomètres-heure », jamais « km/h ») ; trop longue, elle passe d'elle-même sous le chiffre. `kicker` : deux à cinq mots au-dessus, ce que le chiffre mesure (« Dans les écopes »). `tone` : `veille` quand c'est le système qui agit, `signal` pour la menace, `ink` sinon ; `prefix: "≈ "` pour un ordre de grandeur, `decimals` pour une virgule.
+  - **Trois à cinq par film** : les chiffres que le spectateur doit retenir (l'enjeu de la scène, le chiffre du principe, le pic de l'acte 3). Jamais un chiffre que la voix ne dit pas ni un chiffre absent de `sources`.
+  - **Seul dans la zone haute** : aucune étiquette ni aucun panneau n'y entre tant qu'il est là. Il a fini de sortir avant la coupe suivante (`hideAt` au plus tard sur la coupe ; la sortie dure 0,24 s).
+  - **Le sujet est cadré dessous** tant qu'il est là (y ≈ 800 à 1160) : le chiffre ne couvre jamais la pièce dont il parle. Vérifie sur la planche `look` à son instant et 0,3 s après.
+  - Il remplace l'étiquette-chiffre (« 6 TONNES » en `chip`) : un chiffre dit n'est jamais affiché deux fois.
+- **Les étiquettes XL** — `<div id="root" data-labels="xl">` (le modèle le porte ; court vertical seulement) : le nom de la pièce en Barlow Condensed 62 px, le petit mot en mono au-dessus. `direct.js` les garde dans le cadre sûr (x 88 → 890, y 420 → 1180) quelle que soit l'ancre. Plus grandes, elles se gênent plus vite : jamais l'une sur l'autre ni sur le sujet. Décale `dx` / `dy` plutôt que de les empiler ; si elles ne tiennent pas sans se toucher, le plan en montre moins ou se coupe en deux. Le nom tient en un ou deux mots (« ÉCOPES », pas « LES ÉCOPES DE REMPLISSAGE »).
+- Un dossier monté avant le 26/11 n'a ni l'un ni l'autre et ne change pas. Un dossier créé avant mais pas encore monté les prend : l'architecte ajoute `data-labels="xl"` à son `index.html`.
 
 ## Le plan-séquence — PILOTE sur le 038, pas encore la règle (05/11)
 

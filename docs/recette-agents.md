@@ -60,6 +60,8 @@ Les courbes TikTok du 015 (≈ 100 k vues) et du 012 (15 k) disent la même chos
 5. **Le système déjà là, petit mais lisible** — le brin vert en travers du pont : la promesse du film, sans légende.
 6. **Elle bouge dès l'image 1, par son sujet.** Le « rythme » de `qa` sur la première demi-seconde : 9,8 au 015 (c'est l'avion qui fonce), 3,3 à 3,7 aux 010, 013, 014, 1,4 au 025. Une poussée de caméra seule ne suffit pas : le sujet, ou un premier plan, traverse le cadre.
 
+**Et avant les six points, une barre : le sujet éclairé (règle du 26/11).** `npm run look` écrit « éclairé x % » sous chaque image de la première seconde. C'est la part de la bande du sujet (y 440–1160) plus claire que 70/255 ; elle est en rouge sous 25 %. Une candidate sous 25 % ne passe pas, quels que soient ses points. Mesuré sur les rendus 007-035 : c'est la seule mesure de l'image qui suive les vues TikTok (ρ 0,40). Elle vaut 37 % sur les films à plus de 15 k vues et 20 % sur ceux sous 2 500. Le 015 est à 35 %, le 056 à 5 % (`docs/scale/1M-30j/upgrade-diagnostic.md`). `npm run qa` la rappelle sous « rythme ». Sous 25 %, choisir un autre instant ne suffit pas. Il faut que le sujet soit plein et éclairé sur son halo, ou plus grand dans le cadre : des traits aux rayons X seuls sur fond sombre donnent 3 à 9 %.
+
 Sur la planche des quatre candidates, chacune est notée sur ces six points ; celle qui en coche le moins sort, même belle. Les options du plateau (ci-dessous) ne rattrapent pas une composition : sur l'accroche du 025, elles n'ont rien apporté de net à 270 px et n'y sont pas.
 
 ## L'image d'un studio : les options du plateau (depuis le 2026-10-21)
