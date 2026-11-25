@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Système Décodé · 053 · Carte sans contact</title>
+    <link rel="stylesheet" href="gen/brand.css" />
+    <script src="gen/gsap.min.js"></script>
+    <style>
+      /* Les dispositifs récurrents (en-tête, étiquettes, titre barré, les trois appels à l'action) sont stylés dans
+         kit/brand.css. Ici : ce qui n'existe que dans cet épisode. */
+
+      .chip--live, #retitle, #net, #next, #duel, .rail { opacity: 0; }
+      /* le second compteur de l'en-tête : la portée (Service-Public), veille ; le grand chiffre (l'écart) est coloré par main.js */
+      #hud-count { color: var(--veille); }
+      /* les étiquettes : couleur fixée par identifiant (.chip--live est signal par défaut) */
+      #chip-carte, #chip-bobine, #chip-module, #chip-puce, #chip-bob-c, #chip-courant, #chip-quatre, #chip-allume, #chip-eveil, #chip-emet, #chip-tienne, #chip-code, #chip-banque { color: var(--veille); }
+      #chip-toi, #chip-tram, #chip-pile, #chip-nopile, #chip-dort, #chip-premiere, #chip-dix, #chip-cinquante, #chip-osc { color: var(--ink); }
+      #chip-tpe, #chip-sac, #chip-montant, #chip-arret, #chip-bob-t, #chip-champ, #chip-trois, #chip-tissu, #chip-dicte, #chip-acoups, #chip-paye, #chip-lecteur { color: var(--signal); }
+      #next-fact span { font-size: 36px; line-height: 1.2; letter-spacing: 0.06em; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="90.867" data-width="1080" data-height="1920">
+      <canvas id="stage" width="1080" height="1920"></canvas>
+      <div id="vignette" class="layer"></div>
+      <div id="hud-shade"></div>
+      <div id="title-shade"></div>
+      <svg id="leaders" viewBox="0 0 1080 1920"></svg>
+
+      <header id="hud">
+        <div class="hud__tag"><i class="hud__dot"></i><span>Dossier 053</span></div>
+        <div class="hud__title" id="hud-title">Carte sans contact</div>
+        <div class="hud__clock" id="hud-clock">3 cm</div>
+        <div class="hud__count" id="hud-count"><span id="hud-count-l">Portée</span><b id="hud-count-v">≈ 4 cm</b></div>
+        <div class="hud__rule"></div>
+        <nav class="hud__acts">
+          <span>01 Menace</span><span>02 Autopsie</span><span>03 Réponse</span>
+          <em class="hud__brand">Système Décodé</em>
+        </nav>
+      </header>
+
+      <!-- 01 · MENACE (acte1.js) -->
+      <div id="chip-carte" class="chip chip--live"><b>Ta carte</b></div>
+      <div id="chip-tpe" class="chip chip--live"><span>Dans le sac</span><b>Un terminal</b></div>
+      <div id="chip-pile" class="chip chip--live"><span>Pile</span><b>Aucune</b></div>
+      <div id="chip-champ" class="chip chip--live"><span>Du terminal</span><b>Le champ</b></div>
+      <div id="chip-montant" class="chip chip--live"><span>Montant</span><b>Masqué</b></div>
+      <div id="chip-tram" class="chip chip--live"><b>Tram bondé</b></div>
+      <div id="chip-toi" class="chip chip--live"><b>Toi</b></div>
+      <div id="chip-sac" class="chip chip--live"><span>Un inconnu</span><b>Son sac</b></div>
+      <div id="chip-arret" class="chip chip--live"><span>Prochain arrêt</span><b>Il descend</b></div>
+
+      <!-- 02 · AUTOPSIE (acte2.js) -->
+      <div id="chip-nopile" class="chip chip--live"><span>Entre les couches</span><b>Pas de pile</b></div>
+      <div id="chip-bobine" class="chip chip--live"><span>Un fil qui fait le tour</span><b>La bobine</b></div>
+      <div id="chip-module" class="chip chip--live"><span>Huit contacts</span><b>Le module doré</b></div>
+      <div id="chip-puce" class="chip chip--live"><span>Au cœur</span><b>La puce</b></div>
+      <div id="chip-bob-t" class="chip chip--live"><span>Le terminal</span><b>Sa bobine</b></div>
+      <div id="chip-bob-c" class="chip chip--live"><span>Ta carte</span><b>Ta bobine</b></div>
+      <div id="chip-osc" class="chip chip--live"><span>Champ magnétique · 13,56 mégahertz</span><b id="osc-v">13 560 000 fois par seconde</b></div>
+      <div id="chip-courant" class="chip chip--live"><span>Le champ bouge</span><b>Un courant naît</b></div>
+      <div id="chip-dort" class="chip chip--live"><span>Loin d'un terminal</span><b>Elle dort</b></div>
+      <div id="chip-premiere" class="chip chip--live"><span>Elle ne parle jamais</span><b>La première</b></div>
+      <div id="chip-quatre" class="chip chip--live"><span>Elle répond</span><b>À environ 4 centimètres</b></div>
+      <div id="chip-dix" class="chip chip--live"><span>Le terminal</span><b>À 10 centimètres</b></div>
+
+      <!-- 03 · RÉPONSE (acte3.js) : un seul panneau à la fois dans la zone haute -->
+      <div id="chip-trois" class="chip chip--live"><span>Le sac s'écrase</span><b>3 centimètres</b></div>
+      <div id="chip-tissu" class="chip chip--live"><span>Le champ</span><b>Traverse ta poche</b></div>
+      <div id="chip-allume" class="chip chip--live"><b>Ta bobine s'allume</b></div>
+      <div id="chip-eveil" class="chip chip--live"><span>Ta puce</span><b>S'éveille</b></div>
+      <div id="chip-dicte" class="chip chip--live"><span>Le terminal</span><b>Dicte le montant</b></div>
+      <div id="chip-emet" class="chip chip--live"><span>Ta carte</span><b>N'émet rien</b></div>
+      <div id="chip-acoups" class="chip chip--live"><span>Elle freine son champ</span><b>Par à-coups</b></div>
+      <div id="chip-paye" class="chip chip--live"><b>Payé</b></div>
+      <div id="chip-tienne" class="chip chip--live"><span>Une seule carte</span><b>La tienne</b></div>
+
+      <!-- fin.js -->
+      <div id="chip-lecteur" class="chip chip--live"><span>Depuis le quai · 1,5 m</span><b>Trop loin</b></div>
+      <div id="chip-cinquante" class="chip chip--live"><span>Sans code</span><b>50 € par paiement</b></div>
+      <div id="chip-code" class="chip chip--live"><span>Puis</span><b>Ton code revient</b></div>
+      <div id="chip-banque" class="chip chip--live"><span>Ta banque</span><b>Doit te rembourser</b></div>
+
+      <!-- la chute (fin.js) : l'idée reçue, barrée, puis corrigée -->
+      <div id="retitle">
+        <div class="kicker" id="retitle-k">Son secret</div>
+        <div id="retitle-main">
+          <span id="retitle-slot">
+            <span id="retitle-a">Depuis le trottoir<i id="retitle-strike"></i></span>
+            <span id="retitle-b" class="is-veille" style="font-size: 106px">Presque au contact</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- appels à l'action (fin.js) : désignent l'interface, ne la remplacent pas -->
+      <div id="rail-follow" class="rail"><i></i><i></i><i></i></div>
+      <div id="rail-like" class="rail"><i></i><i></i><i></i></div>
+      <div id="rail-comment" class="rail"><i></i><i></i><i></i></div>
+
+      <!-- le like (likeCall, fin.js) : le film atteint d'autres gens -->
+      <section id="net" class="panel">
+        <div class="panel__h"><span>Ça remonte chez</span><span id="net-n">1 personne</span></div>
+        <div id="net-grid"><i id="net-wave"></i></div>
+      </section>
+
+      <section id="next">
+        <div class="panel__h"><span>Prochain dossier · 054</span><span>Classé</span></div>
+        <div id="next-title"><span id="next-redact"></span></div>
+        <!-- un seul fait comme appât ; aucun chiffre qui ne soit déjà sourcé -->
+        <div id="next-fact"><span>Une tour de 95 mètres. 800 kilos d'explosif.</span></div>
+        <div id="next-cta"><span>S'abonner pour l'ouvrir</span><span>+</span></div>
+      </section>
+
+      <!-- la question du commentaire posée en DEUX réponses (duelCall, fin.js) : chacune s'allume quand la voix la dit, le film ne
+           répond jamais à la place du spectateur — prendre parti fait commenter. Une question fermée à deux issues seulement. -->
+      <div id="duel">
+        <div class="kicker">Ta carte ?</div>
+        <div id="duel-row"><span id="duel-a" class="duel__opt">Dans un étui</span><span class="duel__or">ou</span><span id="duel-b" class="duel__opt">Nue</span></div>
+        <div id="duel-you"><span>À toi · en commentaire</span><i id="duel-caret"></i></div>
+      </div>
+
+      <div id="callouts" class="layer"></div>
+      <div id="hook"></div>
+      <div id="captions"></div>
+      <div id="flash" class="layer"></div>
+
+      <!-- AUDIO:START (généré par scripts/build.mjs — ne pas éditer à la main) -->
+      <audio id="vo" src="audio/voix.wav" data-start="0" data-track-index="10" data-volume="1"></audio>
+      <audio id="bed" src="audio/bed.wav" data-start="0" data-track-index="12" data-volume="0.8"></audio>
+      <!-- AUDIO:END -->
+    </div>
+
+    <script src="gen/episode.data.js"></script>
+    <script src="gen/bundle.js"></script>
+    <script>
+      const tl = window.SD.build();
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

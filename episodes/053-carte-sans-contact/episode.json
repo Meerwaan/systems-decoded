@@ -1,0 +1,1019 @@
+{
+  "id": "053",
+  "serie": "dossier",
+  "slug": "carte-sans-contact",
+  "title": "La carte sans contact",
+  "fps": 30,
+  "lead": 0.2,
+  "tail": 0.45,
+  "voice": {
+    "name": "Eric",
+    "voiceId": "9osbeK6KzhDRV0yX4rTq",
+    "model": "eleven_v4_turbo",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "speed": 1,
+    "seed": 21,
+    "language": "fr"
+  },
+  "cover": {
+    "at": "eclate$",
+    "title": [
+      "Carte",
+      "sans contact"
+    ],
+    "cam": {
+      "tx": 0,
+      "ty": 2.8,
+      "tz": 0,
+      "d": 46,
+      "az": -35,
+      "el": 28,
+      "shift": -430,
+      "side": 0,
+      "fov": 28,
+      "roll": 0
+    }
+  },
+  "post": {
+    "keyword": "Carte sans contact",
+    "caption": "Carte sans contact, le paiement NFC : elle n'a pas de pile, et pourtant elle répond. Dans un tram bondé, un sac se plaque contre ta poche, et dedans, un vrai terminal de paiement. On a ouvert ta carte : la bobine, la puce, et ce qu'elle répond. Ta carte sans contact : dans un étui… ou nue ?",
+    "hashtags": [
+      "#apprendresurtiktok",
+      "#commentcamarche",
+      "#cartebancaire",
+      "#sanscontact",
+      "#nfc"
+    ],
+    "pinned": "En 2025, en France : 9 € de fraude pour 100 000 € payés sans contact (Banque de France). Toi : ta carte dans un étui, ou nue ?",
+    "instagram": {
+      "caption": "Ta carte paie. Sans sortir de ta poche.\n\nDossier 053 : la carte sans contact ouverte. Pas de pile : une bobine qui fait le tour de la carte, le module doré, la puce. Le terminal l'allume avec son champ magnétique, plus de treize millions de fois par seconde, et elle lui répond sans rien émettre.\n\nTa carte sans contact : dans un étui… ou nue ?",
+      "hashtags": [
+        "#cartebancaire",
+        "#sanscontact",
+        "#nfc",
+        "#commentcamarche",
+        "#lesaviezvous"
+      ]
+    },
+    "youtube": {
+      "title": "Ta carte paie… sans sortir de ta poche : la carte sans contact ouverte",
+      "description": "Dossier 053 — la carte sans contact ouverte : pas de pile, une bobine (un fil qui fait le tour de la carte), le module doré, la puce. Le terminal fait osciller un champ magnétique à 13,56 MHz ; ce champ qui varie fait naître un courant dans la bobine de la carte, comme dans un transformateur coupé en deux dont le terminal serait le primaire et la carte le secondaire : de quoi réveiller la puce. C'est toujours le terminal qui parle en premier ; la carte, elle, n'a pas d'émetteur : elle répond en freinant le champ par à-coups (la modulation de charge), et le terminal lit ces à-coups comme des bits. Service-Public : moins de 4 cm du terminal, 50 € au plus par paiement sans code. Une reconstitution : la scène du tram est un scénario, inspiré des cas rapportés à Montpellier en 2021 (Que Choisir) ; le mécanisme suit la norme ISO/IEC 14443 et l'étude de Galloway et Yunusov (Black Hat Europe 2019).\n\nÉlectriciens, techniciens du paiement : qu'est-ce qu'on a simplifié ? Et toi : ta carte sans contact, dans un étui… ou nue ?",
+      "hashtags": [
+        "#shorts",
+        "#cartebancaire",
+        "#sanscontact",
+        "#nfc",
+        "#science"
+      ]
+    }
+  },
+  "sources": [
+    "La scène (tram bondé, sac plaqué contre toi, terminal au montant déjà tapé, l'inconnu qui descend au prochain arrêt, les distances de dix puis trois centimètres, la seule carte allumée dans la rame) est un scénario, reconstitué d'après les cas rapportés à Montpellier en mai 2021 : des escrocs avec un terminal de paiement caché dans un sac, collés aux voyageurs, montants jusqu'à 50 € — Que Choisir, 3/06/2021, citant Midi Libre du 16/05/2021 [S] ; aucun nombre de victimes, aucune durée réelle dits",
+    "Ta carte n'a pas de pile : c'est le terminal qui l'alimente, par couplage inductif, et qui la réveille — Galloway et Yunusov, « First Contact », Black Hat Europe, 5/09/2019, p. 4 [P]",
+    "Le terminal parle toujours le premier ; la carte ne fait que répondre (« elle ne parle jamais la première ») — Black Hat Europe 2019, p. 4 [P]",
+    "La bobine : un fil qui fait le tour de la carte, en bordure ; elle nourrit le module doré (par fil ou par une petite boucle couplée, selon le fabricant) ; au cœur, la puce — brevets Justia (cartes double interface), blog technique [S] ; aucun nombre de spires dit",
+    "Le champ du terminal oscille à 13,56 MHz (« plus de treize millions de fois par seconde ») — Wikipédia ISO/IEC 14443, note Rohde & Schwarz 1MA113 [S]",
+    "Un champ magnétique qui varie fait naître un courant dans une bobine (induction, loi de Faraday), assez pour alimenter la puce — physique générale ; brevets NFC pour l'image du transformateur [S]",
+    "Elle ne répond qu'à moins de 4 cm d'un terminal — Service-Public, fiche F2910, vérifiée le 10/09/2026 [P] (la norme ISO parle d'environ 10 cm nominal [S] ; la voix ne dit que le chiffre officiel)",
+    "Le terminal envoie le montant à la carte (avec la devise et un nombre imprévisible) — Black Hat Europe 2019, séquence qVSDC [P]",
+    "La carte répond sans émettre : elle n'a pas d'émetteur, elle freine (module) le champ du terminal, qui lit ces variations comme des bits — brevets NFC ; Wikipédia ISO/IEC 14443 (modulation de charge, sous-porteuse de 847,5 kHz) [S]",
+    "On ne lit pas une carte depuis le trottoir : il faut être à quelques centimètres (les attaques par relais existent, mais demandent un appareil au contact de la carte ; ce ne sont pas des pickpockets à distance) — Service-Public F2910 [P] ; Bentham's Gaze, Cambridge, 2/08/2016 [S]",
+    "50 € au plus par paiement sans code (la banque peut fixer moins ; au-delà, « Sans Contact Plus » avec le code) — Service-Public F2910, 2026 ; Banque de France (20 → 30 → 50 €) [P]",
+    "Ta banque doit te rembourser un paiement frauduleux ; c'est à elle de prouver ta négligence — Que Choisir, 3/06/2021 [S]",
+    "Annonce du 054 : à Loos, le 20/07/2025, une tour de 95 m est tombée en quelques secondes, sur place ; 800 kg d'explosif — fait fourni par la consigne pour le dossier 054, à sourcer dans docs/faits/054",
+    "Épinglé (non dit dans le film) : en 2025, 9 € de fraude pour 100 000 € payés sans contact (taux 0,0090 %) — Banque de France, rapport 2025 de l'OSMP [P]",
+    "L’image reconstitue : la rame et ses voyageurs, la place du terminal dans le sac et sa bobine sous l’écran, les distances de la scène (dix puis trois centimètres), la règle graduée et la portée marquée à quatre (Service-Public F2910), le champ montré ralenti (une inversion par seconde environ au lieu de 13,56 millions), les à-coups de la réponse dessinés comme des creux du champ du terminal, lus comme des bits ; les spires de la bobine sont dessinées, jamais comptées ; la puce est dans le module doré ; en-tête : l’écart carte-terminal de la scène (dix, puis trois centimètres) et la portée (≈ 4 cm, Service-Public)"
+  ],
+  "beats": [
+    {
+      "id": "accroche",
+      "text": "Ta carte *paie*. Sans sortir de ta +poche+.",
+      "vo": "[tense] Ta carte paie. Sans sortir de ta poche.",
+      "voAlt": [
+        "[firm, matter-of-fact] Ta carte paie. Sans sortir de ta poche."
+      ],
+      "voir": "Contre-plongée à hauteur de hanche dans une rame qui roule (barres et silhouettes qui défilent, floues, derrière) : une poche de jean aux rayons X et dedans la carte, pleine, sur 40 % de la largeur, de trois quarts par la tranche ; plaqué derrière, un sac aux rayons X laisse voir un terminal de paiement allumé. Dès l'image 1, les anneaux du champ sortent du terminal et pulsent, la bobine de la carte s'allume en vert du bord vers le centre, la puce clignote ; sur « paie », l'écran du terminal passe au vert ; sur « poche », léger recul : la carte n'a pas bougé de la poche."
+    },
+    {
+      "id": "promesse",
+      "hold": 0.3,
+      "text": "Elle n'a pas de pile. Le terminal d'un inconnu l'allume… et elle lui +répond+. Combien il peut te *prendre* ?",
+      "vo": "[firm, matter-of-fact] Elle n'a pas de pile. Le terminal d'un inconnu l'allume... et elle lui répond. [short pause] Combien il peut te prendre ?",
+      "voir": "La carte seule, aux rayons X, qui tourne lentement : dedans, aucune pile, juste un fil et une puce ; on remonte vers le terminal tenu dans un sac par une main gantée (l'inconnu, de dos) : ses anneaux de champ touchent la carte, la bobine s'allume ; sur « répond », les anneaux du terminal se creusent par petits à-coups qui remontent vers lui ; sur « prendre ? », l'écran du terminal en gros plan, le montant masqué, ses chiffres qui défilent."
+    },
+    {
+      "id": "scene",
+      "hold": 0.3,
+      "text": "Tram bondé. Un sac se plaque contre toi. Dedans, son terminal, montant tapé. Il descend au prochain arrêt. Ta carte… ne te demandera *rien*.",
+      "vo": "[tense] Tram bondé. Un sac se plaque contre toi. Dedans, son terminal, montant tapé. Il descend au prochain arrêt. Ta carte... ne te demandera rien.",
+      "voir": "Même seconde, la rame aux rayons X de trois quarts arrière, à hauteur de hanche : les voyageurs serrés, une petite carte éteinte dans chaque poche ; le tram freine, les corps penchent ; un sac se plaque contre ta hanche ; dedans, le terminal, un doigt finit de taper le montant (masqué) ; au-dessus de la porte, le plan de ligne, l'arrêt suivant qui clignote, le chrono démarre ; on resserre sur ta poche : la carte éteinte, c'est elle qu'on ouvre."
+    },
+    {
+      "id": "ouvre",
+      "hold": 0.4,
+      "text": "Alors… on l'ouvre.",
+      "vo": "[calm] Alors... on l'ouvre.",
+      "voAlt": [
+        "[calm] Alors... [short pause] on l'ouvre."
+      ],
+      "voir": "La carte sortie de la poche, pleine, sur son halo, de trois quarts ; elle s'éclate sur « on » : ses feuilles de plastique se séparent en couches."
+    },
+    {
+      "id": "eclate",
+      "hold": 0.2,
+      "text": "Pas de pile. Un fil fait le tour de la carte : la bobine. Elle nourrit le module doré… et au cœur, la +puce+.",
+      "vo": "[conversational, curious] Pas de pile. Un fil fait le tour de la carte : la bobine. Elle nourrit le module doré... et au cœur, la puce.",
+      "voAlt": [
+        "[curious] Pas de pile. Un fil fait le tour de la carte : la bobine. Elle nourrit le module doré... et au cœur, la puce."
+      ],
+      "voir": "On suit le fil d'un bout à l'autre : les couches écartées, aucune pile entre elles ; la bobine, un fil fin en bordure, s'allume en suivant le tour de la carte et se nomme ; elle mène au module doré, dont les plots de contact se nomment ; au cœur, la puce isolée, minuscule sur son halo, nommée."
+    },
+    {
+      "id": "principe",
+      "text": "Le terminal fait osciller un champ magnétique : plus de [13|treize] millions de fois par seconde. Et un champ qui bouge fait naître un courant dans ta bobine. Ce courant nourrit ta +puce+.",
+      "vo": "[curious] Le terminal fait osciller un champ magnétique : plus de treize millions de fois par seconde. [short pause] Et un champ qui bouge fait naître un courant dans ta bobine. Ce courant nourrit ta puce.",
+      "voir": "De profil, deux bobines face à face, nommées : celle du terminal en haut, celle de la carte en bas ; entre elles, les lignes du champ qui s'inversent à toute vitesse (un compteur d'oscillations qui s'emballe, sans unité) ; à chaque inversion, des points verts de courant courent dans la bobine de la carte, remontent jusqu'à la puce, qui s'allume."
+    },
+    {
+      "id": "repos",
+      "text": "Loin d'un terminal, ta carte dort. Elle ne parle jamais la première. Elle ne répond qu'à environ [4|quatre] centimètres. Le terminal est à *[10|dix]*.",
+      "vo": "[warm, conversational] Loin d'un terminal, ta carte dort. Elle ne parle jamais la première. Elle ne répond qu'à environ quatre centimètres. Le terminal est à dix.",
+      "voAlt": [
+        "[curious] Loin d'un terminal, ta carte dort. Elle ne parle jamais la première. Elle ne répond qu'à environ quatre centimètres. Le terminal est à dix."
+      ],
+      "voir": "Retour dans la poche, de profil : la carte éteinte, une veilleuse verte à peine ; à côté, le terminal dans le sac, ses lignes de champ qui s'éteignent avant d'atteindre la carte ; une règle graduée entre les deux, une limite marquée à quatre ; sur « cinq », la règle montre l'écart réel, un trait rouge."
+    },
+    {
+      "id": "zero",
+      "hold": 0.2,
+      "text": "Secousse. Le sac s'écrase contre toi. [3|Trois] centimètres. Le champ traverse ta poche. Ta bobine *s'allume*.",
+      "vo": "[firm, matter-of-fact] Secousse. Le sac s'écrase contre toi. Trois centimètres. Le champ traverse ta poche. Ta bobine s'allume.",
+      "voir": "Le chrono revient : le tram freine sec, les corps basculent, le sac s'écrase contre la hanche ; la règle passe à trois ; les lignes du champ traversent le tissu de la poche et atteignent la carte ; la bobine s'allume en vert, spire après spire."
+    },
+    {
+      "id": "reponse",
+      "hold": 0.3,
+      "text": "Ta puce s'éveille. Le terminal dicte le montant. Elle répond sans émettre. Elle *freine* le champ. Par à-coups. Payé. Dans la rame, une seule carte s'allume : la +tienne+.",
+      "vo": "[tense] Ta puce s'éveille. Le terminal dicte le montant. Elle répond sans émettre. Elle freine le champ. Par à-coups. Payé. Dans la rame, une seule carte s'allume : la tienne.",
+      "voir": "Le climax en grand, le mécanisme entre les deux bobines : la puce s'éveille ; du terminal part un train d'impulsions vers la carte ; la carte n'envoie rien : sur « freine », les anneaux du champ du terminal se creusent par à-coups nets, que le terminal lit comme des bits ; l'écran passe au vert ; puis on recule d'un coup, plan large de la rame aux rayons X : vingt poches, vingt cartes, une seule allumée en vert, la tienne."
+    },
+    {
+      "id": "chute",
+      "hold": 0.4,
+      "text": "Voilà son secret : on ne te vole *pas* depuis le trottoir. Pour que ta carte réponde, il faut presque la +toucher+.",
+      "vo": "[firm, matter-of-fact] Voilà son secret : on ne te vole pas depuis le trottoir. Pour que ta carte réponde, il faut presque la toucher.",
+      "voir": "Retour au cadre de l'accroche, figé ; sur « pas », un passant sur le quai, hors du tram, tend un lecteur vers la vitre : ses lignes de champ s'évanouissent bien avant la carte ; sur « toucher », le terminal et la carte presque collés, le champ ne vit que dans cet écart, tout s'éclaire en vert ; le nom du compte s'allume."
+    },
+    {
+      "id": "comment",
+      "hold": 0.3,
+      "text": "Combien il peut te prendre ? [50|Cinquante] euros par paiement, et ton code revient vite. Ta banque doit te rembourser. En +commentaire+ : ta carte, dans un étui… ou *nue* ?",
+      "vo": "[conversational, curious] Combien il peut te prendre ? [short pause] Cinquante euros par paiement, et ton code revient vite. Ta banque doit te rembourser. [short pause] En commentaire : ta carte, dans un étui... ou nue ?",
+      "voAlt": [
+        "[curious] Combien il peut te prendre ? [short pause] Cinquante euros par paiement, et ton code revient vite. Ta banque doit te rembourser. [short pause] En commentaire : ta carte, dans un étui... ou nue ?"
+      ],
+      "voir": "L'écran du terminal en grand : le montant se révèle, plafonné à cinquante, un cadenas « code » au-delà ; une flèche verte part de la banque et revient vers la carte ; sur la question, deux cases face à face : une carte dans un étui, une carte nue dans une poche."
+    },
+    {
+      "id": "like",
+      "text": "+Like+ : pour ton ami qui prend le tram, carte en *poche*.",
+      "vo": "[warm, conversational] Like : [short pause] pour ton ami qui prend le tram, carte en poche.",
+      "voAlt": [
+        "[firm, matter-of-fact] Like : [short pause] pour ton ami qui prend le tram, carte en poche."
+      ],
+      "voir": "Le tram s'arrête, les portes s'ouvrent, le sac descend ; dans la rame, toutes les cartes éteintes, une par poche ; les chevrons désignent la colonne de boutons."
+    },
+    {
+      "id": "abo",
+      "hold": 0.2,
+      "text": "+Abonne-toi+ : prochain dossier, la démolition. Une tour de [95|quatre-vingt-quinze] mètres, [800|huit cents] kilos d'explosif… et tout s'effondre en quelques secondes, sur *place*.",
+      "vo": "[serious] Abonne-toi : [short pause] prochain dossier, la démolition. Une tour de quatre-vingt-quinze mètres, huit cents kilos d'explosif... et tout s'effondre en quelques secondes, sur place.",
+      "voir": "Le panneau « S'abonner pour l'ouvrir », le dossier suivant sous scellés (une tour en silhouette), ses chevrons."
+    },
+    {
+      "id": "boucle",
+      "text": "Pendant ce temps, dans le tram…",
+      "vo": "[calm] Pendant ce temps, dans le tram,",
+      "voir": "On redescend vers le plan d'ouverture : la contre-plongée à hauteur de hanche dans la rame qui roule, le sac qui se plaque, les anneaux du champ qui commencent à pulser vers la poche."
+    }
+  ],
+  "cues": {
+    "choc": "accroche:paie",
+    "pile": "promesse:pile",
+    "inconnu": "promesse:inconnu",
+    "repond": "promesse:répond",
+    "prendre": "promesse:prendre",
+    "toscene": "scene-0.12",
+    "bonde": "scene:bondé",
+    "plaque": "scene:plaque",
+    "dedans": "scene:Dedans",
+    "tape": "scene:tapé",
+    "descend": "scene:descend",
+    "arret": "scene:arrêt",
+    "carte": "scene:carte",
+    "rien": "scene:rien",
+    "tobench": "ouvre:on-0.14",
+    "explode": "ouvre:on",
+    "nopile": "eclate:pile",
+    "fil": "eclate:fil",
+    "bobine": "eclate:bobine",
+    "module": "eclate:module",
+    "coeur": "eclate:cœur",
+    "puce": "eclate:puce",
+    "toprincipe": "principe-0.12",
+    "osciller": "principe:osciller",
+    "millions": "principe:millions",
+    "bouge": "principe:bouge",
+    "courant": "principe:courant",
+    "nourrit": "principe:nourrit",
+    "torepos": "repos-0.12",
+    "dort": "repos:dort",
+    "premiere": "repos:première",
+    "environ": "repos:environ",
+    "dix": "repos:10",
+    "tozero": "zero-0.12",
+    "ecrase": "zero:sac",
+    "trois": "zero:3",
+    "traverse": "zero:traverse",
+    "sallume": "zero:bobine",
+    "toreponse": "reponse-0.12",
+    "eveille": "reponse:puce",
+    "dicte": "reponse:dicte",
+    "emettre": "reponse:émettre",
+    "trigger": "reponse:freine-0.05",
+    "acoups": "reponse:Par",
+    "paye": "reponse:Payé",
+    "rame": "reponse:rame",
+    "tienne": "reponse:tienne",
+    "toverdict": "chute-0.12",
+    "verdict": "chute:pas",
+    "trottoir": "chute:trottoir",
+    "presque": "chute:presque",
+    "toucher": "chute:toucher",
+    "tocta": "comment-0.12",
+    "euros": "comment:euros",
+    "code": "comment:code",
+    "banque": "comment:banque",
+    "commentaire": "comment:commentaire",
+    "etui": "comment:étui",
+    "nue": "comment:nue",
+    "tolike": "like-0.12",
+    "liketram": "like:tram",
+    "toabo": "abo-0.12",
+    "prochain": "abo:prochain",
+    "demolition": "abo:démolition",
+    "tour": "abo:tour",
+    "kilos": "abo:kilos",
+    "effondre": "abo:tout",
+    "toloop": "boucle-0.12",
+    "rewind": "boucle:temps"
+  },
+  "bedVolume": 0.8,
+  "sons": [
+    {
+      "id": "053-tram-roule",
+      "image": "la rame bondée qui roule puis freine pour l'arrêt (accroche, scène, zéro)",
+      "duree": 5,
+      "prompt": "Inside a crowded modern city tram: steel wheels rolling on rails with rhythmic joints, low electric motor whine, then a long metallic brake squeal as it slows, faint crowd murmur, interior, isolated, no music"
+    },
+    {
+      "id": "053-sac-frotte",
+      "image": "le sac qui se plaque puis s'écrase contre ta hanche (scène, zéro)",
+      "duree": 1.5,
+      "prompt": "A nylon shoulder bag pushed and rubbed against denim jeans: short fabric rustle and a soft muffled thump, very close, isolated, no music"
+    },
+    {
+      "id": "053-tpe-clavier",
+      "image": "le doigt qui tape le montant sur le clavier du terminal, dans le sac (scène)",
+      "duree": 2,
+      "prompt": "Fingers quickly typing an amount on the rubber keypad of a handheld card payment terminal: five soft plastic key clicks, each with a tiny electronic key beep, close, isolated, no music"
+    },
+    {
+      "id": "053-tpe-bip",
+      "image": "le terminal accepte le paiement sans contact : son bip, étouffé dans le sac (réponse:Payé)",
+      "duree": 1,
+      "prompt": "Contactless card payment terminal accepting a payment: a single short high-pitched electronic confirmation beep, slightly muffled as if inside a fabric bag, close, isolated, no music"
+    },
+    {
+      "id": "053-portes-tram",
+      "image": "le tram s'arrête, ses portes s'ouvrent et l'inconnu descend (like)",
+      "duree": 3,
+      "prompt": "City tram stopping at a station: final brake hiss, a two-tone door chime, then electric sliding doors opening, interior, isolated, no music"
+    }
+  ],
+  "sfx": [
+    {
+      "type": "space",
+      "mix": 0.18
+    },
+    {
+      "type": "sample",
+      "file": "amb-rue.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -24,
+      "curve": [
+        [
+          0,
+          0.5
+        ],
+        [
+          "toscene",
+          0.5
+        ],
+        [
+          "toscene+0.1",
+          0.9
+        ],
+        [
+          "scene:arrêt$",
+          0.8
+        ],
+        [
+          "scene:carte",
+          0.55
+        ],
+        [
+          "ouvre",
+          0.5
+        ],
+        [
+          "tobench",
+          0
+        ],
+        [
+          "torepos",
+          0
+        ],
+        [
+          "torepos+0.1",
+          0.75
+        ],
+        [
+          "tozero",
+          0.7
+        ],
+        [
+          "zero$",
+          0.6
+        ],
+        [
+          "toreponse",
+          0.4
+        ],
+        [
+          "reponse:Payé$",
+          0.4
+        ],
+        [
+          "reponse:Payé$+0.3",
+          0.85
+        ],
+        [
+          "reponse$",
+          0.8
+        ],
+        [
+          "toverdict",
+          0.5
+        ],
+        [
+          "chute:secret$",
+          0.5
+        ],
+        [
+          "chute:secret$+0.2",
+          0.75
+        ],
+        [
+          "chute:trottoir$+0.19",
+          0.75
+        ],
+        [
+          "chute:trottoir$+0.23",
+          0.35
+        ],
+        [
+          "tocta",
+          0.3
+        ],
+        [
+          "like-0.1",
+          0.35
+        ],
+        [
+          "like+0.7",
+          0.9
+        ],
+        [
+          "abo:tour",
+          0.9
+        ],
+        [
+          "abo:tour+1.1",
+          0.5
+        ],
+        [
+          "toloop",
+          0.5
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -16,
+      "curve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          "toscene",
+          0.85
+        ],
+        [
+          "scene:rien$",
+          1
+        ],
+        [
+          "ouvre$+0.02",
+          0.3
+        ],
+        [
+          "toprincipe",
+          0.3
+        ],
+        [
+          "principe:seconde$",
+          0.4
+        ],
+        [
+          "torepos",
+          0.45
+        ],
+        [
+          "torepos+0.1",
+          0.6
+        ],
+        [
+          "repos:10",
+          0.85
+        ],
+        [
+          "tozero",
+          0.95
+        ],
+        [
+          "emettre",
+          0.95
+        ],
+        [
+          "trigger-0.06",
+          0.65
+        ],
+        [
+          "paye",
+          0.65
+        ],
+        [
+          "reponse:Payé$+0.3",
+          0.75
+        ],
+        [
+          "reponse$",
+          0.6
+        ],
+        [
+          "toverdict",
+          0.45
+        ],
+        [
+          "tocta",
+          0.35
+        ],
+        [
+          "tolike",
+          0.3
+        ],
+        [
+          "toloop",
+          0.6
+        ],
+        [
+          "rewind",
+          0.8
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "amb-electrique.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -13,
+      "curve": [
+        [
+          0,
+          0.55
+        ],
+        [
+          "pile-0.44",
+          0.55
+        ],
+        [
+          "pile+0.06",
+          0.06
+        ],
+        [
+          "inconnu",
+          0.06
+        ],
+        [
+          "inconnu+0.46",
+          0.8
+        ],
+        [
+          "repond-0.067",
+          0.8
+        ],
+        [
+          "repond-0.047",
+          0.1
+        ],
+        [
+          "repond+0.002",
+          0.1
+        ],
+        [
+          "repond+0.022",
+          0.8
+        ],
+        [
+          "repond+0.088",
+          0.8
+        ],
+        [
+          "repond+0.108",
+          0.1
+        ],
+        [
+          "repond+0.158",
+          0.1
+        ],
+        [
+          "repond+0.178",
+          0.8
+        ],
+        [
+          "repond+0.244",
+          0.8
+        ],
+        [
+          "repond+0.264",
+          0.1
+        ],
+        [
+          "repond+0.314",
+          0.1
+        ],
+        [
+          "repond+0.334",
+          0.8
+        ],
+        [
+          "toscene",
+          0.5
+        ],
+        [
+          "toscene+0.05",
+          0.12
+        ],
+        [
+          "plaque",
+          0.12
+        ],
+        [
+          "plaque+0.5",
+          0.3
+        ],
+        [
+          "dedans",
+          0.3
+        ],
+        [
+          "dedans+0.6",
+          0.45
+        ],
+        [
+          "descend-0.16",
+          0.45
+        ],
+        [
+          "descend+0.3",
+          0.2
+        ],
+        [
+          "scene:carte",
+          0.25
+        ],
+        [
+          "ouvre",
+          0.15
+        ],
+        [
+          "tobench",
+          0
+        ],
+        [
+          "fil",
+          0
+        ],
+        [
+          "bobine",
+          0.3
+        ],
+        [
+          "module",
+          0.35
+        ],
+        [
+          "puce",
+          0.45
+        ],
+        [
+          "toprincipe",
+          0.25
+        ],
+        [
+          "osciller",
+          0.25
+        ],
+        [
+          "osciller+0.56",
+          0.75
+        ],
+        [
+          "principe:plus",
+          0.75
+        ],
+        [
+          "principe:seconde$",
+          1
+        ],
+        [
+          "principe:seconde$+0.45",
+          0.7
+        ],
+        [
+          "courant-0.1",
+          0.7
+        ],
+        [
+          "courant+0.76",
+          0.9
+        ],
+        [
+          "torepos",
+          0.9
+        ],
+        [
+          "torepos+0.06",
+          0.15
+        ],
+        [
+          "tozero",
+          0.15
+        ],
+        [
+          "ecrase",
+          0.15
+        ],
+        [
+          "zero:toi$",
+          0.45
+        ],
+        [
+          "traverse",
+          0.6
+        ],
+        [
+          "sallume-0.04",
+          0.65
+        ],
+        [
+          "sallume+1",
+          0.9
+        ],
+        [
+          "dicte",
+          0.9
+        ],
+        [
+          "trigger-0.06",
+          1.4
+        ],
+        [
+          "trigger-0.028",
+          1.4
+        ],
+        [
+          "trigger-0.008",
+          0.12
+        ],
+        [
+          "trigger+0.041",
+          0.12
+        ],
+        [
+          "trigger+0.061",
+          1.4
+        ],
+        [
+          "trigger+0.125",
+          1.4
+        ],
+        [
+          "trigger+0.145",
+          0.12
+        ],
+        [
+          "trigger+0.193",
+          0.12
+        ],
+        [
+          "trigger+0.213",
+          1.4
+        ],
+        [
+          "trigger+0.277",
+          1.4
+        ],
+        [
+          "trigger+0.297",
+          0.12
+        ],
+        [
+          "trigger+0.346",
+          0.12
+        ],
+        [
+          "trigger+0.366",
+          1.4
+        ],
+        [
+          "trigger+0.582",
+          1.4
+        ],
+        [
+          "trigger+0.602",
+          0.12
+        ],
+        [
+          "trigger+0.651",
+          0.12
+        ],
+        [
+          "trigger+0.671",
+          1.4
+        ],
+        [
+          "trigger+1.04",
+          1.4
+        ],
+        [
+          "trigger+1.06",
+          0.12
+        ],
+        [
+          "trigger+1.108",
+          0.12
+        ],
+        [
+          "trigger+1.128",
+          1.4
+        ],
+        [
+          "trigger+1.192",
+          1.4
+        ],
+        [
+          "trigger+1.212",
+          0.12
+        ],
+        [
+          "trigger+1.261",
+          0.12
+        ],
+        [
+          "trigger+1.281",
+          1.4
+        ],
+        [
+          "trigger+1.497",
+          1.4
+        ],
+        [
+          "trigger+1.517",
+          0.12
+        ],
+        [
+          "trigger+1.566",
+          0.12
+        ],
+        [
+          "trigger+1.586",
+          1.4
+        ],
+        [
+          "paye",
+          0.85
+        ],
+        [
+          "reponse:Payé$+0.3",
+          0.45
+        ],
+        [
+          "rame+0.9",
+          0.4
+        ],
+        [
+          "rame+1.3",
+          0.6
+        ],
+        [
+          "reponse$",
+          0.6
+        ],
+        [
+          "toverdict",
+          0.45
+        ],
+        [
+          "trottoir-0.05",
+          0.4
+        ],
+        [
+          "trottoir+0.4",
+          0.12
+        ],
+        [
+          "chute:trottoir$+0.19",
+          0.12
+        ],
+        [
+          "chute:trottoir$+0.23",
+          0.5
+        ],
+        [
+          "presque",
+          0.5
+        ],
+        [
+          "toucher",
+          0.65
+        ],
+        [
+          "tocta",
+          0.55
+        ],
+        [
+          "tocta+0.06",
+          0.35
+        ],
+        [
+          "commentaire-0.3",
+          0.3
+        ],
+        [
+          "etui",
+          0.25
+        ],
+        [
+          "tolike",
+          0.2
+        ],
+        [
+          "tolike+0.3",
+          0.05
+        ],
+        [
+          "liketram",
+          0
+        ],
+        [
+          "toloop",
+          0
+        ],
+        [
+          "toloop+0.05",
+          0.55
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "sig-dossier.wav",
+      "at": 0.02,
+      "gain": -8,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "bip.wav",
+      "at": "accroche:paie$+0.02",
+      "gain": -15
+    },
+    {
+      "type": "sample",
+      "file": "reverse-swell.wav",
+      "at": "toscene-0.76",
+      "to": "toscene+0.02",
+      "offset": 1.72,
+      "gain": -18
+    },
+    {
+      "type": "sample",
+      "file": "aspiration.wav",
+      "at": "ouvre-0.7",
+      "to": "ouvre-0.04",
+      "offset": 0.6,
+      "gain": -18
+    },
+    {
+      "type": "hush",
+      "from": "ouvre",
+      "to": "ouvre$+0.02",
+      "depth": -90
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.16",
+      "dur": 0.3,
+      "gain": -5,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.38",
+      "offset": 1.75,
+      "dur": 0.55,
+      "fade": 0.2,
+      "gain": -2,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "riser.wav",
+      "at": "principe:magnétique$+0.04",
+      "to": "principe:seconde$",
+      "offset": 0.3,
+      "gain": -21
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "tozero",
+      "gain": -17,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "045-telemetrie.wav",
+      "at": "reponse:montant$+0.02",
+      "dur": 0.34,
+      "fade": 0.08,
+      "gain": -25
+    },
+    {
+      "type": "sample",
+      "file": "bip.wav",
+      "at": "reponse:Payé$+0.03",
+      "gain": -12
+    },
+    {
+      "type": "hush",
+      "from": "reponse$+0.04",
+      "to": "toverdict+0.04",
+      "depth": -20
+    },
+    {
+      "type": "sample",
+      "file": "impact-sec.wav",
+      "at": "chute:trottoir$+0.02",
+      "gain": -15
+    },
+    {
+      "type": "sample",
+      "file": "sig-boucle.wav",
+      "at": "rewind+0.18",
+      "offset": 0.6,
+      "gain": -8
+    }
+  ]
+}
