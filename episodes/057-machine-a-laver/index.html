@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="fr" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Système Décodé · 057 · Machine à laver</title>
+    <link rel="stylesheet" href="gen/brand.css" />
+    <script src="gen/gsap.min.js"></script>
+    <style>
+      /* Les dispositifs récurrents (en-tête, étiquettes, titre barré, les trois appels à l'action) sont stylés dans
+         kit/brand.css. Ici : ce qui n'existe que dans cet épisode. */
+
+      .chip--live, #retitle, #net, #next, #duel, #cta-field, #film, .rail { opacity: 0; }
+
+      /* le second compteur de l'en-tête (.hud__count est signal par défaut) */
+      #hud-count { color: var(--ink); }
+      #hud-clock { font-variant-numeric: tabular-nums; }
+      /* les étiquettes : couleur fixée par identifiant (.chip--live est signal par défaut) */
+      #chip-beton, #chip-cp-haut, #chip-cp-avant, #chip-dedans, #chip-contrepoids, #chip-coeur, #chip-avec, #chip-ressorts,
+      #chip-amortisseurs, #chip-libre, #chip-liberee, #chip-place, #chip-caches, #chip-dessus-b, #chip-devant-b,
+      #chip-oubli-d, #chip-ressorts-d, #chip-beton-c, #chip-avec-c, #chip-ressorts-c, #chip-amortisseurs-c, #chip-libre-c { color: var(--veille); }
+      #chip-toi, #chip-cartons, #chip-tambour-a, #chip-carrelage, #chip-linge, #chip-tambour, #chip-cuve, #chip-23, #chip-tambour-d, #chip-cuve-d, #chip-23-c, #chip-cuve-c, #chip-cuve-f, #chip-ami-f { color: var(--ink); }
+      #next-fact span { font-size: 36px; line-height: 1.2; letter-spacing: 0.06em; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="88.7" data-width="1080" data-height="1920">
+      <canvas id="stage" width="1080" height="1920"></canvas>
+      <div id="vignette" class="layer"></div>
+      <div id="hud-shade"></div>
+      <div id="title-shade"></div>
+      <svg id="leaders" viewBox="0 0 1080 1920"></svg>
+
+      <header id="hud">
+        <div class="hud__tag"><i class="hud__dot"></i><span>Dossier 057</span></div>
+        <div class="hud__title" id="hud-title">Machine à laver</div>
+        <div class="hud__clock" id="hud-clock">1 100 tr/min</div>
+        <div class="hud__count" id="hud-count"><span id="hud-count-l">1 kg tire comme</span><b id="hud-count-v">310 kg</b></div>
+        <div class="hud__rule"></div>
+        <nav class="hud__acts">
+          <span>01 Menace</span><span>02 Autopsie</span><span>03 Réponse</span>
+          <em class="hud__brand">Système Décodé</em>
+        </nav>
+      </header>
+
+      <!-- 01 · MENACE (acte1.js) : une étiquette sur chaque chose nommée, entrée sur son mot, sortie avant la coupe ; un seul panneau à la fois dans la zone haute -->
+      <div id="chip-beton" class="chip chip--live"><span>Environ vingt-cinq kilos</span><b>Béton</b></div>
+      <div id="chip-cp-haut" class="chip chip--live"><span>Dessus</span><b>Contrepoids</b></div>
+      <div id="chip-cp-avant" class="chip chip--live"><span>Devant</span><b>Contrepoids</b></div>
+      <div id="chip-oubli" class="chip chip--live"><span>Derrière</span><b>Une pièce oubliée</b></div>
+      <div id="chip-toi" class="chip chip--live"><b>Toi</b></div>
+      <div id="chip-cartons" class="chip chip--live"><span>Premier soir</span><b>Cartons</b></div>
+      <div id="chip-tambour-a" class="chip chip--live"><span>Il accélère</span><b>Tambour</b></div>
+      <div id="chip-carrelage" class="chip chip--live"><b>Carrelage</b></div>
+      <div id="chip-coin" class="chip chip--live"><span>À chaque essorage</span><b>Carrosserie abîmée</b></div>
+      <div id="chip-dedans" class="chip chip--live"><span>Ce qui devait la tenir</span><b>Dedans</b></div>
+
+      <!-- 02 · AUTOPSIE (acte2.js : l'éclaté) -->
+      <div id="chip-linge" class="chip chip--live"><b>Linge</b></div>
+      <div id="chip-tambour" class="chip chip--live"><span>Inox perforé</span><b>Tambour</b></div>
+      <div id="chip-cuve" class="chip chip--live"><span>Plastique</span><b>Cuve</b></div>
+      <div id="chip-contrepoids" class="chip chip--live"><span>Vissés sur la cuve</span><b>Contrepoids</b></div>
+      <div id="chip-coeur" class="chip chip--live"><span>Le cœur · deux blocs</span><b>Béton</b></div>
+      <div id="chip-dessus-b" class="chip chip--live"><span>Dessus</span><b>Béton</b></div>
+      <div id="chip-devant-b" class="chip chip--live"><span>Devant</span><b>Béton</b></div>
+
+      <!-- 02 · AUTOPSIE (acte2b.js : le principe, le repos) -->
+      <div id="chip-23" class="chip chip--live"><span>Vingt-trois tours</span><b>Par seconde</b></div>
+      <div id="chip-1kg" class="chip chip--live"><span>Mal placé</span><b>Un kilo de linge</b></div>
+      <div id="chip-500" class="chip chip--live"><span>Il tire comme</span><b>Cinq cents kilos</b></div>
+      <div id="chip-sans" class="chip chip--live"><b>Sans béton</b></div>
+      <div id="chip-avec" class="chip chip--live"><b>Avec béton</b></div>
+      <div id="chip-ressorts" class="chip chip--live"><b>Ressorts</b></div>
+      <div id="chip-amortisseurs" class="chip chip--live"><b>Amortisseurs</b></div>
+      <div id="chip-libre" class="chip chip--live"><span>Ta cuve</span><b>Peut bouger</b></div>
+      <div id="chip-bloquee" class="chip chip--live"><span>Ce soir</span><b>Bloquée</b></div>
+      <div id="chip-beton-c" class="chip chip--live"><span>Contrepoids</span><b>Béton</b></div>
+      <div id="chip-23-c" class="chip chip--live"><span>Vingt-trois tours</span><b>Par seconde</b></div>
+      <div id="chip-1kg-c" class="chip chip--live"><span>Mal placé</span><b>Un kilo de linge</b></div>
+      <div id="chip-500-c" class="chip chip--live"><span>Il tire comme</span><b>Cinq cents kilos</b></div>
+      <div id="chip-sans-c" class="chip chip--live"><b>Sans béton</b></div>
+      <div id="chip-avec-c" class="chip chip--live"><b>Avec béton</b></div>
+      <div id="chip-cuve-c" class="chip chip--live"><span>Pas fixée</span><b>Cuve</b></div>
+      <div id="chip-ressorts-c" class="chip chip--live"><b>Ressorts</b></div>
+      <div id="chip-amortisseurs-c" class="chip chip--live"><b>Amortisseurs</b></div>
+      <div id="chip-libre-c" class="chip chip--live"><span>Ta cuve</span><b>Peut bouger</b></div>
+      <div id="chip-bloquee-c" class="chip chip--live"><span>Ce soir</span><b>Bloquée</b></div>
+
+      <!-- 03 · RÉPONSE (acte3.js) : un seul panneau à la fois dans la zone haute -->
+      <div id="chip-tambour-d" class="chip chip--live"><span>Mille quatre cents tours</span><b>Tambour</b></div>
+      <div id="chip-cuve-d" class="chip chip--live"><span>Ta cuve</span><b>Devrait bouger</b></div>
+      <div id="chip-bloquee-d" class="chip chip--live"><span>Elle est</span><b>Bloquée</b></div>
+      <div id="chip-avance-d" class="chip chip--live"><span>Sur le carrelage</span><b>Elle avance</b></div>
+      <div id="chip-oubli-d" class="chip chip--live"><span>La pièce oubliée</span><b>Retirée</b></div>
+      <div id="chip-ressorts-d" class="chip chip--live"><span>Elle oscille</span><b>Ressorts</b></div>
+      <div id="chip-colle" class="chip chip--live"><span>Ton linge</span><b>Collé d'un côté</b></div>
+      <div id="chip-carrosserie" class="chip chip--live"><span>Tout le coup</span><b>Carrosserie</b></div>
+      <div id="chip-liberee" class="chip chip--live"><span>Libère</span><b>Cuve libre</b></div>
+      <div id="chip-place" class="chip chip--live"><span>Ta machine</span><b>Reste en place</b></div>
+
+      <!-- fin.js : ce que le film doit encore -->
+      <div id="chip-boulons" class="chip chip--live"><span>Pour le camion</span><b>Boulons de transport</b></div>
+      <div id="chip-caches" class="chip chip--live"><span>Une fois retirés</span><b>Caches en plastique</b></div>
+      <div id="chip-cuve-f" class="chip chip--live"><span>Elle bouge</span><b>Cuve</b></div>
+      <div id="chip-ami-f" class="chip chip--live"><span>Il emménage</span><b>Ton ami</b></div>
+
+
+      <!-- la chute (fin.js) : l'idée reçue, barrée, puis corrigée -->
+      <div id="retitle">
+        <div class="kicker" id="retitle-k">Son secret</div>
+        <div id="retitle-main">
+          <span id="retitle-slot">
+            <span id="retitle-a">Malgré sa cuve qui bouge<i id="retitle-strike"></i></span>
+            <span id="retitle-b" class="is-veille">Grâce à sa cuve</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- appels à l'action (fin.js) : désignent l'interface, ne la remplacent pas -->
+      <div id="rail-follow" class="rail"><i></i><i></i><i></i></div>
+      <div id="rail-like" class="rail"><i></i><i></i><i></i></div>
+      <div id="rail-comment" class="rail"><i></i><i></i><i></i></div>
+
+      <section id="net" class="panel">
+        <div class="panel__h"><span>Ça remonte chez</span><span id="net-n">1 personne</span></div>
+        <div id="net-grid"><i id="net-wave"></i></div>
+      </section>
+
+      <section id="next">
+        <div class="panel__h"><span>Prochain dossier · 058</span><span>Classé</span></div>
+        <div id="next-title"><span id="next-redact"></span></div>
+        <!-- un seul fait comme appât ; aucun chiffre qui ne soit déjà sourcé -->
+        <div id="next-fact"><span>À l'Euro, cinq centimètres de marge ont disparu.</span></div>
+        <div id="next-cta"><span>S'abonner pour l'ouvrir</span><span>+</span></div>
+      </section>
+
+      <!-- hors-série (filmCall) : le long vers lequel la promo envoie — le mot YouTube, jamais son logo -->
+      <section id="film">
+        <div class="panel__h"><span>Film complet</span><span id="film-length">0 min 00</span></div>
+        <div id="film-title">Le titre</div>
+        <div id="film-bar"><i></i></div>
+        <div id="film-where"><span>Sur YouTube</span><span>Système Décodé</span></div>
+      </section>
+
+      <!-- la question du commentaire posée en DEUX réponses (duelCall, fin.js) : chacune s'allume quand la voix la dit, le film ne
+           répond jamais à la place du spectateur — prendre parti fait commenter. Une question fermée à deux issues seulement. -->
+      <div id="duel">
+        <div class="kicker">Derrière ta machine ?</div>
+        <div id="duel-row"><span id="duel-a" class="duel__opt">Retirés</span><span class="duel__or">ou</span><span id="duel-b" class="duel__opt">Encore là</span></div>
+        <div id="duel-you"><span>À toi · en commentaire</span><i id="duel-caret"></i></div>
+      </div>
+      <div id="cta-field">
+        <div class="kicker">La question de l'accroche ?</div>
+        <!-- la réponse est déjà là, à chasse fixe : elle se révèle par sa largeur (commentCall, chars = son nombre de lettres) -->
+        <div id="cta-field-v"><span id="cta-typed" class="is-veille">RÉPONSE</span><span id="cta-caret"></span></div>
+      </div>
+
+      <div id="callouts" class="layer"></div>
+      <div id="hook"></div>
+      <div id="captions"></div>
+      <div id="flash" class="layer"></div>
+
+      <!-- AUDIO:START (généré par scripts/build.mjs — ne pas éditer à la main) -->
+      <audio id="vo" src="audio/voix.wav" data-start="0" data-track-index="10" data-volume="1"></audio>
+      <audio id="bed" src="audio/bed.wav" data-start="0" data-track-index="12" data-volume="0.8"></audio>
+      <!-- AUDIO:END -->
+    </div>
+
+    <script src="gen/episode.data.js"></script>
+    <script src="gen/bundle.js"></script>
+    <script>
+      const tl = window.SD.build();
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

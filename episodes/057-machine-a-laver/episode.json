@@ -1,0 +1,638 @@
+{
+  "id": "057",
+  "serie": "dossier",
+  "slug": "machine-a-laver",
+  "title": "La machine à laver",
+  "fps": 30,
+  "lead": 0.2,
+  "tail": 0.45,
+  "voice": {
+    "name": "Eric",
+    "voiceId": "9osbeK6KzhDRV0yX4rTq",
+    "model": "eleven_v4_turbo",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "speed": 1,
+    "seed": 21,
+    "language": "fr"
+  },
+  "cover": {
+    "at": "eclate:linge+0.5",
+    "title": [
+      "Machine",
+      "à laver"
+    ],
+    "cam": {
+      "tx": 0,
+      "ty": 46,
+      "tz": 20,
+      "d": 640,
+      "az": -50,
+      "el": 30,
+      "shift": -430,
+      "side": 0,
+      "fov": 30,
+      "roll": 0
+    },
+    "state": {
+      "litTub": 1,
+      "litWeights": 1
+    }
+  },
+  "post": {
+    "keyword": "Machine à laver",
+    "caption": "Machine à laver, le lave-linge : environ vingt-cinq kilos de béton sont vissés sur sa cuve, posés exprès. Et pourtant, le premier soir après un déménagement, elle peut taper et avancer sur le carrelage. Derrière ta machine, les boulons de transport : retirés… ou encore là ?",
+    "hashtags": [
+      "#apprendresurtiktok",
+      "#commentcamarche",
+      "#machinealaver",
+      "#lavelinge",
+      "#demenagement"
+    ],
+    "pinned": "2017, Nottingham : un étudiant teste un réservoir à remplir d'eau à la place du béton. Toi : tes boulons de transport, retirés ou encore là ?",
+    "instagram": {
+      "caption": "Ta machine avance. Pourtant, elle cache environ vingt-cinq kilos de béton.\n\nDossier 057 : le lave-linge ouvert. Le tambour, la cuve qui pend sur ses ressorts et ses amortisseurs, et ses contrepoids : deux blocs de béton vissés dessus et devant. À l'essorage, un kilo de linge mal placé tire comme cinq cents kilos.\n\nDerrière ta machine, les boulons de transport : retirés… ou encore là ?",
+      "hashtags": [
+        "#machinealaver",
+        "#lavelinge",
+        "#maison",
+        "#commentcamarche",
+        "#lesaviezvous"
+      ]
+    },
+    "youtube": {
+      "title": "Ta machine avance… avec environ 25 kilos de béton dedans : le lave-linge ouvert",
+      "description": "Dossier 057 — la machine à laver ouverte : le tambour inox, la cuve qui le contient, suspendue sur des ressorts et freinée par des amortisseurs, et ses contrepoids, deux blocs de béton d'environ vingt-cinq kilos en tout, vissés dessus et devant. À 1 400 tours par minute, vingt-trois tours par seconde, un kilo de linge mal placé tire comme cinq cents kilos : plus la cuve est lourde, moins ce coup la bouge, et ses ressorts encaissent le reste. Si les boulons de transport sont restés en place, la cuve est bloquée : c'est toute la machine qui tape et avance. Une reconstitution : la scène (un premier essorage après un déménagement) est un scénario ; le mécanisme est celui décrit par GE Appliances, Siemens, Whitegoods Help et Electrolux Professional.\n\nRéparateurs, techniciens de l'électroménager : qu'est-ce qu'on a simplifié ? Et toi : derrière ta machine, les boulons de transport, retirés… ou encore là ?",
+      "hashtags": [
+        "#shorts",
+        "#machinealaver",
+        "#lavelinge",
+        "#maison",
+        "#science"
+      ]
+    }
+  },
+  "sources": [
+    "« Environ vingt-cinq kilos de béton » : ≈ 25 kg au total, en deux blocs boulonnés sur la cuve, « un poids au-dessus du tambour et un dessous ou enveloppant l'avant » — Whitegoods Help [S] ; « un bloc en béton d'environ 25 kilos » — Consoglobe, 07/08/2017 [S] ; aucune masse de fabricant lue (GE ne la donne pas [P]) : la voix dit « environ »",
+    "« Posés exprès » : le bloc de béton fait partie du système de suspension, fixé par deux longs boulons, à l'opposé du moteur — GE Appliances [P fabricant] ; les cuves plastique, plus légères, ont besoin de béton — Whitegoods Help [S]",
+    "« Elle tape. Elle avance sur le carrelage… et s'abîme à chaque essorage » : boulons de transport oubliés, « la machine tape, avance dans la pièce et s'abîme à chaque essorage » — Selectra [S, extrait de recherche] ; ils « causent souvent des problèmes de stabilité », « vous devez les retirer immédiatement » — Siemens [P fabricant]",
+    "« Les boulons de transport : ils bloquent la cuve pour le camion » : boulons à l'arrière, retirés à l'installation et remplacés par des obturateurs — Siemens [P fabricant] ; tant qu'ils sont en place, la cuve n'est plus suspendue — dossier de faits § 1 (Siemens, Selectra) [S]",
+    "« Ton linge tourne dans un tambour. Le tambour, dans une cuve » : tambour (cylindre perforé, inox) dans la cuve extérieure (plastique ou acier émaillé) — Whitegoods Help [S]",
+    "« Vissés sur la cuve, dessus et devant… ses contrepoids » : contrepoids (bloc de lestage) en béton boulonné sur la cuve, dessus et devant ou dessous — Whitegoods Help [S], GE Appliances [P fabricant]",
+    "« Ta cuve n'est pas fixée : elle pend sur des ressorts, freinée par des amortisseurs » : « à grande vitesse de rotation, les mouvements de la cuve sont limités grâce à des amortisseurs ou ressorts de suspension ; de plus elle est lestée avec des contrepoids » — guide de réparation L. Bourot, J.-M. Humbert, D. Issartial [S, extrait de recherche] ; la place des ressorts et des amortisseurs n'est pas dite",
+    "« Mille quatre cents tours » / « vingt-trois tours par seconde » : essorage à 1 200 ou 1 400 tr/min — Whitegoods Help [S], Beko B7WFT694019W à 1 400 tr/min [P fabricant, fiche vue en recherche] ; 1 400 / 60 ≈ 23 tours par seconde [calcul]",
+    "« Un kilo de linge mal placé tire comme cinq cents kilos » : 537 g au bord d'un tambour de 490 mm à 1 400 tr/min — Electrolux Professional, fiche d'une machine professionnelle [S fabricant, extrait de recherche], recalculé (ω = 146,6 rad/s, r = 0,245 m, a ≈ 5 270 m/s²) ; 1 kg × 5 270 m/s² ≈ 5 300 N, le poids d'environ 540 kg [O, calcul] ; un tambour domestique est dans cet ordre de grandeur [O]",
+    "« Plus la cuve est lourde… moins ce coup la bouge » : la même force bouge moins une masse plus lourde (F = m·a) ; le béton ajoute de l'inertie à la cuve et les ressorts absorbent le reste — dossier de faits § 4, d'après GE (partie de la suspension) [P] et Whitegoods Help [S] [explication]",
+    "« Ton linge s'est collé d'un côté. Il tire » : à la montée en vitesse, le linge mal réparti (balourd) crée un déséquilibre — dossier de faits § 4 [S] ; la voix ne dit pas que la machine ralentit ou s'arrête (selon les marques)",
+    "« Tout le coup passe dans la carrosserie » / « Libère la cuve : le même coup la secoue… et ta machine reste en place » / la chute : explication de la suspension, cuve libre contre cuve bloquée par les boulons de transport — Bourot et al. [S], Siemens [P fabricant], Selectra [S] [explication, pas une citation]",
+    "La scène est un scénario : le premier soir après un déménagement, un essorage à 1 400 tr/min avec les boulons de transport restés en place ; la vitesse où elle se met à taper, sa course sur le carrelage, le linge collé d'un côté et les dégâts de la carrosserie sont reconstitués ; aucun cas réel, aucun blessé",
+    "Image : la place des ressorts, des amortisseurs et des boulons de transport, la forme des deux blocs de béton sont reconstituées (un lave-linge frontal générique, aucun modèle de constructeur) ; le compteur de l'en-tête affiche les tours par minute",
+    "Épinglé : essai de l'université Nottingham Trent (août 2017, Dylan Knight et Amin Al-Habaibeh) — un réservoir plastique à remplir d'eau à la place du béton, prototype jamais vu en vente — Consoglobe, presse 2017 [S]",
+    "Annonce du 058 : à l'Euro 2024, le but de Delaney face à l'Allemagne aurait été validé avec l'ancien système et sa marge d'environ cinq centimètres ; le semi-automatique n'en laisse aucune — ESPN [S], heise concordant (contre-vérification 057, point 7)",
+    "Image (architecte) : la machine reconstituée — trois boulons de transport à l'arrière, deux ressorts en haut, deux amortisseurs en bas, deux blocs de béton (dessus, devant), aucun moteur ni courroie dessinés ; la cadence à laquelle elle tape (≈ 3 coups par seconde) et le balancement de la cuve libre sont ralentis pour se lire ; le linge et sa flèche tournent comme sous un stroboscope (le tambour, lui, est flou) ; le poids de 500 kilos et la cuve sans béton de l'établi sont des comparaisons, pas des pièces. En-tête : la vitesse du tambour (tr/min) et ce que tire un kilo de linge contre sa paroi (r 23 cm : F = m·ω²·r, 1 400 tr/min → ≈ 500 kg) [calcul]"
+  ],
+  "beats": [
+    {
+      "id": "accroche",
+      "text": "Ta machine *avance*. Pourtant, elle cache environ [25|vingt-cinq] kilos de +béton+.",
+      "vo": "[tense] Ta machine avance. Pourtant, elle cache environ vingt-cinq kilos de béton.",
+      "voAlt": [
+        "[firm, matter-of-fact] Ta machine avance. Pourtant, elle cache environ vingt-cinq kilos de béton."
+      ],
+      "voir": "Au ras du carrelage, caméra posée au sol en contre-plongée, l'événement déjà en cours : une machine à laver frontale en plein essorage, de trois quarts avant, sur 40 % de la largeur, le hublot flou de linge qui tourne ; à chaque secousse elle saute et ses pieds avant glissent d'un cran vers la caméra (traces sur le carrelage) ; derrière elle, des cartons de déménagement dans la pénombre. Carrosserie aux rayons X : dedans, petit mais lisible, le bloc de béton vissé sur la cuve, liseré vert ; sur « béton », il s'allume, et le second, devant, aussi."
+    },
+    {
+      "id": "promesse",
+      "hold": 0.3,
+      "text": "Posés exprès, pour la garder en +place+. Ce soir, ils ne suffisent pas : une pièce a été oubliée… *derrière*.",
+      "vo": "[firm, matter-of-fact] Posés exprès, pour la garder en place. [short pause] Ce soir, ils ne suffisent pas : une pièce a été oubliée... derrière.",
+      "voir": "On monte le long de la machine qui tape, carrosserie de verre : les deux blocs de béton vissés sur la cuve, dessus et devant, pleins, liserés de vert, qui tremblent avec toute la machine ; sur « derrière », la caméra passe derrière elle : sur le panneau arrière, quelques points rouges sans nom, plantés jusqu'à la cuve."
+    },
+    {
+      "id": "scene",
+      "hold": 0.3,
+      "text": "Premier soir chez toi, entre les cartons. Le tambour accélère. Elle tape. Elle avance sur le carrelage… et s'abîme à chaque *essorage*. Ce qui devait la tenir est +dedans+.",
+      "vo": "[tense] Premier soir chez toi, entre les cartons. Le tambour accélère. Elle tape. Elle avance sur le carrelage... et s'abîme à chaque essorage. Ce qui devait la tenir est dedans.",
+      "voir": "Même seconde, même cuisine, plan large au ras du sol : toi aux rayons X, debout entre les cartons empilés, la machine sous le plan de travail ; l'en-tête affiche les tours par minute qui montent (le chrono du film) ; « tape » : la carrosserie cogne, le plan de travail tremble ; « avance » : ses pieds raclent le carrelage d'un cran vers toi ; « essorage » : gros plan d'un pied qui racle et d'un coin de carrosserie qui se cabosse, éclats rouges ; « dedans » : la carrosserie devient de verre, la cuve et ses deux blocs de béton au centre, c'est elle qu'on ouvre."
+    },
+    {
+      "id": "ouvre",
+      "hold": 0.4,
+      "text": "Alors… on l'ouvre.",
+      "vo": "[calm] Alors... on l'ouvre.",
+      "voAlt": [
+        "[calm] Alors... [short pause] on l'ouvre."
+      ],
+      "voir": "La cuve sortie de la machine, pleine, sur son halo, de trois quarts, ses deux blocs de béton vissés dessus et devant ; elle s'éclate sur « on »."
+    },
+    {
+      "id": "eclate",
+      "hold": 0.2,
+      "text": "Ton linge tourne dans un tambour. Le tambour, dans une cuve. Et vissés sur la cuve, dessus et devant… ses contrepoids : souvent deux blocs de +béton+.",
+      "vo": "[conversational, curious] Ton linge tourne dans un tambour. Le tambour, dans une cuve. Et vissés sur la cuve, dessus et devant... ses contrepoids : souvent deux blocs de béton.",
+      "voAlt": [
+        "[curious] Ton linge tourne dans un tambour. Le tambour, dans une cuve. Et vissés sur la cuve, dessus et devant... ses contrepoids : souvent deux blocs de béton."
+      ],
+      "voir": "On suit le linge vers l'extérieur : le linge, une boule sombre, dans le tambour inox perforé, qui sort de la cuve ; la cuve, coque de plastique, s'ouvre en deux ; ses deux contrepoids s'en détachent avec leurs longs boulons, celui du dessus et celui de devant, nommés « contrepoids · béton » ; au bout, le bloc de béton isolé, gris, massif : le cœur."
+    },
+    {
+      "id": "principe",
+      "text": "Pourquoi du béton ? À [23|vingt-trois] tours par seconde, un kilo de linge mal placé tire comme [500|cinq cents] kilos. Plus la cuve est lourde… moins ce coup la +bouge+.",
+      "vo": "[curious] Pourquoi du béton ? [short pause] À vingt-trois tours par seconde, un kilo de linge mal placé tire comme cinq cents kilos. Plus la cuve est lourde... moins ce coup la bouge.",
+      "voir": "Le tambour vu de face à travers la cuve de verre, qui tourne vite (flou de mouvement, l'en-tête dit 23 tours par seconde) ; un kilo de linge rouge collé d'un côté de la paroi ; une flèche rouge part de lui vers l'extérieur et tourne avec lui, et à côté, un poids de 500 kilos posé sur une balance ; puis deux cuves côte à côte sous la même flèche : sans béton, elle part de travers d'un grand coup ; avec ses deux blocs, elle bouge à peine."
+    },
+    {
+      "id": "repos",
+      "text": "Ta cuve n'est pas fixée : elle pend à des ressorts, freinée par des amortisseurs. Elle peut bouger. Mais ce soir… elle ne peut *plus*.",
+      "vo": "[warm, conversational] Ta cuve n'est pas fixée : elle pend à des ressorts, freinée par des amortisseurs. Elle peut bouger. Mais ce soir... elle ne peut plus.",
+      "voAlt": [
+        "[curious] Ta cuve n'est pas fixée : elle pend à des ressorts, freinée par des amortisseurs. Elle peut bouger. Mais ce soir... elle ne peut plus."
+      ],
+      "voir": "La machine au repos aux rayons X, de trois quarts : la cuve suspendue dans la carrosserie, un vide tout autour, ses ressorts et ses amortisseurs nommés, rien d'autre qui la touche ; une lueur verte veille sur le béton ; elle oscille doucement ; sur « plus », on passe derrière : les points rouges la clouent au panneau arrière, l'oscillation s'arrête net."
+    },
+    {
+      "id": "zero",
+      "hold": 0.2,
+      "text": "[1400|Mille quatre cents] tours. Ton linge s'est collé d'un côté. Il tire. Ta cuve devrait bouger. Elle est *bloquée*.",
+      "vo": "[firm, matter-of-fact] Mille quatre cents tours. Ton linge s'est collé d'un côté. Il tire. Ta cuve devrait bouger. Elle est bloquée.",
+      "voir": "Le chrono revient : le compteur de l'en-tête touche 1 400 tours par minute ; dans le tambour, le linge se tasse d'un côté, une boule rouge ; la flèche rouge tourne avec lui et tire sur la cuve ; la cuve ne bouge pas d'un millimètre, tenue à l'arrière par ses points rouges."
+    },
+    {
+      "id": "reponse",
+      "hold": 0.3,
+      "text": "Tout le coup passe dans la carrosserie. Elle tape. Elle *avance*. Libère la cuve : le même coup la secoue… et ta machine reste en +place+.",
+      "vo": "[tense] Tout le coup passe dans la carrosserie. Elle tape. Elle avance. Libère la cuve : le même coup la secoue... et ta machine reste en place.",
+      "voir": "Le climax en grand : la flèche rouge traverse la cuve figée et passe dans la carrosserie ; la machine entière saute, cogne et marche vers la caméra au ras du carrelage (le plan de l'accroche, en plus fort) ; sur « Libère », les points rouges de l'arrière sortent et tombent : la cuve se met à osciller sur ses ressorts, le béton avec elle, la flèche se perd dans les amortisseurs ; la carrosserie, elle, se fige net sur le carrelage, en vert."
+    },
+    {
+      "id": "chute",
+      "hold": 0.4,
+      "text": "Voilà son secret : ta machine reste en place, non *pas* malgré sa cuve qui bouge… mais +grâce+ à elle.",
+      "vo": "[firm, matter-of-fact] Voilà son secret : ta machine reste en place, non pas malgré sa cuve qui bouge... mais grâce à elle.",
+      "voir": "Retour au cadre de l'accroche, au ras du carrelage : la machine immobile, aux rayons X la cuve qui oscille seule dedans ; sur « pas », la carrosserie s'éteint ; sur « grâce », la cuve, ses ressorts et ses blocs de béton s'allument en vert ; le nom du compte s'allume."
+    },
+    {
+      "id": "comment",
+      "hold": 0.3,
+      "text": "Et la pièce oubliée, derrière ? Les boulons de transport : ils bloquent la cuve pour le camion. En +commentaire+ : derrière ta machine, ils sont retirés… ou encore *là* ?",
+      "vo": "[conversational, curious] Et la pièce oubliée, derrière ? [short pause] Les boulons de transport : ils bloquent la cuve pour le camion. [short pause] En commentaire : derrière ta machine, ils sont retirés... ou encore là ?",
+      "voAlt": [
+        "[curious] Et la pièce oubliée, derrière ? [short pause] Les boulons de transport : ils bloquent la cuve pour le camion. [short pause] En commentaire : derrière ta machine, ils sont retirés... ou encore là ?"
+      ],
+      "voir": "Derrière la machine, le panneau arrière en gros plan : les points rouges sortent, nommés « boulons de transport », de longues tiges qui traversent jusqu'à la cuve ; sur « camion », ils se revissent et la cuve se fige ; puis ils ressortent et des caches de plastique ferment les trous ; puis la question : deux cases face à face, un trou fermé par son cache (« retirés ») et une tête de boulon encore en place (« encore là »)."
+    },
+    {
+      "id": "like",
+      "text": "+Like+ : pour ton ami qui emménage, avant sa première *machine*.",
+      "vo": "[warm, conversational] Like : [short pause] pour ton ami qui emménage, avant sa première machine.",
+      "voAlt": [
+        "[firm, matter-of-fact] Like : [short pause] pour ton ami qui emménage, avant sa première machine."
+      ],
+      "voir": "La cuisine apaisée, cartons ouverts : la machine tourne sur place, aux rayons X sa cuve oscille seule ; les chevrons désignent la colonne de boutons."
+    },
+    {
+      "id": "abo",
+      "hold": 0.2,
+      "text": "+Abonne-toi+ : prochain dossier, la ligne de hors-jeu sur ton écran. À l'Euro, [5|cinq] centimètres de marge ont *disparu*.",
+      "vo": "[serious] Abonne-toi : [short pause] prochain dossier, la ligne de hors-jeu sur ton écran. À l'Euro, cinq centimètres de marge ont disparu.",
+      "voir": "Le panneau « S'abonner pour l'ouvrir », le dossier suivant sous scellés (un écran de télévision et sa ligne de hors-jeu), ses chevrons."
+    },
+    {
+      "id": "boucle",
+      "text": "Et pendant le match…",
+      "vo": "[calm] Et pendant le match,",
+      "voir": "On redescend au ras du carrelage, vers le plan d'ouverture : la machine en plein essorage, ses pieds qui glissent vers la caméra, les cartons derrière."
+    }
+  ],
+  "cues": {
+    "choc": "accroche:avance",
+    "beton": "accroche:béton",
+    "derriere": "promesse:derrière",
+    "tape1": "scene:tape",
+    "avance1": "scene:avance",
+    "essorage": "scene:essorage",
+    "dedans": "scene:dedans",
+    "tobench": "ouvre:on-0.14",
+    "explode": "ouvre:on",
+    "toprincipe": "principe-0.12",
+    "torepos": "repos-0.12",
+    "fixee": "repos:fixée",
+    "plus": "repos:plus",
+    "tozero": "zero-0.12",
+    "bloquee": "zero:bloquée",
+    "carrosserie": "reponse:carrosserie",
+    "tape2": "reponse:tape",
+    "avance2": "reponse:avance",
+    "trigger": "reponse:libère-0.05",
+    "secoue": "reponse:secoue",
+    "toverdict": "chute-0.12",
+    "verdict": "chute:pas",
+    "grace": "chute:grâce",
+    "tocta": "comment-0.12",
+    "boulons": "comment:boulons",
+    "camion": "comment:camion",
+    "retires": "comment:retirés",
+    "encore": "comment:encore",
+    "toloop": "boucle-0.12",
+    "rewind": "boucle:pendant"
+  },
+  "bedVolume": 0.8,
+  "sons": [
+    {
+      "id": "057-cuisine-soir",
+      "image": "l'appartement le soir, entre les cartons, autour de la machine",
+      "reprend": "amb-interieur-nuit"
+    },
+    {
+      "id": "057-essorage-monte",
+      "image": "le tambour qui accélère jusqu'à 1 400 tours par minute (scène, zéro)",
+      "duree": 5,
+      "prompt": "Front-loading washing machine spin cycle ramping up: electric motor whine rising steadily in pitch, steel drum whirring faster with wet laundry, indoor kitchen, close, isolated, no music"
+    },
+    {
+      "id": "057-machine-tape",
+      "image": "la machine à la cuve bloquée qui cogne à chaque tour (accroche, scène, réponse)",
+      "duree": 4,
+      "prompt": "Washing machine violently shaking during a spin cycle: rapid heavy rhythmic banging of the sheet-metal cabinet, its feet knocking hard on ceramic floor tiles, close, indoor, isolated, no music"
+    },
+    {
+      "id": "057-pieds-glissent",
+      "image": "les pieds de la machine qui raclent et glissent sur le carrelage, vers la caméra (accroche, scène, réponse)",
+      "duree": 3,
+      "prompt": "Heavy appliance feet scraping and skidding across ceramic floor tiles in short jerks, hard rubber and metal dragging on tile, very close at floor level, isolated, no music"
+    },
+    {
+      "id": "057-cuve-ressorts",
+      "image": "la cuve libérée qui oscille sur ses ressorts et ses amortisseurs, la carrosserie immobile (réponse, chute)",
+      "duree": 4,
+      "prompt": "Inside a washing machine: suspended drum swaying on steel springs, soft rhythmic spring creaks and the damped friction hiss of shock absorbers under a steady spinning hum, close, isolated, no music"
+    },
+    {
+      "id": "057-boulon-retire",
+      "image": "les boulons de transport qu'on dévisse et qu'on retire du panneau arrière (comment)",
+      "duree": 3,
+      "prompt": "Long steel transit bolt unscrewed from the back panel of a washing machine with a wrench: ratchet clicks, then the bolt sliding out of a metal hole with a dull scrape, close, isolated, no music"
+    },
+    {
+      "id": "057-boulons-tombent",
+      "image": "les trois boulons de transport qui sortent et tombent sur le carrelage (réponse, « Libère la cuve » 58,4 ; commentaire, « retirés » 75,4)",
+      "duree": 1.5,
+      "prompt": "Three long steel bolts dropping one after another onto ceramic floor tiles: bright metallic clinks and short bounces, close at floor level, isolated, no music",
+      "reserve": true
+    }
+  ],
+  "sfx": [
+    {
+      "type": "space",
+      "mix": 0.18
+    },
+    {
+      "type": "sample",
+      "file": "amb-interieur-nuit.wav",
+      "loop": true,
+      "from": 0,
+      "to": "ouvre",
+      "fade": 0.5,
+      "gain": -14,
+      "curve": [
+        [
+          0,
+          0.6
+        ],
+        [
+          "scene-0.2",
+          0.6
+        ],
+        [
+          "scene-0.05",
+          1
+        ],
+        [
+          "dedans",
+          0.7
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "amb-interieur-nuit.wav",
+      "loop": true,
+      "from": "torepos",
+      "gain": -14,
+      "curve": [
+        [
+          "torepos",
+          1
+        ],
+        [
+          "tozero",
+          0.7
+        ],
+        [
+          "toverdict",
+          0.8
+        ],
+        [
+          "like",
+          1
+        ],
+        [
+          "toloop",
+          0.6
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -18,
+      "curve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          "derriere",
+          1
+        ],
+        [
+          "dedans",
+          1
+        ],
+        [
+          "explode",
+          0.3
+        ],
+        [
+          "toprincipe",
+          0.4
+        ],
+        [
+          "principe:bouge",
+          0.5
+        ],
+        [
+          "torepos",
+          0.3
+        ],
+        [
+          "plus",
+          0.85
+        ],
+        [
+          "trigger",
+          1
+        ],
+        [
+          "reponse:place",
+          0.45
+        ],
+        [
+          "toverdict",
+          0.4
+        ],
+        [
+          "tocta",
+          0.35
+        ],
+        [
+          "like",
+          0.25
+        ],
+        [
+          "toloop",
+          0.6
+        ],
+        [
+          "rewind",
+          0.8
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "047-pompe.wav",
+      "loop": true,
+      "offset": 1.2,
+      "from": 0,
+      "to": "ouvre",
+      "fade": 0.5,
+      "gain": -19,
+      "curve": [
+        [
+          0,
+          0.75
+        ],
+        [
+          "scene-0.3",
+          0.75
+        ],
+        [
+          "scene-0.1",
+          0.45
+        ],
+        [
+          "scene:tambour",
+          0.5
+        ],
+        [
+          "scene:accélère",
+          1
+        ],
+        [
+          "dedans",
+          0.9
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "047-pompe.wav",
+      "loop": true,
+      "offset": 1.2,
+      "from": "toprincipe+0.75",
+      "to": "torepos",
+      "fade": 0.3,
+      "gain": -19,
+      "curve": [
+        [
+          "toprincipe+0.75",
+          0.25
+        ],
+        [
+          "principe:seconde",
+          1
+        ],
+        [
+          "principe:bouge",
+          1
+        ],
+        [
+          "torepos-0.05",
+          0.2
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "047-pompe.wav",
+      "loop": true,
+      "offset": 1.2,
+      "from": "tozero",
+      "fade": 0.4,
+      "gain": -19,
+      "curve": [
+        [
+          "tozero",
+          0.3
+        ],
+        [
+          "tozero+0.8",
+          1
+        ],
+        [
+          "toverdict",
+          0.8
+        ],
+        [
+          "tocta",
+          0.7
+        ],
+        [
+          "like",
+          0.55
+        ],
+        [
+          "toloop",
+          0.75
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "sig-dossier.wav",
+      "at": 0.02,
+      "gain": -8,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "CR03-debris-aile.wav",
+      "at": 0.04,
+      "gain": -13
+    },
+    {
+      "type": "sample",
+      "file": "CR03-debris-aile.wav",
+      "at": "promesse:place+0.34",
+      "gain": -10
+    },
+    {
+      "type": "sample",
+      "file": "CR03-debris-aile.wav",
+      "at": "tape1+0.26",
+      "gain": -9
+    },
+    {
+      "type": "sample",
+      "file": "aspiration.wav",
+      "at": "ouvre-0.7",
+      "to": "ouvre-0.04",
+      "offset": 0.6,
+      "gain": -18
+    },
+    {
+      "type": "hush",
+      "from": "ouvre",
+      "to": "ouvre$+0.02",
+      "depth": -90
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.16",
+      "dur": 0.3,
+      "gain": -5,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.38",
+      "offset": 1.75,
+      "dur": 0.55,
+      "fade": 0.2,
+      "gain": -2,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "pieces-glissent.wav",
+      "at": "eclate:vissés-0.18",
+      "gain": -13
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": "principe:plus-0.47",
+      "gain": -20
+    },
+    {
+      "type": "sample",
+      "file": "verrou.wav",
+      "at": "plus+0.11",
+      "gain": -13
+    },
+    {
+      "type": "sample",
+      "file": "impact-metal.wav",
+      "at": "zero$+0.04",
+      "gain": -13
+    },
+    {
+      "type": "sample",
+      "file": "CR03-debris-aile.wav",
+      "at": "tape2-0.04",
+      "gain": -7
+    },
+    {
+      "type": "sample",
+      "file": "ressort.wav",
+      "at": "reponse:cuve+0.36",
+      "gain": -9
+    },
+    {
+      "type": "sample",
+      "file": "clic-mecanisme.wav",
+      "at": "reponse:cuve+0.44",
+      "gain": -15
+    },
+    {
+      "type": "hush",
+      "from": "reponse$+0.04",
+      "to": "toverdict-0.02",
+      "depth": -14
+    },
+    {
+      "type": "sample",
+      "file": "impact-sec.wav",
+      "at": "toverdict-0.01",
+      "gain": -15
+    },
+    {
+      "type": "sample",
+      "file": "clic-mecanisme.wav",
+      "at": "retires+0.6",
+      "gain": -12
+    },
+    {
+      "type": "sample",
+      "file": "sig-boucle.wav",
+      "at": "rewind",
+      "offset": 0.6,
+      "gain": -8
+    }
+  ]
+}
