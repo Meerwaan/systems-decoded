@@ -46,17 +46,38 @@
         "#fabrication"
       ],
       "pinned": "Derrière ta box, ton câble fibre : en courbe douce… ou plié ? Un pli serré, et la lumière sort du cœur.",
-      "endScreen": "Les 15 dernières secondes laissent la moitié droite de l'image libre pour l'écran de fin."
+      "endScreen": "Les 15 dernières secondes laissent la moitié droite de l'image libre pour l'écran de fin.",
+      "description": "Comment fonctionne la fibre optique, et comment on la fabrique : un fil de verre aussi fin qu'un cheveu, tiré du haut d'une tour à un kilomètre par minute.\nCe que tu regardes vient de le traverser. On suit sa fabrication de A à Z, de la flamme au fond de l'océan.\n\nChapitres\n00:00 Ce que tu regardes passe par du verre\n00:25 On l'ouvre\n00:59 Pourquoi la lumière ne s'échappe pas\n01:48 Le verre qui éteignait la lumière\n03:00 Étape 1 : un verre né d'une flamme\n03:36 Étape 2 : couche après couche\n04:29 Étape 3 : du blanc au transparent\n05:08 Étape 4 : la tour de fibrage\n06:09 Étape 5 : une armure, en pleine chute\n06:49 Le test : on tire sur chaque mètre\n07:27 Du fil au câble\n07:47 Au fond de l'océan\n09:01 De la plage à ta rue\n09:43 La soudure : deux fils de verre fondus ensemble\n10:44 Une fibre pour trente-deux foyers\n11:48 Chez toi : les derniers mètres\n12:38 Le geste qui éteint ta fibre\n\nSources : Fiber Optic Association (fabrication de la fibre) ; IEEE / ETHW, jalon « Low-loss optical fiber, 1970 » ; D. Keck, « Optical fiber spans 30 years » (Lightwave) ; Kao et Hockham, Proc. IEE, 1966 ; Arcep, communiqué du 12/03/2026 ; Union internationale des télécommunications (câbles sous-marins).\n\nSystème Décodé : on ouvre ce que tu utilises tous les jours sans jamais le voir. Abonne-toi : on se retrouve très vite, dans une autre usine.\n\nDerrière ta box, ton câble fibre : en courbe douce… ou plié ?",
+      "chapters": [
+        "00:00 Ce que tu regardes passe par du verre",
+        "00:25 On l'ouvre",
+        "00:59 Pourquoi la lumière ne s'échappe pas",
+        "01:48 Le verre qui éteignait la lumière",
+        "03:00 Étape 1 : un verre né d'une flamme",
+        "03:36 Étape 2 : couche après couche",
+        "04:29 Étape 3 : du blanc au transparent",
+        "05:08 Étape 4 : la tour de fibrage",
+        "06:09 Étape 5 : une armure, en pleine chute",
+        "06:49 Le test : on tire sur chaque mètre",
+        "07:27 Du fil au câble",
+        "07:47 Au fond de l'océan",
+        "09:01 De la plage à ta rue",
+        "09:43 La soudure : deux fils de verre fondus ensemble",
+        "10:44 Une fibre pour trente-deux foyers",
+        "11:48 Chez toi : les derniers mètres",
+        "12:38 Le geste qui éteint ta fibre"
+      ]
     }
   },
   "thumb": {
-    "at": "goutte+2",
+    "at": "goutte:tombe+0.1",
     "title": [
-      "ON TIRE",
-      "DESSUS"
+      "DU VERRE",
+      "QUI COULE"
     ],
     "tone": "signal",
-    "tag": "Verre · 2 000 °C",
+    "tag": "≈ 2 000 °C",
+    "tagStyle": "solid",
     "cam": {
       "side": -420,
       "drift": 0
@@ -803,7 +824,7 @@
     "kTuyaux": "fourreaux:tuyaux",
     "kSouffleMot": "souffle:souffle",
     "kArrete": "bouche:arrête",
-    "kBoutABout": "raccord:bout",
+    "kBoutABout": "raccord:bout#2",
     "kFace": "soudure:face",
     "kCoupe": "clivage:coupe",
     "kRaye": "clivage:raye",
@@ -904,84 +925,24 @@
       ]
     },
     {
-      "type": "drone",
-      "gain": -27,
-      "curve": [
-        [
-          0,
-          0.8
-        ],
-        [
-          "rewind",
-          0.8
-        ]
-      ]
-    },
-    {
-      "type": "ambience",
-      "preset": "room",
+      "type": "sample",
+      "file": "amb-interieur-nuit.wav",
+      "loop": true,
       "from": 0,
-      "gain": -36,
-      "to": "etape1-1"
+      "to": "ouvre",
+      "gain": -22
     },
     {
-      "type": "chapters",
-      "style": "film",
-      "skip": [
-        "ouvre"
-      ]
-    },
-    {
-      "type": "boom",
-      "at": 0.03,
-      "gain": -13,
-      "size": 1.2
-    },
-    {
-      "type": "suck",
-      "to": "ouvre-0.04",
-      "dur": 0.3,
-      "gain": -18
-    },
-    {
-      "type": "hush",
-      "from": "ouvre",
-      "to": "explode-0.02",
-      "depth": -14
-    },
-    {
-      "type": "boom",
-      "at": "ouvre$+0.05",
-      "gain": -15,
-      "size": 0.7
-    },
-    {
-      "type": "click",
-      "at": "ouvre$+0.22",
-      "gain": -18
-    },
-    {
-      "type": "click",
-      "at": "ouvre$+0.38",
-      "gain": -19,
-      "pitch": 0.85
-    },
-    {
-      "type": "click",
-      "at": "ouvre$+0.54",
-      "gain": -20,
-      "pitch": 1.15
-    },
-    {
-      "type": "ambience",
-      "preset": "factory",
-      "from": "etape1-1",
-      "to": "cable-1",
-      "gain": -35,
+      "type": "sample",
+      "file": "amb-usine.wav",
+      "loop": true,
+      "from": "etape1-0.9",
+      "to": "cable-0.9",
+      "gain": -23,
       "curve": [
         [
-          0,
-          0.7
+          "etape1",
+          0.6
         ],
         [
           "tour-1",
@@ -989,67 +950,438 @@
         ],
         [
           "test-1",
-          0.8
+          0.85
+        ],
+        [
+          "seul",
+          0.7
         ]
       ]
     },
     {
-      "type": "ambience",
-      "preset": "wind",
-      "from": "mer-1",
-      "to": "plage-1",
-      "gain": -37
+      "type": "sample",
+      "file": "amb-rue.wav",
+      "loop": true,
+      "from": "fourreaux",
+      "to": "soudure-0.9",
+      "gain": -24
     },
     {
-      "type": "ambience",
-      "preset": "room",
-      "from": "plage-1",
-      "gain": -36
+      "type": "sample",
+      "file": "amb-rue.wav",
+      "loop": true,
+      "from": "pastien",
+      "to": "chez-0.9",
+      "gain": -25,
+      "curve": [
+        [
+          "pastien",
+          1
+        ],
+        [
+          "coupleur",
+          0.5
+        ],
+        [
+          "role",
+          0.9
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "amb-interieur-nuit.wav",
+      "loop": true,
+      "from": "chez-0.9",
+      "to": "abo",
+      "gain": -22
+    },
+    {
+      "type": "sample",
+      "file": "amb-interieur-nuit.wav",
+      "loop": true,
+      "from": "toloop",
+      "gain": -22
+    },
+    {
+      "type": "sample",
+      "file": "046-bulles-garde.wav",
+      "loop": true,
+      "from": "kBouillir-0.1",
+      "to": "vapeur+0.6",
+      "gain": -24
+    },
+    {
+      "type": "sample",
+      "file": "046-flamme-pilote.wav",
+      "loop": true,
+      "from": "kFlamme-0.2",
+      "to": "rappel1-0.08",
+      "gain": -22
+    },
+    {
+      "type": "sample",
+      "file": "046-flamme-pilote.wav",
+      "loop": true,
+      "from": "plusieurs-0.11",
+      "to": "craie-0.1",
+      "gain": -22
+    },
+    {
+      "type": "sample",
+      "file": "052-cable-poulie.wav",
+      "loop": true,
+      "from": "depart-0.13",
+      "to": "mer-0.9",
+      "gain": -24
+    },
+    {
+      "type": "sample",
+      "file": "052-cable-poulie.wav",
+      "loop": true,
+      "from": "navire-0.15",
+      "to": "charrue",
+      "gain": -23
+    },
+    {
+      "type": "sample",
+      "file": "vapeur.wav",
+      "loop": true,
+      "from": "souffle:souffle",
+      "to": "bouche:arrête+0.25",
+      "gain": -25,
+      "fade": 0.15
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "to": "ouvre",
+      "gain": -21,
+      "curve": [
+        [
+          0,
+          0.6
+        ],
+        [
+          "defi",
+          1
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": "nuit",
+      "to": "kao2",
+      "gain": -25
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": "test-0.9",
+      "to": "test3:claque",
+      "gain": -22,
+      "curve": [
+        [
+          "test",
+          0.5
+        ],
+        [
+          "test3",
+          1
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": "ancres",
+      "to": "grappin",
+      "gain": -22
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": "bouche",
+      "to": "raccord",
+      "gain": -23
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": "menace5",
+      "to": "manchon",
+      "gain": -23
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": "du2",
+      "to": "du3",
+      "gain": -22
+    },
+    {
+      "type": "sample",
+      "file": "sig-dossier.wav",
+      "at": 0.02,
+      "gain": -10,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "aspiration.wav",
+      "at": "ouvre-0.7",
+      "to": "ouvre-0.04",
+      "offset": 0.6,
+      "gain": -18
+    },
+    {
+      "type": "hush",
+      "from": "ouvre",
+      "to": "ouvre$+0.02",
+      "depth": -90
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.16",
+      "dur": 0.3,
+      "gain": -6,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.38",
+      "offset": 1.75,
+      "dur": 0.4,
+      "fade": 0.2,
+      "gain": -4,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": "principe-0.9",
+      "gain": -21,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": "histoire-0.9",
+      "gain": -21,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": "etape1-0.9",
+      "gain": -21,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": "preforme-0.9",
+      "gain": -21,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": "frittage-0.9",
+      "gain": -21,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": "tour-0.9",
+      "gain": -21,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": "armure-0.9",
+      "gain": -21,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": "test-0.9",
+      "gain": -21,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": "cable-0.9",
+      "gain": -21,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": "mer-0.9",
+      "gain": -21,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": "plage-0.9",
+      "gain": -21,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": "soudure-0.9",
+      "gain": -21,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": "partage-0.9",
+      "gain": -21,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": "chez-0.9",
+      "gain": -21,
+      "fade": 0.2
     },
     {
       "type": "drop",
-      "at": "test3$+0.1",
-      "pre": 0.6
+      "at": "test3:claque",
+      "pre": 0.7
     },
     {
-      "type": "boom",
-      "at": "test3$+0.1",
-      "gain": -13,
-      "size": 1.1
+      "type": "sample",
+      "file": "relais.wav",
+      "at": "test3:claque+0.08",
+      "dur": 0.6,
+      "fade": 0.3,
+      "gain": -12,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "relais.wav",
+      "at": "kNet-0.2",
+      "dur": 0.5,
+      "fade": 0.25,
+      "gain": -20
+    },
+    {
+      "type": "sample",
+      "file": "clic-mecanisme.wav",
+      "at": "vert:branche+0.6",
+      "dur": 0.6,
+      "fade": 0.3,
+      "gain": -15
+    },
+    {
+      "type": "sample",
+      "file": "servo.wav",
+      "at": "kAlignent-0.25",
+      "dur": 1.2,
+      "fade": 0.3,
+      "gain": -21
+    },
+    {
+      "type": "sample",
+      "file": "etincelle.wav",
+      "at": "arc:jaillit-0.05",
+      "dur": 0.65,
+      "fade": 0.35,
+      "gain": -15
+    },
+    {
+      "type": "sample",
+      "file": "etincelle.wav",
+      "at": "arc:fondent-0.1",
+      "dur": 1.1,
+      "fade": 0.7,
+      "gain": -19
+    },
+    {
+      "type": "sample",
+      "file": "impact-sec.wav",
+      "at": "chute$+0.04",
+      "gain": -15
     },
     {
       "type": "drop",
-      "at": "goutte$+0.12",
+      "at": "kTraverse-0.15",
       "pre": 0.5
     },
     {
-      "type": "boom",
-      "at": "goutte$+0.12",
-      "gain": -15,
-      "size": 0.9
-    },
-    {
-      "type": "drop",
-      "at": "du2$+0.1",
-      "pre": 0.55
-    },
-    {
-      "type": "boom",
-      "at": "du2$+0.1",
-      "gain": -15,
-      "size": 0.9
-    },
-    {
-      "type": "impact",
-      "at": "toloop",
-      "gain": -16,
-      "size": 0.7
-    },
-    {
-      "type": "rewind",
+      "type": "sample",
+      "file": "sig-boucle.wav",
       "at": "rewind",
-      "dur": 1,
-      "gain": -21
+      "offset": 0.6,
+      "gain": -10
+    }
+  ],
+  "sons": [
+    {
+      "id": "L07-arc-soudure",
+      "image": "l'arc de la soudeuse jaillit entre les électrodes (612,1 · 615,5)",
+      "reprend": "etincelle"
+    },
+    {
+      "id": "L07-moteurs-soudeuse",
+      "image": "les moteurs de la soudeuse alignent les deux fibres (609,2)",
+      "reprend": "servo"
+    },
+    {
+      "id": "L07-cuve-bout",
+      "image": "le tétrachlorure bout dans sa cuve (191,9 → 196,3)",
+      "reprend": "046-bulles-garde"
+    },
+    {
+      "id": "L07-flamme-tour",
+      "image": "la flamme du brûleur va et vient le long de la tige (196,9 → 259,4)",
+      "reprend": "046-flamme-pilote"
+    },
+    {
+      "id": "L07-cable-poupe",
+      "image": "le câble file par la poupe du navire câblier (461,5 → 487,1)",
+      "reprend": "052-cable-poulie"
+    },
+    {
+      "id": "L07-air-fourreau",
+      "image": "l'air comprimé souffle la fibre dans le fourreau (564,2 → 573,1)",
+      "reprend": "vapeur"
+    },
+    {
+      "id": "L07-fibre-claque",
+      "image": "la fibre tendue entre les roues casse net sur sa fissure (426,26) ; la fibre rayée casse net dans la cliveuse (≈ 598,0)",
+      "duree": 1.5,
+      "reserve": true,
+      "prompt": "A single thin glass optical fiber snapping under high tension: one tiny, sharp, bright glassy crack like a hair-thin glass rod breaking, a crisp high tick with a faint whip of the two loose ends, very close-mic, isolated, no reverb, no music"
+    },
+    {
+      "id": "L07-connecteur-clic",
+      "image": "le connecteur vert entre dans la prise murale et s'y enclenche (723,76)",
+      "duree": 1,
+      "reserve": true,
+      "prompt": "A small square green plastic fiber optic connector pushed by hand into a wall socket adapter: one short crisp plastic latch click as it locks in, close-mic, quiet room, isolated, no music"
     }
   ]
 }

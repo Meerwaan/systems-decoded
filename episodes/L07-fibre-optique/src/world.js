@@ -165,7 +165,7 @@ export const AT = {
 };
 /** THE FIRST FRAME's state — PROVISIONAL (= the state of candidate hook1, behind your box): the orchestrator pastes the
  *  state of the candidate chosen on the board of six (docs/L07-actes.md · « Les candidates »). The loop cuts back to it. */
-export const FIRST = { ...AT.terre, room: 1, landing: 0, homes: 0, pulse: 1, flow: 1, pinch: 0.25, fx: LAND.room[0], fy: LAND.room[1] + 30, fz: LAND.room[2], fs: 300 };
+export const FIRST = { ...AT.terre, room: 1, landing: 0, homes: 0, pulse: 1, flow: 1.5, pinch: 0.25, fx: LAND.room[0], fy: LAND.room[1] + 30, fz: LAND.room[2], fs: 300 };
 
 /* ───────────────────────────── the poses ───────────────────────────── */
 
@@ -243,13 +243,13 @@ export const VIEW = {
   pit: { ...P, tx: LAND.pit, ty: -60, tz: 0, d: 800, az: -30, el: 16, ...SHARP },
   cabinet: { ...P, tx: LAND.cabinet[0], ty: 90, tz: LAND.cabinet[2], d: 600, az: -24, el: 12, ...CLOSE },
   homes: { ...P, tx: 7800, ty: 150, tz: 0, d: 4000, az: -20, el: 22, ...SHARP },
-  landing: { ...P, tx: 7700, ty: 430, tz: -800, d: 800, az: -34, el: 8, ...CLOSE },
+  landing: { ...P, tx: 7790, ty: 480, tz: -700, d: 420, az: -30, el: 6, ...CLOSE },
   room: { ...P, tx: RM[0] - 30, ty: RM[1] + 18, tz: RM[2] + 60, d: 230, az: -62, el: 16, ...CLOSE },
   fibreBend: { ...P, tx: 20, ty: FIBER.at[1] + 18, tz: 0, d: 380, az: -20, el: 8, ...SHARP },
   latheCut: { ...P, tx: LATHE.x + 20, ty: LATHE.y, tz: 0, d: 300, az: -30, el: 18, ...CLOSE },
   proportions: { ...P, tx: TOWER.x, ty: 1440, tz: 0, d: 300, az: -30, el: 2, ...CLOSE },
   echo: { ...P, tx: PROOF.x + PROOF.takeup[0], ty: PROOF.y - 33, tz: 0, d: 240, az: -70, el: 22, ...CLOSE },
-  thumbDrop: { ...P, tx: TOWER.x, ty: 1392, tz: 0, d: 140, az: -28, el: -10, fov: 34, ...SHARP },
+  thumbDrop: { ...P, tx: TOWER.x, ty: 1382, tz: 0, d: 150, az: -22, el: -14, fov: 34, side: 120, ...SHARP },
   crushed: { ...P, tx: LAND.crushed - 100, ty: LAND.duct + 14, tz: 0, d: 500, az: -30, el: 12, ...CLOSE },
 };
 export const POSE0 = { ...VIEW.hook1, drift: 0.3 }; // PROVISIONAL (= hook1): the orchestrator picks on the board of six and pastes it here
@@ -288,8 +288,8 @@ export const HAND = {
   // ends on the splicer, the same place in the picture (a match on the shape)
   c45: {
     at: "soudure-0.9",
-    from: [{ ...VIEW.pit, d: 600 }, { ...VIEW.pit, d: 420 }],
-    to: { ...VIEW.splice, d: 260 },
+    from: [{ ...VIEW.pit, d: 560 }, { ...VIEW.pit, d: 470 }],
+    to: { ...VIEW.splice, ty: SPLICE.at[1] + 22, tz: -14, d: 300, el: 22, ...SHARP },
     opt: { before: 1.4, after: 1.4, fade: 0.2 },
   },
   // c5 → c6, under the card "Étape 12 · Chez toi": over the street's homes, the camera keeps sinking toward your
@@ -298,7 +298,7 @@ export const HAND = {
     at: "chez-0.9",
     from: [{ ...VIEW.homes, d: 4000 }, { ...VIEW.homes, tx: LAND.building[0], tz: LAND.building[2], d: 2600, el: 20 }],
     to: { ...VIEW.homes, tx: LAND.building[0], tz: LAND.building[2], d: 2600, el: 20 },
-    opt: { before: 1.6, after: 1.6 },
+    opt: { before: 2.6, after: 1.6 },
   },
 };
 

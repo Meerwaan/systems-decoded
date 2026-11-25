@@ -44,6 +44,7 @@ import { solid, glass, asShell, lineMat, edgesOf, box, cyl, lathe } from "@kit/b
 import { xray } from "@kit/usine.js";
 import { buildFond } from "../../034-boite-noire/src/fond.js"; // 034's Atlantic at night (imported as it is, never edited)
 import { SEA, SHIP, LAND } from "./plan.js";
+import { dressTerre } from "./habillage.js"; // l’habillage (docs/recette-decorateur.md)
 
 const DEG = Math.PI / 180;
 const INK = new THREE.Color(BRAND.ink);
@@ -1172,7 +1173,7 @@ function buildTerre() {
   /* the beach: the drilled duct from the seabed up under the sand into the landing chamber */
   const ductPath = smoothPath([[-2800, -520, 0], [-1800, -400, 0], [-600, -300, 0], [600, LAND.beachDuct, 0], [1500, -240, 0], [LAND.landing - 90, -150, 0]], 16);
   const beachDuctGeo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ductPath.map((p) => new THREE.Vector3(...p))), 120, 34, 20, false);
-  const beachDuctMat = glassOf({ rim: 0.42, edge: 0.8, through: 0.3 });
+  const beachDuctMat = glassOf({ rim: 0.7, edge: 1.2, through: 0.3 });
   const beachDuct = new THREE.Mesh(beachDuctGeo, beachDuctMat);
   const chamberGeo = box(260, 220, 220, 4).translate(LAND.landing, -110, 0);
   const chamberMat = glassOf({ rim: 0.22, edge: 0.5 });
@@ -1591,6 +1592,7 @@ function buildTerre() {
 
   let blowKey = NaN;
   const shells = { beach: [beachDuctMat, chamberMat], ducts: [ductMat], you: [youMat] };
+  const dress = dressTerre(); group.add(dress.group);
 
   return {
     group, A,
@@ -1605,6 +1607,7 @@ function buildTerre() {
     update(S, time, px) {
       const flow = Math.max(0, S.flow);
       GU.uTime.value = time;
+      dress.update(S, time, px);
       const mood = clamp01(S.mood);
       /* the beach */
       const be = 0.35 + 0.65 * clamp01(S.beach);
@@ -1690,7 +1693,7 @@ function buildTerre() {
       fine.tick(time, S, flow);
       fine.mat.uniforms.uAmount.value = Math.max(la, ro);
       fine.mesh.visible = la > 0.01 || ro > 0.01;
-      winMat.uniforms.uYouK.value = 1 - 0.92 * Math.max(la, ro);
+      winMat.uniforms.uYouK.value = 1 - Math.max(Math.min(1, 8 * la), 0.92 * ro); // your window dark once the box shows (la ≥ 0.125)
       /* your room */
       const roOn = ro > 0.01;
       room.visible = roOn;

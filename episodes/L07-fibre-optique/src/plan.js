@@ -22,7 +22,7 @@
 /* ───────────────────────────── BANC (fibre.js) — the systems, solid ───────────────────────────── */
 
 /** The bench: its pool is centred on the origin, its top at y = 0. `size` ≈ the radius the light stands around. */
-export const BENCH = { size: 60 };
+export const BENCH = { size: 100 };
 
 /** THE FIBRE, true ratios (125 µm glass, ≈ 190 µm soft coating, ≈ 245 µm hard coating, 9 µm core): Ø in cm.
  *  MAG: centimetres of model per micron (1 cm ≈ 10.4 µm). Axis along x, centred on `at`. */

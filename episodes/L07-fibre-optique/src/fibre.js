@@ -658,7 +658,8 @@ export function buildFibre() {
   });
   const pages = [pageKao, pageCorning].map((pg) => {
     const p = makePart("page");
-    const mat = new THREE.MeshStandardMaterial({ map: pg.tex, roughness: 0.92, emissive: 0xffffff, emissiveMap: pg.tex, emissiveIntensity: 0.32 });
+    const mat = new THREE.MeshStandardMaterial({ map: pg.tex, roughness: 0.92, emissive: 0xffffff, emissiveMap: pg.tex, emissiveIntensity: 0.08 });
+    mat.color.setScalar(0.6);
     mat.userData.finish = false;
     mat.userData.base = 1;
     const sheet = new THREE.Mesh(new THREE.PlaneGeometry(DOCS.page[0], DOCS.page[1]).rotateX(-Math.PI / 2), mat);
