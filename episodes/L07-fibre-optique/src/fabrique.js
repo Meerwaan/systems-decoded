@@ -30,6 +30,7 @@ import { makeLamp, makeStreaks } from "@kit/postes.js";
 import { makeMotes } from "@kit/atmo.js";
 import { rng } from "@kit/rng.js";
 import { STILL, LATHE, SINTER, TOWER, PROOF } from "./plan.js";
+import { dressUsine } from "./habillage.js"; // l’habillage (docs/recette-decorateur.md)
 
 const INK = new THREE.Color(BRAND.ink);
 const VEILLE = new THREE.Color(BRAND.veille);
@@ -857,11 +858,13 @@ export function buildFabrique() {
   const M = new THREE.Matrix4();
   const hue = new THREE.Color();
   const SQ = SINTER.top - HOT;
+  const dress = dressUsine(); group.add(dress.group);
 
   return {
     group, A,
     fog: (d) => 0.03 / Math.max(4000, d),
     update(S, time, px = 1500) {
+      dress.update(S, time, px);
       const fl = S.flow;
 
       /* 1 — the still */
