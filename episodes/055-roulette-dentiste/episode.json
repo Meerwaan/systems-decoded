@@ -1,0 +1,512 @@
+{
+  "id": "055",
+  "serie": "dossier",
+  "slug": "roulette-dentiste",
+  "title": "La roulette du dentiste",
+  "fps": 30,
+  "lead": 0.2,
+  "tail": 0.45,
+  "voice": {
+    "name": "Eric",
+    "voiceId": "9osbeK6KzhDRV0yX4rTq",
+    "model": "eleven_v4_turbo",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "speed": 1,
+    "seed": 21,
+    "language": "fr"
+  },
+  "cover": {
+    "at": "eclate:turbine$",
+    "title": [
+      "Roulette",
+      "du dentiste"
+    ],
+    "cam": {
+      "tx": 2,
+      "ty": 30,
+      "tz": 0,
+      "d": 140,
+      "az": -40,
+      "el": 30,
+      "shift": -470,
+      "side": 0,
+      "fov": 28,
+      "roll": 0
+    },
+    "state": {
+      "explode": 1,
+      "spin": 1,
+      "air": 1,
+      "skin": 0.3,
+      "litRotor": 1,
+      "litBur": 1,
+      "litNozzles": 1,
+      "litBearings": 1,
+      "mood": 0,
+      "fx": 0,
+      "fy": 28,
+      "fz": 0,
+      "fs": 22
+    }
+  },
+  "post": {
+    "keyword": "Roulette du dentiste",
+    "caption": "Roulette du dentiste, la turbine dentaire : quand elle mord ta dent, le danger n'est pas là où tu crois. Pas de moteur, quatre cent mille tours par minute à vide, et trois jets d'eau autour de la fraise. Son sifflement : il te glace… ou il te laisse froid ?",
+    "hashtags": [
+      "#apprendresurtiktok",
+      "#commentcamarche",
+      "#dentiste",
+      "#dents",
+      "#science"
+    ],
+    "pinned": "Il suffit d'environ 50 ml d'eau par minute. À 15 ml, la dent chauffe déjà nettement. Toi : son sifflement te glace, ou te laisse froid ?",
+    "instagram": {
+      "caption": "Ton nerf chauffe. Et la roulette ne le touche même pas.\n\nDossier 055 : la roulette du dentiste ouverte. Pas de moteur : de l'air qui souffle sur une petite roue, la turbine, jusqu'à quatre cent mille tours par minute à vide, la moitié au travail. Autour de la fraise, trois jets d'eau. Et quand le dentiste lâche la pédale, elle ne s'arrête pas tout de suite.\n\nSon sifflement : il te glace… ou il te laisse froid ?",
+      "hashtags": [
+        "#dentiste",
+        "#dents",
+        "#sante",
+        "#commentcamarche",
+        "#lesaviezvous"
+      ]
+    },
+    "youtube": {
+      "title": "Ton nerf chauffe… et la roulette ne le touche même pas : la roulette du dentiste ouverte",
+      "description": "Dossier 055 — la roulette du dentiste ouverte : une turbine à air, pas un moteur. L'air comprimé, à quelques bars, souffle sur une petite roue montée sur roulements à billes, qui tient la fraise : jusqu'à 400 000 tours par minute à vide, plus de vingt fois le régime d'un moteur de Formule 1, mais presque sans force, et environ la moitié au travail. Le frottement chauffe la dent, et la chaleur file vers la pulpe, derrière l'émail et la dentine. Trois jets d'eau, de l'ordre de 50 ml par minute, l'emportent : en laboratoire, sur des dents extraites, la pulpe ne prend qu'environ un degré et demi. L'air et l'eau ne se rejoignent qu'à la sortie de la tête. Et quand le dentiste lâche la pédale, l'air se coupe, pas la rotation : la fraise tourne encore une fraction de seconde, parfois deux. Une reconstitution : la scène est un scénario typique ; les chiffres viennent de W&H, Morita, Wikipedia et d'une revue sur l'échauffement des dents (rde.ac, 2013).\n\nDentistes, assistantes dentaires : qu'est-ce qu'on a simplifié ? Et toi : son sifflement, il te glace… ou il te laisse froid ?",
+      "hashtags": [
+        "#shorts",
+        "#dentiste",
+        "#dents",
+        "#sante",
+        "#science"
+      ]
+    }
+  },
+  "sources": [
+    "La scène (une carie, le fauteuil, la fraise qui mord l'émail) est un scénario typique, sans cas daté ; l'image décompose en deux temps (le frottement qui chauffe, puis les jets) ce qui se passe en même temps — reconstitution, dossier de faits § 1-2",
+    "« Ton nerf » pour la pulpe : langage courant (la pulpe porte les nerfs de la dent) ; la voix ne dit aucune distance entre la fraise et la pulpe, seulement « derrière l'émail et la dentine » — dossier de faits § 10 [simplification]",
+    "La roulette (turbine dentaire) tourne à vide jusqu'à 400 000 tr/min ; au travail 150 000 à 250 000 tr/min, « la moitié » — W&H, « Instruments dentaires » [S-fabricant] ; Wikipedia « Dental drill » (250 000 à 420 000) [S]",
+    "Pas de moteur : la pédale ouvre l'air comprimé (2,4 à 4,2 bar), qui souffle sur une petite roue (type Pelton) dans la tête ; la roue tient la fraise (mandrin à friction) — Wikipedia « Dental drill » [S] ; dossier de faits § 3-4",
+    "Roue légère sur roulements à billes, peu de frottement : vitesse énorme mais peu de couple, elle perd de la vitesse dès qu'on appuie — Wikipedia « Dental drill » [S], W&H [S-fabricant] (dossier de faits § 4, « Pourquoi ça marche »)",
+    "Plus de vingt fois le régime d'un moteur de Formule 1, plafonné à 15 000 tr/min — Mercedes F1, Wikipedia « Formula One engines » [S] ; rapport 400 000 / 15 000 ≈ 27 [O, calcul]",
+    "Le frottement chauffe la dent ; la chaleur gagne la pulpe à travers l'émail et la dentine — W&H [S-fabricant] ; revue « Thermal irritation of teeth », rde.ac 2013 [S]",
+    "« Quelques degrés de trop, quelques secondes… il peut ne pas s'en remettre » : +5,5 °C pendant 10 s → environ 15 % de pulpites irréversibles, +11,1 °C → 60 à 70 % (Zach et Cohen, 1965, sur des singes) — revue rde.ac 2013 [S] ; référence de recherche, pas un seuil clinique : la voix ne dit ni le chiffre ni l'étude, seulement « quelques degrés », « quelques secondes » et « peut »",
+    "Trois jets d'eau autour de la fraise ; 50 ml/min à 3 jets refroidit le mieux, à 15 ml/min la température monte nettement (épinglé) — W&H, étude Martin et Gleinser [S-fabricant] ; Wikipedia (3 à 5 jets, 50 ml/min) [S]",
+    "L'air et l'eau ne se rejoignent qu'à la sortie de la tête — Dentsply Sirona via recherche [S, page non ouverte : pas citée précisément] ; phrase 7 de « Ce que la voix peut dire »",
+    "Avec l'eau, la pulpe ne prend qu'environ +1,4 °C (Firoozmand, dents extraites, en laboratoire) ; +1,57 °C de moyenne avec spray (Compendium 2014) — revue rde.ac 2013 [S] ; Compendium [S]",
+    "L'eau est là pour refroidir (éviter la surchauffe de la pulpe) et dégager la vue, pas pour rincer — W&H [S-fabricant]",
+    "Lâcher la pédale coupe l'air, pas la rotation : la fraise tourne encore environ 0,55 s sur la tête la plus rapide, moins de 2 s sur une autre, « nettement plus » ailleurs — Morita, « Retraction and Drawback » [S-fabricant]",
+    "Le sifflement de la turbine (question du commentaire) : concentré entre 3 et 8 kHz — étude via recherche [S] ; aucune valeur en dB dite",
+    "Prochain dossier (056) : un Canadair DHC-515 écope environ six tonnes d'eau (6 137 L) en douze secondes, sans s'arrêter — fiche constructeur DHC-515, dossier de faits 056 [S-fabricant]",
+    "L'image est une maquette à l'échelle ×10 (la roulette et la bouche) et une reconstitution : aucune longueur ni distance n'est affichée ; la jauge de chaleur n'a ni chiffre ni seuil, l'en-tête donne le temps de contact raconté par la voix (quelques secondes) et la vitesse de la turbine (400 000 tr/min à vide, la moitié au travail, W&H) ; l'air et l'eau courent chacun dans leur conduit, l'image ne montre aucun point de mélange dans la tête"
+  ],
+  "beats": [
+    {
+      "id": "accroche",
+      "text": "Ton nerf *chauffe*. Et la roulette ne le touche même *pas*.",
+      "vo": "[tense] Ton nerf chauffe. Et la roulette ne le touche même pas.",
+      "voAlt": [
+        "[firm, matter-of-fact] Ton nerf chauffe. Et la roulette ne le touche même pas."
+      ],
+      "voir": "Macro en contre-plongée, au ras de la gencive, l'événement déjà en cours : la tête de la roulette, pleine sur son halo, de trois quarts, 40 % de la largeur, plonge sur une molaire en verre (rayons X) ; la fraise, floue, touche l'émail et la brume d'eau jaillit en cône au contact, poussière d'émail ; ses trois buses, petites, liserées de vert. Au cœur de la dent, derrière, la pulpe se met à rougir (signal). Sur « pas », la caméra glisse dans la coupe : entre la pointe de la fraise et la pulpe qui chauffe, toute l'épaisseur de l'émail et de la dentine."
+    },
+    {
+      "id": "promesse",
+      "hold": 0.3,
+      "text": "À vide, elle tourne jusqu'à [400 000|quatre cent mille] tours par minute. Et si ton dentiste lâche la pédale… elle s'arrête *quand* ?",
+      "vo": "[firm, matter-of-fact] À vide, elle tourne jusqu'à quatre cent mille tours par minute. [short pause] Et si ton dentiste lâche la pédale... elle s'arrête quand ?",
+      "voir": "On recule : la roulette quitte la dent et tourne à vide, la fraise réduite à un flou, un compteur de tours grimpe jusqu'à 400 000 dans la zone haute ; coupe en plan bas sur le pied du dentiste (rayons X) posé sur la pédale ; sur « quand ? », le pied se soulève et l'image se fige sur la fraise floue en gros plan : on ne saura qu'à la fin."
+    },
+    {
+      "id": "scene",
+      "hold": 0.3,
+      "text": "La chaleur traverse l'émail, la dentine, vers ta pulpe : ton *nerf*. Quelques degrés de trop, quelques secondes… il peut ne pas s'en remettre. Son rempart sort de la +roulette+.",
+      "vo": "[tense] La chaleur traverse l'émail, la dentine, vers ta pulpe : ton nerf. Quelques degrés de trop, quelques secondes... il peut ne pas s'en remettre. Son rempart sort de la roulette.",
+      "voir": "Même seconde, la molaire en coupe aux rayons X, de trois quarts, ses trois couches étiquetées (émail, dentine, pulpe) ; une onde orange part de la pointe de la fraise, traverse l'émail, puis la dentine, et touche la pulpe, qui vire au signal ; le chrono tourne dans le HUD ; sur « quelques secondes », il accélère et une jauge de chaleur monte vers sa ligne rouge ; on remonte la fraise jusqu'à la tête de la roulette, pleine sur son halo : c'est elle qu'on ouvre."
+    },
+    {
+      "id": "ouvre",
+      "hold": 0.4,
+      "text": "Alors… on l'ouvre.",
+      "vo": "[calm] Alors... on l'ouvre.",
+      "voAlt": [
+        "[calm] Alors... [short pause] on l'ouvre."
+      ],
+      "voir": "La tête de la roulette sortie de la bouche, pleine sur son halo, de trois quarts, la fraise vers le bas ; elle s'éclate sur « on »."
+    },
+    {
+      "id": "eclate",
+      "hold": 0.2,
+      "text": "Pas de moteur électrique. La pédale ouvre de l'air. Il souffle sur une petite roue : la turbine. Elle tient la fraise. Et autour… trois jets d'+eau+.",
+      "vo": "[conversational, curious] Pas de moteur électrique. La pédale ouvre de l'air. Il souffle sur une petite roue : la turbine. Elle tient la fraise. Et autour... trois jets d'eau.",
+      "voAlt": [
+        "[curious] Pas de moteur électrique. La pédale ouvre de l'air. Il souffle sur une petite roue : la turbine. Elle tient la fraise. Et autour... trois jets d'eau."
+      ],
+      "voir": "La tête éclatée, pièces nommées ; on suit l'air d'un bout à l'autre : la pédale s'enfonce, un trait d'air remonte le cordon jusqu'à la tête ; il frappe les augets d'une petite roue, la turbine, qui se met à tourner entre ses deux roulements ; la fraise plantée dans son axe tourne avec elle ; au bout, autour de la fraise, les trois buses de spray isolées, le cœur, s'allument en vert."
+    },
+    {
+      "id": "principe",
+      "text": "Pourquoi si vite ? L'air pousse une roue légère, sur billes : presque rien ne la freine. Plus de vingt fois le régime d'une Formule [1|un]. Mais elle n'a presque pas de +force+.",
+      "vo": "[curious] Pourquoi si vite ? [short pause] L'air pousse une roue légère, sur billes : presque rien ne la freine. Plus de vingt fois le régime d'une Formule un. Mais elle n'a presque pas de force.",
+      "voir": "Gros plan de la turbine seule, de trois quarts : le jet d'air frappe les augets, la roue légère monte jusqu'au flou sur ses deux roulements à billes qui tournent sans accroc ; un panneau en zone haute aligne deux barres, moteur de Formule 1 à 15 000 tours, turbine à 400 000, plus de vingt fois plus longue ; sur « force », la pointe de la fraise effleure un bloc d'émail et la roue ralentit d'un coup."
+    },
+    {
+      "id": "repos",
+      "text": "L'eau attend dans son tuyau, l'air dans le sien. Et là… ton dentiste appuie sur la *pédale*.",
+      "vo": "[warm, conversational] L'eau attend dans son tuyau, l'air dans le sien. Et là... ton dentiste appuie sur la pédale.",
+      "voAlt": [
+        "[curious] L'eau attend dans son tuyau, l'air dans le sien. Et là... ton dentiste appuie sur la pédale."
+      ],
+      "voir": "L'éclaté refermé, la tête et le cordon aux rayons X de profil : deux conduits côte à côte, l'eau immobile dans le sien (veille, verte), l'air dans l'autre ; on les suit jusqu'aux buses : ils ne se touchent pas dans la tête et ne se rejoignent qu'au-dehors, un point marqué devant chaque buse ; sur « pédale », plan bas : le pied du dentiste appuie, l'air s'élance dans le cordon."
+    },
+    {
+      "id": "zero",
+      "hold": 0.2,
+      "text": "La fraise mord l'émail. Elle ralentit de moitié. Elle frotte. Ta dent *chauffe*.",
+      "vo": "[firm, matter-of-fact] La fraise mord l'émail. Elle ralentit de moitié. Elle frotte. Ta dent chauffe.",
+      "voir": "Le chrono reprend : retour à la macro de l'accroche, la fraise floue entre dans l'émail, la poussière jaillit ; le compteur de tours tombe de 400 000 à la moitié ; au point de contact, une tache orange grossit et descend vers la pulpe (signal), la brume n'a pas encore atteint la pointe."
+    },
+    {
+      "id": "reponse",
+      "hold": 0.3,
+      "text": "Trois jets *frappent* la fraise. L'eau avale la chaleur… et l'emporte, en brume. En labo, la pulpe prend à peine un degré et demi. Ton nerf est +sauf+.",
+      "vo": "[tense] Trois jets frappent la fraise. L'eau avale la chaleur... et l'emporte, en brume. En labo, la pulpe prend à peine un degré et demi. Ton nerf est sauf.",
+      "voir": "Le climax en grand : les trois buses s'allument en vert et leurs jets frappent la fraise, la brume explose en cône autour du point de contact ; la tache orange est arrachée de l'émail par les gouttes et s'envole avec la brume ; dans la coupe, la jauge de chaleur redescend loin sous sa ligne rouge et la pulpe repasse du rouge au vert ; sur « sauf », la dent entière s'allume en vert, la roulette continue de couper dans sa brume."
+    },
+    {
+      "id": "chute",
+      "hold": 0.4,
+      "text": "Ta dent ne craint *pas* la vitesse. Elle craint la chaleur. Et l'eau n'est pas là que pour rincer : elle +refroidit+ ta dent.",
+      "vo": "[firm, matter-of-fact] Ta dent ne craint pas la vitesse. Elle craint la chaleur. Et l'eau n'est pas là que pour rincer : elle refroidit ta dent.",
+      "voir": "Retour au cadre de l'accroche, figé : la fraise sur l'émail dans sa brume ; sur « pas », le compteur de tours s'éteint ; sur « chaleur », la tache orange du point de contact se rallume ; sur « refroidit », la brume entière vire au vert et éteint la tache ; le nom du compte s'allume."
+    },
+    {
+      "id": "comment",
+      "hold": 0.3,
+      "text": "Et s'il lâche la pédale ? L'air se coupe. Pas la rotation : elle tourne encore une fraction de seconde, parfois plus. En +commentaire+ : son sifflement te glace… ou te laisse *froid* ?",
+      "vo": "[conversational, curious] Et s'il lâche la pédale ? [short pause] L'air se coupe. Pas la rotation : elle tourne encore une fraction de seconde, parfois plus. [short pause] En commentaire : son sifflement te glace... ou te laisse froid ?",
+      "voAlt": [
+        "[curious] Et s'il lâche la pédale ? [short pause] L'air se coupe. Pas la rotation : elle tourne encore une fraction de seconde, parfois plus. [short pause] En commentaire : son sifflement te glace... ou te laisse froid ?"
+      ],
+      "voir": "Plan bas : le pied quitte la pédale, le trait d'air s'éteint dans le cordon ; dans la tête éclatée, la turbine tourne encore, un petit chrono compte 0,5… 1… 2 s pendant qu'elle ralentit et s'arrête ; puis, sur la question, deux cases face à face : une silhouette crispée dans le fauteuil, une autre détendue."
+    },
+    {
+      "id": "like",
+      "text": "+Like+ : pour ton ami qui a peur du *dentiste*.",
+      "vo": "[warm, conversational] Like : [short pause] pour ton ami qui a peur du dentiste.",
+      "voAlt": [
+        "[firm, matter-of-fact] Like : [short pause] pour ton ami qui a peur du dentiste."
+      ],
+      "voir": "Le fauteuil en plan large aux rayons X, le patient détendu, la roulette qui travaille dans sa brume verte ; les chevrons désignent la colonne de boutons."
+    },
+    {
+      "id": "abo",
+      "hold": 0.2,
+      "text": "+Abonne-toi+ : prochain dossier, un avion remplit environ [6|six] tonnes d'eau en [12|douze] secondes… sans jamais *s'arrêter*.",
+      "vo": "[serious] Abonne-toi : [short pause] prochain dossier, un avion remplit environ six tonnes d'eau en douze secondes... sans jamais s'arrêter.",
+      "voir": "Le panneau « S'abonner pour l'ouvrir », le dossier suivant sous scellés : la silhouette d'un avion amphibie qui écope au ras d'un lac ; ses chevrons."
+    },
+    {
+      "id": "boucle",
+      "text": "Toujours de l'eau, parce que…",
+      "vo": "[calm] Toujours de l'eau, parce que,",
+      "voir": "On redescend vers le plan d'ouverture : les gouttes de l'écope deviennent la brume du spray, puis la macro en contre-plongée, la fraise qui touche l'émail."
+    }
+  ],
+  "cues": {
+    "choc": "accroche:chauffe",
+    "topedal": "promesse:dentiste-0.56",
+    "tobur": "promesse:s'arrête-0.15",
+    "tobench": "ouvre:on-0.14",
+    "explode": "ouvre:on",
+    "topedalb": "eclate:pédale-0.3",
+    "tobenchb": "eclate:souffle-0.3",
+    "toprincipe": "principe-0.12",
+    "topedalc": "repos:dentiste-0.24",
+    "tozero": "zero-0.12",
+    "trigger": "reponse:frappent-0.05",
+    "jetshit": "reponse:fraise+0.34",
+    "toverdict": "chute-0.12",
+    "verdict": "chute:pas",
+    "tocta": "comment-0.12",
+    "torotation": "comment:rotation-0.4",
+    "toduel": "comment:commentaire-0.3",
+    "tolike": "like-0.12",
+    "toabo": "abo-0.12",
+    "toloop": "boucle-0.12",
+    "rewind": "boucle:parce",
+    "loopsfx": "boucle:parce-0.3"
+  },
+  "bedVolume": 0.8,
+  "sons": [
+    {
+      "id": "055-pedale",
+      "image": "le pied du dentiste appuie sur la pédale, l'air part dans le cordon (repos:pédale) ; le pied qui se lève (promesse, comment)",
+      "duree": 1.5,
+      "prompt": "Dental unit foot control pedal pressed by a shoe: a soft plastic click, then a short burst of compressed air hissing through a thin hose, close, isolated, no music"
+    },
+    {
+      "id": "055-turbine-monte",
+      "image": "la turbine prend son élan à vide et siffle (promesse, le compteur qui grimpe ; éclaté, la roue qui se met à tourner)",
+      "duree": 3,
+      "prompt": "High-speed dental air turbine handpiece starting up with no load: a fast rising, piercing high-pitched whine that settles into a steady thin whistle, very close, isolated, no music"
+    },
+    {
+      "id": "055-fraise-email",
+      "image": "la fraise mord l'émail : le sifflement baisse d'un coup et grince contre la dent (accroche, zéro)",
+      "duree": 3,
+      "prompt": "Dental turbine bur cutting into hard tooth enamel: the high-pitched whine drops in pitch under load, with a gritty grinding scrape on hard mineral, very close, isolated, no music"
+    },
+    {
+      "id": "055-spray",
+      "image": "les trois jets d'eau jaillissent en brume autour de la fraise (accroche, réponse)",
+      "duree": 3,
+      "prompt": "Fine pressurized water spray atomized by compressed air from tiny nozzles: a soft continuous hiss of mist with faint droplet spatter on a hard wet surface, very close, isolated, no music"
+    },
+    {
+      "id": "055-turbine-decroit",
+      "image": "pédale lâchée : l'air se coupe, la turbine tourne encore et son sifflement retombe en une à deux secondes (comment)",
+      "duree": 2.5,
+      "prompt": "Dental air turbine handpiece spinning down after its air supply is cut: a high-pitched whistle that falls steadily in pitch and fades to silence over about two seconds, very close, isolated, no music"
+    }
+  ],
+  "sfx": [
+    {
+      "type": "space",
+      "mix": 0.18
+    },
+    {
+      "type": "sample",
+      "file": "amb-interieur-nuit.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -30,
+      "curve": [
+        [
+          0,
+          0.7
+        ],
+        [
+          "tobench",
+          0.5
+        ],
+        [
+          "tozero",
+          0.7
+        ],
+        [
+          "tocta",
+          1
+        ],
+        [
+          "toloop",
+          0.8
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -16,
+      "curve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          "scene",
+          0.8
+        ],
+        [
+          "scene:remettre",
+          1
+        ],
+        [
+          "tobench",
+          0.9
+        ],
+        [
+          "explode",
+          0.3
+        ],
+        [
+          "topedalc",
+          0.55
+        ],
+        [
+          "tozero",
+          0.9
+        ],
+        [
+          "trigger",
+          1
+        ],
+        [
+          "reponse:sauf",
+          0.35
+        ],
+        [
+          "toverdict",
+          0.3
+        ],
+        [
+          "tocta",
+          0.25
+        ],
+        [
+          "toloop",
+          0.7
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "sig-dossier.wav",
+      "at": 0.02,
+      "gain": -8,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": "topedal-0.22",
+      "gain": -22
+    },
+    {
+      "type": "hush",
+      "from": "promesse$",
+      "to": "scene-0.06",
+      "depth": -12
+    },
+    {
+      "type": "sample",
+      "file": "riser.wav",
+      "at": "scene:il-3.62",
+      "gain": -24
+    },
+    {
+      "type": "sample",
+      "file": "aspiration.wav",
+      "at": "ouvre-0.7",
+      "to": "ouvre-0.04",
+      "offset": 0.6,
+      "gain": -18
+    },
+    {
+      "type": "hush",
+      "from": "ouvre",
+      "to": "ouvre$+0.02",
+      "depth": -90
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.16",
+      "dur": 0.3,
+      "gain": -5,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.38",
+      "offset": 1.75,
+      "dur": 0.55,
+      "fade": 0.2,
+      "gain": -2,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "vapeur.wav",
+      "at": "tobenchb-0.2",
+      "dur": 0.38,
+      "fade": 0.15,
+      "gain": -14
+    },
+    {
+      "type": "sample",
+      "file": "clic-mecanisme.wav",
+      "at": "eclate:trois-0.36",
+      "dur": 0.45,
+      "fade": 0.1,
+      "gain": -6
+    },
+    {
+      "type": "sample",
+      "file": "vapeur.wav",
+      "at": "tozero-0.25",
+      "dur": 0.24,
+      "fade": 0.1,
+      "gain": -14
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "tozero",
+      "gain": -23,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "reverse-swell.wav",
+      "at": "reponse-2.62",
+      "to": "reponse-0.12",
+      "gain": -17
+    },
+    {
+      "type": "sample",
+      "file": "vapeur.wav",
+      "at": "jetshit",
+      "dur": 1.5,
+      "fade": 0.8,
+      "gain": -10
+    },
+    {
+      "type": "hush",
+      "from": "reponse$+0.04",
+      "to": "toverdict-0.14",
+      "depth": -16
+    },
+    {
+      "type": "sample",
+      "file": "impact-sec.wav",
+      "at": "toverdict+0.02",
+      "gain": -13
+    },
+    {
+      "type": "sample",
+      "file": "clic-mecanisme.wav",
+      "at": "comment:pédale+0.26",
+      "dur": 0.4,
+      "fade": 0.1,
+      "gain": -7
+    },
+    {
+      "type": "sample",
+      "file": "vapeur.wav",
+      "at": "torotation-0.07",
+      "dur": 0.3,
+      "fade": 0.15,
+      "gain": -16
+    },
+    {
+      "type": "sample",
+      "file": "clic-mecanisme.wav",
+      "at": "toduel+0.82",
+      "dur": 0.4,
+      "fade": 0.1,
+      "gain": -9
+    },
+    {
+      "type": "sample",
+      "file": "sig-boucle.wav",
+      "at": "loopsfx",
+      "offset": 0.6,
+      "gain": -8
+    }
+  ]
+}

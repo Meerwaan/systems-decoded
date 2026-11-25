@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="fr" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Système Décodé · 055 · Roulette du dentiste</title>
+    <link rel="stylesheet" href="gen/brand.css" />
+    <script src="gen/gsap.min.js"></script>
+    <style>
+      /* Les dispositifs récurrents (en-tête, étiquettes, titre barré, les trois appels à l'action) sont stylés dans
+         kit/brand.css. Ici : ce qui n'existe que dans cet épisode. */
+
+      /* le second compteur de l'en-tête : la vitesse de la turbine (encre ; .hud__count est signal par défaut) */
+      #hud-count { color: var(--ink); }
+      /* une étiquette n existe que quand un acte la montre (D.chip) */
+      .chip--live { opacity: 0; }
+      /* les étiquettes : couleur fixée par identifiant (.chip--live est signal par défaut) */
+      [id^="chip-email"], [id^="chip-dentine"], [id^="chip-toi"], [id^="chip-dentiste"], [id^="chip-air"], [id^="chip-moteur"], [id^="chip-coupe"] { color: var(--ink); }
+      [id^="chip-roulette"], [id^="chip-turbine"], [id^="chip-billes"], [id^="chip-fraise"], [id^="chip-buses"], [id^="chip-eau"], [id^="chip-pedale"], [id^="chip-encore"], [id^="chip-labo"] { color: var(--veille); }
+      [id^="chip-pulpe"] { color: var(--signal); }
+
+      /* zone haute, un panneau à la fois (436–790) */
+      .slot { position: absolute; left: var(--safe-l, 64px); right: var(--clear-r, 190px); top: var(--slot-top, 452px); opacity: 0; }
+      .slot .panel__h { display: flex; justify-content: space-between; font: 600 26px/1 "JetBrains Mono", monospace; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); opacity: 0.8; }
+      /* le compteur de tours (promesse, zéro) */
+      #rpm-v { display: block; margin-top: 14px; font: 700 132px/0.95 "Barlow Condensed", sans-serif; color: var(--ink); letter-spacing: 0.01em; }
+      /* moteur de Formule 1 contre turbine (principe) : deux barres, la seconde plus de vingt fois plus longue */
+      .bar { position: static; width: auto; bottom: auto; background: none; display: grid; grid-template-columns: 210px 1fr; align-items: center; gap: 18px; margin-top: 22px; font: 600 30px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; color: var(--ink); }
+      .bar i { display: block; height: 30px; transform-origin: 0 50%; background: var(--ink); }
+      .bar b { display: block; margin-top: 6px; font: 500 24px/1 "JetBrains Mono", monospace; opacity: 0.85; }
+      #bar-f1 i { transform: scaleX(0.0375); opacity: 0.6; }
+      #bar-turbine i { background: var(--veille); }
+      /* la jauge de chaleur dans la pulpe : une barre, sa ligne rouge, AUCUN chiffre (contre-vérification) */
+      #gauge-track { position: relative; height: 38px; margin-top: 22px; border: 2px solid rgba(233, 228, 216, 0.55); }
+      #gauge-fill { position: absolute; inset: 4px; transform-origin: 0 50%; transform: scaleX(0.2); background: var(--signal); }
+      #gauge-line { position: absolute; top: -12px; bottom: -12px; left: 80%; width: 4px; background: var(--signal); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="84.233" data-width="1080" data-height="1920">
+      <canvas id="stage" width="1080" height="1920"></canvas>
+      <div id="vignette" class="layer"></div>
+      <div id="hud-shade"></div>
+      <div id="title-shade"></div>
+      <svg id="leaders" viewBox="0 0 1080 1920"></svg>
+
+      <header id="hud">
+        <div class="hud__tag"><i class="hud__dot"></i><span>Dossier 055</span></div>
+        <div class="hud__title" id="hud-title">Roulette du dentiste</div>
+        <div class="hud__clock" id="hud-clock">T+0,2 s</div>
+        <div class="hud__count" id="hud-count"><span id="hud-count-l">Tr/min</span><b id="hud-count-v">200 000</b></div>
+        <div class="hud__rule"></div>
+        <nav class="hud__acts">
+          <span>01 Menace</span><span>02 Autopsie</span><span>03 Réponse</span>
+          <em class="hud__brand">Système Décodé</em>
+        </nav>
+      </header>
+
+      <!-- Une étiquette simple sur chaque élément du cadre (Merwan, 15/11) — jamais dans la première image, jamais deux en zone haute -->
+      <!-- 01 · MENACE (acte1.js) -->
+      <div id="chip-roulette" class="chip chip--live"><b>Roulette</b></div>
+      <div id="chip-roulette-b" class="chip chip--live"><b>Roulette</b></div>
+      <div id="chip-roulette-c" class="chip chip--live"><b>Roulette</b></div>
+      <div id="chip-roulette-f" class="chip chip--live"><b>Roulette</b></div>
+      <div id="chip-fraise" class="chip chip--live"><b>Fraise</b></div>
+      <div id="chip-fraise-b" class="chip chip--live"><b>Fraise</b></div>
+      <div id="chip-fraise-c" class="chip chip--live"><b>Fraise</b></div>
+      <div id="chip-fraise-f" class="chip chip--live"><b>Fraise</b></div>
+      <div id="chip-pedale" class="chip chip--live"><b>Pédale</b></div>
+      <div id="chip-pedale-a" class="chip chip--live"><b>Pédale</b></div>
+      <div id="chip-pedale-b" class="chip chip--live"><b>Pédale</b></div>
+      <div id="chip-pedale-c" class="chip chip--live"><b>Pédale</b></div>
+      <div id="chip-pedale-f" class="chip chip--live"><b>Pédale</b></div>
+      <div id="chip-email" class="chip chip--live"><b>Émail</b></div>
+      <div id="chip-email-b" class="chip chip--live"><b>Émail</b></div>
+      <div id="chip-email-c" class="chip chip--live"><b>Émail</b></div>
+      <div id="chip-email-f" class="chip chip--live"><b>Émail</b></div>
+      <div id="chip-dentine" class="chip chip--live"><b>Dentine</b></div>
+      <div id="chip-dentine-b" class="chip chip--live"><b>Dentine</b></div>
+      <div id="chip-dentine-c" class="chip chip--live"><b>Dentine</b></div>
+      <div id="chip-dentine-f" class="chip chip--live"><b>Dentine</b></div>
+      <div id="chip-pulpe" class="chip chip--live"><span>Pulpe</span><b>Ton nerf</b></div>
+      <div id="chip-pulpe-b" class="chip chip--live"><span>Pulpe</span><b>Ton nerf</b></div>
+      <div id="chip-pulpe-c" class="chip chip--live"><span>Pulpe</span><b>Ton nerf</b></div>
+      <div id="chip-pulpe-f" class="chip chip--live"><span>Pulpe</span><b>Ton nerf</b></div>
+
+      <!-- 02 · AUTOPSIE (acte2.js, acte2b.js) -->
+      <div id="chip-moteur" class="chip chip--live"><span>Moteur électrique</span><b>Aucun</b></div>
+      <div id="chip-moteur-b" class="chip chip--live"><span>Moteur électrique</span><b>Aucun</b></div>
+      <div id="chip-moteur-c" class="chip chip--live"><span>Moteur électrique</span><b>Aucun</b></div>
+      <div id="chip-moteur-f" class="chip chip--live"><span>Moteur électrique</span><b>Aucun</b></div>
+      <div id="chip-air" class="chip chip--live"><b>Air</b></div>
+      <div id="chip-air-b" class="chip chip--live"><b>Air</b></div>
+      <div id="chip-air-c" class="chip chip--live"><b>Air</b></div>
+      <div id="chip-air-f" class="chip chip--live"><b>Air</b></div>
+      <div id="chip-turbine" class="chip chip--live"><b>Turbine</b></div>
+      <div id="chip-turbine-b" class="chip chip--live"><b>Turbine</b></div>
+      <div id="chip-turbine-c" class="chip chip--live"><b>Turbine</b></div>
+      <div id="chip-turbine-f" class="chip chip--live"><b>Turbine</b></div>
+      <div id="chip-billes" class="chip chip--live"><b>Roulements à billes</b></div>
+      <div id="chip-billes-b" class="chip chip--live"><b>Roulements à billes</b></div>
+      <div id="chip-billes-c" class="chip chip--live"><b>Roulements à billes</b></div>
+      <div id="chip-billes-f" class="chip chip--live"><b>Roulements à billes</b></div>
+      <div id="chip-buses" class="chip chip--live"><span>Trois buses</span><b>Eau</b></div>
+      <div id="chip-buses-b" class="chip chip--live"><span>Trois buses</span><b>Eau</b></div>
+      <div id="chip-buses-c" class="chip chip--live"><span>Trois buses</span><b>Eau</b></div>
+      <div id="chip-buses-f" class="chip chip--live"><span>Trois buses</span><b>Eau</b></div>
+      <div id="chip-eau" class="chip chip--live"><b>Eau</b></div>
+      <div id="chip-eau-b" class="chip chip--live"><b>Eau</b></div>
+      <div id="chip-eau-c" class="chip chip--live"><b>Eau</b></div>
+      <div id="chip-eau-f" class="chip chip--live"><b>Eau</b></div>
+
+      <section id="rpm" class="slot">
+        <div class="panel__h"><span id="rpm-t">Tours par minute</span><span id="rpm-k">À vide</span></div>
+        <b id="rpm-v">400 000</b>
+      </section>
+      <section id="f1" class="slot">
+        <div class="panel__h"><span>Tours par minute</span><span>Plus de vingt fois</span></div>
+        <div class="bar" id="bar-f1"><span>Formule 1<b>15 000</b></span><i></i></div>
+        <div class="bar" id="bar-turbine"><span>Turbine<b>400 000</b></span><i></i></div>
+      </section>
+      <section id="gauge" class="slot">
+        <div class="panel__h"><span>Chaleur · pulpe</span><span>Ligne rouge</span></div>
+        <div id="gauge-track"><i id="gauge-fill"></i><i id="gauge-line"></i></div>
+      </section>
+
+      <!-- 03 · RÉPONSE (acte3.js) : un seul panneau à la fois dans la zone haute -->
+      <div id="chip-labo" class="chip chip--live"><span>Pulpe · en labo</span><b>+1,5 degré</b></div>
+      <div id="chip-labo-b" class="chip chip--live"><span>Pulpe · en labo</span><b>+1,5 degré</b></div>
+      <div id="chip-labo-c" class="chip chip--live"><span>Pulpe · en labo</span><b>+1,5 degré</b></div>
+      <div id="chip-labo-f" class="chip chip--live"><span>Pulpe · en labo</span><b>+1,5 degré</b></div>
+
+      <!-- la chute (fin.js) : l'idée reçue, barrée, puis corrigée -->
+      <div id="retitle">
+        <div class="kicker" id="retitle-k">Ta dent craint</div>
+        <div id="retitle-main">
+          <span id="retitle-slot">
+            <span id="retitle-a">La vitesse<i id="retitle-strike"></i></span>
+            <span id="retitle-b" class="is-veille">La chaleur</span>
+          </span>
+        </div>
+      </div>
+      <!-- ce qui est dû (fin.js) : la réponse au C, à l'image -->
+      <div id="chip-coupe" class="chip chip--live"><b>Air coupé</b></div>
+      <div id="chip-coupe-b" class="chip chip--live"><b>Air coupé</b></div>
+      <div id="chip-coupe-c" class="chip chip--live"><b>Air coupé</b></div>
+      <div id="chip-coupe-f" class="chip chip--live"><b>Air coupé</b></div>
+      <div id="chip-encore" class="chip chip--live"><b>Elle tourne encore</b></div>
+      <div id="chip-encore-b" class="chip chip--live"><b>Elle tourne encore</b></div>
+      <div id="chip-encore-c" class="chip chip--live"><b>Elle tourne encore</b></div>
+      <div id="chip-encore-f" class="chip chip--live"><b>Elle tourne encore</b></div>
+      <!-- like (fin.js) -->
+      <div id="chip-toi" class="chip chip--live"><b>Toi</b></div>
+      <div id="chip-toi-b" class="chip chip--live"><b>Toi</b></div>
+      <div id="chip-toi-c" class="chip chip--live"><b>Toi</b></div>
+      <div id="chip-toi-f" class="chip chip--live"><b>Ton ami</b></div>
+      <div id="chip-dentiste" class="chip chip--live"><b>Dentiste</b></div>
+      <div id="chip-dentiste-b" class="chip chip--live"><b>Dentiste</b></div>
+      <div id="chip-dentiste-c" class="chip chip--live"><b>Dentiste</b></div>
+      <div id="chip-dentiste-f" class="chip chip--live"><b>Dentiste</b></div>
+
+      <!-- appels à l'action (fin.js) : désignent l'interface, ne la remplacent pas -->
+      <div id="rail-follow" class="rail"><i></i><i></i><i></i></div>
+      <div id="rail-like" class="rail"><i></i><i></i><i></i></div>
+      <div id="rail-comment" class="rail"><i></i><i></i><i></i></div>
+
+      <section id="net" class="panel">
+        <div class="panel__h"><span>Pour ton ami qui a peur</span><span id="net-n">1 personne</span></div>
+        <div id="net-grid"><i id="net-wave"></i></div>
+      </section>
+
+      <section id="next">
+        <div class="panel__h"><span>Prochain dossier · 056</span><span>Classé</span></div>
+        <div id="next-title"><span id="next-redact"></span></div>
+        <!-- un seul fait comme appât, sourcé (fiche DHC-515, dossier de faits 056) -->
+        <div id="next-fact"><span>Six tonnes d'eau en douze secondes</span></div>
+        <div id="next-cta"><span>S'abonner pour l'ouvrir</span><span>+</span></div>
+      </section>
+
+      <!-- la question du commentaire en DEUX réponses (duelCall, fin.js) : chacune s'allume quand la voix la dit ; le film ne
+           répond jamais à la place du spectateur -->
+      <div id="duel">
+        <div class="kicker">Son sifflement ?</div>
+        <div id="duel-row"><span id="duel-a" class="duel__opt">Me glace</span><span class="duel__or">ou</span><span id="duel-b" class="duel__opt">Me laisse froid</span></div>
+        <div id="duel-you"><span>À toi · en commentaire</span><i id="duel-caret"></i></div>
+      </div>
+
+      <div id="callouts" class="layer"></div>
+      <div id="hook"></div>
+      <div id="captions"></div>
+      <div id="flash" class="layer"></div>
+
+      <!-- AUDIO:START (généré par scripts/build.mjs — ne pas éditer à la main) -->
+      <audio id="vo" src="audio/voix.wav" data-start="0" data-track-index="10" data-volume="1"></audio>
+      <audio id="bed" src="audio/bed.wav" data-start="0" data-track-index="12" data-volume="0.8"></audio>
+      <!-- AUDIO:END -->
+    </div>
+
+    <script src="gen/episode.data.js"></script>
+    <script src="gen/bundle.js"></script>
+    <script>
+      const tl = window.SD.build();
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
