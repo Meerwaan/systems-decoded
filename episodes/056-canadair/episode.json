@@ -1,0 +1,698 @@
+{
+  "id": "056",
+  "serie": "dossier",
+  "slug": "canadair",
+  "title": "Canadair",
+  "fps": 30,
+  "lead": 0.2,
+  "tail": 0.45,
+  "voice": {
+    "name": "Eric",
+    "voiceId": "9osbeK6KzhDRV0yX4rTq",
+    "model": "eleven_v4_turbo",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "speed": 1,
+    "seed": 21,
+    "language": "fr"
+  },
+  "cover": {
+    "at": "eclate$",
+    "title": [
+      "Canadair",
+      "bombardier d'eau"
+    ],
+    "cam": {
+      "tx": 0,
+      "ty": 520,
+      "tz": -60,
+      "d": 8600,
+      "az": -38,
+      "el": 30,
+      "shift": -480,
+      "side": 0,
+      "fov": 30,
+      "roll": 0
+    },
+    "state": {
+      "explode": 1,
+      "scoops": 1,
+      "intake": 1,
+      "water": 0.5,
+      "litTanks": 1,
+      "litScoops": 1,
+      "litStep": 1,
+      "litFloor": 0,
+      "section": 0,
+      "stream": 0,
+      "fx": 0,
+      "fy": 640,
+      "fz": -60,
+      "fs": 2400
+    }
+  },
+  "post": {
+    "keyword": "Canadair",
+    "caption": "Canadair, l'avion bombardier d'eau : il touche la mer à cent trente kilomètres-heure, et il ne se pose pas. En douze secondes, environ six tonnes d'eau entrent dans son ventre. Par où ? Un Canadair peut aspirer un plongeur : vrai… ou faux ?",
+    "hashtags": [
+      "#apprendresurtiktok",
+      "#commentcamarche",
+      "#canadair",
+      "#pompiers",
+      "#avion"
+    ],
+    "pinned": "Ses deux écopes font à peine dix centimètres de large. Toi : un Canadair peut aspirer un plongeur… vrai, ou faux ?",
+    "instagram": {
+      "caption": "Un avion fonce sur ton bateau. Il touche l'eau… sans se poser.\n\nDossier 056 : le Canadair ouvert. Une coque de bateau avec des ailes, des réservoirs sous le plancher, deux écopes derrière une marche de la coque, des flotteurs au bout des ailes, quatre trappes à eau. En douze secondes, à cent trente kilomètres-heure, environ six tonnes d'eau entrent dans son ventre.\n\nToi : un Canadair peut aspirer un plongeur… vrai, ou faux ?",
+      "hashtags": [
+        "#canadair",
+        "#pompiers",
+        "#avion",
+        "#commentcamarche",
+        "#lesaviezvous"
+      ]
+    },
+    "youtube": {
+      "title": "Un avion fonce sur ton bateau et touche l'eau sans se poser : le Canadair ouvert",
+      "description": "Dossier 056 — le Canadair ouvert, l'avion bombardier d'eau : sa coque de bateau volant, ses réservoirs sous le plancher, les deux écopes qui sortent derrière le redan, les flotteurs au bout des ailes et les quatre trappes à eau. Il touche la mer à environ cent trente kilomètres-heure, glisse sur environ quatre cents mètres et embarque 6 137 litres, environ six tonnes, en douze secondes, sans jamais s'arrêter ; puis les écopes rentrent, il redécolle, et les quatre trappes s'ouvrent au-dessus du feu. Il lui faut plus d'un kilomètre de plan d'eau libre : en mer, on se tient loin de son axe. Une reconstitution : la scène (un bateau dans l'axe d'écopage, une colline qui brûle) est un scénario ; le mécanisme est celui décrit par De Havilland Canada (fiche DHC-515), le BEAD-air (rapport S-2005-013-A) et feuxdeforet.fr.\n\nPilotes, mécaniciens de la Sécurité civile : qu'est-ce qu'on a simplifié ? Et toi : un Canadair peut aspirer un plongeur… vrai, ou faux ?",
+      "hashtags": [
+        "#shorts",
+        "#canadair",
+        "#pompiers",
+        "#avion",
+        "#science"
+      ]
+    }
+  },
+  "sources": [
+    "Scène : un scénario (ton bateau dans l'axe d'écopage, une colline qui brûle derrière l'avion). La noria des Canadair entre la mer et le feu est décrite par le rapport BEAD-air S-2005-013-A (Calvi, 1er août 2005) [P] ; aucun cas réel n'est raconté.",
+    "Image : une reconstitution — le CL-415 à peu près à l'échelle (envergure 28,6 m [S]) ; la forme et le partage des réservoirs, l'emplacement exact des quatre trappes et le côté de leurs charnières, la taille des écopes (dessinées plus grandes que leurs ≈ 10 cm pour se lire), la hauteur de largage sont dessinés, pas relevés ; la colline, le feu, ton bateau (au milieu des 400 m, à côté de la ligne de la quille : l'avion passe à côté, jamais dessus), ton ami, le plongeur et le crépuscule sont un scénario ; le film est au ralenti sur la mer pendant l'acte 1, l'en-tête donne le temps de l'histoire (12 s, lu sur la course) et l'eau à bord (× 6 137 L).",
+    "Il touche l'eau sans se poser et glisse pendant l'écopage, sans jamais s'arrêter — feuxdeforet.fr ; Wikipédia, Canadair CL-415 [S]",
+    "Environ six tonnes d'eau (6 137 litres) en douze secondes pour la capacité pleine — fiche constructeur DHC-515, dehavilland.com [P] ; « environ six tonnes » : l'eau de mer pèse un peu plus que l'eau douce [O]",
+    "Une course d'écopage d'environ quatre cents mètres (≈ 410 m) — feuxdeforet.fr ; Wikipédia [S]",
+    "Une coque de bateau volant, avec des ailes — Wikipédia [S]",
+    "Les réservoirs d'eau dans la coque, sous le plancher de la cabine, bas et au centre — Wikipédia [S]",
+    "Deux écopes escamotables sous le ventre, derrière le redan (la marche de la coque) — Wikipédia ; Musée Bombardier ; résumé de la fiche du manuel [S]",
+    "Écopage à environ cent trente kilomètres-heure (70 nœuds) — feuxdeforet.fr ; Wikipédia [S]",
+    "Aucune pompe : c'est la vitesse qui pousse l'eau dans les écopes (pression dynamique, « l'eau qui arrive vite pousse fort ») — aucune pompe d'écopage décrite par les sources ; explication par le calcul, ½ρv² de l'ordre de quelques bars au plus [O] ; jamais « effet Venturi »",
+    "Plus de cinq cents litres par seconde — calcul 6 137 L / 12 s ≈ 510 L/s [O]",
+    "Deux flotteurs au bout des ailes gardent l'avion droit — Wikipédia ; résumés du rapport TSB A13A0075 [S]",
+    "Il s'alourdit pendant l'écopage : environ six tonnes embarquées en douze secondes — fiche DHC-515 [P]",
+    "Écopes restées sorties une fois les réservoirs pleins : l'eau entre encore, l'avion est en surcharge — TSB A13A0075, Moosehead Lake, 3 juillet 2013 (résumés de recherche, rapport non ouvert) [S]",
+    "Les écopes remontent seules (sondes rétractées automatiquement, commutateur PROBE AUTO/MANUAL) — Wikipédia ; manuel cité [S]",
+    "Il quitte la mer : décollage sur l'eau, 814 m à la masse maximale — fiche DHC-515 [P] ; l'image reconstitue le geste",
+    "Quatre trappes à eau, déverrouillées par la commande, ouvertes par le poids de l'eau (chacune avec un amortisseur) — BEAD-air S-2005-013-A, § 2.2 et photo n° 6 [P] ; commande qui déverrouille : Wikipédia [S]",
+    "Environ six tonnes sur le feu : la charge pleine ; une charge larguée peut être moindre (5,35 t estimées le 1er août 2005, BEAD-air § 1.6.4 [P])",
+    "Il lui faut plus d'un kilomètre de mer libre (1 340 m pour descendre de 15 m, écoper et remonter à 15 m) — Wikipédia [S]",
+    "Reste à cinq cents mètres — bateaux.com (fiche « ne gênez pas les Canadair ») [S]",
+    "Le plongeur aspiré : une légende fausse (Musée Bombardier ; Snopes, depuis 1987) [S] — le film ne tranche pas ; l'épinglé donne la largeur des écopes, à peine dix centimètres (≈ 10 × 12 cm, Musée Bombardier et techno-science.net ; ≈ 10 × 25 cm selon Snopes) [S]",
+    "Annonce du 057 : environ vingt-cinq kilos de béton qui gardent la machine à laver au sol — docs/faits/057 (consigne de la salle d'écriture)"
+  ],
+  "beats": [
+    {
+      "id": "accroche",
+      "text": "Un avion fonce sur ton *bateau*. Il touche l'eau… sans se +poser+.",
+      "vo": "[tense] Un avion fonce sur ton bateau. Il touche l'eau... sans se poser.",
+      "voAlt": [
+        "[firm, matter-of-fact] Un avion fonce sur ton bateau. Il touche l'eau... sans se poser."
+      ],
+      "voir": "Première image, au ras de l'eau depuis la proue de ton bateau (proue au premier plan, en bas à gauche) : le Canadair de face, à quelques mètres de la mer, fonce sur nous, hélices qui tournent ; derrière lui, la colline en feu et sa fumée. Sur « l'eau », la coque touche la vague : deux gerbes blanches jaillissent sous le ventre ; sur « poser », il ne ralentit pas, la coque glisse, lancée."
+    },
+    {
+      "id": "promesse",
+      "hold": 0.3,
+      "text": "En [12|douze] secondes, il avale environ [6|six] tonnes d'eau. Sans +s'arrêter+. Toi, tu t'écartes de *combien* ?",
+      "vo": "[firm, matter-of-fact] En douze secondes, il avale environ six tonnes d'eau. Sans s'arrêter. [short pause] Toi, tu t'écartes de combien ?",
+      "voir": "Travelling latéral rasant qui suit la coque : la gerbe blanche continue sous le ventre, une jauge de soute qui monte de 0 vers environ 6 t ; sur « combien », contrechamp depuis l'avion : ton bateau, petit, au milieu de la bande d'eau, qui grossit."
+    },
+    {
+      "id": "scene",
+      "hold": 0.3,
+      "text": "Derrière lui, la colline *brûle*. Devant, [400|quatre cents] mètres de mer à raser… ton bateau au milieu. [12|Douze] secondes pour lui, pour remplir son +ventre+. Toi, moitié moins.",
+      "vo": "[tense] Derrière lui, la colline brûle. Devant, quatre cents mètres de mer à raser... ton bateau au milieu. Douze secondes pour lui, pour remplir son ventre. Toi, moitié moins.",
+      "voir": "Plan haut derrière la dérive : au fond la colline qui brûle ; devant le nez, la bande de mer de quatre cents mètres balisée, ton bateau au milieu de l'axe ; le chrono 12 s démarre ; sur « ventre », la caméra plonge sous la coque et s'arrête sur le ventre de l'avion, l'eau qui défile dessous."
+    },
+    {
+      "id": "ouvre",
+      "hold": 0.4,
+      "text": "Alors… on l'ouvre.",
+      "vo": "[calm] Alors... on l'ouvre.",
+      "voAlt": [
+        "[calm] Alors... [short pause] on l'ouvre."
+      ],
+      "voir": "Le ventre en gros plan, le temps suspendu (gerbe figée) ; sur « ouvre », la coque s'ouvre en vue éclatée."
+    },
+    {
+      "id": "eclate",
+      "hold": 0.2,
+      "text": "Un Canadair, c'est une coque de bateau, avec des ailes. Dans son ventre, des réservoirs, sous le plancher. Et dessous, derrière une marche… deux +écopes+.",
+      "vo": "[conversational, curious] Un Canadair, c'est une coque de bateau, avec des ailes. Dans son ventre, des réservoirs, sous le plancher. Et dessous, derrière une marche... deux écopes.",
+      "voAlt": [
+        "[curious] Un Canadair, c'est une coque de bateau, avec des ailes. Dans son ventre, des réservoirs, sous le plancher. Et dessous, derrière une marche... deux écopes."
+      ],
+      "voir": "Éclaté de trois quarts bas, pièces nommées : la coque de bateau (étiquette « coque »), les ailes qui s'écartent, les réservoirs pleins de vide sous le plancher (« réservoirs ») ; puis la caméra descend sous la coque, suit la marche du redan (« redan ») et isole, pleines et vertes, les deux écopes qui sortent du ventre (« écopes »)."
+    },
+    {
+      "id": "principe",
+      "text": "Pourquoi ça monte ? Pour l'écope, c'est la mer qui fonce à [130|cent trente] kilomètres-heure. Et l'eau qui arrive vite pousse fort : environ [500|cinq cents] litres par +seconde+.",
+      "vo": "[curious] Pourquoi ça monte ? [short pause] Pour l'écope, c'est la mer qui fonce à cent trente kilomètres-heure. Et l'eau qui arrive vite pousse fort : environ cinq cents litres par seconde.",
+      "voir": "Coupe d'une écope de profil, l'avion immobile : c'est la mer qui défile dessous à 130 km/h (lignes de courant) ; l'eau frappe la bouche de l'écope de face, s'y engouffre et monte d'elle-même dans le réservoir, qui se remplit à vue ; un compteur en litres qui tourne, cinq cents par seconde."
+    },
+    {
+      "id": "repos",
+      "text": "L'eau remplit les réservoirs, bas et au centre. Au bout des ailes, deux flotteurs gardent l'avion droit. Il s'alourdit… et les écopes boivent *toujours*.",
+      "vo": "[warm, conversational] L'eau remplit les réservoirs, bas et au centre. Au bout des ailes, deux flotteurs gardent l'avion droit. Il s'alourdit... et les écopes boivent toujours.",
+      "voAlt": [
+        "[curious] L'eau remplit les réservoirs, bas et au centre. Au bout des ailes, deux flotteurs gardent l'avion droit. Il s'alourdit... et les écopes boivent toujours."
+      ],
+      "voir": "L'avion entier de trois quarts avant, aux rayons X, qui glisse : le niveau monte dans les réservoirs bas et centrés ; un bout d'aile, le flotteur qui effleure la vague et redresse l'avion ; la coque qui s'enfonce un peu plus dans l'eau ; sous le ventre, les écopes toujours sorties, la gerbe toujours là."
+    },
+    {
+      "id": "zero",
+      "hold": 0.2,
+      "text": "*Zéro*. Plein. Si les écopes restent sorties, l'eau entre encore. Et l'avion devient trop *lourd*.",
+      "vo": "[firm, matter-of-fact] Zéro. Plein. Si les écopes restent sorties, l'eau entre encore. Et l'avion devient trop lourd.",
+      "voir": "Le chrono tombe à 0 : la jauge des réservoirs touche le haut ; sous le ventre, les écopes encore sorties, l'eau continue d'entrer (signal rouge sur la jauge qui déborde) ; la coque s'enfonce, le bout d'aile penche vers la vague ; ton bateau, tout près devant."
+    },
+    {
+      "id": "reponse",
+      "hold": 0.3,
+      "text": "Elles remontent. Seules. Il quitte la mer. La colline. Quatre trappes se déverrouillent… et c'est le poids de l'eau qui les +ouvre+. Environ [6|six] tonnes, sur le *feu*.",
+      "vo": "[tense] Elles remontent. Seules. Il quitte la mer. La colline. Quatre trappes se déverrouillent... et c'est le poids de l'eau qui les ouvre. Environ six tonnes, sur le feu.",
+      "voir": "Les deux écopes rentrent dans le ventre (vertes) ; hélices plein régime, la coque s'arrache de l'eau et passe au-dessus de ton bateau ; la colline en feu arrive ; vue de dessous, les quatre trappes se déverrouillent, l'eau les pousse et les ouvre en grand sur leurs amortisseurs : un rideau blanc de environ six tonnes tombe sur les flammes, la fumée devient vapeur."
+    },
+    {
+      "id": "chute",
+      "hold": 0.4,
+      "text": "Voilà son secret : il n'a *pas* de pompe. Sa vitesse le remplit. Et le poids de l'eau le +vide+.",
+      "vo": "[firm, matter-of-fact] Voilà son secret : il n'a pas de pompe. Sa vitesse le remplit. Et le poids de l'eau le vide.",
+      "voir": "L'avion vide qui remonte au-dessus de la colline éteinte ; sur « remplit », raccord sur l'écope qui boit (flèche vitesse) ; sur « vide », les trappes qui se referment (flèche poids) : les deux gestes côte à côte, aucune pompe dans la coque."
+    },
+    {
+      "id": "comment",
+      "hold": 0.3,
+      "text": "Et toi, tu t'écartes de combien ? Il lui faut plus d'un kilomètre de mer libre : reste à [500|cinq cents] mètres, au moins. En +commentaire+ : un Canadair peut aspirer un plongeur. Vrai… ou *faux* ?",
+      "vo": "[conversational, curious] Et toi, tu t'écartes de combien ? [short pause] Il lui faut plus d'un kilomètre de mer libre : reste à cinq cents mètres, au moins. [short pause] En commentaire : un Canadair peut aspirer un plongeur. Vrai... ou faux ?",
+      "voAlt": [
+        "[curious] Et toi, tu t'écartes de combien ? [short pause] Il lui faut plus d'un kilomètre de mer libre : reste à cinq cents mètres, au moins. [short pause] En commentaire : un Canadair peut aspirer un plongeur. Vrai... ou faux ?"
+      ],
+      "voir": "Le plan d'eau vu de haut : l'axe d'écopage de plus d'un kilomètre tracé sur la mer, ton bateau qui en sort et s'arrête à cinq cents mètres ; puis un plongeur sous la surface, l'avion qui passe au-dessus, sans rien trancher (aucune échelle entre l'écope et le plongeur)."
+    },
+    {
+      "id": "like",
+      "text": "+Like+ : pour ton ami qui reste dans l'axe pour le *filmer*.",
+      "vo": "[warm, conversational] Like : [short pause] pour ton ami qui reste dans l'axe pour le filmer.",
+      "voAlt": [
+        "[firm, matter-of-fact] Like : [short pause] pour ton ami qui reste dans l'axe pour le filmer."
+      ],
+      "voir": "Sur un bateau voisin, une silhouette debout, téléphone levé, plantée dans l'axe ; l'avion qui revient au loin ; les chevrons du rail désignent le cœur."
+    },
+    {
+      "id": "abo",
+      "hold": 0.2,
+      "text": "+Abonne-toi+ : prochain dossier, ta machine à laver, et environ [25|vingt-cinq] kilos de béton qui la gardent au *sol*.",
+      "vo": "[serious] Abonne-toi : [short pause] prochain dossier, ta machine à laver, et environ vingt-cinq kilos de béton qui la gardent au sol.",
+      "voir": "Panneau « S'abonner pour l'ouvrir » : une machine à laver aux rayons X, ses deux blocs de béton pleins, le tambour qui commence à tourner."
+    },
+    {
+      "id": "boucle",
+      "text": "Et pendant qu'elle essore…",
+      "vo": "[calm] Et pendant qu'elle essore,",
+      "voir": "Le tambour qui accélère se fond dans les hélices ; la caméra redescend au ras de l'eau, devant la proue de ton bateau : le Canadair au loin, la colline en feu derrière — la dernière image redevient la première."
+    }
+  ],
+  "cues": {
+    "choc": "accroche:bateau",
+    "touch": "accroche:l'eau",
+    "poser": "accroche:poser",
+    "avale": "promesse:avale",
+    "tonnes1": "promesse:tonnes",
+    "arreter": "promesse:s'arrêter",
+    "combien1": "promesse:combien",
+    "brule": "scene:brûle",
+    "devant": "scene:Devant",
+    "metres": "scene:mètres",
+    "raser": "scene:raser",
+    "milieu": "scene:milieu",
+    "secondes": "scene:secondes",
+    "ventre": "scene:ventre",
+    "moitie": "scene:moitié",
+    "tobench": "ouvre:on-0.14",
+    "explode": "ouvre:on",
+    "coque": "eclate:coque",
+    "ailes": "eclate:ailes",
+    "reservoirs": "eclate:réservoirs",
+    "plancher": "eclate:plancher",
+    "marche": "eclate:marche",
+    "ecopes": "eclate:écopes",
+    "monte": "principe:monte",
+    "mer": "principe:mer",
+    "kmh": "principe:kilomètres",
+    "pousse": "principe:pousse",
+    "litres": "principe:litres",
+    "torepos": "repos-0.12",
+    "remplit": "repos:remplit",
+    "centre": "repos:centre",
+    "flotteurs": "repos:flotteurs",
+    "droit": "repos:droit",
+    "alourdit": "repos:s'alourdit",
+    "boivent": "repos:boivent",
+    "tozero": "zero-0.12",
+    "plein": "zero:Plein",
+    "sorties": "zero:sorties",
+    "encore": "zero:encore",
+    "lourd": "zero:lourd",
+    "remontent": "reponse:remontent",
+    "seules": "reponse:Seules",
+    "quitte": "reponse:quitte",
+    "colline": "reponse:colline",
+    "trappes": "reponse:trappes",
+    "deverrouillent": "reponse:déverrouillent",
+    "poids": "reponse:poids",
+    "trigger": "reponse:ouvre-0.05",
+    "tonnes2": "reponse:tonnes",
+    "feu": "reponse:feu",
+    "toverdict": "chute-0.12",
+    "verdict": "chute:pas",
+    "pompe": "chute:pompe",
+    "fills": "chute:remplit",
+    "vide": "chute:vide",
+    "tocta": "comment-0.12",
+    "ecartes": "comment:t'écartes",
+    "kilometre": "comment:kilomètre",
+    "reste": "comment:reste",
+    "moins": "comment:moins",
+    "commentaire": "comment:commentaire",
+    "plongeur": "comment:plongeur",
+    "vrai": "comment:Vrai",
+    "faux": "comment:faux",
+    "ami": "like:ami",
+    "axe": "like:l'axe",
+    "filmer": "like:filmer",
+    "prochain": "abo:prochain",
+    "machine": "abo:machine",
+    "beton": "abo:béton",
+    "sol": "abo:sol",
+    "toloop": "boucle-0.12",
+    "rewind": "boucle:pendant"
+  },
+  "bedVolume": 0.8,
+  "sons": [
+    {
+      "id": "056-turbopropulseurs",
+      "image": "le Canadair qui fonce au ras de l'eau sur ton bateau, puis plein gaz quand il quitte la mer et passe au-dessus (accroche, réponse)",
+      "duree": 5,
+      "prompt": "Large twin-turboprop amphibious firefighting aircraft flying very low over the sea straight toward the listener, deep propeller drone growing louder and roaring past overhead, outdoors, medium distance, isolated, no music"
+    },
+    {
+      "id": "056-ecopage",
+      "image": "la coque qui glisse sur la mer à cent trente kilomètres-heure, la gerbe blanche sous le ventre (accroche, promesse, repos)",
+      "duree": 5,
+      "prompt": "Hull of a heavy flying boat skimming the sea surface at high speed, continuous hissing roar of spray and water slapping hard against the aluminium hull, close, outdoors, isolated, no music"
+    },
+    {
+      "id": "056-ecopes",
+      "image": "les deux écopes qui sortent du ventre, puis rentrent seules (éclaté, réponse)",
+      "reprend": "hydraulique"
+    },
+    {
+      "id": "056-eau-soute",
+      "image": "l'eau qui s'engouffre dans l'écope et monte dans le réservoir sous le plancher (principe, repos)",
+      "duree": 4,
+      "prompt": "Seawater rushing at high pressure through a short metal duct into a large aluminium tank inside an aircraft hull, deep gurgling roar as the tank fills, heard from inside, close, isolated, no music"
+    },
+    {
+      "id": "056-largage",
+      "image": "les quatre trappes qui se déverrouillent, l'eau qui les ouvre et près de six tonnes qui tombent sur la colline (réponse)",
+      "duree": 4,
+      "prompt": "Four heavy metal hatch doors under an aircraft unlatching with sharp clunks and swinging open against dampers, then several tons of water released at once, a massive whooshing torrent crashing onto burning brush, outdoors, isolated, no music"
+    },
+    {
+      "id": "056-feu-colline",
+      "image": "la colline qui brûle derrière l'avion (accroche, scène, réponse)",
+      "reprend": "feu"
+    },
+    {
+      "id": "056-flotteur",
+      "image": "le flotteur d'aile qui mord la mer, une gerbe (repos 43,9 ; réponse 53,85)",
+      "duree": 1.5,
+      "reserve": true,
+      "prompt": "Small aluminium wingtip float of a flying boat slapping hard into a choppy sea at speed, a sharp watery smack and a short burst of spray, outdoors, close, isolated, no music"
+    },
+    {
+      "id": "056-front-eteint",
+      "image": "les six tonnes qui frappent le maquis en flammes, la vapeur qui siffle et le feu qui meurt (réponse 62,0 → 63,4)",
+      "duree": 2.5,
+      "reserve": true,
+      "prompt": "Several tons of water crashing down onto burning brush from above: a heavy wet slap on the ground, then hissing steam and crackling flames dying out, outdoors, medium distance, isolated, no music"
+    }
+  ],
+  "sfx": [
+    {
+      "type": "space",
+      "mix": 0.18
+    },
+    {
+      "type": "sample",
+      "file": "CR03-reacteurs.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -21,
+      "bus": "under",
+      "fade": 0.05,
+      "curve": [
+        [
+          0,
+          0.9
+        ],
+        [
+          "touch",
+          1.1
+        ],
+        [
+          4.3,
+          0.8
+        ],
+        [
+          10.5,
+          0.75
+        ],
+        [
+          16.8,
+          0.7
+        ],
+        [
+          20.1,
+          0.7
+        ],
+        [
+          20.9,
+          0
+        ],
+        [
+          39.9,
+          0
+        ],
+        [
+          40.05,
+          0.9
+        ],
+        [
+          49.9,
+          0.85
+        ],
+        [
+          50.1,
+          0.6
+        ],
+        [
+          55.6,
+          0.6
+        ],
+        [
+          56,
+          1.25
+        ],
+        [
+          56.9,
+          1
+        ],
+        [
+          62.6,
+          0.85
+        ],
+        [
+          63.4,
+          0.6
+        ],
+        [
+          65.45,
+          0.6
+        ],
+        [
+          65.6,
+          0
+        ],
+        [
+          69,
+          0
+        ],
+        [
+          69.15,
+          0.25
+        ],
+        [
+          77.2,
+          0.25
+        ],
+        [
+          77.35,
+          0.1
+        ],
+        [
+          79.85,
+          0.1
+        ],
+        [
+          80,
+          0.25
+        ],
+        [
+          82.9,
+          0.25
+        ],
+        [
+          83.05,
+          0
+        ],
+        [
+          "rewind",
+          0
+        ],
+        [
+          90,
+          0.5
+        ],
+        [
+          90.93,
+          0.8
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -17,
+      "bus": "under",
+      "fade": 0.05,
+      "curve": [
+        [
+          0,
+          0.6
+        ],
+        [
+          "brule",
+          0.8
+        ],
+        [
+          19,
+          1
+        ],
+        [
+          "explode",
+          0.3
+        ],
+        [
+          "torepos",
+          0.3
+        ],
+        [
+          40.1,
+          0.5
+        ],
+        [
+          "alourdit",
+          0.75
+        ],
+        [
+          "tozero",
+          0.95
+        ],
+        [
+          "trigger",
+          1
+        ],
+        [
+          62.7,
+          0.7
+        ],
+        [
+          "toverdict",
+          0.3
+        ],
+        [
+          "tocta",
+          0.25
+        ],
+        [
+          "toloop",
+          0.3
+        ],
+        [
+          90.93,
+          0.6
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "sig-dossier.wav",
+      "at": 0.02,
+      "gain": -8,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "CR03-kerosene-fuite.wav",
+      "at": 2.78,
+      "offset": 0.25,
+      "dur": 2.2,
+      "fade": 1,
+      "gain": -10
+    },
+    {
+      "type": "sample",
+      "file": "feu.wav",
+      "at": 10.45,
+      "offset": 0.3,
+      "dur": 2,
+      "fade": 1,
+      "gain": -13
+    },
+    {
+      "type": "sample",
+      "file": "aspiration.wav",
+      "at": 20.14,
+      "offset": 0.34,
+      "to": "ouvre-0.04",
+      "gain": -18
+    },
+    {
+      "type": "hush",
+      "from": "ouvre",
+      "to": "ouvre$+0.02",
+      "depth": -90
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.16",
+      "dur": 0.3,
+      "gain": -5,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.38",
+      "offset": 1.75,
+      "dur": 0.55,
+      "fade": 0.2,
+      "gain": -2,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "pieces-glissent.wav",
+      "at": 29.29,
+      "offset": 0.5,
+      "dur": 1,
+      "fade": 0.4,
+      "gain": -5
+    },
+    {
+      "type": "sample",
+      "file": "verrou.wav",
+      "at": 31.06,
+      "gain": -9
+    },
+    {
+      "type": "sample",
+      "file": "CR03-kerosene-fuite.wav",
+      "at": 32.34,
+      "offset": 0.3,
+      "dur": 1,
+      "fade": 0.5,
+      "gain": -17
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "tozero",
+      "gain": -17,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "CR03-kerosene-fuite.wav",
+      "at": 53.82,
+      "offset": 0.4,
+      "dur": 0.9,
+      "fade": 0.45,
+      "gain": -13
+    },
+    {
+      "type": "sample",
+      "file": "verrou.wav",
+      "at": 55.12,
+      "gain": -9
+    },
+    {
+      "type": "sample",
+      "file": "feu.wav",
+      "at": 56.74,
+      "offset": 0.3,
+      "dur": 1.8,
+      "fade": 0.9,
+      "gain": -13
+    },
+    {
+      "type": "sample",
+      "file": "verrou.wav",
+      "at": 59.15,
+      "gain": -7
+    },
+    {
+      "type": "sample",
+      "file": "CR03-kerosene-fuite.wav",
+      "at": 60.74,
+      "offset": 0.35,
+      "fade": 0.9,
+      "gain": -7
+    },
+    {
+      "type": "sample",
+      "file": "vapeur.wav",
+      "at": 62.74,
+      "dur": 0.85,
+      "fade": 0.45,
+      "gain": -15
+    },
+    {
+      "type": "sample",
+      "file": "impact-sec.wav",
+      "at": 65.28,
+      "dur": 0.6,
+      "fade": 0.2,
+      "gain": -15
+    },
+    {
+      "type": "sample",
+      "file": "sig-boucle.wav",
+      "at": 88.98,
+      "gain": -8
+    }
+  ]
+}
