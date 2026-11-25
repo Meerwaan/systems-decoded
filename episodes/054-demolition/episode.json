@@ -1,0 +1,488 @@
+{
+  "id": "054",
+  "serie": "dossier",
+  "slug": "demolition",
+  "title": "La démolition",
+  "fps": 30,
+  "lead": 0.2,
+  "tail": 0.45,
+  "voice": {
+    "name": "Eric",
+    "voiceId": "9osbeK6KzhDRV0yX4rTq",
+    "model": "eleven_v4_turbo",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "speed": 1,
+    "seed": 21,
+    "language": "fr"
+  },
+  "cover": {
+    "at": "eclate:charges+0.35",
+    "title": [
+      "Démolition",
+      "par foudroyage"
+    ],
+    "cam": {
+      "tx": 0,
+      "ty": 140,
+      "tz": 60,
+      "d": 980,
+      "az": -40,
+      "el": 30,
+      "shift": -430,
+      "side": 0,
+      "fov": 30,
+      "roll": 0
+    }
+  },
+  "post": {
+    "keyword": "Démolition d'immeuble",
+    "caption": "Démolition d'immeuble, le foudroyage : à Loos, vingt-huit étages descendent sur place en quelques secondes, à deux cents mètres de toi. On ouvre la tour : l'exploseur, les lignes de tir, les charges au fond des trous de mine, les détonateurs à retard. Le jour du tir : tu regardes… ou tu pars ?",
+    "hashtags": [
+      "#apprendresurtiktok",
+      "#commentcamarche",
+      "#demolition",
+      "#foudroyage",
+      "#btp"
+    ],
+    "pinned": "À Amiens en 2010 : 1 062 charges, 25 millièmes de seconde entre deux. Toi, le jour du tir : tu regardes, ou tu pars ?",
+    "instagram": {
+      "caption": "Devant toi, la tour plie. Elle tombe… sur elle-même.\n\nDossier 054 : le foudroyage ouvert. Une tour de quatre-vingt-quinze mètres à Loos, huit cents kilos d'explosif, dix niveaux minés : l'exploseur, les lignes de tir, les charges au fond des trous de mine, et des détonateurs à retard qui partent du bas vers le haut. En quelques secondes, elle descend sur place.\n\nLe jour du tir : tu regardes… ou tu pars ?",
+      "hashtags": [
+        "#demolition",
+        "#foudroyage",
+        "#btp",
+        "#commentcamarche",
+        "#lesaviezvous"
+      ]
+    },
+    "youtube": {
+      "title": "Devant toi, une tour de 95 mètres plie… et tombe sur elle-même : le foudroyage ouvert",
+      "description": "Dossier 054 — la démolition par foudroyage ouverte : l'exploseur séquentiel, les lignes de tir, les charges logées dans des trous de mine percés dans les poteaux et les voiles porteurs, et les détonateurs à retard qui partent du rez-de-chaussée vers le haut, à quelques millièmes de seconde d'écart (vingt-cinq entre deux charges à Amiens, en 2010). L'explosif ne pousse pas la tour : il lui retire ses appuis, et c'est son poids qui la fait descendre dans sa propre emprise — huit cents kilos d'explosif pour dix-neuf mille tonnes de gravats. La scène est réelle : la tour Kennedy à Loos (Nord), quatre-vingt-quinze mètres, vingt-huit étages, foudroyée le dimanche 20 juillet 2025 à 11 h 30, dans un périmètre de deux cents mètres. L'intérieur de la tour et la place des charges sont reconstitués ; sources : Batiweb, Démotivateur, préfecture du Cher, Wikipédia.\n\nBoutefeux, gens du BTP : qu'est-ce qu'on a simplifié ? Et toi : le jour du tir, tu regardes… ou tu pars ?",
+      "hashtags": [
+        "#shorts",
+        "#demolition",
+        "#foudroyage",
+        "#btp",
+        "#science"
+      ]
+    }
+  },
+  "sources": [
+    "La scène est réelle : tour Kennedy, Loos (Nord), dimanche 20 juillet 2025, 11 h 30 — Batiweb 21/07/2025 ; Démotivateur [S]",
+    "Quatre-vingt-quinze mètres, vingt-huit étages — Batiweb ; Démotivateur [S]",
+    "Environ huit cents kilos de dynamite à Loos — Démotivateur ; Particle.news [S, deux sources de presse]",
+    "Périmètre de sécurité de deux cents mètres à Loos — Démotivateur ; Particle.news [S]",
+    "Des centaines d’habitants évacués : 727 personnes selon le bilan publié par la mairie de Loos (les 1 500 et plus étaient des annonces d’avant le tir) — mairie de Loos, « retour sur l’opération » [P]",
+    "Dix niveaux minés à Loos — Batiweb [S]",
+    "« Tout est bouclé » : périmètre de deux cents mètres mis en place à 6 h, les habitants à l’intérieur tenus de partir — mairie de Loos [P] ; aucun signal sonore n’est dit ni montré (non sourcé à Loos)",
+    "Exploseur séquentiel et lignes de tir — Batiweb, Amiens 2010 [S]",
+    "Charges dans des trous de mine percés dans les poteaux et voiles porteurs, explosif qui agit par cisaillement — Batiweb, Bègles 2009 [S]",
+    "Détonateurs à retard, séquence du rez-de-chaussée vers le haut, quelques millièmes de seconde entre deux charges (25 ms à Amiens) — Batiweb, Amiens 2010 [S]",
+    "L'explosif retire les appuis, le bâtiment s'effondre sous son propre poids ; les étages du bas cèdent d'abord, le haut descend dans sa propre emprise — Wikipédia « Building implosion » ; Alfortville, AFP via MySweetImmo [S]",
+    "Dix-neuf mille tonnes (de gravats) à Loos — Démotivateur [S]",
+    "Effondrement « vertical, sécurisé, concentré sur quelques secondes » à Loos — Batiweb [S] ; « sept secondes » non dit (Particle.news seule)",
+    "Pas un mur chez les voisins : gravats en tas dans l'emprise, à quelques mètres — Batiweb, Amiens 2010 [S] ; « effondrement vertical, sécurisé » — Batiweb, Loos [S]",
+    "Des mois de préparation (curage, désamiantage, murs affaiblis) — Batiweb, Amiens 2010 (curage dès mars, tir fin juillet ; deux mois de préparation du tir) ; Batiweb, Bègles 2009 (la moitié des voiles retirés sur cinq niveaux) [S]",
+    "Épinglé : Amiens 2010, 1 062 charges, 25 ms entre deux charges — Batiweb [S]",
+    "Prochain dossier : la roulette du dentiste tourne à vide jusqu'à 400 000 tours par minute — W&H [S]",
+    "L'image reconstitue l'intérieur de la tour, la place des charges, des lignes de tir et de l'exploseur (aucun plan de tir publié) ; la scène elle-même n'est pas un scénario",
+    "L’image reconstitue (aucun plan de tir publié) : la grille de poteaux (une tour de 1968 peut reposer sur des voiles porteurs), les dix niveaux minés choisis, trois trous par poteau, la taille des charges et des détonateurs (dessinés un peu plus grands que nature), l’ordre du tir du bas vers le haut (celui d’Amiens 2010 ; celui de Loos n’est pas publié), l’exploseur au bord du périmètre et son câble jusqu’au pied de la tour, les deux immeubles voisins et le quartier derrière (repris du dossier L06) ; aucun délai en millisecondes, aucun nombre de charges, aucune masse par charge n’est affiché",
+    "En-tête : l’heure à Loos telle que la voix la dit (11 h 30 sur « Zéro ») ; « Niveaux tirés n/10 » compte les dix niveaux minés (Batiweb) ; le calendrier qui remonte les mois sur la chute est illustratif (« pendant plusieurs mois », mairie de Loos ; relogement depuis 2020, Batiweb)"
+  ],
+  "beats": [
+    {
+      "id": "accroche",
+      "text": "Devant toi, la tour *plie*. Elle tombe… sur +elle-même+.",
+      "vo": "[tense] Devant toi, la tour plie. Elle tombe... sur elle-même.",
+      "voAlt": [
+        "[firm, matter-of-fact] Devant toi, la tour plie. Elle tombe... sur elle-même."
+      ],
+      "voir": "Contre-plongée depuis le trottoir d'en face, le barrage au premier plan : la tour de vingt-huit étages plein cadre, déjà en train de tomber — au pied, la ligne de flashs monte d'étage en étage et les trois premiers niveaux plient vers l'intérieur ; sur « elle-même », le haut s'enfonce droit dans sa base, la poussière monte, les immeubles voisins debout de chaque côté."
+    },
+    {
+      "id": "promesse",
+      "hold": 0.3,
+      "text": "[95|Quatre-vingt-quinze] mètres, [800|huit cents] kilos d'explosif… et ce n'est *pas* l'explosif qui la fait tomber. Mais qu'est-ce qui l'empêche de +basculer+ ?",
+      "vo": "[firm, matter-of-fact] Quatre-vingt-quinze mètres, huit cents kilos d'explosif... et ce n'est pas l'explosif qui la fait tomber. [short pause] Mais qu'est-ce qui l'empêche de basculer ?",
+      "voir": "Une seconde avant le tir, la tour debout : une cote verticale de 95 m court le long de la façade ; aux rayons X, les charges s'allument en petits points orange sur les étages minés, une caisse « 800 kg » posée au pied ; sur « basculer », un fantôme rouge de la tour s'incline vers les immeubles voisins, puis s'efface."
+    },
+    {
+      "id": "scene",
+      "hold": 0.3,
+      "text": "Toi, derrière le barrage : [200|deux cents] mètres. Des centaines d'habitants sont partis. Le chrono défile. En face, [28|vingt-huit] étages doivent descendre droit… sans toucher les +voisins+.",
+      "vo": "[tense] Toi, derrière le barrage : deux cents mètres. Des centaines d'habitants sont partis. Le chrono défile. En face, vingt-huit étages doivent descendre droit... sans toucher les voisins.",
+      "voir": "Plan bas derrière le barrage (barrières, policiers) : le cercle de 200 m tracé au sol autour de la tour ; à la limite du cercle, les habitants évacués en silhouettes ; le chrono du HUD défile ; on monte le long des vingt-huit étages, les immeubles voisins tout près en rayons X, et on finit serré sur la base de la tour."
+    },
+    {
+      "id": "ouvre",
+      "hold": 0.4,
+      "text": "Alors… on l'ouvre.",
+      "vo": "[calm] Alors... on l'ouvre.",
+      "voAlt": [
+        "[calm] Alors... [short pause] on l'ouvre."
+      ],
+      "voir": "La caméra plonge sur la base ; sur « on », la façade du rez-de-chaussée s'efface et la structure s'éclate : poteaux, voiles, charges et lignes de tir se séparent."
+    },
+    {
+      "id": "eclate",
+      "hold": 0.2,
+      "text": "Depuis l'exploseur, des lignes de tir courent jusqu'aux charges. Chacune est logée au fond d'un trou de mine. Et ce trou… est percé dans un +poteau+ porteur.",
+      "vo": "[conversational, curious] Depuis l'exploseur, des lignes de tir courent jusqu'aux charges. Chacune est logée au fond d'un trou de mine. Et ce trou... est percé dans un poteau porteur.",
+      "voAlt": [
+        "[curious] Depuis l'exploseur, des lignes de tir courent jusqu'aux charges. Chacune est logée au fond d'un trou de mine. Et ce trou... est percé dans un poteau porteur."
+      ],
+      "voir": "On suit le câble de tir depuis l'exploseur (boîtier au bord du périmètre) : il traverse le terrain, entre dans la tour, se divise en lignes qui montent vers les étages minés, jusqu'à une charge ; coupe : la charge au fond de son trou de mine ; recul : ce trou est dans un poteau porteur, étiqueté, qui porte tous les étages au-dessus."
+    },
+    {
+      "id": "principe",
+      "text": "Alors, qui la fait tomber ? L'explosif ne pousse pas la tour : il lui retire ses appuis. Le reste, c'est son +poids+. [800|Huit cents] kilos d'explosif… pour [19 000|dix-neuf mille] tonnes.",
+      "vo": "[curious] Alors, qui la fait tomber ? [short pause] L'explosif ne pousse pas la tour : il lui retire ses appuis. Le reste, c'est son poids. Huit cents kilos d'explosif... pour dix-neuf mille tonnes.",
+      "voir": "Sur un seul poteau porteur, en gros plan : la charge part, une tranche du poteau disparaît (cisaillement) ; plus d'appui : les étages au-dessus descendent sous des flèches de poids ; deux cartouches côte à côte : une petite caisse « 800 kg » contre la tour entière « 19 000 t »."
+    },
+    {
+      "id": "repos",
+      "text": "[10|Dix] niveaux sont minés. Les détonateurs à retard règlent l'ordre : chaque charge attend son tour. Et si un seul part trop *tôt* ?",
+      "vo": "[warm, conversational] Dix niveaux sont minés. Les détonateurs à retard règlent l'ordre : chaque charge attend son tour. Et si un seul part trop tôt ?",
+      "voAlt": [
+        "[curious] Dix niveaux sont minés. Les détonateurs à retard règlent l'ordre : chaque charge attend son tour. Et si un seul part trop tôt ?"
+      ],
+      "voir": "La tour en éclaté vertical, au repos : dix plateaux minés allumés en vert, chaque charge avec son détonateur et un petit compteur de retard figé qui attend ; sur « trop tôt », un seul détonateur clignote rouge en haut de la tour, et tout se fige."
+    },
+    {
+      "id": "zero",
+      "hold": 0.2,
+      "text": "[11|Onze] heures [30|trente], à Loos. Tout est bouclé. *Zéro*. L'exploseur lance la séquence.",
+      "vo": "[firm, matter-of-fact] Onze heures trente, à Loos. Tout est bouclé. Zéro. L'exploseur lance la séquence.",
+      "voir": "Retour au trottoir d'en face, le HUD affiche 11:30 ; une onde sonore part d'un haut-parleur au bord du périmètre vide ; le chrono tombe à zéro ; à l'exploseur, l'impulsion part et court dans les lignes de tir jusqu'au pied de la tour."
+    },
+    {
+      "id": "reponse",
+      "hold": 0.3,
+      "text": "Les appuis *cèdent*, niveau après niveau. Plus rien ne la porte : elle descend sur place. Quelques secondes. Et pas un mur chez les +voisins+.",
+      "vo": "[tense] Les appuis cèdent, niveau après niveau. Plus rien ne la porte : elle descend sur place. Quelques secondes. Et pas un mur chez les voisins.",
+      "voir": "Le climax en grand, coupe verticale de la tour aux rayons X : la rangée de flashs du rez-de-chaussée, les poteaux du bas se cisaillent ; puis l'étage miné suivant, puis plus haut, en cascade ; plus rien ne porte : le haut descend d'un bloc dans sa propre emprise, la poussière gonfle ; plan large : le tas de gravats, les immeubles voisins debout, leurs murs verts intacts."
+    },
+    {
+      "id": "chute",
+      "hold": 0.4,
+      "text": "Voilà son secret : la démolition ne dure *pas* quelques secondes. Elle dure des mois : on vide la tour, on affaiblit ses +murs+.",
+      "vo": "[firm, matter-of-fact] Voilà son secret : la démolition ne dure pas quelques secondes. Elle dure des mois : on vide la tour, on affaiblit ses murs.",
+      "voir": "Le temps remonte : le tas se relève en tour ; on la voit vidée, fenêtres sans menuiseries, puis des pans de voiles découpés et retirés aux étages bas ; un calendrier de mois défile dans le HUD."
+    },
+    {
+      "id": "comment",
+      "hold": 0.3,
+      "text": "Et ce qui l'empêche de basculer ? Le +plan de tir+. Des appuis retirés niveau par niveau, à quelques millièmes de seconde d'écart. En commentaire : le jour du tir, tu regardes… ou tu *pars* ?",
+      "vo": "[conversational, curious] Et ce qui l'empêche de basculer ? [short pause] Le plan de tir. Des appuis retirés niveau par niveau, à quelques millièmes de seconde d'écart. [short pause] En commentaire : le jour du tir, tu regardes... ou tu pars ?",
+      "voAlt": [
+        "[curious] Et ce qui l'empêche de basculer ? [short pause] Le plan de tir. Des appuis retirés niveau par niveau, à quelques millièmes de seconde d'écart. [short pause] En commentaire : le jour du tir, tu regardes... ou tu pars ?"
+      ],
+      "voir": "La chute rejouée en coupe, au ralenti : les étages minés numérotés 1, 2, 3… du bas vers le haut, l'écart entre deux flashs affiché en millièmes de seconde ; puis le trottoir d'en face et le barrage, panneau commentaire à deux camps : regarder / partir."
+    },
+    {
+      "id": "like",
+      "text": "+Like+ : pour ton pote qui croit que l'explosif fait *tout*.",
+      "vo": "[warm, conversational] Like : [short pause] pour ton pote qui croit que l'explosif fait tout.",
+      "voAlt": [
+        "[firm, matter-of-fact] Like : [short pause] pour ton pote qui croit que l'explosif fait tout."
+      ],
+      "voir": "Le tas de gravats, la poussière qui retombe sur le barrage ; les chevrons montrent le bouton like."
+    },
+    {
+      "id": "abo",
+      "hold": 0.2,
+      "text": "+Abonne-toi+ : prochain dossier, la roulette du dentiste. Elle tourne à vide jusqu'à [400 000|quatre cent mille] tours par *minute*.",
+      "vo": "[serious] Abonne-toi : [short pause] prochain dossier, la roulette du dentiste. Elle tourne à vide jusqu'à quatre cent mille tours par minute.",
+      "voir": "Panneau du prochain dossier : une roulette de dentiste aux rayons X qui tourne à vide, flou de rotation, « S'abonner pour l'ouvrir » et ses chevrons."
+    },
+    {
+      "id": "boucle",
+      "text": "En attendant, regarde bien…",
+      "vo": "[calm] En attendant, regarde bien,",
+      "voir": "Retour au trottoir d'en face, contre-plongée, barrage au premier plan : la tour debout, les premiers flashs au pied — la dernière image rejoint la première."
+    }
+  ],
+  "cues": {
+    "choc": "accroche:plie",
+    "tostand": "promesse-0.12",
+    "toscene": "scene-0.12",
+    "toopen": "ouvre-0.1",
+    "tobench": "ouvre:on-0.14",
+    "explode": "ouvre:on",
+    "totower": "principe:800-0.12",
+    "tozero": "zero-0.12",
+    "count0": "zero:zéro",
+    "launch": "zero:lance",
+    "trigger": "reponse:cèdent-0.05",
+    "toverdict": "chute-0.12",
+    "verdict": "chute:pas",
+    "mois": "chute:mois",
+    "tocta": "comment-0.12",
+    "duelA": "comment:regardes",
+    "duelB": "comment:pars",
+    "toloop": "boucle-0.12",
+    "rewind": "boucle:regarde"
+  },
+  "bedVolume": 0.8,
+  "sons": [
+    {
+      "id": "054-rafale",
+      "image": "la rafale des charges qui partent du bas vers le haut, étage par étage, à quelques millièmes de seconde d'écart (accroche, zero, reponse)",
+      "duree": 3,
+      "prompt": "Rapid ripple of many small demolition charges detonating in sequence inside a concrete tower: a fast crackling volley of sharp bangs rolling upward over about two seconds, heard from about 200 meters away, outdoors, isolated, no music"
+    },
+    {
+      "id": "054-poteau-cisaille",
+      "image": "gros plan : la charge part au fond du trou de mine, le poteau de béton armé se cisaille (principe, reponse)",
+      "duree": 1.5,
+      "prompt": "Reinforced concrete column sheared by a small explosive charge: a sharp muffled crack, concrete splitting, steel rebar snapping, chunks dropping onto a slab, close, isolated, no music"
+    },
+    {
+      "id": "054-effondrement",
+      "image": "la tour de vingt-huit étages descend sur place, le béton qui s'écrase étage après étage (accroche, reponse)",
+      "duree": 5,
+      "prompt": "A tall concrete apartment tower collapsing straight down onto itself: deep rolling rumble of concrete floors crushing one after another, cracking and grinding, swelling into a thunderous roar, heard from about 200 meters, outdoors, isolated, no music"
+    },
+    {
+      "id": "054-poussiere",
+      "image": "le nuage de poussière qui roule vers le barrage, les derniers gravats qui glissent sur le tas (reponse, like)",
+      "duree": 4,
+      "prompt": "Aftermath of a building demolition: a soft rushing dust cloud rolling outward, small concrete debris and gravel trickling down a rubble pile, faint pings of bent metal, medium distance, outdoors, isolated, no music"
+    },
+    {
+      "id": "054-charge-logee",
+      "reserve": true,
+      "image": "la charge glisse au fond de son trou de mine, dans le poteau (eclate, 27,45 → 28,0 ; la dernière dans le souffle 28,96–29,28)",
+      "duree": 1,
+      "prompt": "A paper-wrapped explosive cartridge pushed by hand into a narrow hole drilled in a concrete column: short dry scrape of paper against concrete and a soft dull thump at the bottom, close, isolated, no music"
+    }
+  ],
+  "sfx": [
+    {
+      "type": "space",
+      "mix": 0.18
+    },
+    {
+      "type": "sample",
+      "file": "amb-vent.wav",
+      "loop": true,
+      "from": 0,
+      "to": "ouvre-0.04",
+      "gain": -31,
+      "bus": "under",
+      "fade": 0.05
+    },
+    {
+      "type": "sample",
+      "file": "amb-vent.wav",
+      "loop": true,
+      "from": "totower",
+      "to": "tozero",
+      "gain": -35,
+      "bus": "under",
+      "fade": 0.4
+    },
+    {
+      "type": "sample",
+      "file": "amb-vent.wav",
+      "loop": true,
+      "from": "tozero",
+      "gain": -31,
+      "bus": "under",
+      "fade": 0.05
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -16,
+      "bus": "under",
+      "fade": 0.05,
+      "curve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          "explode",
+          0.5
+        ],
+        [
+          "totower",
+          0.55
+        ],
+        [
+          "tozero",
+          0.9
+        ],
+        [
+          "trigger",
+          1
+        ],
+        [
+          "toverdict",
+          0.4
+        ],
+        [
+          "tocta",
+          0.35
+        ],
+        [
+          "toloop",
+          0.6
+        ],
+        [
+          "rewind",
+          0.8
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "sig-dossier.wav",
+      "at": 0.02,
+      "gain": -8,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "045-charge-lineaire.wav",
+      "at": 0.02,
+      "gain": -11
+    },
+    {
+      "type": "sample",
+      "file": "explosion.wav",
+      "at": "accroche:plie$+0.02",
+      "to": "tostand",
+      "gain": -13,
+      "fade": 0.05
+    },
+    {
+      "type": "sample",
+      "file": "reverse-swell.wav",
+      "at": "accroche$",
+      "to": "tostand",
+      "offset": 2.13,
+      "gain": -14,
+      "fade": 0.02
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-lent.wav",
+      "at": "promesse$+0.02",
+      "to": "toscene",
+      "offset": 0.3,
+      "gain": -19,
+      "fade": 0.15
+    },
+    {
+      "type": "sample",
+      "file": "aspiration.wav",
+      "at": "ouvre-0.7",
+      "to": "ouvre-0.04",
+      "offset": 0.6,
+      "gain": -18
+    },
+    {
+      "type": "hush",
+      "from": "ouvre",
+      "to": "ouvre$+0.02",
+      "depth": -90
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.16",
+      "dur": 0.3,
+      "gain": -5,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.38",
+      "offset": 1.75,
+      "gain": -2,
+      "bus": "main",
+      "dur": 0.55,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "relais.wav",
+      "at": "eclate-0.09",
+      "gain": -10,
+      "dur": 0.8,
+      "fade": 0.3
+    },
+    {
+      "type": "sample",
+      "file": "048-voussoir.wav",
+      "at": "principe:poids$+0.02",
+      "gain": -11
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "tozero",
+      "gain": -20,
+      "dur": 0.7,
+      "fade": 0.5
+    },
+    {
+      "type": "sample",
+      "file": "relais.wav",
+      "at": "count0+0.62",
+      "gain": -10,
+      "dur": 0.8,
+      "fade": 0.3
+    },
+    {
+      "type": "sample",
+      "file": "riser.wav",
+      "at": "zero$+0.02",
+      "to": "trigger",
+      "offset": 2.51,
+      "gain": -22,
+      "fade": 0.02
+    },
+    {
+      "type": "sample",
+      "file": "045-charge-lineaire.wav",
+      "at": "reponse:cèdent$+0.02",
+      "gain": -9
+    },
+    {
+      "type": "sample",
+      "file": "explosion.wav",
+      "at": "reponse:porte$+0.02",
+      "to": "toverdict",
+      "gain": -10,
+      "fade": 0.5
+    },
+    {
+      "type": "sample",
+      "file": "048-front-s-ecroule.wav",
+      "at": "reponse:place$+0.02",
+      "gain": -9,
+      "dur": 1.9,
+      "fade": 0.6
+    },
+    {
+      "type": "sample",
+      "file": "impact-sec.wav",
+      "at": "verdict+0.11",
+      "gain": -15
+    },
+    {
+      "type": "sample",
+      "file": "sig-boucle.wav",
+      "at": "rewind-0.08",
+      "offset": 0.6,
+      "gain": -8
+    }
+  ]
+}
