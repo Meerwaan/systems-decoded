@@ -1,0 +1,36 @@
+# 056 · Canadair — journal de l'architecte
+
+2026-11-21. Contrat du dossier 056 (Canadair, court, voix réelle 90,9 s, Eric turbo) : plan, monde, bouchons, page, repères, sons, plans des décors et des actes, candidates de la première image.
+
+## Fait
+- Lu : catalogue (aviation, marine, extérieurs, effets recopiés : rien pour un hydravion ; mer et ciel 015/L04/L05 ; feu 040 ; gerbes `makeSpray`), recettes (agents, actes, décorateur en partie), règles d'image, faits 056 (§ 4, 5, 10) et contre-vérification, le modèle 025 (journal, décors, actes, world, main), l'API de `040/feu.js` et `040/crete.js` (en-têtes). Azimut vérifié dans `kit/lib/stage.js` (caméra en t + d·(sin az·cos el, sin el, cos az·cos el)) et sur planche : `az` ≈ 175 depuis ton bateau regarde l'avion avec la colline derrière lui.
+- `src/plan.js` (sans import) : le CL-415 à peu près à l'échelle (`PLANE`, `HULL`, `STEP`/`afterY`/`bottomY`, `FLOOR`, `TANKS`, `SCOOP`, `DOORS`, `WING`, `ENGINE`, `TAIL`, `FLOAT`, `EXPLODE`, `PIVOT`, `BENCHAT`, `SIZE` 1450) ; l'eau (`WATER`, `fillLeft`) ; la carte en vrais mètres (`TOUCH`, `STRIP` 410 m, `AXIS` 1 340 m, `SAFE` 500 m, `BOAT` au milieu des 400 m à 17 m de la quille, `PAL`, `DIVER`, `HILL` + `hillY`, `FRONT`, `DROP`, `DROP_ALT` ≈ 223 m, `NEXT`).
+- **Deux repères** : l'avion fixe à l'origine (nez −z, aile droite +x, y 0 quille au redan), la carte glisse dessous (`run`, `over` 0/1 retourne la carte au-dessus de la colline) et **descend de `alt`** (d'abord j'avais levé l'avion de `alt` : au-dessus de la colline toutes les poses partaient à 223 m sous lui — corrigé, vérifié sur planche). `mapToWorld` / `onMap(pose, run, over, alt)` exportés pour les plans tenus depuis la mer.
+- `src/world.js` : SET `BENCH` / `SEA` / `NEXT` ; `FIRST` fermé (48 nombres + 8 de lumière, aucun nom de propriété GSAP) ; `HANDOFF` (`run` 105, `water` 0,26) ; `VIEW` (22 poses) et `MAPVIEW` (5, en cm de carte) ; `BENCHED`, `STAGED`, `OVERHILL`, `NEXTED` ; `MPS`, `SLOWMO` 6 ; `LOOK` `{ dof: 8, air: 0, finish: 1 }`, `CLOSE` sur les gros plans ; `FOG_SEA` 3,2e-6.
+- `src/main.js` : l'en-tête = les 12 s de l'avion lues sur `run` (`fillLeft` : 12,0 → 0,0 s, signal pendant `brim`, 0,0 s de la chute à la boucle) + « Eau » = `water` × 6 137 L ([P]). Cinq actes : `acte1`, `acte2`, `acte2b`, `acte3`, `fin` (bouchons qui construisent). `model.js` du modèle supprimé.
+- Bouchons, API définitive : `canadair.js` (`buildCanadair` → root, A, parts, update), `mer.js` (`buildMer` → group, wash, A, update(P, time, px, camera)), `cote.js` (`buildCote` → group, teaser, A, update).
+- `index.html` : 45 étiquettes suffixées par acte (`-a`, `-b`, `-b2`, `-c`, `-f`), couleurs par préfixe ; `#retitle` « Ce qui le remplit » : « Une pompe » → « Sa vitesse » ; `#duel` Vrai / Faux ; `#next` 057 (« Environ 25 kilos de béton la gardent au sol. ») ; en-tête « 12,0 s » / « Eau 0 L » ; `#film` et `#cta-field` retirés.
+- `episode.json` : 73 repères vérifiés mot à mot (aucun ne porte le nom d'un beat) ; `cover` (`eclate$`, `el` 30, `shift` −480, provisoire) ; `sfx` de structure dans les souffles — déplacés hors des mots : l'impact du déclenchement (`trigger+0.25`, souffle 60,72 → 61,12), celui du verdict (`pompe+0.24`, 65,26 → 65,62), le coup du mot-choc (`choc+0.22`), le whoosh de la coupe vers la mer (`principe$+0.02`), le riser ramené dans le souffle avant « Zéro », la signature de boucle sur `toloop` ; une ligne de `sources` sur ce que l'image reconstitue. Ni `text` ni `vo` touchés, rien dans `audio/`.
+- `npm run check -- 056` passe (0 erreur ; avertissements : contraste des actes de l'en-tête à 5,05 s sur la lueur-bouchon de l'horizon, toile au bord du cadre).
+
+## Planches (20 images lues sur 25) — `.cache/planches/056/architecte/`
+1. `p1.jpg` (8) : les 4 candidates, l'établi entier, l'éclaté, le principe, le largage. L'azimut et la colline derrière l'avion se confirment ; l'établi se lit ; **le principe noir** (le flotteur gauche entre la caméra et la coque à `d` 1350 → `d` 900) ; **le largage noir** (l'avion levé de `alt` : repère changé).
+2. `p2.jpg` (8) : largage, trappes dessous, principe d 900, éclaté d 9800 (tout tient dans un cadre, bouts d'aile hors champ), derrière la dérive (avion hors cadre : pose refaite), ventre, carte du commentaire (l'axe et la cote de 500 m se lisent), machine (trop près).
+3. `p3.jpg` (4) : (a) `shift` −60 : ligne de feu vers y ≈ 600, avion vers y ≈ 1060, 44 % de la largeur ; (b) `d` 6500 ; derrière la dérive refaite ; machine `d` 420.
+
+## Décisions
+- Trois décors : `canadair.js` (le système entier : cellule de verre, coque de bateau pleine, réservoirs, écopes, trappes, flotteurs, rideau, coupe, éclaté), `mer.js` (mer, ciel, gerbes, sillage, marques), `cote.js` (colline, feu — recette du 040 recopiée sur `hillY`, l'import poserait le front sur la crête du 040 —, eau sur le feu, bateaux, gens, plongeur, machine du 057). Ordre : `canadair` + `mer`, puis `cote`.
+- **Ton bateau au milieu des 400 m** (la voix : « au milieu… Toi, moitié moins »), à 17 m de la quille : l'avion le dépasse à `run` 205 ≈ 42,8 s, sur « flotteurs ». Les `voir` du `zero` (« ton bateau tout près devant ») et de la `reponse` (« passe au-dessus de ton bateau ») ne tiennent pas : écrit dans `docs/056-actes.md`.
+- Un soir, jamais la nuit (pas d'écopage de nuit à l'image) ; pas de bleu.
+- Ralenti : vitesse vraie jusqu'au toucher, ≈ 6 dans l'acte 1, temps tenu sur l'établi, vitesse de l'histoire dans l'acte 2b (l'horloge descend en vraies secondes jusqu'à « Zéro »).
+- `seethru` ajouté (la mer de verre sous la coque) : sans lui, les embouchures des écopes sont sous une mer opaque.
+- Le duel Vrai / Faux sans couleur (le veille soufflerait « faux »).
+
+## Poses provisoires (réglées sur bouchons — à recaler par le chef de production sur les journaux des décors)
+`POSE0` (candidate a) et toutes les poses de `VIEW` (`low`, `nose`, `flank`, `tail`, `belly`, `xray`, `floatL`, `takeoff`, `doorsUnder`, `dropWide`, `climb`, `whole`, `exploded`, `under`, `section`, `tanks`, `tanksSea`, `next`, `drum`) et de `MAPVIEW` (`prow`, `overBoat`, `map`, `diver`, `pal`) ; la `cam` de `cover`. Vues sur planche : `POSE0`, `low`, `nose`, `tail`, `belly`, `whole`, `exploded`, `section`, `dropWide`, `doorsUnder`, `next`, `map`, `overBoat`. Jamais vues : `flank`, `xray`, `floatL`, `takeoff`, `climb`, `under`, `tanks`, `tanksSea`, `drum`, `diver`, `pal`.
+
+## À changer ailleurs
+- `kit/lib/build3d.js` → `addMesh` : `luminance(material.color)` plante sur une matière `glass()` (« Cannot read properties of undefined (reading 'r') », sans pile dans `check` ni `look`) — garder `material.color ?? BRAND.ink`, ou le dire dans son commentaire.
+- `scripts/sd.mjs` (`script`) : une option `--words` (mots et souffles ; j'ai repris un petit script, `.cache/planches/056/architecte/mots.mjs` et `gaps.mjs`) — déjà demandée aux 021 et 025.
+- Les sons du sujet (`056-turbopropulseurs`, `056-ecopage`, `056-eau-soute`, `056-largage`) ne sont pas encore dans `kit/sons/` : le `monteur-son` en a besoin.
+- Après les décors : `docs/056-actes-maj.md` (poses vues, défauts) et la première image choisie sur la planche de quatre (`.cache/planches/056/image0.json`), collée dans `world.js` (`POSE0`, et `FIRST.run` / `alt` si ce n'est pas la (a)).
