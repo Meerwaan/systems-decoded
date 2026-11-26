@@ -1,0 +1,854 @@
+{
+  "id": "CR05",
+  "serie": "compte-a-rebours",
+  "slug": "air-transat",
+  "title": "Air Transat 236",
+  "fps": 30,
+  "lead": 0.2,
+  "tail": 0.45,
+  "voice": {
+    "name": "Eric",
+    "voiceId": "9osbeK6KzhDRV0yX4rTq",
+    "model": "eleven_v4_turbo",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "speed": 1,
+    "seed": 21,
+    "language": "fr"
+  },
+  "cover": {
+    "at": 0.04,
+    "title": [
+      "Air Transat 236",
+      "6 h 26"
+    ],
+    "cam": {
+      "tx": -360,
+      "ty": -335,
+      "tz": 960,
+      "d": 2200,
+      "az": -68,
+      "el": 4,
+      "shift": -130,
+      "side": 0,
+      "fov": 30,
+      "roll": 0
+    }
+  },
+  "post": {
+    "keyword": "Air Transat 236",
+    "caption": "Air Transat 236, le vol Toronto-Lisbonne du 24 août 2001 : à 6 h 26, au-dessus de l'Atlantique, le deuxième moteur de l'Airbus s'éteint. Il n'a rien : l'avion n'a plus de carburant. La nuit minute par minute, d'après l'enquête officielle. Toi : un seul message, déséquilibre… tu ouvres le crossfeed, ou tu cherches une fuite ?",
+    "hashtags": [
+      "#airtransat",
+      "#aviation",
+      "#avion",
+      "#comptearebours",
+      "#apprendresurtiktok"
+    ],
+    "pinned": "Le tuyau fissuré avait volé 67 heures et demie depuis son montage. Toi : un seul message, déséquilibre… crossfeed, ou fuite ?",
+    "instagram": {
+      "caption": "Air Transat 236, 24 août 2001, 6 h 26 : au-dessus de l'Atlantique, le deuxième moteur d'un Airbus A330 s'éteint. Il n'a rien : l'avion n'a plus de carburant.\n\nCompte à rebours 05 : la nuit minute par minute, d'après le rapport d'enquête du GPIAA portugais. Le moteur changé quelques jours plus tôt, le bulletin qui ne s'ouvre pas, le tuyau qui frotte, le seul message blanc de l'écran, la vanne qu'on ouvre comme le dit la procédure — et dix-neuf minutes de plané vers les Açores. Tout est vrai, reconstitué en maquette.\n\nToi : un seul message, déséquilibre… tu ouvres le crossfeed, ou tu cherches une fuite ?",
+      "hashtags": [
+        "#airtransat",
+        "#aviation",
+        "#histoire",
+        "#ingenierie",
+        "#comptearebours"
+      ]
+    },
+    "youtube": {
+      "title": "Air Transat 236, 6 h 26 : le deuxième moteur s'éteint… et l'Airbus n'a plus de carburant",
+      "description": "Compte à rebours 05 — la nuit du 24 août 2001 à bord du vol Air Transat 236, Toronto → Lisbonne, reconstituée minute par minute (heures UTC du rapport) d'après le rapport final 22/ACCID/2001 du GPIAA portugais : le moteur droit changé quelques jours plus tôt sans que le bulletin de service puisse être ouvert, le tuyau hydraulique d'ancien modèle qui frotte contre le tuyau de carburant et le fissure vers 4 h 38, une fuite qui monte à environ treize tonnes par heure, le seul message blanc de l'écran à 5 h 33, la vanne de crossfeed ouverte à 5 h 36, les deux moteurs éteints à 6 h 13 et 6 h 26, l'éolienne de secours, et dix-neuf minutes de plané jusqu'à Lajes, aux Açores. Comment un A330 répartit son carburant entre ses ailes, à quoi sert le crossfeed, et ce qui a changé depuis. 306 personnes à bord, aucun mort.\n\nToi : un seul message, déséquilibre… tu ouvres le crossfeed, ou tu cherches une fuite ?",
+      "hashtags": [
+        "#shorts",
+        "#airtransat",
+        "#aviation",
+        "#histoire",
+        "#science"
+      ]
+    }
+  },
+  "sources": [
+    "6 h 26 min 15 s : extinction du moteur gauche, le deuxième, vers FL345 ; le droit s'était éteint à 6 h 13 min 28 s — GPIAA (Portugal), rapport final 22/ACCID/2001, 18/10/2004, p. 8, 77 [P] ; heures UTC du rapport, dites sans les nommer",
+    "« Il n'a rien : ton Airbus est sans carburant » : les deux moteurs étaient sains, arrêtés faute de carburant ; 0,0 t à bord à 6 h 26 — p. 8-9, 21, 69 [P]",
+    "« Dix-neuf minutes de plané », « au-dessus de l'Atlantique » : extinction 6 h 26 → premier toucher 6 h 45 — p. 8 [P]",
+    "Principe : carburant dans les ailes (réservoirs intérieurs), chaque aile alimente son moteur ; la vanne de crossfeed (WING X FEED) relie les alimentations gauche et droite, fermée au repos, pour alimenter les deux moteurs depuis une seule aile ; la procédure déséquilibre l'ouvre et coupe les pompes du côté léger — p. 18-20, 52 [P] ; « surtout dans tes ailes » simplifie (réservoir central et de profondeur existent)",
+    "Seuil : un moteur brûle ≈ 2,6 t/h (« environ deux tonnes et demie ») — p. 57 [P]",
+    "0 h 52 : décollage de Toronto pour Lisbonne (20 h 52 à Toronto la veille [S], non dit) — p. 7 [P]",
+    "« Ton moteur droit a été changé quelques jours plus tôt » : copeaux au détecteur les 15 et 17/08, remplacement par un moteur Rolls-Royce prêté, commencé à minuit le 17/08 — p. 10 [P]",
+    "« Le bulletin qui disait comment monter ses tuyaux ne s'est pas ouvert… On a fait de mémoire » : bulletin RB.211-29-C625 (remplacer trois tubes carburant et deux tubes hydrauliques, à monter en jeu complet) ; le technicien ne peut pas l'ouvrir (panne du réseau ; un CD autonome existait, jamais utilisé) ; l'ingénieur moteur conseille de mémoire de remplacer le tube carburant — p. 45, 48-49, 71 [P] ; « on a fait de mémoire » simplifie : le montage a suivi ce conseil",
+    "Vers 4 h 38 : début de la fuite, déduit de la masse de l'avion — p. 7 (note 3), 21 [P] ; le tube carburant post-modification fissuré (fatigue, fissure en L ≈ 80 mm) par le flexible hydraulique pré-modification qui frottait contre lui — p. 17-18, 84 [P] ; ce ne sont pas des pièces défectueuses : chacune conforme à son standard (p. 17)",
+    "« jusqu'à environ treize tonnes par heure » : fuite maximale ≈ 13 t/h (13,2 à 13,8 au tableau) — p. 17, 21 [P] ; « cinq moteurs » = 13 ÷ 2,6 [O, calcul]",
+    "5 h 33 : message blanc ADV de déséquilibre carburant, 6,65 t déjà perdues (« plus de six tonnes et demie ») — p. 7, 56, 75 [P] ; une fuite n'est pas surveillée par l'ECAM, aucune alerte générée ; aucun A330 n'avait d'alerte fuite en 2001 — p. 53, 79 [P]",
+    "5 h 36 : crossfeed ouvert, pompes de l'aile droite coupées, le moteur droit nourri depuis l'aile gauche — p. 20-21, 56-57, 75 [P] ; procédure FUEL IMBALANCE appliquée — p. 52 [P] ; « relier tes deux ailes à la fuite » : du carburant de gauche alimentait le côté droit et la fuite — p. 57 [P]",
+    "5 h 45 : carburant insuffisant pour Lisbonne, déroutement vers Lajes (Açores) — p. 7, 76 [P] ; les deux pilotes jugent les indications absurdes et pensent à un problème d'affichage — p. 58 [P] ; 5 h 51 → 6 h 01, la cabine inspecte ailes et moteurs : aucun signe de fuite, nuit — p. 9, 77 [P]",
+    "6 h 13 : moteur droit éteint ; 6 h 23 : Mayday ; 6 h 26 : moteur gauche — p. 8 [P] ; 6 h 26 min 34 s : l'éolienne de secours (RAT) sort et alimente le circuit hydraulique vert — p. 25-26, 62 [P] ; « pour garder tes commandes » simplifie (commandes de vol sur le circuit vert, en mode dégradé)",
+    "Défaut : la note d'avertissement de la liste FUEL IMBALANCE (« si fuite suspectée, appliquer FUEL LEAK ») ; procédure exécutée de mémoire, la note n'a pas été lue — p. 52, 75, 84 (constat 11) [P] ; le carburant de l'aile gauche part vers la fuite (≈ 18,9 t/h tirés à gauche de 5 h 36 à 5 h 54, ≈ 11,2 t/h de 5 h 59 à 6 h 13) — p. 57 [P] ; « comme au montage » relie les deux « de mémoire » du rapport (p. 52, 71)",
+    "6 h 38 : à ≈ 8 milles (« un tour complet avant la piste »), 13 000 ft, virage de 360° pour perdre de l'altitude — p. 8, 62 [P] ; 6 h 45 : seuil de piste à ≈ 200 kt, premier toucher dur, rebond, second toucher ; freins sans antipatinage, roues bloquées, pneus usés puis dégonflés — p. 8, 11 [P] ; « tes pneus lâchent » = usés puis dégonflés, pas éclatés",
+    "Issue : arrêt sur la piste ; pompiers déjà en position ; évacuation en ≈ 90 s ; 306 personnes à bord (13 + 293), aucun mort ; les blessés viennent de l'évacuation (non dit) — p. 7-8, 10-11 [P]",
+    "Depuis : Airbus SB A330-28-3080 (21/05/2002), alerte FUEL FU/FOB DISCREPANCY au-delà de 3 500 kg d'écart entre le carburant au départ et carburant à bord + consommé, en croisière ; recommandée, pas obligatoire, d'où « peut » — rapport p. 89-90 [P] ; FAA AD 2006-02-01 (effective 3/02/2006) : en cas de fuite, isoler les réservoirs, arrêter les transferts, atterrir au plus tôt [P] ; DGAC AD 2002-548(B) : procédure FUEL LEAK obligatoire au 23/11/2002 — p. 89 [P] ; « l'inverse du crossfeed » = notre formule",
+    "Commentaire : « Les deux » — la fuite est l'événement initiateur, ne pas appliquer FUEL LEAK est le facteur clé — p. 84 [P] ; crossfeed fermé, l'avion arrivait à Lajes avec 3 854 kg (« près de quatre tonnes »), moteur gauche en marche — p. 63, 79 [P]",
+    "Annonce : « un camion de farine et de margarine qui prend feu dans le tunnel du Mont-Blanc » (24/03/1999) — réponse ministérielle à la question écrite n° 29014, JO AN du 10/01/2000, p. 205 [P] (docs/faits/CR05-annonce-mont-blanc.md) ; sujet du CR06 proposé, à valider par Merwan",
+    "Épinglé TikTok : 67,5 h de vol entre le montage et l'accident — p. 11 [P]",
+    "Image : maquettes d'argile reconstituées sur le décor A330 du 023 (avion à l'échelle, ailes, centre et nacelle droite ouverts en coupe, éolienne de secours ; le monde autour — mer, Terceira, la piste, la boucle du 360° — en maquette à l'échelle du sujet, aucune longueur affichée) ; l'emplacement de la vanne de crossfeed, des deux tuyaux dans la nacelle et la page carburant de l'écran sont reconstitués, sans texte réel de l'ECAM ; les jauges « 2,5 », « 3,5 t » et « ≈ 3,9 t » sont des indicateurs de la maquette ; aucune parole d'équipage (CVR effacé, p. 68) ; personne n'est nommé (le rapport ne nomme personne) ; « tu » met le spectateur à la place de l'équipage sans lui prêter de faute individuelle (le rapport constate l'absence d'alerte et de formation à la fuite) ; nuit sans lune (calcul [O] du dossier de faits), lumières de piste clignotantes à la demande de l'avion (p. 8, 61) ; heures UTC du rapport à l'horloge ; le poste de pilotage, le bouton du crossfeed, le « bulletin » et la page de procédure sont des maquettes sans texte réel ; à l'écran, seul le carburant à bord (FOB) est chiffré, aux heures du rapport ; sa répartition entre les deux ailes est illustrative (le rapport donne les totaux) ; toboggans et camions de pompiers placés pour l'image",
+    "t7 « Tu arrives sur la piste à environ deux cents nœuds » : seuil franchi à ≈ 200 kt, premier toucher 1 030 ft plus loin, rebond — p. 8 [P] ; ≈ 370 km/h à l'image [O, conversion]. Contre-vérification : docs/faits/CR05-contre-verification.md",
+    "Principe, simplification : ouvrir le crossfeed ET couper les pompes de l'aile légère (p. 52) ; la voix dit seulement « tu l'ouvres »"
+  ],
+  "beats": [
+    {
+      "id": "accroche",
+      "text": "Ton deuxième moteur *s'éteint*. [6 h 26|Six heures vingt-six]. Il n'a rien. Ton Airbus est sans carburant.",
+      "vo": "[tense] Ton deuxième moteur s'éteint. Six heures vingt-six. Il n'a rien : ton Airbus est sans carburant.",
+      "voAlt": [
+        "[firm, matter-of-fact] Ton deuxième moteur s'éteint. Six heures vingt-six. Il n'a rien : ton Airbus est sans carburant."
+      ],
+      "voir": "Contre-plongée sous l'aile gauche, de nuit sans lune : la nacelle du moteur gauche remplit près de la moitié du cadre, la lueur de sa tuyère s'éteint et sa soufflante ralentit, pale par pale (le sujet bouge dès l'image 1) ; derrière le fuselage, la nacelle droite déjà noire ; tout en bas, l'Atlantique noir (la menace) ; dans l'aile en transparence, le réservoir vide cerclé de rouge, petit mais lisible ; horloge ambre géante à 6:26."
+    },
+    {
+      "id": "promesse",
+      "hold": 0.3,
+      "text": "Il te reste [19|dix-neuf] minutes de plané, au-dessus de l'Atlantique. Vidé par une fuite… ou ta *procédure* ?",
+      "vo": "[conversational, curious] Il te reste dix-neuf minutes de plané, au-dessus de l'Atlantique. [short pause] Vidé par une fuite... ou ta procédure ?",
+      "voAlt": [
+        "[curious] Il te reste dix-neuf minutes de plané, au-dessus de l'Atlantique. [short pause] Vidé par une fuite... ou ta procédure ?"
+      ],
+      "voir": "Recul depuis la nacelle jusqu'à l'avion entier, de trois quarts avant, grand dans le cadre, qui glisse en silence ; sous lui, une ligne de plané ambre descend vers un point lumineux à l'horizon, l'île ; T− 19:00 sous l'horloge ; puis les deux camps sur l'avion en transparence : sur le moteur droit, une fissure rouge (« une fuite ») ; au centre du fuselage, la vanne de crossfeed (« ta procédure » ; pièce à ajouter au décor du 023)."
+    },
+    {
+      "id": "principe",
+      "text": "D'abord, comment ça marche. Ton carburant est surtout dans tes ailes : chacune nourrit son moteur. Entre les deux, une vanne : le +crossfeed+. Une aile s'allège ? Tu l'ouvres, et tes deux moteurs boivent dans l'aile lourde. Le crossfeed relie tes deux ailes.",
+      "vo": "[conversational, curious] D'abord, comment ça marche. Ton carburant est surtout dans tes ailes : chacune nourrit son moteur. Entre les deux, une vanne : le crossfeed. Une aile s'allège ? Tu l'ouvres, et tes deux moteurs boivent dans l'aile lourde. Le crossfeed relie tes deux ailes.",
+      "voAlt": [
+        "[curious] D'abord, comment ça marche. Ton carburant est surtout dans tes ailes : chacune nourrit son moteur. Entre les deux, une vanne : le crossfeed. Une aile s'allège ? Tu l'ouvres, et tes deux moteurs boivent dans l'aile lourde. Le crossfeed relie tes deux ailes."
+      ],
+      "voir": "L'avion vu de dessus et de trois quarts, en grand, ailes en transparence sur leur halo ambre : le carburant vert remplit les deux ailes, chaque aile coule par son tuyau vers son moteur ; au centre, la vanne de crossfeed (à ajouter), fermée ; l'aile droite s'allège, la vanne s'ouvre en vert, et les deux moteurs boivent dans l'aile gauche ; un trait vert relie les deux ailes à travers le fuselage."
+    },
+    {
+      "id": "seuil",
+      "text": "Chacun de tes moteurs brûle environ [2,5 tonnes|deux tonnes et demie] de carburant par heure. Retiens ce chiffre.",
+      "vo": "[firm, matter-of-fact] Chacun de tes moteurs brûle environ deux tonnes et demie de carburant par heure. Retiens ce chiffre.",
+      "voir": "Le moteur droit en coupe, de trois quarts, remplit le cadre : un filet de carburant vert entre dans sa chambre et s'y embrase ; à côté, une jauge horizontale « tonnes par heure » avec une marque « 2,5 » qui s'allume et reste allumée."
+    },
+    {
+      "id": "t1",
+      "text": "[0 h 52|Zéro heure cinquante-deux]. Tu décolles de Toronto pour Lisbonne. Ton moteur droit a été changé quelques jours plus tôt. Le bulletin qui disait comment monter ses tuyaux ne s'est pas ouvert… On a fait de *mémoire*.",
+      "vo": "[conversational, curious] Zéro heure cinquante-deux. Tu décolles de Toronto pour Lisbonne. Ton moteur droit a été changé quelques jours plus tôt. Le bulletin qui disait comment monter ses tuyaux ne s'est pas ouvert... On a fait de mémoire.",
+      "voAlt": [
+        "[curious] Zéro heure cinquante-deux. Tu décolles de Toronto pour Lisbonne. Ton moteur droit a été changé quelques jours plus tôt. Le bulletin qui disait comment monter ses tuyaux ne s'est pas ouvert... On a fait de mémoire."
+      ],
+      "voir": "L'horloge, marquée « UTC » (les heures du rapport), saute à 0:52 ; l'A330 décolle de nuit, grand, de trois quarts arrière, au-dessus des lumières de Toronto, et vire vers l'est ; raccord sur la nacelle droite qui s'ouvre (pièce à ajouter : capot ouvert, deux tuyaux nommés « carburant » et « hydraulique ») ; à côté, une feuille grise « bulletin » qui reste fermée, barrée de rouge."
+    },
+    {
+      "id": "t2",
+      "text": "Vers [4 h 38|quatre heures trente-huit], un tuyau hydraulique de l'ancien modèle frotte contre ton tuyau de carburant, du nouveau modèle… et le *fissure*. La fuite monte jusqu'à environ [13|treize] tonnes par heure : cinq moteurs, souviens-toi.",
+      "vo": "[tense] Vers quatre heures trente-huit, un tuyau hydraulique de l'ancien modèle frotte contre ton tuyau de carburant, du nouveau modèle... et le fissure. La fuite monte jusqu'à environ treize tonnes par heure : cinq moteurs, souviens-toi.",
+      "voir": "Horloge à 4:38 ; très gros plan dans la nacelle droite, les deux tuyaux remplissent le cadre (pièce à ajouter) : le flexible hydraulique gris « ancien modèle », à son coude, collé au tuyau de carburant « nouveau modèle », vibre et frotte ; la paroi s'use, une fissure en L s'ouvre, rouge, cerclée ; un jet de carburant sort et grossit ; la jauge « 2,5 » revient, une barre « fuite » rouge monte jusqu'à cinq fois sa marque."
+    },
+    {
+      "id": "t3",
+      "text": "[5 h 33|Cinq heures trente-trois]. Tu as déjà perdu plus de [6,5 tonnes|six tonnes et demie]. Et ton écran ? Une alarme fuite, il n'en a pas. Un seul message, en blanc : *déséquilibre*.",
+      "vo": "[firm, matter-of-fact] Cinq heures trente-trois. Tu as déjà perdu plus de six tonnes et demie. Et ton écran ? Une alarme fuite, il n'en a pas. Un seul message, en blanc : déséquilibre.",
+      "voir": "Horloge à 5:33 ; l'écran de carburant du cockpit en très gros plan (pièce à ajouter : page carburant de l'ECAM, quantités des réservoirs, carburant à bord qui chute) ; « −6,6 t » en rouge dans un coin ; une case « FUITE » vide, éteinte ; puis un seul avis apparaît dans la zone des messages, en blanc, qui clignote, sans un son : « ADV », étiqueté « déséquilibre » ; la page carburant montre l'écart entre les deux ailes."
+    },
+    {
+      "id": "t4",
+      "text": "[5 h 36|Cinq heures trente-six]. Tu appliques la procédure déséquilibre : tu ouvres le crossfeed, et ton moteur droit boit dans l'aile gauche. Tu viens de relier tes deux ailes… à la *fuite*.",
+      "vo": "[tense] Cinq heures trente-six. Tu appliques la procédure déséquilibre : tu ouvres le crossfeed, et ton moteur droit boit dans l'aile gauche. Tu viens de relier tes deux ailes... à la fuite.",
+      "voir": "Horloge à 5:36 ; le bouton du crossfeed au plafond du cockpit s'allume (à ajouter), raccord sur la vanne au centre de l'avion qui s'ouvre ; vue de dessus, ailes en transparence, en grand : le carburant de l'aile gauche traverse la vanne, file vers le moteur droit… et ressort par la fissure ; le trait qui relie les deux ailes passe du vert au rouge, cerclé."
+    },
+    {
+      "id": "t5",
+      "text": "[5 h 45|Cinq heures quarante-cinq]. Lisbonne est trop loin : tu te détournes vers les Açores. Ces chiffres ? Tu crois à une panne d'affichage. On regarde les ailes : *rien*. Il fait nuit.",
+      "vo": "[conversational, curious] Cinq heures quarante-cinq. Lisbonne est trop loin : tu te détournes vers les Açores. Ces chiffres ? Tu crois à une panne d'affichage. On regarde les ailes : rien. Il fait nuit.",
+      "voAlt": [
+        "[curious] Cinq heures quarante-cinq. Lisbonne est trop loin : tu te détournes vers les Açores. Ces chiffres ? Tu crois à une panne d'affichage. On regarde les ailes : rien. Il fait nuit."
+      ],
+      "voir": "Horloge à 5:45 ; l'avion entier, grand, de trois quarts, s'incline et vire ; devant lui une ligne de route ambre s'infléchit vers un point d'île ; les chiffres de carburant défilent sur l'écran ; un hublot éclairé vu du dehors, une silhouette penchée vers l'aile : l'aile est noire, et la fuite rouge, en transparence derrière la nacelle droite, que personne ne voit."
+    },
+    {
+      "id": "t6",
+      "text": "[6 h 13|Six heures treize]. Ton moteur droit s'éteint. [10|Dix] minutes plus tard, Mayday. Puis, [6 h 26|six heures vingt-six] : le deuxième *s'éteint*. Sous ton avion, l'éolienne de secours sort : elle garde tes commandes.",
+      "vo": "[tense] Six heures treize. Ton moteur droit s'éteint. Dix minutes plus tard, Mayday. Puis, six heures vingt-six : le deuxième s'éteint. Sous ton avion, l'éolienne de secours sort : elle garde tes commandes.",
+      "voir": "Horloge à 6:13 ; la nacelle droite en gros plan : sa lueur s'éteint, la soufflante ralentit ; l'horloge saute à 6:23, « MAYDAY » en ambre ; 6:26 : raccord exact sur la première image, la nacelle gauche qui s'éteint ; plan sous le ventre : l'éolienne de secours (décor du 023) se déplie de sa trappe et ses pales se mettent à tourner, en vert ; le T− démarre à 19:00."
+    },
+    {
+      "id": "defaut",
+      "hold": 0.2,
+      "text": "Et ta procédure ? Sa liste prévenait : fuite possible, prends plutôt la procédure fuite. Mais tu l'as faite de *mémoire*, comme au montage. Et ton aile gauche filait… dans la fuite.",
+      "vo": "[conversational, curious] Et ta procédure ? Sa liste prévenait : fuite possible, prends plutôt la procédure fuite. Mais tu l'as faite de mémoire, comme au montage. Et ton aile gauche filait... dans la fuite.",
+      "voAlt": [
+        "[curious] Et ta procédure ? Sa liste prévenait : fuite possible, prends plutôt la procédure fuite. Mais tu l'as faite de mémoire, comme au montage. Et ton aile gauche filait... dans la fuite."
+      ],
+      "voir": "LE CLIMAX, en grand : l'avion vu de dessus remplit le cadre, ailes en transparence ; la vanne de crossfeed ouverte, rouge, cerclée ; le carburant de l'aile gauche file à travers le fuselage, passe la vanne et se jette par la fissure du moteur droit dans la nuit, la jauge de l'aile gauche baisse à vue ; à côté, une page de procédure en papier dont la note d'avertissement, en rouge, est cerclée, et que personne ne tourne ; raccord sur la feuille « bulletin » du montage, barrée elle aussi."
+    },
+    {
+      "id": "t7",
+      "text": "[6 h 38|Six heures trente-huit]. Trop haut : tu fais un tour complet avant la piste. [6 h 45|Six heures quarante-cinq]. Tu arrives sur la piste à environ [200|deux cents] nœuds. Tu rebondis. Roues bloquées, tes pneus *lâchent*.",
+      "vo": "[tense] Six heures trente-huit. Trop haut : tu fais un tour complet avant la piste. Six heures quarante-cinq. Tu arrives sur la piste à environ deux cents nœuds. Tu rebondis. Roues bloquées, tes pneus lâchent.",
+      "voir": "Horloge à 6:38 ; plan large où l'avion et l'île sont grands tous les deux : l'avion décrit un tour complet au-dessus de la mer, à une quinzaine de kilomètres de la piste, la piste de Lajes clignote dans le noir (décor du 023 : l'île et sa piste) ; 6:45 : contre-plongée au ras de la piste, l'avion passe le seuil (« ≈ 370 km/h » en étiquette), le train principal frappe, rebondit, retouche ; roues bloquées, les pneus fument, s'usent et se dégonflent, en rouge."
+    },
+    {
+      "id": "issue",
+      "hold": 0.3,
+      "text": "L'Airbus s'arrête sur la piste. Les pompiers sont déjà là. Évacuation : environ [90|quatre-vingt-dix] secondes. [306|Trois cent six] personnes à bord… et pas un *mort*.",
+      "vo": "[calm] L'Airbus s'arrête sur la piste. Les pompiers sont déjà là. Évacuation : environ quatre-vingt-dix secondes. Trois cent six personnes à bord... et pas un mort.",
+      "voir": "Plan sobre, à hauteur de piste, de trois quarts : l'avion arrêté sur la piste, les camions de pompiers déjà autour, gyrophares ; toboggans déployés (à ajouter, ou repris du décor du L03) ; l'horloge s'arrête sur 6:45 ; personne n'est montré de près."
+    },
+    {
+      "id": "depuis",
+      "text": "Depuis, un [A330|A trois cent trente] peut recompter : ce qu'il a brûlé, plus ce qui reste… contre le plein du départ. [3,5 tonnes|Trois tonnes et demie] d'écart : une +alerte+. Et face à une fuite, la consigne : isole tes réservoirs. L'inverse du crossfeed.",
+      "vo": "[warm, conversational] Depuis, un A trois cent trente peut recompter : ce qu'il a brûlé, plus ce qui reste... contre le plein du départ. Trois tonnes et demie d'écart : une alerte. Et face à une fuite, la consigne : isole tes réservoirs. L'inverse du crossfeed.",
+      "voAlt": [
+        "[curious] Depuis, un A trois cent trente peut recompter : ce qu'il a brûlé, plus ce qui reste... contre le plein du départ. Trois tonnes et demie d'écart : une alerte. Et face à une fuite, la consigne : isole tes réservoirs. L'inverse du crossfeed."
+      ],
+      "voir": "La lumière blanchit, grille et halo passent au vert : l'écran de carburant, une jauge « écart » qui monte jusqu'à une marque « 3,5 t » où une alerte s'allume ; puis l'avion vu de dessus : la vanne de crossfeed se ferme et passe au vert, chaque aile reste isolée avec son carburant."
+    },
+    {
+      "id": "comment",
+      "hold": 0.3,
+      "text": "Alors, vidé par la fuite… ou par ta procédure ? Les deux. Mais crossfeed fermé, dit l'enquête, tu arrivais avec près de [4|quatre] tonnes et un moteur en marche. Toi, en +commentaire+ : un seul message, déséquilibre… tu ouvres le crossfeed, ou tu cherches une *fuite* ?",
+      "vo": "[conversational, curious] Alors, vidé par la fuite... ou par ta procédure ? Les deux. Mais crossfeed fermé, dit l'enquête, tu arrivais avec près de quatre tonnes et un moteur en marche. [short pause] Toi, en commentaire : un seul message, déséquilibre... tu ouvres le crossfeed, ou tu cherches une fuite ?",
+      "voAlt": [
+        "[curious] Alors, vidé par la fuite... ou par ta procédure ? Les deux. Mais crossfeed fermé, dit l'enquête, tu arrivais avec près de quatre tonnes et un moteur en marche. [short pause] Toi, en commentaire : un seul message, déséquilibre... tu ouvres le crossfeed, ou tu cherches une fuite ?"
+      ],
+      "voir": "Retour sur les deux camps de la promesse : la fissure rouge sur le moteur droit et la vanne de crossfeed ; la vanne se referme, l'aile gauche garde « ≈ 3,9 t » et son moteur tourne, en vert ; puis l'écran avec son seul message blanc « déséquilibre », et deux camps en duel dessous : « j'ouvre le crossfeed » / « je cherche une fuite »."
+    },
+    {
+      "id": "abo",
+      "text": "+Abonne-toi+ : chaque compte à rebours, un vrai accident… et la sécurité qui a *lâché*. Le prochain : un camion de farine et de margarine qui prend feu dans le tunnel du Mont-Blanc.",
+      "vo": "[warm, conversational] Abonne-toi : [short pause] chaque compte à rebours, un vrai accident... et la sécurité qui a lâché. Le prochain : un camion de farine et de margarine qui prend feu dans le tunnel du Mont-Blanc.",
+      "voir": "Panneau « S'abonner » et chevrons vers la colonne de boutons ; derrière, l'horloge ambre qui tourne à rebours vers 6:26."
+    },
+    {
+      "id": "boucle",
+      "text": "Comme cette nuit où…",
+      "vo": "[calm] Comme cette nuit où,",
+      "voir": "La caméra redescend sous l'aile gauche et retrouve exactement la première image : la nacelle gauche qui s'éteint, l'Atlantique noir en bas, horloge sur 6:26."
+    }
+  ],
+  "cues": {
+    "choc": "accroche:s'éteint",
+    "toprincipe": "principe-0.12",
+    "toseuil": "seuil-0.12",
+    "tot1": "t1-0.12",
+    "tot2": "t2-0.12",
+    "fissure": "t2:fissure",
+    "tot3": "t3-0.12",
+    "tot4": "t4-0.12",
+    "ouvres": "t4:ouvres",
+    "tot5": "t5-0.12",
+    "tozero": "t6-0.12",
+    "trigger": "t6:s'éteint#2",
+    "eolienne": "t6:l'éolienne",
+    "toverdict": "defaut-0.12",
+    "verdict": "defaut:mémoire",
+    "tot7": "t7-0.12",
+    "touches": "t7:arrives",
+    "lachent": "t7:lâchent",
+    "toissue": "issue-0.12",
+    "personnes": "issue:personnes",
+    "todepuis": "depuis-0.12",
+    "tocta": "comment-0.12",
+    "toabo": "abo-0.12",
+    "toloop": "boucle-0.12",
+    "rewind": "boucle:nuit",
+    "mayday": "t6:Mayday-0.24",
+    "puis6": "t6:Puis+0.26",
+    "quarante": "t7:piste+0.44"
+  },
+  "bedVolume": 0.8,
+  "sons": [
+    {
+      "id": "CR05-reacteur-s-eteint",
+      "image": "un réacteur de l'A330 s'éteint en croisière, faute de carburant : le grondement retombe, la soufflante ralentit (t6, et l'accroche)",
+      "duree": 5,
+      "prompt": "Large high-bypass turbofan airliner engine at cruise altitude running out of fuel: the steady deep jet roar coughs, sags and dies away, the big fan winding down into a slow windmilling whoosh, heard from just outside the nacelle in rushing night wind, isolated, no music"
+    },
+    {
+      "id": "CR05-fuite-carburant",
+      "image": "le carburant jaillit de la fissure du tuyau, dans le flux d'air de la nacelle droite (t2, défaut)",
+      "reprend": "CR03-kerosene-fuite"
+    },
+    {
+      "id": "CR05-vanne-crossfeed",
+      "image": "la vanne de crossfeed s'ouvre au centre de l'avion, le carburant se met à courir dans le tuyau (t4)",
+      "duree": 2,
+      "prompt": "Aircraft fuel crossfeed valve opening: short electric actuator motor whir, then a solid metallic clunk as the valve opens, followed by liquid fuel starting to rush through a metal pipe, close-mic, isolated, no music"
+    },
+    {
+      "id": "CR05-eolienne-sort",
+      "image": "l'éolienne de secours sort du ventre de l'avion et ses pales prennent de la vitesse (t6)",
+      "duree": 4,
+      "prompt": "Ram air turbine dropping out of the belly of an airliner in flight: a heavy mechanical thump as its door opens and the arm swings down and locks, then a small two-blade propeller spinning up in the rushing airstream to a steady high whine, close, isolated, no music"
+    },
+    {
+      "id": "CR05-toucher-dur",
+      "image": "l'A330 sans moteurs touche la piste très vite, rebondit et retouche (t7)",
+      "duree": 4,
+      "prompt": "Heavy wide-body airliner landing very hard and fast on a concrete runway with no engine noise: a violent thud of the main landing gear, airframe creaking, a short bounce, then a second heavy impact, outdoors at night, close, isolated, no music"
+    },
+    {
+      "id": "CR05-pneus-bloques",
+      "image": "roues bloquées, les pneus frottent la piste, s'usent et se dégonflent (t7)",
+      "duree": 4,
+      "prompt": "Airliner main wheels locked under maximum braking on a concrete runway: long harsh rubber screech and grinding, tyres wearing through and deflating with bursts of escaping air and flapping rubber, close, outdoors, isolated, no music"
+    },
+    {
+      "id": "CR05-tuyau-frotte",
+      "image": "dans la nacelle, le flexible hydraulique vibre contre le tuyau de carburant, qui se fissure (t2, gros plan)",
+      "duree": 3,
+      "prompt": "Inside a running jet engine nacelle: a stiff braided hydraulic hose vibrating and rubbing against a thin metal fuel pipe with a fast rattling metallic buzz, then a sharp small crack and a sudden hiss of liquid spraying, close, isolated, no music",
+      "reserve": true
+    }
+  ],
+  "sfx": [
+    {
+      "type": "space",
+      "mix": 0.18
+    },
+    {
+      "type": "sample",
+      "file": "amb-vent.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -28,
+      "bus": "under",
+      "fade": 0.05,
+      "curve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          "toprincipe-0.04",
+          0.8
+        ],
+        [
+          "toprincipe+0.1",
+          0.08
+        ],
+        [
+          "tot1-0.04",
+          0.08
+        ],
+        [
+          "tot1+0.2",
+          0.4
+        ],
+        [
+          "t1:Ton-0.16",
+          0.4
+        ],
+        [
+          "t1:Ton",
+          0.08
+        ],
+        [
+          "tot2-0.04",
+          0.08
+        ],
+        [
+          "tot2+0.4",
+          0.5
+        ],
+        [
+          "tot3-0.04",
+          0.5
+        ],
+        [
+          "tot3+0.1",
+          0.2
+        ],
+        [
+          "ouvres+0.38",
+          0.2
+        ],
+        [
+          "ouvres+0.5",
+          0.5
+        ],
+        [
+          "t5:Ces-0.14",
+          0.55
+        ],
+        [
+          "t5:Ces",
+          0.2
+        ],
+        [
+          "t5:On-0.14",
+          0.2
+        ],
+        [
+          "t5:On",
+          0.6
+        ],
+        [
+          "trigger",
+          0.6
+        ],
+        [
+          "trigger+0.8",
+          1
+        ],
+        [
+          "toverdict-0.04",
+          1
+        ],
+        [
+          "toverdict+0.1",
+          0.08
+        ],
+        [
+          "defaut:Et#2-0.18",
+          0.08
+        ],
+        [
+          "defaut:Et#2",
+          1
+        ],
+        [
+          "toissue",
+          1
+        ],
+        [
+          "issue:s'arrête",
+          0.6
+        ],
+        [
+          "todepuis-0.04",
+          0.6
+        ],
+        [
+          "todepuis+0.1",
+          0.08
+        ],
+        [
+          "tocta-0.04",
+          0.08
+        ],
+        [
+          "tocta+0.2",
+          0.7
+        ],
+        [
+          "comment:Toi-0.14",
+          0.7
+        ],
+        [
+          "comment:Toi",
+          0.15
+        ],
+        [
+          "toabo-0.04",
+          0.15
+        ],
+        [
+          "toabo+0.3",
+          0.85
+        ],
+        [
+          "toloop",
+          0.8
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -16,
+      "bus": "under",
+      "fade": 0.05,
+      "curve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          "toprincipe",
+          0.45
+        ],
+        [
+          "toseuil",
+          0.5
+        ],
+        [
+          "tot1",
+          0.55
+        ],
+        [
+          "tot2",
+          0.65
+        ],
+        [
+          "tot3",
+          0.75
+        ],
+        [
+          "tot4",
+          0.8
+        ],
+        [
+          "tot5",
+          0.85
+        ],
+        [
+          "tozero",
+          0.95
+        ],
+        [
+          "trigger",
+          1
+        ],
+        [
+          "toverdict",
+          0.55
+        ],
+        [
+          "defaut:Et#2-0.14",
+          0.8
+        ],
+        [
+          "tot7",
+          1
+        ],
+        [
+          "toissue",
+          0.9
+        ],
+        [
+          "personnes-0.2",
+          0.6
+        ],
+        [
+          "todepuis",
+          0.3
+        ],
+        [
+          "toloop-0.3",
+          0.3
+        ],
+        [
+          "toloop",
+          0.8
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "amb-cabine-avion.wav",
+      "loop": true,
+      "from": "toprincipe",
+      "to": "trigger+0.8",
+      "gain": -27,
+      "bus": "under",
+      "fade": 0.1,
+      "curve": [
+        [
+          "toprincipe",
+          0.3
+        ],
+        [
+          "toseuil-0.05",
+          0.3
+        ],
+        [
+          "toseuil+0.3",
+          0.55
+        ],
+        [
+          "tot1-0.05",
+          0.55
+        ],
+        [
+          "tot1+0.3",
+          0.85
+        ],
+        [
+          "t1:Ton-0.16",
+          0.85
+        ],
+        [
+          "t1:Ton-0.02",
+          0
+        ],
+        [
+          "tot2-0.05",
+          0
+        ],
+        [
+          "tot2+0.4",
+          1
+        ],
+        [
+          "t6:s'éteint",
+          1
+        ],
+        [
+          "t6:s'éteint+0.7",
+          0.5
+        ],
+        [
+          "trigger",
+          0.5
+        ],
+        [
+          "trigger+0.75",
+          0
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "amb-cabine-avion.wav",
+      "loop": true,
+      "from": "comment:marche-0.1",
+      "to": "toabo",
+      "gain": -27,
+      "bus": "under",
+      "fade": 0.3,
+      "curve": [
+        [
+          "comment:marche-0.1",
+          0
+        ],
+        [
+          "comment:marche+0.5",
+          0.7
+        ],
+        [
+          "comment:Toi",
+          0.45
+        ],
+        [
+          "toabo",
+          0.4
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "CR05-tuyau-frotte.wav",
+      "loop": true,
+      "from": "tot2+0.15",
+      "to": "fissure+0.3",
+      "gain": -22,
+      "bus": "under",
+      "fade": 0.12,
+      "curve": [
+        [
+          "tot2+0.15",
+          0.15
+        ],
+        [
+          "t2:hydraulique",
+          0.35
+        ],
+        [
+          "t2:frotte",
+          0.75
+        ],
+        [
+          "fissure",
+          1
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "CR03-kerosene-fuite.wav",
+      "loop": true,
+      "from": "fissure+0.28",
+      "to": "tot3",
+      "gain": -20,
+      "bus": "under",
+      "fade": 0.25,
+      "curve": [
+        [
+          "fissure+0.28",
+          0.35
+        ],
+        [
+          "t2:La",
+          0.6
+        ],
+        [
+          "t2:fuite+0.5",
+          1
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "CR03-kerosene-fuite.wav",
+      "loop": true,
+      "from": "t4:Tu#3",
+      "to": "tot5",
+      "gain": -21,
+      "bus": "under",
+      "fade": 0.3
+    },
+    {
+      "type": "sample",
+      "file": "CR03-kerosene-fuite.wav",
+      "loop": true,
+      "from": "t5:On",
+      "to": "tozero",
+      "gain": -26,
+      "bus": "under",
+      "fade": 0.4
+    },
+    {
+      "type": "sample",
+      "file": "CR03-kerosene-fuite.wav",
+      "loop": true,
+      "from": "defaut:Et#2-0.14",
+      "to": "tot7",
+      "gain": -20,
+      "bus": "under",
+      "fade": 0.25
+    },
+    {
+      "type": "sample",
+      "file": "CR05-reacteur-s-eteint.wav",
+      "at": 0,
+      "offset": 2.2,
+      "gain": -10
+    },
+    {
+      "type": "sample",
+      "file": "sig-dossier.wav",
+      "at": 0.02,
+      "gain": -8,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "CR05-vanne-crossfeed.wav",
+      "at": "principe:l'ouvres",
+      "offset": 0.8,
+      "gain": -12
+    },
+    {
+      "type": "sample",
+      "file": "relais.wav",
+      "at": "t1-0.24",
+      "gain": -9,
+      "dur": 0.22,
+      "fade": 0.08
+    },
+    {
+      "type": "sample",
+      "file": "relais.wav",
+      "at": "t3-0.24",
+      "gain": -9,
+      "dur": 0.22,
+      "fade": 0.08
+    },
+    {
+      "type": "sample",
+      "file": "relais.wav",
+      "at": "t4-0.24",
+      "gain": -9,
+      "dur": 0.22,
+      "fade": 0.08
+    },
+    {
+      "type": "sample",
+      "file": "CR05-vanne-crossfeed.wav",
+      "at": "t4:ouvres-0.22",
+      "gain": -11
+    },
+    {
+      "type": "sample",
+      "file": "relais.wav",
+      "at": "t5-0.24",
+      "gain": -9,
+      "dur": 0.22,
+      "fade": 0.08
+    },
+    {
+      "type": "sample",
+      "file": "CR05-reacteur-s-eteint.wav",
+      "at": "t6-0.24",
+      "offset": 0.42,
+      "gain": -10
+    },
+    {
+      "type": "sample",
+      "file": "CR05-reacteur-s-eteint.wav",
+      "at": "puis6",
+      "offset": 0.44,
+      "to": "t6:Sous-0.08",
+      "fade": 0.35,
+      "gain": -10
+    },
+    {
+      "type": "sample",
+      "file": "CR05-eolienne-sort.wav",
+      "at": "t6:Sous-0.12",
+      "to": "toverdict",
+      "fade": 0.35,
+      "gain": -12
+    },
+    {
+      "type": "sample",
+      "file": "relais.wav",
+      "at": "quarante",
+      "gain": -9,
+      "dur": 0.22,
+      "fade": 0.08
+    },
+    {
+      "type": "sample",
+      "file": "CR05-toucher-dur.wav",
+      "at": "t7:nœuds+0.08",
+      "gain": -8
+    },
+    {
+      "type": "sample",
+      "file": "CR05-pneus-bloques.wav",
+      "at": "t7:rebondis+0.54",
+      "gain": -8
+    },
+    {
+      "type": "hush",
+      "from": "personnes-0.16",
+      "to": "todepuis-0.05",
+      "depth": -14
+    },
+    {
+      "type": "sample",
+      "file": "relais.wav",
+      "at": "todepuis",
+      "gain": -9,
+      "dur": 0.22,
+      "fade": 0.08
+    },
+    {
+      "type": "sample",
+      "file": "CR05-vanne-crossfeed.wav",
+      "at": "comment:fermé+0.09",
+      "offset": 0.95,
+      "dur": 0.5,
+      "fade": 0.2,
+      "gain": -12
+    },
+    {
+      "type": "sample",
+      "file": "CR05-reacteur-s-eteint.wav",
+      "at": "toloop",
+      "offset": 0.39,
+      "gain": -10
+    },
+    {
+      "type": "sample",
+      "file": "sig-boucle.wav",
+      "at": "rewind",
+      "gain": -10,
+      "offset": 0.6
+    }
+  ]
+}
