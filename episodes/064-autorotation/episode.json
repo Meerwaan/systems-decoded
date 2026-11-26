@@ -1,0 +1,367 @@
+{
+  "id": "064",
+  "serie": "dossier",
+  "slug": "autorotation",
+  "title": "Hélicoptère sans moteur",
+  "fps": 30,
+  "lead": 0.2,
+  "tail": 0.45,
+  "voice": {
+    "name": "Eric",
+    "voiceId": "9osbeK6KzhDRV0yX4rTq",
+    "model": "eleven_v4_turbo",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "speed": 1,
+    "seed": 21,
+    "language": "fr"
+  },
+  "cover": {
+    "at": "eclate$",
+    "title": [
+      "Hélicoptère",
+      "sans moteur"
+    ],
+    "cam": {
+      "tx": 0,
+      "ty": 8,
+      "tz": 0,
+      "d": 120,
+      "az": -40,
+      "el": 14,
+      "shift": -430,
+      "side": 0,
+      "fov": 28,
+      "roll": 0
+    }
+  },
+  "post": {
+    "keyword": "Autorotation",
+    "caption": "Autorotation, l'hélicoptère sans moteur : quand la turbine lâche en plein vol, le rotor, lui, continue de tourner. Et le pilote a une à deux secondes pour faire le geste que personne ne ferait. Toi, après ça : tu remontes en hélico… ou plus jamais ?",
+    "hashtags": [
+      "#apprendresurtiktok",
+      "#commentcamarche",
+      "#helicoptere",
+      "#aviation",
+      "#pilote"
+    ],
+    "pinned": "La panne ? 13,5 g de poussière rouge de Madagascar, coincés dans l'arbre creux du moteur. Toi : tu remontes en hélico, ou plus jamais ?",
+    "instagram": {
+      "caption": "Ton moteur lâche. Et ton hélico ne tombe pas comme une pierre.\n\nDossier 064 : l'autorotation ouverte. Un levier, le pas collectif, qui change l'angle de toutes les pales d'un coup ; une boîte de transmission ; et entre elle et le moteur, une roue libre qui laisse le rotor tourner seul. En descendant, l'air qui traverse le rotor le fait tourner, comme un moulin. Savoie, 2019 : quatre personnes à bord, pas un blessé.\n\nToi, après ça : tu remontes en hélico… ou plus jamais ?",
+      "hashtags": [
+        "#helicoptere",
+        "#aviation",
+        "#pilote",
+        "#commentcamarche",
+        "#lesaviezvous"
+      ]
+    },
+    "youtube": {
+      "title": "Ton moteur lâche… et ton hélico ne tombe pas comme une pierre : l'autorotation décodée",
+      "description": "Dossier 064 — l'autorotation, ou comment un hélicoptère se pose sans moteur. Entre le moteur et la boîte de transmission principale, une roue libre débraie dès que le moteur tourne moins vite que le rotor : le rotor continue de tourner seul. Le pilote baisse aussitôt le levier de pas collectif, qui change l'angle de toutes les pales d'un coup : l'hélicoptère descend, typiquement de sept à dix mètres par seconde, et l'air qui traverse le rotor de bas en haut entretient sa rotation. Près du sol, il cabre, remet à plat, puis tire le levier : la seule énergie qui reste pour freiner, c'est celle qui tourne dans les pales. La certification suppose environ une seconde de réaction en croisière ; les pilotes en mettent souvent deux à trois. La scène est réelle, reconstituée : le 26 septembre 2019, un AS350 B2 avec un pilote et trois passagers perd son moteur au-dessus des Alpes et se pose en glissant au col de Véry, en Savoie, vers 2 000 mètres ; aucun blessé, l'hélicoptère endommagé (BEA, rapport BEA2019-0585). Sources : BEA, FAA Helicopter Flying Handbook (ch. 7 et 11), Robinson Safety Notice SN-10, SKYbrary et AOPA.\n\nPilotes d'hélicoptère, mécaniciens : qu'est-ce qu'on a simplifié ? Et toi : après ça, tu remontes en hélico… ou plus jamais ?",
+      "hashtags": [
+        "#shorts",
+        "#helicoptere",
+        "#aviation",
+        "#pilote",
+        "#science"
+      ]
+    }
+  },
+  "sources": [
+    "La scène est un cas réel, reconstitué : le 26/09/2019 vers 18 h 25, un Airbus AS350 B2 (3A-MLC) en vol au-dessus des Alpes, un pilote et trois passagers ; le moteur cesse de fournir sa puissance (couple moteur à zéro, régime rotor désynchronisé du moteur), autorotation, atterrissage glissé au col de Véry (Savoie, ≈ 2 000 m) ; aucun blessé, hélicoptère endommagé — BEA, rapport BEA2019-0585 [P]",
+    "« Ton moteur lâche », « un bruit, une détonation » : le pilote entend un bruit suspect, réduit la puissance au ralenti et entre en autorotation ; un témoin entend une détonation et voit de la fumée sortir du moteur pendant la descente (raccourci : le pilote a lui-même réduit la puissance pour soulager un moteur qui se dégradait, avant l'arrêt ; la détonation est entendue par un témoin ; ordre simplifié dans la voix et à l'image) ; cause : 13,5 g de latérite dans l'arbre creux du moteur, roulement arrière du générateur de gaz détruit — BEA2019-0585 [P]",
+    "Le levier de pas collectif, à gauche du pilote, change l'angle de toutes les pales d'un coup ; la roue libre est entre le moteur et la boîte de transmission principale — FAA, Helicopter Flying Handbook, ch. 11 [P]",
+    "La roue libre débraie dès que le régime moteur passe sous le régime rotor : le rotor tourne librement (« un moteur plus lent que lui » : simplification) — FAA HFH ch. 11 [P]",
+    "Moteur coupé, levier haut, le rotor perd du régime ; le pilote baisse le collectif « immédiatement » : portance et traînée diminuent, l'hélicoptère descend (« tes pales s'aplatissent » : le pas diminue) — FAA HFH ch. 11 [P] ; Robinson Safety Notice SN-10 [P]",
+    "« Une à deux secondes pour baisser le levier » : la certification suppose 1 s de réaction en croisière, les pilotes réels mettent 2 à 3 s ; formulation du dossier de faits, jamais dite comme une limite fixe — AIN 2014, sur une étude NLR [S]",
+    "En descendant, l'air traverse le disque de bas en haut et suffit à entretenir le régime rotor (« comme un moulin » : image du dossier de faits, pas une citation) — FAA HFH ch. 11 [P]",
+    "Descente de 7 à 10 m/s en autorotation (1 500 à 2 000 ft/min, selon masse et altitude-densité) — SKYbrary, AOPA, via résumé de recherche [S]",
+    "Tirer le levier pour garder l'altitude fait chuter le régime et cale le rotor presque immédiatement — Robinson Safety Notice SN-10 (copie FAA) [P]",
+    "Près du sol : arrondi, remise à plat vers 1 à 5 m, puis le pilote tire le collectif pour amortir avec l'énergie du rotor (« au dernier mètre, tu tires » : simplification) — FAA HFH ch. 11 [P]",
+    "À l'atterrissage, la seule énergie disponible pour freiner la descente est l'énergie cinétique stockée dans les pales (« l'élan de tes pales ») — FAA HFH ch. 11 [P]",
+    "Épinglé : 13,5 g de latérite, poussière rouge de Madagascar où le moteur avait volé, accumulés dans l'arbre creux du moteur — BEA2019-0585 [P]",
+    "Annonce du dossier suivant (065, portique antivol) : dans certaines étiquettes acousto-magnétiques, une lamelle résonne à 58 kHz — brevet [P], dossier de faits du 065 ; « certaines », jamais « toutes »",
+    "Image : l'hélicoptère (silhouette d'AS350), le col, la cabine, la chaîne levier-pales-transmission, la roue libre, les flèches d'air et l'indicateur à double aiguille sont reconstitués ; aucune image réelle du col ; le disque qui touche la poutre de queue à l'arrondi (BEA § 3) n'est ni montré ni dit ; la voix ne juge pas le pilote (le BEA ne recherche aucune faute)"
+  ],
+  "beats": [
+    {
+      "id": "accroche",
+      "text": "Ton moteur *lâche*. Et ton hélico ne tombe +pas+ comme une pierre.",
+      "vo": "[tense] Ton moteur lâche. Et ton hélico ne tombe pas comme une pierre.",
+      "voAlt": [
+        "[firm, matter-of-fact] Ton moteur lâche. Et ton hélico ne tombe pas comme une pierre."
+      ],
+      "voir": "Contre-plongée très basse sous l'hélicoptère, l'événement déjà en cours : un AS350 aux rayons X sur 40 % de la largeur, vu de trois quarts dessous, au-dessus d'un col alpin ; une fumée noire sort du capot moteur (signal) ; les pales encore floues, le moyeu rotor plein liseré de vert, petit mais lisible ; l'herbe d'altitude se couche sous le souffle et le sol monte vers nous. Sur « pas », il descend sans chuter : le disque tourne, régulier, et l'hélico glisse le long de la pente."
+    },
+    {
+      "id": "promesse",
+      "hold": 0.3,
+      "text": "Pour ça, ta main gauche doit +baisser+ un levier. Mais sans moteur… le sol, tu le freines avec *quoi* ?",
+      "vo": "[firm, matter-of-fact] Pour ça, ta main gauche doit baisser un levier. [short pause] Mais sans moteur... le sol, tu le freines avec quoi ?",
+      "voir": "Dans la cabine aux rayons X, la main gauche du pilote sur le levier de pas collectif, à côté du siège ; sur « baisser », un fantôme de la main le pousse vers le bas, une flèche verte descend ; puis on plonge sous le ventre : les patins vus de dessous, aucune roue, aucun frein, et le sol du col qui monte vers eux ; sur « quoi ? », le cadre se fige sur les patins et le sol tout proche."
+    },
+    {
+      "id": "scene",
+      "hold": 0.3,
+      "text": "Avec toi, trois passagers. Sous toi, la montagne, à [2 000|deux mille] mètres. Au-dessus, ton rotor *ralentit*. [1|Une] à [2|deux] secondes… pour baisser le +levier+.",
+      "vo": "[tense] Avec toi, trois passagers. Sous toi, la montagne, à deux mille mètres. Au-dessus, ton rotor ralentit. Une à deux secondes... pour baisser le levier.",
+      "voir": "Même seconde, la cabine de trois quarts arrière : le pilote, trois passagers en silhouettes pleines ; on bascule sous l'hélico : crêtes et pentes, l'altitude dans l'en-tête, le chrono qui démarre ; on remonte au rotor : les pales ralentissent, l'aiguille du régime rotor (indicateur à double aiguille) glisse vers le bas ; on finit sur le levier sous la main gauche, qui n'a pas encore bougé : c'est la chaîne levier, pales, transmission qu'on va ouvrir."
+    },
+    {
+      "id": "ouvre",
+      "hold": 0.4,
+      "text": "Alors… on l'ouvre.",
+      "vo": "[calm] Alors... on l'ouvre.",
+      "voAlt": [
+        "[calm] Alors... [short pause] on l'ouvre."
+      ],
+      "voir": "Le rotor et toute sa chaîne sortis de l'hélico, pleins, sur leur halo, de trois quarts — levier, pales, moyeu, boîte, roue libre, moteur ; ils s'éclatent sur « on »."
+    },
+    {
+      "id": "eclate",
+      "hold": 0.2,
+      "text": "Ton levier, le pas collectif, change l'angle de toutes les pales d'un coup. Sous elles, la boîte de transmission. Et entre elle et ton moteur… la +roue libre+.",
+      "vo": "[conversational, curious] Ton levier, le pas collectif, change l'angle de toutes les pales d'un coup. Sous elles, la boîte de transmission. Et entre elle et ton moteur... la roue libre.",
+      "voAlt": [
+        "[curious] Ton levier, le pas collectif, change l'angle de toutes les pales d'un coup. Sous elles, la boîte de transmission. Et entre elle et ton moteur... la roue libre."
+      ],
+      "voir": "On suit la commande d'un bout à l'autre : le levier, nommé, monte et descend ; la commande remonte le long du mât jusqu'au moyeu et toutes les pales pivotent ensemble sur elles-mêmes ; on descend sous le moyeu : la boîte de transmission principale, nommée ; au bout, entre elle et le moteur, la roue libre isolée, le cœur, liserée de vert."
+    },
+    {
+      "id": "principe",
+      "text": "Pourquoi ton rotor tourne encore ? Levier baissé, tes pales s'aplatissent : tu descends de [7|sept] à [10|dix] mètres par seconde. Et l'air qui monte fait +tourner+ ton rotor, comme un moulin à vent.",
+      "vo": "[curious] Pourquoi ton rotor tourne encore ? [short pause] Levier baissé, tes pales s'aplatissent : tu descends de sept à dix mètres par seconde. Et l'air qui monte fait tourner ton rotor, comme un moulin à vent.",
+      "voir": "Le rotor de profil, en grand : le levier baissé, les pales pivotent à plat ; l'hélico descend, le sol défile vers le haut du cadre, l'en-tête affiche la vitesse de descente (ordre de grandeur) ; des flèches d'air montent du sol et traversent le disque de bas en haut, et les pales repartent comme les ailes d'un moulin dans le vent ; l'aiguille du régime rotor remonte au vert."
+    },
+    {
+      "id": "repos",
+      "text": "En vol, ta roue libre embraye : ton moteur entraîne le rotor. Elle n'attend qu'une chose : un moteur plus lent que lui. Et là… ton moteur *lâche*.",
+      "vo": "[warm, conversational] En vol, ta roue libre embraye : ton moteur entraîne le rotor. Elle n'attend qu'une chose : un moteur plus lent que lui. Et là... ton moteur lâche.",
+      "voAlt": [
+        "[curious] En vol, ta roue libre embraye : ton moteur entraîne le rotor. Elle n'attend qu'une chose : un moteur plus lent que lui. Et là... ton moteur lâche."
+      ],
+      "voir": "La roue libre isolée, en vol normal, en coupe : la bague du moteur entraîne celle du rotor, les rouleaux coincés entre elles, une lueur verte qui veille ; à côté, l'indicateur à double aiguille, aiguilles moteur et rotor superposées ; sur « plus lent que lui », un fantôme montre la bague moteur qui ralentit et les rouleaux qui se libèrent ; sur « lâche », retour à l'hélico, la fumée au capot."
+    },
+    {
+      "id": "zero",
+      "hold": 0.2,
+      "text": "Un bruit. Une *détonation*. La roue libre débraie ton moteur… et ton rotor tourne +seul+.",
+      "vo": "[firm, matter-of-fact] Un bruit. Une détonation. La roue libre débraie ton moteur... et ton rotor tourne seul.",
+      "voir": "Le chrono revient : plan large de l'hélico au-dessus de la montagne ; sur « détonation », un éclair et une fumée noire au capot moteur (signal) ; plan sur la roue libre : la bague moteur ralentit, les rouleaux se desserrent, la bague rotor continue seule ; sur l'indicateur, les deux aiguilles se séparent."
+    },
+    {
+      "id": "reponse",
+      "hold": 0.3,
+      "text": "Ta main baisse le levier. Tu descends. L'air remonte dans ton rotor… il +tourne+. Le sol arrive. Juste avant le sol, tu tires. Tu glisses. Quatre à bord. Pas un +blessé+.",
+      "vo": "[tense] Ta main baisse le levier. Tu descends. L'air remonte dans ton rotor... il tourne. Le sol arrive. Juste avant le sol, tu tires. Tu glisses. Quatre à bord. Pas un blessé.",
+      "voir": "Le climax en grand : la main pousse le levier tout en bas, toutes les pales pivotent à plat ; plan large, l'hélico descend, une colonne de flèches d'air monte à travers le disque et le rotor tourne à plein régime, vert ; le col monte vers nous ; au dernier mètre, la main tire, les pales mordent l'air, le disque ralentit, les patins touchent et glissent dans l'herbe ; plan arrière : quatre silhouettes, vertes."
+    },
+    {
+      "id": "chute",
+      "hold": 0.4,
+      "text": "Voilà le piège : tirer le levier trop tôt, pour rester en l'air… *cale* ton rotor. Sans moteur, pour voler, il faut +descendre+.",
+      "vo": "[firm, matter-of-fact] Voilà le piège : tirer le levier trop tôt, pour rester en l'air... cale ton rotor. Sans moteur, pour voler, il faut descendre.",
+      "voir": "Retour au cadre de l'accroche, figé ; sur « tirer », un fantôme de la main tire le levier : les pales se cabrent, l'aiguille rotor plonge, le disque ralentit en rouge sur « cale » ; on revient au levier baissé ; sur « descendre », le disque repart, vert, l'hélico descend ; le nom du compte s'allume."
+    },
+    {
+      "id": "comment",
+      "hold": 0.3,
+      "text": "Et le sol, tu le freines avec quoi ? Avec l'élan de tes pales : la seule énergie qui reste. En +commentaire+ : toi, tu remontes en hélico… ou plus *jamais* ?",
+      "vo": "[conversational, curious] Et le sol, tu le freines avec quoi ? [short pause] Avec l'élan de tes pales : la seule énergie qui reste. [short pause] En commentaire : toi, tu remontes en hélico... ou plus jamais ?",
+      "voAlt": [
+        "[curious] Et le sol, tu le freines avec quoi ? [short pause] Avec l'élan de tes pales : la seule énergie qui reste. [short pause] En commentaire : toi, tu remontes en hélico... ou plus jamais ?"
+      ],
+      "voir": "Le dernier mètre au ralenti, de profil : un anneau vert autour du disque, l'élan des pales, se vide pendant que la main tire et que les patins se posent ; puis, sur la question, deux cases face à face : la porte de l'hélico qui s'ouvre pour monter, et la même porte qui se referme."
+    },
+    {
+      "id": "like",
+      "text": "+Like+ : pour ton ami qui croit qu'un hélico tombe comme une *pierre*.",
+      "vo": "[warm, conversational] Like : [short pause] pour ton ami qui croit qu'un hélico tombe comme une pierre.",
+      "voAlt": [
+        "[firm, matter-of-fact] Like : [short pause] pour ton ami qui croit qu'un hélico tombe comme une pierre."
+      ],
+      "voir": "L'hélico posé au col, le rotor qui ralentit, quatre silhouettes qui descendent ; les chevrons désignent la colonne de boutons."
+    },
+    {
+      "id": "abo",
+      "hold": 0.2,
+      "text": "+Abonne-toi+ : prochain dossier, le portique antivol. Dans certaines étiquettes, une lamelle vibre [58 000|cinquante-huit mille] fois par *seconde*.",
+      "vo": "[serious] Abonne-toi : [short pause] prochain dossier, le portique antivol. Dans certaines étiquettes, une lamelle vibre cinquante-huit mille fois par seconde.",
+      "voir": "Le panneau « S'abonner pour l'ouvrir », le dossier suivant (un portique antivol, une étiquette) sous scellés, ses chevrons."
+    },
+    {
+      "id": "boucle",
+      "text": "Et quelque part, là-haut…",
+      "vo": "[calm] Et quelque part, là-haut,",
+      "voir": "On remonte vers le plan d'ouverture : la contre-plongée sous l'hélico au-dessus du col, la fumée au moteur, les pales floues."
+    }
+  ],
+  "cues": {
+    "choc": "accroche:lâche",
+    "tobench": "ouvre:on-0.14",
+    "explode": "ouvre:on",
+    "tozero": "zero-0.12",
+    "trigger": "reponse:tourne-0.05",
+    "toverdict": "chute-0.12",
+    "verdict": "chute:cale",
+    "tocta": "comment-0.12",
+    "toloop": "boucle-0.12",
+    "rewind": "boucle:part"
+  },
+  "bedVolume": 0.8,
+  "sons": [
+    {
+      "id": "064-vent-col",
+      "image": "le vent de montagne autour de l'hélicoptère, au-dessus du col",
+      "reprend": "amb-vent"
+    },
+    {
+      "id": "064-rotor-descente",
+      "image": "le rotor qui tourne sans moteur pendant la descente : battement des pales, air qui siffle (accroche, principe, réponse)",
+      "duree": 5,
+      "prompt": "Helicopter main rotor turning in autorotation with the engine off: deep rhythmic blade thumping and rushing air, no turbine whine, heard from below at medium distance, outdoors in the mountains, isolated, no music"
+    },
+    {
+      "id": "064-turbine-detonation",
+      "image": "une détonation au moteur, puis la turbine qui s'éteint (zéro)",
+      "duree": 4,
+      "prompt": "Small helicopter turboshaft engine failing in flight: a sharp metallic bang inside the engine, then the high turbine whine winding down to silence, close, isolated, no music"
+    },
+    {
+      "id": "064-roue-libre",
+      "image": "la roue libre qui débraie : les rouleaux se libèrent, la bague du rotor continue seule (repos, zéro)",
+      "duree": 2,
+      "prompt": "Roller freewheel clutch disengaging inside a helicopter gearbox: a quick metallic ratcheting click as the rollers release, then a smooth free-spinning hum, close, isolated, no music"
+    },
+    {
+      "id": "064-levier",
+      "image": "la main gauche baisse le levier de pas collectif jusqu'en bas (promesse, réponse)",
+      "duree": 1.5,
+      "prompt": "Helicopter collective pitch lever pushed down firmly in a cockpit: a short smooth mechanical slide ending in a solid clunk against its stop, close, isolated, no music"
+    },
+    {
+      "id": "064-patins-glissent",
+      "image": "les patins touchent le col et glissent dans l'herbe et les cailloux (réponse)",
+      "duree": 3,
+      "prompt": "Helicopter landing skids touching down and sliding a few meters on mountain grass and gravel: a heavy thud, scraping and crunching, then stopping, close, isolated, no music"
+    }
+  ],
+  "sfx": [
+    {
+      "type": "space",
+      "mix": 0.18
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -16,
+      "curve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          "explode",
+          0.5
+        ],
+        [
+          "tozero",
+          0.9
+        ],
+        [
+          "trigger",
+          1
+        ],
+        [
+          "toverdict",
+          0.45
+        ],
+        [
+          "tocta",
+          0.4
+        ],
+        [
+          "rewind",
+          0.8
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "sig-dossier.wav",
+      "at": 0.02,
+      "gain": -8,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "aspiration.wav",
+      "at": "ouvre-0.7",
+      "to": "ouvre-0.04",
+      "offset": 0.6,
+      "gain": -18
+    },
+    {
+      "type": "hush",
+      "from": "ouvre",
+      "to": "ouvre$+0.02",
+      "depth": -90
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.16",
+      "dur": 0.3,
+      "gain": -5,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.38",
+      "offset": 1.75,
+      "gain": -2,
+      "bus": "main",
+      "dur": 0.55,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "riser.wav",
+      "at": "tozero-2",
+      "to": "tozero",
+      "offset": 1.5,
+      "gain": -22
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "tozero",
+      "gain": -17,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "trigger",
+      "gain": -15,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "impact-sec.wav",
+      "at": "verdict",
+      "gain": -15
+    },
+    {
+      "type": "sample",
+      "file": "sig-boucle.wav",
+      "at": "rewind",
+      "gain": -8,
+      "offset": 0.6
+    }
+  ]
+}
