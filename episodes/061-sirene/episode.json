@@ -1,0 +1,375 @@
+{
+  "id": "061",
+  "serie": "dossier",
+  "slug": "sirene",
+  "title": "La sirène",
+  "fps": 30,
+  "lead": 0.2,
+  "tail": 0.45,
+  "voice": {
+    "name": "Eric",
+    "voiceId": "9osbeK6KzhDRV0yX4rTq",
+    "model": "eleven_v4_turbo",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "speed": 1,
+    "seed": 21,
+    "language": "fr"
+  },
+  "cover": {
+    "at": "eclate$",
+    "title": [
+      "Sirène",
+      "d'alerte"
+    ],
+    "cam": {
+      "tx": 0,
+      "ty": 8,
+      "tz": 0,
+      "d": 120,
+      "az": -40,
+      "el": 14,
+      "shift": -430,
+      "side": 0,
+      "fov": 28,
+      "roll": 0
+    }
+  },
+  "post": {
+    "keyword": "Sirène d'alerte",
+    "caption": "Sirène d'alerte, la sirène du premier mercredi : demain, à midi ou autour, elle sonne pour un test. Le jour où c'est la vraie, elle a exactement le même son. À Rouen, en 2019, les sirènes ont hurlé environ cinq heures après le début de l'incendie. Demain, chez toi : tu l'entends… ou rien ?",
+    "hashtags": [
+      "#apprendresurtiktok",
+      "#commentcamarche",
+      "#sirene",
+      "#alerte",
+      "#securite"
+    ],
+    "pinned": "Une étude dans les Bouches-du-Rhône, citée par le Sénat : la sirène n'alerterait que 35 % des habitants. Toi, demain : tu l'entends, ou rien ?",
+    "instagram": {
+      "caption": "Ta sirène hurle. Une usine brûle. Le feu a cinq heures d'avance.\n\nDossier 061 : la sirène d'alerte ouverte. L'armoire qui reçoit l'ordre de la préfecture, le moteur, le rotor, un disque percé de huit trous, et le stator, percé lui aussi, mais fixe : trois cent quatre-vingts bouffées d'air par seconde, c'est sa note. Le test du premier mercredi, c'est un seul cycle d'une minute quarante et une. La vraie alerte en fait trois.\n\nDemain, chez toi : tu l'entends… ou rien ?",
+      "hashtags": [
+        "#sirene",
+        "#alerte",
+        "#securite",
+        "#commentcamarche",
+        "#lesaviezvous"
+      ]
+    },
+    "youtube": {
+      "title": "Ta sirène hurle… et le feu a cinq heures d'avance : la sirène d'alerte ouverte",
+      "description": "Dossier 061 — la sirène d'alerte ouverte, une sirène électromécanique : l'ordre part du logiciel de la préfecture vers l'armoire de commande, qui lance le moteur ; le moteur fait tourner le rotor, un disque percé, en général de huit trous, face au stator, un disque percé fixe. À chaque trou qui passe devant un trou fixe, une bouffée d'air : la note, trois cent quatre-vingts hertz, c'est la vitesse de rotation fois le nombre de trous, soit près de trois mille tours par minute. Le signal national d'alerte : un cycle d'une minute quarante et une secondes, répété trois fois, avec cinq secondes de silence entre deux. Le test du premier mercredi du mois, à midi ou autour, n'en joue qu'un. La fin d'alerte : un son continu de trente secondes. À Rouen, le 26 septembre 2019, l'incendie de Lubrizol et de NL Logistique a commencé vers 2 h 40 ; les sirènes ont sonné environ cinq heures plus tard. Une reconstitution : Rouen et l'incendie sont réels, la rue, le chrono et le décompte du silence sont reconstitués ; le signal suit l'arrêté du 23 mars 2007, la chronologie Santé publique France et le rapport du Sénat n° 480.\n\nÉlectriciens, pompiers, agents des préfectures : qu'est-ce qu'on a simplifié ? Et toi : demain, chez toi, tu l'entends… ou rien ?",
+      "hashtags": [
+        "#shorts",
+        "#sirene",
+        "#alerte",
+        "#securite",
+        "#science"
+      ]
+    }
+  },
+  "sources": [
+    "Rouen, jeudi 26/09/2019 : incendie de Lubrizol et de NL Logistique, début vers 2 h 40 dans la zone portuaire, panache qui passe sur le centre de Rouen puis vers le nord-est — Santé publique France [P]",
+    "« Le feu a cinq heures d'avance » : sirènes déclenchées vers 7 h 30 (communiqué préfectoral, presse), 7 h 45 (préfet à Public Sénat, 21/11/2019, deux sirènes proches du site), 7 h 51 (rapport du Sénat n° 480) [S] ; dit en ordre de grandeur, environ cinq heures après le début de l'incendie [O] ; la voix ne donne ni l'heure ni le nombre de sirènes",
+    "« Le même son que le test » : un seul signal national d'alerte, fixé pour les sirènes de l'État, des communes et des établissements industriels — arrêté du 23/03/2007 (transcription AIDA/INERIS) [P]",
+    "Un cycle = 1 min 41 s (montée 3 s, une période de 10 s, quatre de 7 s, descente de 40 s) — arrêté du 23/03/2007, art. 1 [P]",
+    "Test : un seul cycle, le premier mercredi de chaque mois, à midi — arrêté du 23/03/2007, art. 4-5 [P] ; horaire local variable selon la préfecture et l'année (11 h 45, 12 h, 12 h 15 ; horaire unique à 12 h annoncé dans les Yvelines le 07/01/2026), d'où « à midi ou autour » — infosyvelines, communiqués 2026 [S] ; le 02/12/2026 est le premier mercredi du mois [calcul], à reconfirmer sur un communiqué préfectoral",
+    "Alerte : trois cycles séparés par cinq secondes de silence — arrêté du 23/03/2007, art. 1 [P]",
+    "Fin d'alerte : un son continu de trente secondes — arrêté du 23/03/2007 [P]",
+    "L'ordre de déclenchement part d'un logiciel géré par les préfectures — réponse ministérielle à la question écrite n° 14238, JO du 12/03/2024 [P] ; armoire de commande et liaison radio ou réseau : pièces de la sirène [S]",
+    "Moteur électrique triphasé ; rotor (disque percé qui tourne) face au stator (pièce fixe percée, où l'air arrive) — fiches constructeur [S, non ouvertes] ; arrêté du 23/03/2007, annexe I [P]",
+    "Huit trous (« en général 8 ») ; fréquence fondamentale = vitesse de rotation × nombre d'orifices ; 380 Hz = 380 bouffées par seconde — arrêté du 23/03/2007, annexe I [P] ; « près de trois mille tours par minute » : calcul 380 × 60 / 8 ≈ 2 850 tr/min [O], cohérent avec un moteur à ≈ 2 900 tr/min (fiche constructeur) [S]",
+    "« Le rotor se relance » : chaque cycle commence par une montée en régime de 3 s — arrêté du 23/03/2007, art. 1 [P]",
+    "Consignes : se mettre à l'abri, y rester jusqu'à la fin d'alerte, ne pas aller chercher ses enfants à l'école — affiche préfectorale « Savoir réagir » (Martinique) [S/P], Sortir à Paris [S] ; page du ministère de l'Intérieur non lue",
+    "La scène : Rouen et l'incendie sont réels ; « tu », la rue, la silhouette restée dehors, le chrono du cycle et le décompte du silence sont reconstitués. Ce qu'ont joué exactement les sirènes de Rouen n'est pas documenté : l'acte 3 montre le signal national réglementaire (arrêté de 2007), pas un enregistrement de Rouen ; la voix ne dit jamais que la sirène a sauvé quelqu'un",
+    "Image : une sirène électromécanique générique (aucun modèle de constructeur) et un panache reconstitué en 3D (aucune photo) ; l'en-tête ne donne pas l'heure exacte des sirènes de Rouen",
+    "Épinglé : les sirènes n'alertent qu'environ 35 % de la population (70 % par SMS) — étude Cyprès (Bouches-du-Rhône) citée par le rapport du Sénat n° 480 [S]",
+    "Annonce du 062 : quand tu appelles le 112, ton téléphone cherche ta position (une vingtaine de secondes) et l'envoie seul aux secours — EENA [P], fait donné par la consigne du dossier 062"
+  ],
+  "beats": [
+    {
+      "id": "accroche",
+      "text": "Ta sirène hurle. Une usine *brûle*. Le feu a [5|cinq] heures d'*avance*.",
+      "vo": "[tense] Ta sirène hurle. Une usine brûle. Le feu a cinq heures d'avance.",
+      "voAlt": [
+        "[firm, matter-of-fact] Ta sirène hurle. Une usine brûle. Le feu a cinq heures d'avance."
+      ],
+      "voir": "Contre-plongée depuis le pied du mât, sur un toit de Rouen à l'aube, l'événement déjà en cours : la sirène électromécanique sur 40 % de la largeur, vue de dessous et de trois quarts, ses pavillons qui vibrent, le rotor flou derrière la grille, des fronts de pression qui partent en cercles ; des pigeons s'arrachent du toit dès l'image 1. Derrière elle, à l'horizon, la colonne de fumée noire de l'usine en feu, lueur rouge à sa base (signal). Sur « avance », la caméra recule d'un rien : le panache s'étire déjà jusqu'au bord du cadre au-dessus de la ville, le jour se lève sous lui."
+    },
+    {
+      "id": "promesse",
+      "hold": 0.3,
+      "text": "Et c'est le *même* son que le test du mercredi. Quand elle se tait… tu fais +quoi+ ?",
+      "vo": "[firm, matter-of-fact] Et c'est le même son que le test du mercredi. [short pause] Quand elle se tait... tu fais quoi ?",
+      "voir": "Sur « même », le cadre se coupe en deux : à gauche le toit à l'aube et son panache ; à droite le même toit un mercredi à midi, ciel clair, la rue en dessous où personne ne lève la tête ; les deux sirènes émettent les mêmes fronts de pression, à la même cadence. Sur « tu fais quoi ? », celle de gauche s'arrête, ses cercles s'éteignent : silence."
+    },
+    {
+      "id": "scene",
+      "hold": 0.3,
+      "text": "Le panache passe sur Rouen. Ta sirène lance son cycle : [1:41|une minute quarante et une]. Si tu la prends pour un test… tu restes *dehors*. Ta tâche : la +compter+.",
+      "vo": "[tense] Le panache passe sur Rouen. Ta sirène lance son cycle : une minute quarante et une. Si tu la prends pour un test... tu restes dehors. Ta tâche : la compter.",
+      "voir": "Même instant, plan large depuis le toit : le panache noir passe au-dessus des toits de Rouen, vers le nord-est ; le chrono du cycle s'allume dans l'en-tête, 1:41, et descend ; on plonge sur la rue : une silhouette aux rayons X sur le trottoir lève la tête vers le bruit et reste là, sous la fumée qui assombrit la rue (signal) ; on remonte le long du mât jusqu'à la sirène, rotor flou : c'est elle qu'on ouvre."
+    },
+    {
+      "id": "ouvre",
+      "hold": 0.4,
+      "text": "Alors… on l'ouvre.",
+      "vo": "[calm] Alors... on l'ouvre.",
+      "voAlt": [
+        "[calm] Alors... [short pause] on l'ouvre."
+      ],
+      "voir": "La tête de sirène détachée du mât, pleine, sombre sur son halo, de trois quarts ; elle s'éclate sur « on »."
+    },
+    {
+      "id": "eclate",
+      "hold": 0.2,
+      "text": "L'ordre de la préfecture arrive dans l'armoire. Elle lance le moteur. Il fait tourner le rotor : un disque percé. Et face à lui… le +stator+ : percé, mais fixe.",
+      "vo": "[conversational, curious] L'ordre de la préfecture arrive dans l'armoire. Elle lance le moteur. Il fait tourner le rotor : un disque percé. Et face à lui... le stator : percé, mais fixe.",
+      "voAlt": [
+        "[curious] L'ordre de la préfecture arrive dans l'armoire. Elle lance le moteur. Il fait tourner le rotor : un disque percé. Et face à lui... le stator : percé, mais fixe."
+      ],
+      "voir": "On suit l'ordre d'un bout à l'autre : un trait vert part d'une préfecture au loin et descend dans l'armoire de commande au pied du mât (étiquetée) ; un contacteur claque, le courant monte au moteur (étiqueté) ; son arbre fait tourner le rotor, un disque percé de huit trous (étiqueté) ; face à lui, le stator, le même disque percé mais immobile (étiqueté) ; on isole la paire, le cœur, les pavillons écartés autour."
+    },
+    {
+      "id": "principe",
+      "text": "Pourquoi elle hurle ? À chaque trou qui croise un trou fixe, une bouffée d'air. [8|Huit] trous, près de [3 000|trois mille] tours par minute : [380|trois cent quatre-vingts] bouffées par seconde. C'est sa +note+.",
+      "vo": "[curious] Pourquoi elle hurle ? [short pause] À chaque trou qui croise un trou fixe, une bouffée d'air. Huit trous, près de trois mille tours par minute : trois cent quatre-vingts bouffées par seconde. C'est sa note.",
+      "voir": "Gros plan de trois quarts sur la paire rotor-stator : le rotor tourne lentement ; chaque fois qu'un de ses trous croise un trou du stator, une bouffée d'air jaillit, dessinée en front de pression ; le rotor accélère, les bouffées se serrent jusqu'à former une onde continue ; dans l'en-tête, un compteur monte jusqu'à « 380 par seconde » ; « 8 trous » et « ≈ 3 000 tours par minute » étiquetés sur le disque."
+    },
+    {
+      "id": "repos",
+      "text": "Elle attend, des semaines. Demain, premier mercredi du mois : à midi ou autour, elle fait son test. Un seul cycle. Mais le jour de l'alerte… son cycle *finit*.",
+      "vo": "[warm, conversational] Elle attend, des semaines. Demain, premier mercredi du mois : à midi ou autour, elle fait son test. Un seul cycle. Mais le jour de l'alerte... son cycle finit.",
+      "voAlt": [
+        "[curious] Elle attend, des semaines. Demain, premier mercredi du mois : à midi ou autour, elle fait son test. Un seul cycle. Mais le jour de l'alerte... son cycle finit."
+      ],
+      "voir": "La sirène remontée, au repos sur son toit, rotor immobile, un voyant vert qui veille sur l'armoire ; un calendrier dans l'en-tête saute au premier mercredi, « demain », « ≈ midi » ; le même toit en plein jour : un seul train d'ondes passe, une seule fois, puis plus rien ; retour sur Rouen à l'aube, le chrono du cycle dans ses dernières secondes, le rotor qui ralentit."
+    },
+    {
+      "id": "zero",
+      "hold": 0.2,
+      "text": "*Zéro*. Elle se tait. Tu crois que c'est fini. Une. Deux. Trois. Quatre…",
+      "vo": "[firm, matter-of-fact] Zéro. Elle se tait. Tu crois que c'est fini. Une. Deux. Trois. Quatre...",
+      "voir": "Le chrono touche 0:00 : en grand, le rotor ralentit jusqu'à ce que ses trous redeviennent lisibles, les fronts de pression s'espacent puis cessent, la sirène se tait ; plan sur la rue : la silhouette baisse la tête et se tourne pour repartir sous la fumée ; dans l'en-tête, un compteur de silence en rouge, 1, 2, 3, 4, sur chaque mot."
+    },
+    {
+      "id": "reponse",
+      "hold": 0.3,
+      "text": "Cinq. Le rotor se relance. Elle +repart+. Un test, c'est un cycle. L'alerte, *trois*. Tu rentres, à l'abri. Et tu ne pars pas chercher tes enfants.",
+      "vo": "[tense] Cinq. Le rotor se relance. Elle repart. Un test, c'est un cycle. L'alerte, trois. Tu rentres, à l'abri. Et tu ne pars pas chercher tes enfants.",
+      "voir": "Le climax en grand : sur « Cinq », le compteur de silence touche 5 ; le contacteur claque, le moteur relance le rotor qui redevient flou, la note remonte, les fronts de pression repartent du pavillon et couvrent toute la ville sous le panache ; le chrono se relance, « cycle 2 / 3 » dans l'en-tête, la frise des trois cycles s'affiche ; sur « l'abri », la silhouette rentre, la porte se ferme ; sur « enfants », une école au bout de la rue, ses fenêtres allumées en vert."
+    },
+    {
+      "id": "chute",
+      "hold": 0.4,
+      "text": "Voilà son secret : la vraie ne se reconnaît *pas* à son bruit. Mais à ce qui suit son +silence+.",
+      "vo": "[firm, matter-of-fact] Voilà son secret : la vraie ne se reconnaît pas à son bruit. Mais à ce qui suit son silence.",
+      "voir": "Retour au cadre de l'accroche, figé : la sirène, le panache derrière ; sur « bruit », les fronts de pression s'éteignent ; sur « silence », sur la frise du signal, la bande des cinq secondes entre deux cycles s'allume en vert, puis le cycle qui la suit ; le nom du compte s'allume."
+    },
+    {
+      "id": "comment",
+      "hold": 0.3,
+      "text": "Et quand elle se tait pour de bon, tu fais quoi ? Tu restes à l'abri : la fin, c'est [30|trente] secondes d'un son +continu+. En +commentaire+ : demain, chez toi, tu l'entends… ou *rien* ?",
+      "vo": "[conversational, curious] Et quand elle se tait pour de bon, tu fais quoi ? [short pause] Tu restes à l'abri : la fin, c'est trente secondes d'un son continu. [short pause] En commentaire : demain, chez toi, tu l'entends... ou rien ?",
+      "voAlt": [
+        "[curious] Et quand elle se tait pour de bon, tu fais quoi ? [short pause] Tu restes à l'abri : la fin, c'est trente secondes d'un son continu. [short pause] En commentaire : demain, chez toi, tu l'entends... ou rien ?"
+      ],
+      "voir": "La frise du signal entière, de profil : trois cycles, deux silences de cinq secondes, un blanc, puis au bout une barre plate de trente secondes, verte (la fin d'alerte), pendant que la sirène émet une onde régulière, sans hululer ; sur la question, deux cases face à face : une rue avec une sirène sur son toit, une rue sans."
+    },
+    {
+      "id": "like",
+      "text": "+Like+ : pour le parent qui, ce jour-là, foncerait à l'*école*.",
+      "vo": "[warm, conversational] Like : [short pause] pour le parent qui, ce jour-là, foncerait à l'école.",
+      "voAlt": [
+        "[firm, matter-of-fact] Like : [short pause] pour le parent qui, ce jour-là, foncerait à l'école."
+      ],
+      "voir": "La rue sous le panache, l'école au bout, ses fenêtres vertes ; une silhouette qui court vers elle ralentit et s'arrête ; les chevrons désignent la colonne de boutons."
+    },
+    {
+      "id": "abo",
+      "hold": 0.2,
+      "text": "+Abonne-toi+ : prochain dossier, l'appel au [112|cent douze]. Ton téléphone cherche ta position… et l'envoie *seul* aux secours.",
+      "vo": "[serious] Abonne-toi : [short pause] prochain dossier, l'appel au cent douze. Ton téléphone cherche ta position... et l'envoie seul aux secours.",
+      "voir": "Le panneau « S'abonner pour l'ouvrir », le dossier suivant sous scellés (un téléphone qui affiche 112), ses chevrons."
+    },
+    {
+      "id": "boucle",
+      "text": "Et pendant qu'il cherche…",
+      "vo": "[calm] Et pendant qu'il cherche,",
+      "voir": "On remonte vers le plan d'ouverture : la contre-plongée depuis le pied du mât, la sirène, le panache derrière, le rotor qui reprend ses tours."
+    }
+  ],
+  "cues": {
+    "choc": "accroche:brûle",
+    "tobench": "ouvre:on-0.14",
+    "explode": "ouvre:on",
+    "tozero": "zero-0.12",
+    "trigger": "reponse:repart-0.05",
+    "toverdict": "chute-0.12",
+    "verdict": "chute:pas",
+    "tocta": "comment-0.12",
+    "toloop": "boucle-0.12",
+    "rewind": "boucle:cherche"
+  },
+  "bedVolume": 0.8,
+  "sons": [
+    {
+      "id": "061-sirene-montee",
+      "image": "la sirène se lance : le moteur prend ses tours, le rotor devient flou, le hurlement monte (accroche ; reponse « repart »)",
+      "duree": 5,
+      "prompt": "Large electromechanical civil defense siren on a rooftop starting from silence: three-phase motor whine spinning up, the rotor chopping the air, a rising mechanical wail that settles into a loud low steady howl, outdoors over a city at dawn, medium distance, isolated, no music"
+    },
+    {
+      "id": "061-sirene-descente",
+      "image": "fin du cycle : le rotor ralentit, la note glisse vers le grave et s'éteint (zero)",
+      "duree": 5,
+      "prompt": "Large electromechanical air-raid siren winding down at the end of its cycle: the low howl sliding slowly down in pitch as the rotor loses speed, fading into silence with a faint mechanical whir, outdoors, medium distance, isolated, no music"
+    },
+    {
+      "id": "061-fin-alerte",
+      "image": "la fin d'alerte : un son continu, sans hululer (comment)",
+      "duree": 5,
+      "prompt": "Electromechanical civil defense siren holding one long steady continuous low tone, no rise and fall, no warble, outdoors over rooftops, medium distance, isolated, no music"
+    },
+    {
+      "id": "061-pigeons",
+      "image": "les pigeons du toit s'envolent quand la sirène hurle (accroche, image 1)",
+      "duree": 2,
+      "prompt": "A flock of pigeons bursting off a tiled rooftop all at once, loud flapping wings and a few startled coos, close, outdoors, isolated, no music"
+    },
+    {
+      "id": "061-contacteur",
+      "image": "l'armoire reçoit l'ordre : le contacteur claque et alimente le moteur (eclate ; reponse « Cinq »)",
+      "reprend": "relais"
+    },
+    {
+      "id": "061-rue",
+      "image": "la rue de Rouen à l'aube, sous le panache (scene)",
+      "reprend": "amb-rue"
+    },
+    {
+      "id": "061-porte",
+      "image": "la silhouette rentre à l'abri, la porte se ferme (reponse « l'abri »)",
+      "duree": 1.5,
+      "reserve": true,
+      "prompt": "Apartment front door pushed shut from inside, a solid wooden thud and the metal latch clicking into place, close, indoors, isolated, no music"
+    }
+  ],
+  "sfx": [
+    {
+      "type": "space",
+      "mix": 0.18
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -16,
+      "curve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          "explode",
+          0.5
+        ],
+        [
+          "tozero",
+          0.9
+        ],
+        [
+          "trigger",
+          1
+        ],
+        [
+          "toverdict",
+          0.45
+        ],
+        [
+          "tocta",
+          0.4
+        ],
+        [
+          "rewind",
+          0.8
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "sig-dossier.wav",
+      "at": 0.02,
+      "gain": -8,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "aspiration.wav",
+      "at": "ouvre-0.7",
+      "to": "ouvre-0.04",
+      "offset": 0.6,
+      "gain": -18
+    },
+    {
+      "type": "hush",
+      "from": "ouvre",
+      "to": "ouvre$+0.02",
+      "depth": -90
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.16",
+      "dur": 0.3,
+      "gain": -5,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.38",
+      "offset": 1.75,
+      "gain": -2,
+      "bus": "main",
+      "dur": 0.55,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "riser.wav",
+      "at": "tozero-2",
+      "to": "tozero",
+      "offset": 1.5,
+      "gain": -22
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "tozero",
+      "gain": -17,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "trigger",
+      "gain": -15,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "impact-sec.wav",
+      "at": "verdict",
+      "gain": -15
+    },
+    {
+      "type": "sample",
+      "file": "sig-boucle.wav",
+      "at": "rewind",
+      "gain": -8,
+      "offset": 0.6
+    }
+  ]
+}
