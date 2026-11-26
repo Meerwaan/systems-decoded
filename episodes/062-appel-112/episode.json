@@ -1,0 +1,359 @@
+{
+  "id": "062",
+  "serie": "dossier",
+  "slug": "appel-112",
+  "title": "Appel au 112",
+  "fps": 30,
+  "lead": 0.2,
+  "tail": 0.45,
+  "voice": {
+    "name": "Eric",
+    "voiceId": "9osbeK6KzhDRV0yX4rTq",
+    "model": "eleven_v4_turbo",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "speed": 1,
+    "seed": 21,
+    "language": "fr"
+  },
+  "cover": {
+    "at": "eclate$",
+    "title": [
+      "Appel",
+      "au 112"
+    ],
+    "cam": {
+      "tx": 0,
+      "ty": 8,
+      "tz": 0,
+      "d": 120,
+      "az": -40,
+      "el": 14,
+      "shift": -430,
+      "side": 0,
+      "fov": 28,
+      "roll": 0
+    }
+  },
+  "post": {
+    "keyword": "Appel au 112",
+    "caption": "Appel au 112, la géolocalisation des secours : tu es sonné, la tête en bas, et tu ne sais pas dire où tu es. Ton téléphone, lui, a vingt secondes pour le trouver, sans que tu touches à rien. À condition d'appuyer sur le bon bouton. Sous ton pouce, le bouton vert, c'est le téléphone… ou WhatsApp ?",
+    "hashtags": [
+      "#apprendresurtiktok",
+      "#commentcamarche",
+      "#112",
+      "#securiteroutiere",
+      "#smartphone"
+    ],
+    "pinned": "Sans carte SIM, en France, ton 112 ne passe pas. Toi : sous ton pouce, le téléphone… ou WhatsApp ?",
+    "instagram": {
+      "caption": "Ta voiture est sur le toit. Ton téléphone parle à ta place.\n\nDossier 062 : l'appel au 112 ouvert. Une puce qui écoute les satellites, une puce Wi-Fi qui écoute les bornes autour, et un message que tu n'as pas écrit, parti seul vers les secours en vingt secondes au plus. En Lituanie, en 2017, l'antenne situait l'appel à quatorze kilomètres près. Le téléphone, à six mètres.\n\nSous ton pouce, le bouton vert, c'est le téléphone… ou WhatsApp ?",
+      "hashtags": [
+        "#112",
+        "#securiteroutiere",
+        "#smartphone",
+        "#commentcamarche",
+        "#lesaviezvous"
+      ]
+    },
+    "youtube": {
+      "title": "Ta voiture est sur le toit… et ton téléphone parle à ta place : l'appel au 112 ouvert",
+      "description": "Dossier 062 — l'appel au 112 ouvert : quand tu composes un numéro d'urgence depuis l'application Téléphone, ton smartphone déclenche l'AML (Advanced Mobile Location). Il rallume seul sa localisation et son Wi-Fi s'ils étaient coupés, cherche sa position pendant vingt secondes au plus avec sa puce satellites et les bornes Wi-Fi autour, puis envoie aux secours un message de données, sans que tu aies rien à faire. Ce n'est pas une application : c'est une fonction du système, sur Android comme sur iPhone, active en France depuis 2020 et obligatoire sur les smartphones vendus dans l'Union européenne depuis mars 2022. Sans elle, les secours ne voient que la zone de l'antenne : en Lituanie, en janvier 2017, un rayon de quatorze kilomètres par l'antenne, de six mètres par le téléphone. Au Royaume-Uni (2018), environ 85 % des positions tombaient à cinquante mètres ou moins. Il faut un téléphone allumé, du réseau, et l'appel passé par l'application Téléphone. Une reconstitution : la scène (une sortie de route de nuit) est un scénario ; le mécanisme suit l'EENA (l'association européenne du numéro d'urgence), l'ETSI et Google (Android).\n\nPompiers, opérateurs du 112 : qu'est-ce qu'on a simplifié ? Et toi : sous ton pouce, le bouton vert, c'est le téléphone… ou WhatsApp ?",
+      "hashtags": [
+        "#shorts",
+        "#112",
+        "#securiteroutiere",
+        "#smartphone",
+        "#science"
+      ]
+    }
+  },
+  "sources": [
+    "Scène (sortie de route de nuit, conducteur sonné qui ne sait pas dire où il est, appel au 112, secours guidés jusqu'au fossé) : un scénario typique, aucun cas français daté n'a été trouvé ; l'image reconstitue — docs/faits/062-appel-112.md § 2 [scénario]",
+    "Quand tu composes un numéro d'urgence, le téléphone cherche sa position pendant vingt secondes au plus, puis envoie seul un message aux secours (AML, Advanced Mobile Location) : l'appelant n'a rien à faire — EENA, FAQ AML & ELS 2018 [P] ; EENA, AML Report Card 2023 [P]",
+    "Le téléphone rallume seul la localisation et le Wi-Fi s'ils étaient coupés, puis remet tout comme avant — EENA, FAQ AML 2018 [P] ; Android, Emergency Location Service : how it works (Android 10 et plus) [P]",
+    "Les sources de position : la puce GNSS (satellites) et le scan des bornes Wi-Fi autour, sans connexion, mélangés par le fournisseur de localisation du système — EENA, AML Report Card 2023 [P] ; Android, Emergency Location Service [P]",
+    "Le message aux secours est un SMS de données ou une requête HTTPS, transporté gratuitement par le réseau ; l'appelant ne l'écrit pas — Android, Emergency Location Service [P] ; EENA, AML Report Card 2023 [P]",
+    "Sans position du téléphone, le réseau ne sait que dans quelle zone d'antenne tu es (des centaines de mètres à des kilomètres ; ≈ 3 km dans un test britannique) — EENA, 112 Day 2017 [P] ; Google, essai britannique [S]",
+    "Lituanie, janvier 2017 : par l'antenne, un rayon de quatorze kilomètres ; par le téléphone (AML), un rayon de six mètres — EENA, communiqué « 112 Day 2017 » [P]",
+    "Ce n'est pas une application mais une fonction du système, sur Android comme sur iPhone (iOS 11.3), sans réglage — EENA, AML Report Card 2023 [P] ; EENA FAQ 2018 [P]",
+    "Le déclenchement vient de l'application d'appel du téléphone (le numéroteur) ; un appel passé par WhatsApp ne déclenche rien — Android, Emergency Location Service : how it works [P]",
+    "Chez les secours, la position s'affiche sur la carte du centre d'appels (en France, Géoloc 18-112, NexSIS 18-112) ; le cercle qui se resserre jusqu'au fossé est une image : la précision réelle est de cinquante mètres ou moins pour ≈ 85 % des appels (Royaume-Uni, 2018) — EENA FAQ 2018 [P] ; docs/faits § 4 [S]",
+    "Épinglé : sans carte SIM, en France, le 112 ne passe pas (désactivé depuis 2004) — Selectra [S] ; EENA FAQ 2018, « sans SIM : non » [P]",
+    "Prochain dossier : certains distributeurs ont un dispositif antivol qui tache d'encre les billets arrachés, seul — fait validé par la consigne du lot ; sa source va au dossier de faits du 063"
+  ],
+  "beats": [
+    {
+      "id": "accroche",
+      "text": "Ta voiture est sur le *toit*. Ton téléphone parle à ta +place+.",
+      "vo": "[tense] Ta voiture est sur le toit. Ton téléphone parle à ta place.",
+      "voAlt": [
+        "[firm, matter-of-fact] Ta voiture est sur le toit. Ton téléphone parle à ta place."
+      ],
+      "voir": "Plan bas dans l'herbe mouillée du fossé, de nuit, l'événement déjà en cours : la voiture sur le toit sur 40 % de la largeur, vue de dessous, une roue arrière qui tourne encore dans le vide, les phares allumés dans la brume qui passe ; au premier plan, petit mais lisible, le téléphone tombé dans l'herbe, vitre fissurée, dont l'écran s'allume sur « 112 » (liseré vert) ; derrière la voiture, le talus et la route vide. Sur « place », une onde verte part de l'écran vers le ciel."
+    },
+    {
+      "id": "promesse",
+      "hold": 0.3,
+      "text": "[20|Vingt] secondes au plus pour te trouver. Et le dire aux +secours+. Sauf si tu appuies sur le mauvais *bouton*.",
+      "vo": "[firm, matter-of-fact] Vingt secondes, au plus, pour te trouver. Et le dire aux secours. [short pause] Sauf si tu appuies sur le mauvais bouton.",
+      "voir": "On suit l'onde qui monte au-dessus du fossé : le compte à rebours de vingt secondes s'arme dans le HUD ; l'onde atteint une antenne-relais sur la colline au loin, puis file vers un écran de carte chez les secours, encore vide ; sur « bouton », retour à l'écran du téléphone de trois quarts : deux boutons verts côte à côte, le combiné de l'appli Téléphone et une bulle d'appli de messagerie (sans logo), la bulle liserée de rouge."
+    },
+    {
+      "id": "scene",
+      "hold": 0.3,
+      "text": "Tu es sonné, la tête en bas. La route est vide. Tu fais le [112|cent douze]. On te demande où tu es… tu n'en sais *rien*. Ton +téléphone+, lui, cherche.",
+      "vo": "[tense] Tu es sonné, la tête en bas. La route est vide. Tu fais le cent douze. On te demande où tu es... tu n'en sais rien. Ton téléphone, lui, cherche.",
+      "voir": "Même seconde, la voiture aux rayons X : le conducteur plein, la tête en bas, retenu par sa ceinture, qui bouge à peine ; on remonte au ras du talus : la route vide dans la brume, aucun phare des deux côtés ; son pouce tape 1, 1, 2 sur l'écran fissuré ; une bulle « Où êtes-vous ? » ; sur « rien », plan d'en haut : le fossé n'est qu'un point noir dans la campagne, sans repère ; on redescend sur le téléphone dans sa main, l'écran pulse en vert et le chrono démarre : c'est lui qu'on ouvre."
+    },
+    {
+      "id": "ouvre",
+      "hold": 0.4,
+      "text": "Alors… on l'ouvre.",
+      "vo": "[calm] Alors... on l'ouvre.",
+      "voAlt": [
+        "[calm] Alors... [short pause] on l'ouvre."
+      ],
+      "voir": "Le téléphone sorti de la main, plein, sur son halo, de trois quarts ; il s'éclate sur « on » : vitre, écran, carte mère, batterie, coque."
+    },
+    {
+      "id": "eclate",
+      "hold": 0.2,
+      "text": "Derrière l'écran, deux récepteurs : l'un écoute les satellites, l'autre les bornes Wi-Fi autour. Et au bout… un +message+ que tu n'as pas écrit.",
+      "vo": "[conversational, curious] Derrière l'écran, deux récepteurs : l'un écoute les satellites, l'autre les bornes Wi-Fi autour. Et au bout... un message que tu n'as pas écrit.",
+      "voAlt": [
+        "[curious] Derrière l'écran, deux récepteurs : l'un écoute les satellites, l'autre les bornes Wi-Fi autour. Et au bout... un message que tu n'as pas écrit."
+      ],
+      "voir": "On suit le signal d'un bout à l'autre dans le téléphone éclaté : sous l'écran, la carte mère ; la puce de localisation (nommée) s'éclaire, un fin trait monte vers deux satellites qui passent (décor satellite du 049) ; la puce Wi-Fi (nommée) émet des cercles vers trois bornes dessinées autour, des maisons au loin ; les deux traits convergent dans le processeur et y fusionnent ; au bout, un paquet lumineux isolé, le message, le cœur, qui glisse vers l'antenne du téléphone."
+    },
+    {
+      "id": "principe",
+      "text": "Pourquoi ça marche ? L'antenne sait juste que tu es dans sa zone. Ton téléphone, lui, sait où il est. En Lituanie : l'antenne, à [14|quatorze] kilomètres près. Le téléphone, à [6|six] +mètres+.",
+      "vo": "[curious] Pourquoi ça marche ? [short pause] L'antenne sait juste que tu es dans sa zone. Ton téléphone, lui, sait où il est. En Lituanie : l'antenne, à quatorze kilomètres près. Le téléphone, à six mètres.",
+      "voir": "Vue de haut sur la campagne de nuit : l'antenne-relais au centre, sa zone dessinée en un immense disque flou qui couvre villages, bois et routes, le fossé perdu dedans ; puis le téléphone : un point vert net, minuscule ; deux étiquettes côte à côte, « Lituanie 2017 · antenne : 14 km » et « téléphone : 6 m » ; sur « mètres », le disque s'effondre jusqu'au point."
+    },
+    {
+      "id": "repos",
+      "text": "Ce n'est pas une application : c'est dans le système, Android comme iPhone. Il dort, et attend trois chiffres. Ceux que tu viens de *taper*.",
+      "vo": "[warm, conversational] Ce n'est pas une application : c'est dans le système, Android comme iPhone. Il dort, et attend trois chiffres. Ceux que tu viens de taper.",
+      "voAlt": [
+        "[curious] Ce n'est pas une application : c'est dans le système, Android comme iPhone. Il dort, et attend trois chiffres. Ceux que tu viens de taper."
+      ],
+      "voir": "Le téléphone refermé, écran noir, sur son halo ; dans le système aux rayons X, une lueur verte qui respire, aucune icône d'appli ; deux silhouettes de téléphones côte à côte (sans marque), la même lueur dans chacun ; trois touches « 1 · 1 · 2 » en attente ; sur « taper », retour au fossé : le pouce sur l'écran fissuré, « 112 » qui s'affiche."
+    },
+    {
+      "id": "zero",
+      "hold": 0.2,
+      "text": "L'appel passe. Ta localisation était *coupée*. Ton Wi-Fi aussi. Ton téléphone rallume tout. +Seul+.",
+      "vo": "[firm, matter-of-fact] L'appel passe. Ta localisation était coupée. Ton Wi-Fi aussi. Ton téléphone rallume tout. Seul.",
+      "voir": "Le chrono reprend : le téléphone ré-éclaté en grand ; sur « coupée », l'icône localisation barrée de rouge au-dessus de sa puce éteinte ; sur « aussi », l'icône Wi-Fi barrée au-dessus de la sienne ; sur « Seul », les deux puces s'allument d'un coup en vert et les barres rouges tombent."
+    },
+    {
+      "id": "reponse",
+      "hold": 0.3,
+      "text": "Il cherche. Les satellites. Les bornes. Et le message *part*, sans un mot de toi. Chez les secours, un cercle s'affiche sur la carte… autour de ton +fossé+. Ils savent où te chercher.",
+      "vo": "[tense] Il cherche. Les satellites. Les bornes. Et le message part, sans un mot de toi. Chez les secours, un cercle s'affiche sur la carte... autour de ton fossé. Ils savent où te chercher.",
+      "voir": "Le climax en grand, plan large de la campagne : du fossé, un trait monte vers les satellites, des cercles vers les bornes ; sur « part », le paquet-message jaillit du téléphone, monte à l'antenne sur la colline et file jusqu'au centre des secours ; sur la carte de l'opérateur, le disque flou de l'antenne se resserre, cercle après cercle, et tombe pile sur le fossé ; sur « Ils savent », des gyrophares s'allument au loin sur la route vide."
+    },
+    {
+      "id": "chute",
+      "hold": 0.4,
+      "text": "Voilà son secret : ce n'est *pas* l'antenne qui te trouve. C'est ton téléphone qui leur dit +où+.",
+      "vo": "[firm, matter-of-fact] Voilà son secret : ce n'est pas l'antenne qui te trouve. C'est ton téléphone qui leur dit où.",
+      "voir": "Retour au cadre de l'accroche, figé : la voiture sur le toit, le téléphone dans l'herbe ; sur « pas », l'antenne au loin s'éteint ; sur « où », le téléphone s'allume en vert et le point vert se pose sur le fossé ; le nom du compte s'allume."
+    },
+    {
+      "id": "comment",
+      "hold": 0.3,
+      "text": "Et le mauvais bouton ? Celui de WhatsApp : par là, pas de [112|cent douze], aucun message. En +commentaire+ : sous ton pouce, le bouton vert, c'est le téléphone… ou *WhatsApp* ?",
+      "vo": "[conversational, curious] Et le mauvais bouton ? [short pause] Celui de WhatsApp : par là, pas de cent douze, aucun message. [short pause] En commentaire : sous ton pouce, le bouton vert, c'est le téléphone... ou WhatsApp ?",
+      "voAlt": [
+        "[curious] Et le mauvais bouton ? [short pause] Celui de WhatsApp : par là, pas de cent douze, aucun message. [short pause] En commentaire : sous ton pouce, le bouton vert, c'est le téléphone... ou WhatsApp ?"
+      ],
+      "voir": "L'écran du téléphone en grand, de trois quarts : les deux boutons verts côte à côte, le combiné et la bulle de messagerie ; un appel par la bulle : rien ne sort de l'antenne du téléphone, la puce de localisation reste éteinte ; par le combiné, le paquet vert part ; sur la question, les deux boutons face à face, un pouce suspendu au-dessus."
+    },
+    {
+      "id": "like",
+      "text": "+Like+ : pour celui qui rentre seul, la nuit, par les petites *routes*.",
+      "vo": "[warm, conversational] Like : [short pause] pour celui qui rentre seul, la nuit, par les petites routes.",
+      "voAlt": [
+        "[firm, matter-of-fact] Like : [short pause] pour celui qui rentre seul, la nuit, par les petites routes."
+      ],
+      "voir": "Une petite route de campagne de nuit, une voiture qui passe seule dans la brume, ses phares ; sur le siège passager, aux rayons X, un téléphone dont la lueur verte veille ; les chevrons désignent la colonne de boutons."
+    },
+    {
+      "id": "abo",
+      "hold": 0.2,
+      "text": "+Abonne-toi+ : prochain dossier, le distributeur de billets. Certains tachent d'encre l'argent qu'on leur arrache, sans personne pour *appuyer*.",
+      "vo": "[serious] Abonne-toi : [short pause] prochain dossier, le distributeur de billets. Certains tachent d'encre l'argent qu'on leur arrache, sans personne pour appuyer.",
+      "voir": "Le panneau « S'abonner pour l'ouvrir », le dossier suivant sous scellés (la silhouette d'un distributeur de billets), ses chevrons."
+    },
+    {
+      "id": "boucle",
+      "text": "Et toi, la nuit où…",
+      "vo": "[calm] Et toi, la nuit où,",
+      "voir": "On redescend vers le plan d'ouverture : le fossé dans la brume, la voiture sur le toit, la roue qui tourne encore, l'écran du téléphone sur le point de s'allumer."
+    }
+  ],
+  "cues": {
+    "choc": "accroche:toit",
+    "tobench": "ouvre:on-0.14",
+    "explode": "ouvre:on",
+    "tozero": "zero-0.12",
+    "trigger": "reponse:part-0.05",
+    "toverdict": "chute-0.12",
+    "verdict": "chute:pas",
+    "tocta": "comment-0.12",
+    "toloop": "boucle-0.12",
+    "rewind": "boucle:nuit"
+  },
+  "bedVolume": 0.8,
+  "sons": [
+    {
+      "id": "062-nuit-vent",
+      "image": "le vent de nuit sur la campagne, la brume qui passe sur le fossé (accroche, scène, boucle)",
+      "reprend": "amb-vent"
+    },
+    {
+      "id": "062-roue-tourne",
+      "image": "la roue de la voiture retournée qui tourne encore dans le vide (accroche, chute, boucle)",
+      "duree": 4,
+      "prompt": "Car wheel still spinning freely in the air on an overturned car at night: soft whirring of the wheel hub bearing with a faint rhythmic ticking, slowly winding down, close, outdoors, isolated, no music"
+    },
+    {
+      "id": "062-clavier-112",
+      "image": "le pouce tape 1, 1, 2 sur l'écran fissuré du téléphone (scène, repos)",
+      "duree": 1.5,
+      "prompt": "Three short smartphone dial pad touch tones pressed one after another on a touchscreen, heard from a small phone speaker, close, isolated, no music"
+    },
+    {
+      "id": "062-appel-passe",
+      "image": "l'appel au 112 passe : la tonalité dans l'écouteur, puis la ligne qui décroche (scène, zéro)",
+      "duree": 3,
+      "prompt": "Mobile phone call connecting: two cycles of European ringback tone heard through a small smartphone earpiece, then a soft click as the line picks up, close, isolated, no music"
+    },
+    {
+      "id": "062-deux-tons",
+      "image": "les secours arrivent : la sirène deux-tons des pompiers au loin sur la route vide (réponse : « Ils savent où tu es »)",
+      "duree": 4,
+      "prompt": "French fire brigade two-tone siren (high-low pin-pon) approaching from far away on an empty country road at night, distant, outdoors, isolated, no music"
+    }
+  ],
+  "sfx": [
+    {
+      "type": "space",
+      "mix": 0.18
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -16,
+      "curve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          "explode",
+          0.5
+        ],
+        [
+          "tozero",
+          0.9
+        ],
+        [
+          "trigger",
+          1
+        ],
+        [
+          "toverdict",
+          0.45
+        ],
+        [
+          "tocta",
+          0.4
+        ],
+        [
+          "rewind",
+          0.8
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "sig-dossier.wav",
+      "at": 0.02,
+      "gain": -8,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "aspiration.wav",
+      "at": "ouvre-0.7",
+      "to": "ouvre-0.04",
+      "offset": 0.6,
+      "gain": -18
+    },
+    {
+      "type": "hush",
+      "from": "ouvre",
+      "to": "ouvre$+0.02",
+      "depth": -90
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.16",
+      "dur": 0.3,
+      "gain": -5,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.38",
+      "offset": 1.75,
+      "gain": -2,
+      "bus": "main",
+      "dur": 0.55,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "riser.wav",
+      "at": "tozero-2",
+      "to": "tozero",
+      "offset": 1.5,
+      "gain": -22
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "tozero",
+      "gain": -17,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "trigger",
+      "gain": -15,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "impact-sec.wav",
+      "at": "verdict",
+      "gain": -15
+    },
+    {
+      "type": "sample",
+      "file": "sig-boucle.wav",
+      "at": "rewind",
+      "gain": -8,
+      "offset": 0.6
+    }
+  ]
+}
