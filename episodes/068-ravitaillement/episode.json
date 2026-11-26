@@ -1,0 +1,373 @@
+{
+  "id": "068",
+  "serie": "dossier",
+  "slug": "ravitaillement",
+  "title": "Ravitaillement en vol",
+  "fps": 30,
+  "lead": 0.2,
+  "tail": 0.45,
+  "voice": {
+    "name": "Eric",
+    "voiceId": "9osbeK6KzhDRV0yX4rTq",
+    "model": "eleven_v4_turbo",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "speed": 1,
+    "seed": 21,
+    "language": "fr"
+  },
+  "cover": {
+    "at": "eclate$",
+    "title": [
+      "Ravitaillement",
+      "en vol"
+    ],
+    "cam": {
+      "tx": 0,
+      "ty": 8,
+      "tz": 0,
+      "d": 120,
+      "az": -40,
+      "el": 14,
+      "shift": -430,
+      "side": 0,
+      "fov": 28,
+      "roll": 0
+    }
+  },
+  "post": {
+    "keyword": "Ravitaillement en vol",
+    "caption": "Ravitaillement en vol, le plein d'un Rafale en l'air : ta perche doit entrer dans un panier qui danse au bout d'un tuyau, à environ 500 km/h. Et quand tu approches, il s'écarte. Tu le rates : tu insistes… ou tu recules ?",
+    "hashtags": [
+      "#apprendresurtiktok",
+      "#commentcamarche",
+      "#rafale",
+      "#aviation",
+      "#armeedelair"
+    ],
+    "pinned": "Juin 2021 : trois Rafale volent 12 h de la France à la Californie sans se poser, ravitaillés en vol. Toi : tu le rates… tu insistes, ou tu recules ?",
+    "instagram": {
+      "caption": "Ta perche vise un panier. En plein vol, derrière un avion de ligne.\n\nDossier 068 : le ravitaillement en vol ouvert. Au bout de l'aile du Phénix, l'A330 ravitailleur de l'armée de l'Air, une nacelle déroule vingt-sept mètres de tuyau. Au bout, un panier que personne ne tient : l'air le tire en arrière, comme un parachute. Ton Rafale y prend environ six cents kilos de carburant par minute… à condition d'y entrer presque au pas.\n\nTu rates le panier : tu insistes… ou tu recules ?",
+      "hashtags": [
+        "#rafale",
+        "#aviation",
+        "#armeedelair",
+        "#commentcamarche",
+        "#lesaviezvous"
+      ]
+    },
+    "youtube": {
+      "title": "Ta perche vise un panier… en plein vol : le ravitaillement en vol ouvert",
+      "description": "Dossier 068 — le ravitaillement en vol ouvert, par tuyau et panier : celui que prend le Rafale. Le Phénix, l'A330 MRTT de l'armée de l'Air, porte deux nacelles en bout d'aile ; chacune déroule un tuyau souple de 27 mètres terminé par un panier, l'entonnoir que vise la perche du chasseur. Dans la nacelle, un enrouleur freiné reprend le mou du tuyau ; au bout, personne ne tient le panier : l'air le tire en arrière, comme un parachute, et garde le tuyau tendu. À 250-300 nœuds, environ 500 km/h, le chasseur ne fonce pas : il rattrape le panier à environ deux nœuds, la vitesse d'un piéton. Trop doucement, le contact reste incomplet et rien ne passe ; trop fort, le tuyau part en fouet et peut abîmer la perche. En approchant, l'onde de proue, l'air que le nez du chasseur pousse devant lui, peut repousser le panier. Au contact, l'embout et le panier s'ouvrent ensemble et le carburant passe : une nacelle peut donner jusqu'à 1,3 tonne par minute ; lors d'un exercice, chaque Rafale en a pris environ trois tonnes en cinq minutes, près de 600 kilos par minute. La grande perche rigide du Phénix, elle, sert aux avions qui ne peuvent pas prendre les nacelles. Une reconstitution : la scène est un scénario ; sources : fiche technique A330 Phénix de l'armée de l'Air, Airbus (A330 MRTT), Public Sénat, Le Petit Journal Jakarta, Outremers 360, brevets américains sur les paniers de ravitaillement.\n\nPilotes, mécaniciens, ravitailleurs : qu'est-ce qu'on a simplifié ? Et toi : tu rates le panier, tu insistes… ou tu recules ?",
+      "hashtags": [
+        "#shorts",
+        "#rafale",
+        "#aviation",
+        "#armeedelair",
+        "#science"
+      ]
+    }
+  },
+  "sources": [
+    "Le ravitaillement par tuyau et panier : le chasseur introduit sa perche (sa sonde) dans le panier ; le ministère emploie « perche » pour la sonde du chasseur — fiche technique A330 MRTT Phénix, armée de l'Air [P]",
+    "« Derrière un avion de ligne » : le Phénix est un A330 MRTT, un A330-200 militarisé (31e EARTS, base 125 d'Istres) ; « avion de ligne » accepté par le dossier de faits — fiche technique Phénix [P]",
+    "« Six cents kilos de carburant par minute » : ce que prend un Rafale (≈ 3 t en ≈ 5 min, exercice du 22/09/2026, chiffre aussi cité par la presse) ; la nacelle, elle, peut donner jusqu'à 1 300 kg/min — Le Petit Journal Jakarta, 24/09/2026 [S, calcul] ; Airbus, page A330 MRTT [P]",
+    "« Ce panier te fuit » / « il s'écarte » / « l'onde de proue » : le panier peut être poussé par l'onde de proue de l'avion qui approche, même en air calme — brevets US 7938369 et apparentés, extrait de recherche [S]",
+    "« Plus de cinq cents kilomètres-heure » : 250 à 300 nœuds (460-550 km/h), « plus de 500 km/h » selon Le Petit Journal Jakarta [S], ramené à « environ 500 » par la contre-vérification du 26/11 ; Outremers 360, 24/06/2021 [S]",
+    "« Les turbulences secouent le panier » : Rafale ballottés par les turbulences le long du ravitailleur — Le Petit Journal Jakarta [S]",
+    "« Trop doucement : rien ne passe » : un rapprochement trop faible donne un contact incomplet, sans flux — brevets, extrait [S]",
+    "« Trop fort… le tuyau part en fouet » : rapprochement excessif → fouet du tuyau qui perd sa tension, assez violent pour abîmer la sonde — brevets, extrait [S] ; le cas US Navy (Approach, 2007) n'est ni dit ni attribué à la France",
+    "« Au bout de l'aile du Phénix : une nacelle ; 27 mètres de tuyau ; le panier » : deux nacelles en bout d'aile, chacune déroule un tuyau de 27 m et un panier — fiche technique Phénix [P]",
+    "« Un enrouleur », « freiné », « avale le mou » : enrouleur et frein qui reprennent le mou du tuyau — Eaton, nacelles d'aile, extrait [S]",
+    "« Personne ne le tient : l'air le tire en arrière, comme un parachute, et tend le tuyau » : la traînée du panier tend le tuyau — principe général [O] (dossier de faits § 4 et § 11)",
+    "« Le rattraper à environ deux nœuds : la vitesse d'un piéton » : rapprochement d'environ 2 nœuds (≈ 3,7 km/h) pour un contact solide — brevets, extrait [S] ; « vitesse d'un piéton » = ordre de grandeur [O] ; aucune vitesse de contact officielle (OTAN ATP-3.3.4.2 non lue)",
+    "« Valve fermée », « les valves s'ouvrent ensemble » : l'embout pénètre dans le panier, ouverture simultanée de l'embout et du panier — Safran, extrait [S]",
+    "« Tu tiens l'axe », la perche suit le panier : le pilote maintient sa perche dans le panier au manche et à la manette des gaz — Outremers 360 [S] ; l'image reconstitue l'approche (« il s'écarte », « il vient »)",
+    "« Cinq minutes : environ trois tonnes » : près de cinq minutes branchés, environ trois tonnes chacun, un exercice — colonel JC, Le Petit Journal Jakarta [S]",
+    "Chute « tu ne fonces pas sur le panier, tu l'approches au pas » : à environ 500 km/h, le rapprochement se fait à ≈ 2 nœuds — brevets [S] (dossier de faits § 6, idée reçue n° 1)",
+    "Épinglé : Polynésie, juin 2021, des Rafale ravitaillés toutes les ≈ 2 h, 12 h sans se poser — Outremers 360 [S]",
+    "La scène est un scénario typique (exercice reconstitué), pas un incident daté ; aucun incident américain n'est présenté comme français ; le film ne dit ni altitude, ni distance entre les avions, ni « perche rétractable »",
+    "Annonce du 069 : une onde (coup de bélier) file à plus de 3 000 km/h (885 m/s dans un tuyau PER, 1 400 m/s dans le cuivre) quand la machine coupe l'eau — fiche Caleffi, fait unique donné par la consigne du 069 (à porter dans ses sources)"
+  ],
+  "beats": [
+    {
+      "id": "accroche",
+      "text": "Ta perche vise un *panier*. En plein vol, derrière un avion de ligne.",
+      "vo": "[tense] Ta perche vise un panier. En plein vol, derrière un avion de ligne.",
+      "voAlt": [
+        "[firm, matter-of-fact] Ta perche vise un panier. En plein vol, derrière un avion de ligne."
+      ],
+      "voir": "Vue basse, sous et derrière le nez du Rafale M (décor du 015) : sa perche pointée vers l'avant occupe 40 % du cadre ; juste devant elle, le panier au bout de son tuyau tremble et danse dans le vent (il bouge dès l'image 1) ; au-dessus, immense, le ventre et l'aile de l'A330 (décor du 023), la nacelle en bout d'aile petite mais lisible ; sur « en plein vol », la caméra recule d'un cran : les nuages filent dessous, les deux avions au-dessus du vide."
+    },
+    {
+      "id": "promesse",
+      "hold": 0.3,
+      "text": "Son tuyau te verse environ [600|six cents] kilos de carburant par minute. Ce panier te *fuit*. Comment tu l'attrapes ?",
+      "vo": "[firm, matter-of-fact] Son tuyau te verse environ six cents kilos de carburant par minute. [short pause] Ce panier te fuit. Comment tu l'attrapes ?",
+      "voir": "On suit le tuyau de la nacelle jusqu'au panier : un flux de carburant (veille) le parcourt, panneau « ≈ 600 KG / MIN » en zone haute ; sur « te fuit », la perche avance et le panier glisse de côté, la perche passe dans le vide."
+    },
+    {
+      "id": "scene",
+      "hold": 0.3,
+      "text": "Ton Rafale file à environ [500|cinq cents] kilomètres-heure. Les turbulences secouent le panier. Touche-le trop doucement : rien ne passe. Trop fort… et le tuyau part en *fouet*.",
+      "vo": "[tense] Ton Rafale file à environ cinq cents kilomètres-heure. Les turbulences secouent le panier. Touche-le trop doucement : rien ne passe. Trop fort... et le tuyau part en fouet.",
+      "voir": "Même instant, de côté : le Rafale derrière le panier, traits de vitesse sur les nuages, la jauge de rapprochement du HUD s'allume (elle tient lieu de compte à rebours) ; les turbulences font sauter le panier de haut en bas ; « trop doucement » : la perche effleure le bord, la valve reste fermée (anneau signal, rien ne coule) ; « trop fort » : la perche le percute, le tuyau se détend puis part en fouet, une onde (signal) court jusqu'à la nacelle — dernière image : le tuyau et le panier qui claquent."
+    },
+    {
+      "id": "ouvre",
+      "hold": 0.4,
+      "text": "Alors… on l'ouvre.",
+      "vo": "[calm] Alors... on l'ouvre.",
+      "voAlt": [
+        "[calm] Alors... [short pause] on l'ouvre."
+      ],
+      "voir": "Tout se fige sur le fouet ; la caméra remonte le long du tuyau jusqu'à la nacelle en bout d'aile, qui s'ouvre sur « on »."
+    },
+    {
+      "id": "eclate",
+      "hold": 0.2,
+      "text": "Au bout de l'aile du ravitailleur, le Phénix : une nacelle. Dedans, un enrouleur et [27|vingt-sept] mètres de tuyau. Et au bout… le cœur : le +panier+.",
+      "vo": "[conversational, curious] Au bout de l'aile du ravitailleur, le Phénix : une nacelle. Dedans, un enrouleur et vingt-sept mètres de tuyau. Et au bout... le cœur : le panier.",
+      "voAlt": [
+        "[curious] Au bout de l'aile du ravitailleur, le Phénix : une nacelle. Dedans, un enrouleur et vingt-sept mètres de tuyau. Et au bout... le cœur : le panier."
+      ],
+      "voir": "Éclaté en enfilade, d'un bout à l'autre du chemin du carburant : l'A330 aux rayons X étiqueté PHÉNIX, l'aile, la nacelle pleine qui s'ouvre (capot qui s'écarte), l'enrouleur à tambour dedans, le tuyau de 27 m qui se déroule en arrière ; au bout, isolé et plein sur son halo, le panier de trois quarts : la corolle, et au centre le raccord avec sa valve (étiquettes NACELLE · ENROULEUR · TUYAU 27 M · PANIER)."
+    },
+    {
+      "id": "principe",
+      "text": "Qui le tient ? Personne : l'air le tire en arrière, comme un parachute, et tend le tuyau. Alors il suffit de le rattraper à environ [2|deux] nœuds : la vitesse d'un +piéton+.",
+      "vo": "[curious] Qui le tient ? [short pause] Personne : l'air le tire en arrière, comme un parachute, et tend le tuyau. Alors il suffit de le rattraper à environ deux nœuds : la vitesse d'un piéton.",
+      "voir": "Le panier seul, de trois quarts : des filets d'air (ink) le traversent et le tirent en arrière, sa corolle se gonfle comme un parachute (silhouette de parachute en surimpression fine), le tuyau se raidit, flèche de traînée ; sur « deux nœuds », la perche entre dans le cadre et le rattrape lentement, et à côté d'elle une petite silhouette de piéton marche exactement au même rythme (étiquette « 2 NŒUDS ≈ UN PIÉTON »)."
+    },
+    {
+      "id": "repos",
+      "text": "Tuyau sorti, le panier attend dans le vent, valve fermée. L'enrouleur, freiné, guette le moindre mou. Et ta perche arrive… *derrière*.",
+      "vo": "[warm, conversational] Tuyau sorti, le panier attend dans le vent, valve fermée. L'enrouleur, freiné, guette le moindre mou. Et ta perche arrive... derrière.",
+      "voAlt": [
+        "[curious] Tuyau sorti, le panier attend dans le vent, valve fermée. L'enrouleur, freiné, guette le moindre mou. Et ta perche arrive... derrière."
+      ],
+      "voir": "Retour en vol, plan arrière : le tuyau déroulé, le panier stable dans le vent, valve fermée (anneau veille) ; raccord dans la nacelle en coupe : le tambour de l'enrouleur immobile, son frein serré (étiquette ENROULEUR · FREIN) ; sur « derrière », la perche du Rafale entre dans le cadre par l'arrière et le bas du panier."
+    },
+    {
+      "id": "zero",
+      "hold": 0.2,
+      "text": "Tu avances. Le panier danse devant ta perche. Et à l'approche de ton nez… il *s'écarte*.",
+      "vo": "[firm, matter-of-fact] Tu avances. Le panier danse devant ta perche. Et à l'approche de ton nez... il s'écarte.",
+      "voir": "La jauge de rapprochement repart ; vue depuis la perche, le panier grossit et danse ; sur « ton nez », le nez du Rafale entre dans le champ et le panier glisse de côté, comme poussé par une main invisible (pas encore de vague dessinée : sa cause est gardée pour la fin)."
+    },
+    {
+      "id": "reponse",
+      "hold": 0.3,
+      "text": "Tu tiens l'axe. [2|Deux] nœuds. Il grossit… *Contact*. L'enrouleur avale le mou. Les valves s'ouvrent ensemble. Et le carburant +coule+. [5|Cinq] minutes : environ [3|trois] tonnes.",
+      "vo": "[tense] Tu tiens l'axe. Deux nœuds. Il grossit... Contact. L'enrouleur avale le mou. Les valves s'ouvrent ensemble. Et le carburant coule. Cinq minutes : environ trois tonnes.",
+      "voir": "Le mécanisme bouge en grand : la perche tient l'axe, la jauge reste sur 2 NŒUDS, le panier revient dans l'axe et vient sur elle ; « Contact » : l'embout entre dans le raccord, le panier recule d'un coup avec la perche ; en coupe dans la nacelle, le tambour de l'enrouleur tourne et ravale le tuyau, le mou disparaît ; les deux valves s'ouvrent en même temps (signal → veille) ; le carburant (veille) remplit le tuyau et file dans la perche ; « trois tonnes » : la jauge du réservoir du Rafale monte aux deux tiers."
+    },
+    {
+      "id": "chute",
+      "hold": 0.4,
+      "text": "À environ [500|cinq cents] kilomètres-heure, tu crois qu'il faut viser vite. Non : tu ne fonces *pas* sur le panier. Tu l'approches au +pas+.",
+      "vo": "[firm, matter-of-fact] À environ cinq cents kilomètres-heure, tu crois qu'il faut viser vite. Non : tu ne fonces pas sur le panier. Tu l'approches au pas.",
+      "voir": "Recul lent : les deux avions branchés, immobiles l'un par rapport à l'autre, pendant que les nuages défilent à toute vitesse dessous ; sur « au pas », plus rien ne bouge entre la perche et le panier, seule la jauge 2 NŒUDS reste allumée ; le nom du compte s'allume en vert."
+    },
+    {
+      "id": "comment",
+      "hold": 0.3,
+      "text": "Et pourquoi il te fuyait ? L'onde de proue : l'air que ton nez pousse devant lui… repousse le panier. En +commentaire+ : tu le rates… tu insistes, ou tu *recules* ?",
+      "vo": "[conversational, curious] Et pourquoi il te fuyait ? [short pause] L'onde de proue : l'air que ton nez pousse devant lui... repousse le panier. [short pause] En commentaire : tu le rates... tu insistes, ou tu recules ?",
+      "voAlt": [
+        "[curious] Et pourquoi il te fuyait ? [short pause] L'onde de proue : l'air que ton nez pousse devant lui... repousse le panier. [short pause] En commentaire : tu le rates... tu insistes, ou tu recules ?"
+      ],
+      "voir": "Retour sur l'approche, au ralenti, de profil : une vague d'air (traits ink) part du nez du Rafale, s'étale devant lui et pousse le panier de côté (étiquette ONDE DE PROUE) ; « tu le rates » : le panier passe à côté de la perche, et deux chevrons s'allument, INSISTER · RECULER, sans réponse."
+    },
+    {
+      "id": "like",
+      "text": "+Like+ : pour ton ami qui galère à la pompe… même à l'*arrêt*.",
+      "vo": "[warm, conversational] Like : [short pause] pour ton ami qui galère à la pompe... même à l'arrêt.",
+      "voAlt": [
+        "[firm, matter-of-fact] Like : [short pause] pour ton ami qui galère à la pompe... même à l'arrêt."
+      ],
+      "voir": "Plan serré sur le raccord branché, le carburant qui coule toujours dans la perche ; les chevrons du like désignent la colonne de droite."
+    },
+    {
+      "id": "abo",
+      "hold": 0.2,
+      "text": "+Abonne-toi+ : prochain dossier, ta machine coupe l'eau : une onde file dans tes tuyaux à plus de [3 000|trois mille] *kilomètres-heure*.",
+      "vo": "[serious] Abonne-toi : [short pause] prochain dossier, ta machine coupe l'eau : une onde file dans tes tuyaux à plus de trois mille kilomètres-heure.",
+      "voir": "Le tuyau du ciel se fond en un tuyau de plomberie dans un mur aux rayons X (raccord de forme) ; une onde (signal) y file d'un bout à l'autre ; panneau « S'abonner pour l'ouvrir » et ses chevrons."
+    },
+    {
+      "id": "boucle",
+      "text": "Et pendant ce temps, là-haut…",
+      "vo": "[calm] Et pendant ce temps, là-haut,",
+      "voir": "On remonte le long du tuyau vers le ciel jusqu'à la première image : sous le nez du Rafale, la perche face au panier qui danse."
+    }
+  ],
+  "cues": {
+    "choc": "accroche:panier",
+    "tobench": "ouvre:on-0.14",
+    "explode": "ouvre:on",
+    "tozero": "zero-0.12",
+    "trigger": "reponse:contact-0.05",
+    "toverdict": "chute-0.12",
+    "verdict": "chute:pas",
+    "tocta": "comment-0.12",
+    "toloop": "boucle-0.12",
+    "rewind": "boucle:temps"
+  },
+  "bedVolume": 0.8,
+  "sons": [
+    {
+      "id": "068-rafale-vol",
+      "image": "le Rafale vole juste derrière le panier, moteurs réduits, dans le vent de vitesse (accroche, scène, zéro, chute)",
+      "duree": 5,
+      "prompt": "Exterior sound of a twin-engine fighter jet flying in close formation behind a large tanker aircraft at reduced throttle: steady deep jet engine roar blended with a strong high-speed wind rush, heard from just outside the cockpit, close, isolated, no music"
+    },
+    {
+      "id": "068-panier-tremble",
+      "image": "le panier au bout du tuyau secoué par les turbulences (accroche, scène « secouent », zéro « danse »)",
+      "duree": 3,
+      "prompt": "A metal and canvas funnel-shaped refueling drogue buffeting in a violent high-speed airstream: fast fabric flutter, rattling thin metal ribs and a whistling wind, close, isolated, no music"
+    },
+    {
+      "id": "068-tuyau-fouet",
+      "image": "le tuyau perd sa tension et part en fouet, le panier claque (scène « fouet », comment « tu le rates »)",
+      "duree": 2,
+      "prompt": "A thick heavy rubber hose whipping violently in a strong airstream: a sharp whip crack and a slapping snap of rubber against a metal funnel, close, isolated, no music"
+    },
+    {
+      "id": "068-enrouleur",
+      "image": "le tambour de l'enrouleur déroule le tuyau, puis le ravale (éclaté « enrouleur », réponse « avale le mou »)",
+      "duree": 3,
+      "prompt": "Motorized hose reel drum inside a metal aircraft wing pod winding a thick rubber hose: electric motor whir, rolling drum rumble and a brief brake squeal at the end, close, isolated, no music"
+    },
+    {
+      "id": "068-contact-valves",
+      "image": "la perche entre dans le raccord du panier, verrouillage, puis les deux valves s'ouvrent (réponse « Contact », « s'ouvrent »)",
+      "duree": 2,
+      "prompt": "A metal refueling probe nozzle pushing into a coupling: one solid metallic clunk of the latch locking, then a short pressurized hiss as two valves open together, close, isolated, no music"
+    },
+    {
+      "id": "068-carburant-coule",
+      "image": "le carburant coule à flot dans le tuyau et la perche (réponse « coule », like)",
+      "duree": 4,
+      "prompt": "Liquid fuel rushing under pressure through a thick rubber hose into a metal pipe: steady dense gurgling flow with a soft hiss, close, isolated, no music"
+    }
+  ],
+  "sfx": [
+    {
+      "type": "space",
+      "mix": 0.18
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -16,
+      "curve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          "explode",
+          0.5
+        ],
+        [
+          "tozero",
+          0.9
+        ],
+        [
+          "trigger",
+          1
+        ],
+        [
+          "toverdict",
+          0.45
+        ],
+        [
+          "tocta",
+          0.4
+        ],
+        [
+          "rewind",
+          0.8
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "sig-dossier.wav",
+      "at": 0.02,
+      "gain": -8,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "aspiration.wav",
+      "at": "ouvre-0.7",
+      "to": "ouvre-0.04",
+      "offset": 0.6,
+      "gain": -18
+    },
+    {
+      "type": "hush",
+      "from": "ouvre",
+      "to": "ouvre$+0.02",
+      "depth": -90
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.16",
+      "dur": 0.3,
+      "gain": -5,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.38",
+      "offset": 1.75,
+      "gain": -2,
+      "bus": "main",
+      "dur": 0.55,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "riser.wav",
+      "at": "tozero-2",
+      "to": "tozero",
+      "offset": 1.5,
+      "gain": -22
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "tozero",
+      "gain": -17,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "trigger",
+      "gain": -15,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "impact-sec.wav",
+      "at": "verdict",
+      "gain": -15
+    },
+    {
+      "type": "sample",
+      "file": "sig-boucle.wav",
+      "at": "rewind",
+      "gain": -8,
+      "offset": 0.6
+    }
+  ]
+}
