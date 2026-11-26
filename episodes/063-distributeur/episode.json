@@ -1,0 +1,364 @@
+{
+  "id": "063",
+  "serie": "dossier",
+  "slug": "distributeur",
+  "title": "Distributeur de billets",
+  "fps": 30,
+  "lead": 0.2,
+  "tail": 0.45,
+  "voice": {
+    "name": "Eric",
+    "voiceId": "9osbeK6KzhDRV0yX4rTq",
+    "model": "eleven_v4_turbo",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "speed": 1,
+    "seed": 21,
+    "language": "fr"
+  },
+  "cover": {
+    "at": "eclate$",
+    "title": [
+      "Distributeur",
+      "de billets"
+    ],
+    "cam": {
+      "tx": 0,
+      "ty": 8,
+      "tz": 0,
+      "d": 120,
+      "az": -40,
+      "el": 14,
+      "shift": -430,
+      "side": 0,
+      "fov": 28,
+      "roll": 0
+    }
+  },
+  "post": {
+    "keyword": "Distributeur de billets",
+    "caption": "Distributeur de billets, le DAB : certains se défendent seuls. Quand on les attaque, ils tachent d'encre l'argent qu'on leur arrache, sans personne pour appuyer. Et ces billets-là peuvent finir en caisse. Ta monnaie, tu la vérifies… ou jamais ?",
+    "hashtags": [
+      "#apprendresurtiktok",
+      "#commentcamarche",
+      "#distributeur",
+      "#argent",
+      "#billet"
+    ],
+    "pinned": "Ce système antivol est obligatoire dans les fourgons suédois et belges depuis 2007. Pas en France. Toi : ta monnaie, tu la vérifies… ou jamais ?",
+    "instagram": {
+      "caption": "Ton distributeur explose. Et ses billets se tachent d'encre. Tout seuls.\n\nDossier 063 : le distributeur de billets ouvert. Une cassette, sa liasse, un boîtier qui décide seul… et un réservoir d'encre indélébile qui couvre au moins vingt pour cent de chaque billet, avant que la fumée retombe.\n\nTa monnaie : tu la vérifies… ou jamais ?",
+      "hashtags": [
+        "#distributeur",
+        "#argent",
+        "#billet",
+        "#commentcamarche",
+        "#lesaviezvous"
+      ]
+    },
+    "youtube": {
+      "title": "Ton distributeur explose… et ses billets se tachent tout seuls : le distributeur de billets ouvert",
+      "description": "Dossier 063 — le distributeur de billets ouvert : certains distributeurs, et des coffres de fourgons, portent un système antivol de neutralisation des billets. Quand une attaque est détectée, sans intervention humaine, une encre indélébile marque toute la liasse, au moins vingt pour cent de la surface de chaque billet (norme citée par le fabricant OCP) : le butin devient inutilisable avant même d'être emporté, et l'encre ne s'enlève pas sans abîmer le papier. Un distributeur peut contenir jusqu'à cent mille euros (franceinfo). Un billet taché par cette encre n'est pas un billet abîmé : c'est un billet présumé volé. La Banque centrale européenne ne le remplace qu'à la demande de son premier détenteur, la victime, et il peut servir de preuve. La scène est reconstituée d'après un cas réel : à Houssen (Haut-Rhin), dans la nuit du 13 au 14 novembre 2025, un distributeur a explosé et ses billets ont été marqués à l'encre, selon une source proche du dossier (France 3 Grand Est). L'intérieur de la cassette est une reconstitution : aucune source ouverte ne le détaille. Sources : BCE, Banque de France, SICPA, Enderi, Wikipédia, France 3, franceinfo.\n\nConvoyeurs, techniciens des distributeurs : qu'est-ce qu'on a simplifié ? Et toi : ta monnaie, tu la vérifies… ou jamais ?",
+      "hashtags": [
+        "#shorts",
+        "#distributeur",
+        "#argent",
+        "#billet",
+        "#science"
+      ]
+    }
+  },
+  "sources": [
+    "Certains distributeurs (et des coffres de fourgons) portent un système antivol de neutralisation des billets ; l'agent le plus courant est l'encre ; pas toutes les machines — Wikipédia FR « Système antivol de neutralisation des billets de banque » [S] ; BCE, billets endommagés [P]",
+    "Le système se déclenche seul, sans intervention humaine, quand une effraction est détectée ; unité de contrôle autonome (« personne n'est là pour appuyer », « décide seul ») — Enderi, 16/07/2014, relais d'OCP [S]",
+    "Un déclenchement peut aussi être accidentel (panne, programmation, chute) — Banque de France, formulaire « Demande de remboursement de billets maculés », 02/01/2018 [P]",
+    "Un distributeur peut contenir jusqu'à cent mille euros — franceinfo, 13 h France 2, 02/07/2026 [S]",
+    "Le butin devient inutilisable avant d'arriver aux mains des voleurs ; l'encre est indélébile, elle ne s'enlève pas sans abîmer le papier — SICPA, encres de maculage [P]",
+    "Toute la liasse marquée, sur au moins 20 % de la surface de chaque billet (norme du métier) — Enderi, relais d'OCP [S]",
+    "Houssen (Haut-Rhin), nuit du 13 au 14/11/2025 : un distributeur explose ; ses billets « immédiatement marqués à l'encre » par le système, selon une source proche du dossier (« avant que la fumée retombe » traduit « immédiatement » ; aucun délai n'est chiffré) — France 3 Grand Est, 14/11/2025 [S]",
+    "Un billet taché par un dispositif antivol peut arriver en caisse : la BCE demande de le refuser — BCE, billets endommagés [P]",
+    "Un billet taché par un dispositif antivol n'est remplacé qu'à la demande de son premier détenteur, victime du crime, donc pas de celui qui l'a reçu en monnaie ; il pourrait servir de preuve — BCE, billets endommagés [P]",
+    "Épinglé : système rendu obligatoire pour le transport de fonds en Suède et en Belgique en 2007, pas en France — Wikipédia FR [S]",
+    "La scène (« ton distributeur », la nuit, la façade qui éclate) est un scénario reconstitué d'après le cas de Houssen ; l'attaque ne se montre que par son résultat (façade, fumée), jamais en séquence. L'intérieur de la cassette (coque, liasse, boîtier de contrôle, réservoir d'encre) est une reconstitution : aucune source ouverte ne le détaille, la voix ne dit que le principe. La couleur de l'encre n'est pas sourcée : la voix ne la nomme pas.",
+    "Annonce du 064 : quand le moteur s'arrête, la roue libre débraie le rotor, qui continue de tourner : l'hélicoptère descend en autorotation — FAA [P] (dossier 064)"
+  ],
+  "beats": [
+    {
+      "id": "accroche",
+      "text": "Ton distributeur *explose*. Et ses billets se tachent d'+encre+. Tout seuls.",
+      "vo": "[tense] Ton distributeur explose. Et ses billets se tachent d'encre. Tout seuls.",
+      "voAlt": [
+        "[firm, matter-of-fact] Ton distributeur explose. Et ses billets se tachent d'encre. Tout seuls."
+      ],
+      "voir": "Contre-plongée depuis le trottoir, en pleine nuit, l'événement déjà en cours : la façade du distributeur, sur 40 % de la largeur, éclate vers la caméra (flash, tôle, verre, fumée) ; dans le mur, aux rayons X, la cassette pleine de billets, petite mais lisible, son boîtier liseré de vert ; sur « encre », la tranche de la liasse change de couleur d'un coup, du bord vers le centre ; aucun geste d'attaque, aucune silhouette."
+    },
+    {
+      "id": "promesse",
+      "hold": 0.3,
+      "text": "Un de ces billets peut finir dans ta monnaie. Et dans ta main… il vaut *combien* ?",
+      "vo": "[firm, matter-of-fact] Un de ces billets peut finir dans ta monnaie. [short pause] Et dans ta main... il vaut combien ?",
+      "voir": "Raccord sur un billet taché qui quitte la liasse et tombe : il atterrit au comptoir d'une caisse, glissé entre deux billets propres de la monnaie qu'on rend ; sur « combien », gros plan sur le billet posé dans une paume ouverte, sa tache bien visible."
+    },
+    {
+      "id": "scene",
+      "hold": 0.3,
+      "text": "La façade vole en *éclats*. Derrière, le coffre : jusqu'à [100 000|cent mille] euros. Personne n'est là pour appuyer. Avant que la fumée retombe… la +cassette+ doit tout marquer.",
+      "vo": "[tense] La façade vole en éclats. Derrière, le coffre : jusqu'à cent mille euros. Personne n'est là pour appuyer. Avant que la fumée retombe... la cassette doit tout marquer.",
+      "voir": "Retour au même instant, plan bas sur le trottoir : les morceaux de façade retombent, le chrono démarre ; on traverse le mur aux rayons X jusqu'au coffre et à ses liasses ; la rue vide, la station déserte, personne nulle part ; la fumée en suspens qui commence à descendre ; on resserre sur une cassette pleine : c'est elle qu'on ouvre."
+    },
+    {
+      "id": "ouvre",
+      "hold": 0.4,
+      "text": "Alors… on l'ouvre.",
+      "vo": "[calm] Alors... on l'ouvre.",
+      "voAlt": [
+        "[calm] Alors... [short pause] on l'ouvre."
+      ],
+      "voir": "La cassette sortie du coffre, pleine, sur son halo, de trois quarts ; elle s'éclate sur « on »."
+    },
+    {
+      "id": "eclate",
+      "hold": 0.2,
+      "text": "La cassette : des billets serrés en liasse. Dans certains distributeurs seulement, un boîtier veille avec eux, et décide seul. Et au cœur… un réservoir d'+encre+.",
+      "vo": "[conversational, curious] La cassette : des billets serrés en liasse. Dans certains distributeurs seulement, un boîtier veille avec eux, et décide seul. Et au cœur... un réservoir d'encre.",
+      "voAlt": [
+        "[curious] La cassette : des billets serrés en liasse. Dans certains distributeurs seulement, un boîtier veille avec eux, et décide seul. Et au cœur... un réservoir d'encre."
+      ],
+      "voir": "On suit la cassette de l'extérieur vers le cœur : la coque s'écarte ; la liasse de billets serrés, nommée ; contre elle, le boîtier de contrôle, liseré vert, étiqueté « décide seul » ; au bout, isolé, le réservoir d'encre, le cœur, qui s'allume sur « encre »."
+    },
+    {
+      "id": "principe",
+      "text": "Pourquoi ? Le butin devient inutilisable, avant même d'être emporté. Chez un fabricant, l'encre couvre au moins [20|vingt] pour cent de chaque billet. +Indélébile+ : elle ne part pas sans abîmer le papier.",
+      "vo": "[curious] Pourquoi ? [short pause] Le butin devient inutilisable, avant même d'être emporté. Chez un fabricant, l'encre couvre au moins vingt pour cent de chaque billet. Indélébile : elle ne part pas sans abîmer le papier.",
+      "voir": "La liasse dans sa cassette, une étiquette de valeur au-dessus qui s'éteint pendant que l'encre la gagne, la cassette encore dans le coffre ; puis un seul billet en très gros plan, de trois quarts : la tache s'étale et en couvre un cinquième, une jauge « 20 % » se remplit à côté ; coupe dans l'épaisseur du billet : l'encre prise entre les fibres du papier, impossible à séparer."
+    },
+    {
+      "id": "repos",
+      "text": "Le reste du temps, il veille, sans personne. Il arrive même qu'il se déclenche par accident. Et un jour… ton distributeur *explose*.",
+      "vo": "[warm, conversational] Le reste du temps, il veille, sans personne. Il arrive même qu'il se déclenche par accident. Et un jour... ton distributeur explose.",
+      "voAlt": [
+        "[curious] Le reste du temps, il veille, sans personne. Il arrive même qu'il se déclenche par accident. Et un jour... ton distributeur explose."
+      ],
+      "voir": "La cassette remontée, au repos dans le coffre aux rayons X, la rue calme au-delà du mur ; le boîtier seul, une petite lueur verte qui veille ; sur « panne », le boîtier grésille et une goutte d'encre perle sur la tranche de la liasse : un déclenchement pour rien ; sur « explose », retour au cadre de l'accroche, la façade qui se fend."
+    },
+    {
+      "id": "zero",
+      "hold": 0.2,
+      "text": "Comme à Houssen, en Alsace, l'an dernier. La façade part. Et ici, dans le noir, le boîtier détecte l'*attaque*.",
+      "vo": "[firm, matter-of-fact] Comme à Houssen, en Alsace, l'an dernier. La façade part. Et ici, dans le noir, le boîtier détecte l'attaque.",
+      "voir": "Le chrono reprend : plan large de nuit, une station-service et son distributeur, un carton « Houssen · nuit du 13 au 14/11/2025 » ; la façade part en débris et fumée (le résultat, jamais le geste) ; on plonge dans le noir du coffre : le boîtier s'allume en vert, il a senti l'attaque."
+    },
+    {
+      "id": "reponse",
+      "hold": 0.3,
+      "text": "L'encre *jaillit* dans la cassette. Elle traverse la liasse. Billet après billet. Jusqu'au dernier. Avant que la fumée retombe… le butin est +marqué+.",
+      "vo": "[tense] L'encre jaillit dans la cassette. Elle traverse la liasse. Billet après billet. Jusqu'au dernier. Avant que la fumée retombe... le butin est marqué.",
+      "voir": "Le climax en grand, la cassette plein cadre aux rayons X : le réservoir se libère, l'encre jaillit et traverse la liasse en un front qui avance, chaque billet bascule l'un après l'autre jusqu'au dernier ; à travers le mur, la fumée encore en l'air ; sur « marqué », la liasse entière teintée, la fumée retombe sur le trottoir."
+    },
+    {
+      "id": "chute",
+      "hold": 0.4,
+      "text": "Voilà son secret : ce billet taché n'est *pas* un billet abîmé. C'est un billet présumé +volé+. Et il peut servir de preuve.",
+      "vo": "[firm, matter-of-fact] Voilà son secret : ce billet taché n'est pas un billet abîmé. C'est un billet présumé volé. Et il peut servir de preuve.",
+      "voir": "Deux billets côte à côte sur le comptoir : à gauche, un billet déchiré par accident ; à droite, le billet taché d'encre ; sur « pas », l'étiquette « abîmé » se barre sous le billet taché ; sur « volé », elle devient « volé » ; sur « preuve », un scellé l'entoure ; le nom du compte s'allume."
+    },
+    {
+      "id": "comment",
+      "hold": 0.3,
+      "text": "Et dans ta main, il vaut combien ? Pour toi : peut-être *rien*. Le remboursement est prévu pour le premier détenteur, la victime. En +commentaire+ : ta monnaie, tu la vérifies… ou *jamais* ?",
+      "vo": "[conversational, curious] Et dans ta main, il vaut combien ? [short pause] Pour toi : peut-être rien. Le remboursement est prévu pour le premier détenteur, la victime. [short pause] En commentaire : ta monnaie, tu la vérifies... ou jamais ?",
+      "voAlt": [
+        "[curious] Et dans ta main, il vaut combien ? [short pause] Pour toi : peut-être rien. Le remboursement est prévu pour le premier détenteur, la victime. [short pause] En commentaire : ta monnaie, tu la vérifies... ou jamais ?"
+      ],
+      "voir": "Le billet taché dans la paume, au comptoir ; sur « rien », son étiquette de valeur s'éteint ; une ligne remonte de la paume jusqu'au coffre éventré : deux cases, « toi » barrée, « la victime » en vert, reliée au remboursement ; sur la question, deux cases face à face : une main qui recompte sa monnaie, une main qui la fourre dans sa poche sans regarder."
+    },
+    {
+      "id": "like",
+      "text": "+Like+ : pour ton ami qui rend la monnaie toute la *journée*.",
+      "vo": "[warm, conversational] Like : [short pause] pour ton ami qui rend la monnaie toute la journée.",
+      "voAlt": [
+        "[firm, matter-of-fact] Like : [short pause] pour ton ami qui rend la monnaie toute la journée."
+      ],
+      "voir": "La caisse de jour, la monnaie qui passe de main en main, des billets propres ; les chevrons désignent la colonne de boutons."
+    },
+    {
+      "id": "abo",
+      "hold": 0.2,
+      "text": "+Abonne-toi+ : prochain dossier, l'hélicoptère sans moteur. Moteur coupé, ton hélico ne tombe pas comme une pierre : son rotor *tourne*.",
+      "vo": "[serious] Abonne-toi : [short pause] prochain dossier, l'hélicoptère sans moteur. Moteur coupé, ton hélico ne tombe pas comme une pierre : son rotor tourne.",
+      "voir": "Le panneau « S'abonner pour l'ouvrir », le dossier suivant sous scellés : un hélicoptère dont le rotor tourne encore, ses chevrons."
+    },
+    {
+      "id": "boucle",
+      "text": "Et pendant qu'il tourne…",
+      "vo": "[calm] Et pendant qu'il tourne,",
+      "voir": "On redescend vers le plan d'ouverture : la contre-plongée depuis le trottoir, de nuit, jusqu'au cadre exact de la première image, la façade du distributeur qui éclate."
+    }
+  ],
+  "cues": {
+    "choc": "accroche:explose",
+    "tobench": "ouvre:on-0.14",
+    "explode": "ouvre:on",
+    "tozero": "zero-0.12",
+    "trigger": "reponse:jaillit-0.05",
+    "toverdict": "chute-0.12",
+    "verdict": "chute:pas",
+    "tocta": "comment-0.12",
+    "toloop": "boucle-0.12",
+    "rewind": "boucle:tourne"
+  },
+  "bedVolume": 0.8,
+  "sons": [
+    {
+      "id": "063-rue-nuit",
+      "image": "la rue de nuit autour du distributeur, avant et après l'explosion (accroche, scène, zéro)",
+      "reprend": "amb-rue"
+    },
+    {
+      "id": "063-facade-eclate",
+      "image": "la façade du distributeur éclate, tôle et verre retombent sur le trottoir (accroche, scène, zéro)",
+      "duree": 4,
+      "prompt": "Night street, the front panel of a cash machine bursting outward: one sharp blast, then sheet metal and glass shards clattering onto concrete pavement and settling, medium distance, outdoors, isolated, no music"
+    },
+    {
+      "id": "063-cassette",
+      "image": "la cassette de billets qui sort du coffre sur ses rails (ouvre, éclaté)",
+      "duree": 1.5,
+      "prompt": "Heavy metal cash cassette sliding out along steel rails inside a safe and stopping: smooth metallic slide, then a firm latch clack, close, isolated, no music"
+    },
+    {
+      "id": "063-boitier",
+      "image": "le boîtier de contrôle qui s'allume et détecte l'attaque (zéro)",
+      "reprend": "relais"
+    },
+    {
+      "id": "063-encre-jaillit",
+      "image": "l'encre jaillit dans la cassette et traverse la liasse, billet après billet (réponse)",
+      "duree": 2.5,
+      "prompt": "A small capsule of liquid ink bursting and spraying hard through a tight stack of paper banknotes: a sharp wet hiss and spatter, then a soft crackle of soaking paper, very close, isolated, no music"
+    },
+    {
+      "id": "063-monnaie",
+      "image": "la monnaie rendue au comptoir, le billet taché glissé dans la main (promesse, commentaire, like)",
+      "duree": 2.5,
+      "prompt": "Shop checkout counter: a few paper banknotes counted out and handed over, crisp paper rustle and soft flicks, then a cash drawer sliding shut, close, indoors, isolated, no music"
+    }
+  ],
+  "sfx": [
+    {
+      "type": "space",
+      "mix": 0.18
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -16,
+      "curve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          "explode",
+          0.5
+        ],
+        [
+          "tozero",
+          0.9
+        ],
+        [
+          "trigger",
+          1
+        ],
+        [
+          "toverdict",
+          0.45
+        ],
+        [
+          "tocta",
+          0.4
+        ],
+        [
+          "rewind",
+          0.8
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "sig-dossier.wav",
+      "at": 0.02,
+      "gain": -8,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "aspiration.wav",
+      "at": "ouvre-0.7",
+      "to": "ouvre-0.04",
+      "offset": 0.6,
+      "gain": -18
+    },
+    {
+      "type": "hush",
+      "from": "ouvre",
+      "to": "ouvre$+0.02",
+      "depth": -90
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.16",
+      "dur": 0.3,
+      "gain": -5,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.38",
+      "offset": 1.75,
+      "gain": -2,
+      "bus": "main",
+      "dur": 0.55,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "riser.wav",
+      "at": "tozero-2",
+      "to": "tozero",
+      "offset": 1.5,
+      "gain": -22
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "tozero",
+      "gain": -17,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "trigger",
+      "gain": -15,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "impact-sec.wav",
+      "at": "verdict",
+      "gain": -15
+    },
+    {
+      "type": "sample",
+      "file": "sig-boucle.wav",
+      "at": "rewind",
+      "gain": -8,
+      "offset": 0.6
+    }
+  ]
+}
