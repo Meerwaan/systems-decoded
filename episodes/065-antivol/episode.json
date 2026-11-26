@@ -1,0 +1,369 @@
+{
+  "id": "065",
+  "serie": "dossier",
+  "slug": "antivol",
+  "title": "Portique antivol",
+  "fps": 30,
+  "lead": 0.2,
+  "tail": 0.45,
+  "voice": {
+    "name": "Eric",
+    "voiceId": "9osbeK6KzhDRV0yX4rTq",
+    "model": "eleven_v4_turbo",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "speed": 1,
+    "seed": 21,
+    "language": "fr"
+  },
+  "cover": {
+    "at": "eclate$",
+    "title": [
+      "Portique",
+      "antivol"
+    ],
+    "cam": {
+      "tx": 0,
+      "ty": 8,
+      "tz": 0,
+      "d": 120,
+      "az": -40,
+      "el": 14,
+      "shift": -430,
+      "side": 0,
+      "fov": 28,
+      "roll": 0
+    }
+  },
+  "post": {
+    "keyword": "Portique antivol",
+    "caption": "Portique antivol, l'alarme à la sortie du magasin : tu as payé, et ça sonne quand même. Le portique ne cherche pas un voleur. Il appelle… et quelque chose, dans ton sac, lui répond. Le portique sonne : tu t'arrêtes… ou tu continues ?",
+    "hashtags": [
+      "#apprendresurtiktok",
+      "#commentcamarche",
+      "#antivol",
+      "#magasin",
+      "#noel"
+    ],
+    "pinned": "L'autre famille d'étiquettes n'a pas de lamelle : un circuit accordé, grillé à la caisse. Toi : le portique sonne, tu t'arrêtes ou tu continues ?",
+    "instagram": {
+      "caption": "Ton sac passe. Le portique sonne. Et tu as tout payé.\n\nDossier 065 : le portique antivol ouvert. Dans les bornes, une antenne qui appelle et une autre qui écoute. Dans certaines étiquettes, une bande aimantée et une lamelle de métal qui vibre cinquante-huit mille fois par seconde, comme un diapason. Le portique ne sait pas si tu as payé : il n'entend que sa note.\n\nLe portique sonne : tu t'arrêtes… ou tu continues ?",
+      "hashtags": [
+        "#antivol",
+        "#magasin",
+        "#noel",
+        "#commentcamarche",
+        "#lesaviezvous"
+      ]
+    },
+    "youtube": {
+      "title": "Tu as tout payé… et le portique sonne : le portique antivol ouvert",
+      "description": "Dossier 065 — le portique antivol ouvert : les deux bornes à la sortie du magasin ne cherchent pas un voleur et ne savent pas si tu as payé. Une antenne envoie de brèves salves de champ magnétique, une autre écoute juste après. Il existe deux grandes familles d'étiquettes ; dans la famille acousto-magnétique, sous une coque de plastique, une bande aimantée règle une lamelle de métal amorphe, libre dans sa cavité. Aimanté, ce métal change de longueur (la magnétostriction) : comme un diapason, la lamelle a sa note, 58 000 vibrations par seconde. Quand la salve s'arrête, elle vibre encore un instant ; c'est cet écho, à la bonne fréquence et au bon moment, qui déclenche l'alarme. À la caisse, l'étiquette ne quitte pas l'article : un champ démagnétise la bande de réglage, la lamelle n'est plus accordée et ne répond plus. L'autre famille, dite RF, est un petit circuit accordé vers 8,2 MHz, mis hors d'usage à la caisse par un champ fort. Une alarme sans vol vient le plus souvent d'une étiquette mal ou pas désactivée, parfois d'une étiquette d'un autre magasin. Une reconstitution : la scène est un scénario ; le mécanisme suit le brevet US7626502, Wikipédia (Electronic article surveillance), Futura-sciences et Hellopro.\n\nCaissiers, agents de sécurité : qu'est-ce qu'on a simplifié ? Et toi : le portique sonne, tu t'arrêtes… ou tu continues ?",
+      "hashtags": [
+        "#shorts",
+        "#antivol",
+        "#magasin",
+        "#noel",
+        "#science"
+      ]
+    }
+  },
+  "sources": [
+    "Un portique antivol : deux bornes à la sortie ; une antenne envoie des salves, une autre écoute juste après ; ce sont les étiquettes qui répondent — en.wikipedia « Electronic article surveillance » [S] ; brevet US7626502 [P]",
+    "« Le portique ne cherche pas un voleur » : il détecte une étiquette non désactivée et ne sait pas si l'article est payé — dossier de faits (« À ne pas dire ») ; Hellopro, fausses alarmes [S]",
+    "« Certaines étiquettes » : deux familles vues en France, AM (acousto-magnétique, 58 kHz, lamelle) et RF (circuit accordé, 8,2 MHz) ; aucune part de marché établie, le film ne dit pas laquelle domine — Futura-sciences, Hellopro [S] ; en.wikipedia EAS [S]",
+    "Étiquette AM : coque de plastique (PVC thermoformé) avec une cavité où la lamelle bouge librement ; une bande de polarisation aimantée qui règle la fréquence ; une lamelle de métal amorphe magnétostrictif — brevet US7626502 [P]",
+    "« Aimanté, ce métal change de longueur : la magnétostriction » — brevet US7626502 [P] ; « comme un diapason, la lamelle a sa note » : analogie du film, pas dans la source (fréquence propre de résonance)",
+    "« Cinquante-huit mille fois par seconde » : résonance de l'étiquette AM à 58 kHz — brevet US7626502 [P]",
+    "« Ton étiquette n'a pas de pile » : l'étiquette n'est pas alimentée, c'est la salve du portique qui la fait vibrer — déduit du mécanisme décrit par le brevet US7626502 (il ne le dit pas en toutes lettres) ; en.wikipedia EAS [S]",
+    "Salve brève, puis la borne se tait ; la lamelle continue de vibrer un instant (« ring-down ») et l'antenne réceptrice capte ce signal ; l'alarme ne part que si la fréquence et le timing correspondent (« bonne note, bon rythme ») — brevet US7626502 [P] ; en.wikipedia EAS [S]",
+    "À la caisse (AM) : un champ alternatif démagnétise la bande de réglage, la fréquence de résonance s'écarte de 58 kHz, l'étiquette reste sur l'article mais ne répond plus (« désaccorde », « sourde » : image simplifiée) — brevet US7626502 [P]",
+    "Alarme sans vol : le plus souvent une étiquette mal ou pas désactivée — Hellopro [S] ; parfois l'étiquette d'un autre magasin (« tag pollution ») — en.wikipedia EAS [S]",
+    "La scène est un scénario : un client qui a payé, l'alarme à la sortie, les clients qui se retournent, un vigile qui s'avance, l'étiquette sous une boîte ; aucun cas réel, aucune règle de droit dite (la fouille n'est pas évoquée)",
+    "Image : la place des antennes dans les bornes, l'ordre des couches de l'étiquette (≈ 45 × 10 mm, Hellopro [S] ; lamelle ≈ 38 mm, brevet Herzer vu en extrait [S]) et l'amplitude de la vibration sont reconstitués ; la vibration est agrandie, elle est invisible à l'œil et inaudible",
+    "Annonce : à 50 km/h sur la neige, ≈ 49 m pour s'arrêter en pneu été contre ≈ 30 m en pneu hiver (« une vingtaine de mètres plus loin ») — essai Autobild 2025 via testpneus.fr [S]",
+    "Épinglé : l'étiquette RF, circuit accordé sur 8,2 MHz, rendue inutilisable à la caisse par un champ fort qui claque son condensateur — en.wikipedia EAS [S, article signalé peu sourcé]"
+  ],
+  "beats": [
+    {
+      "id": "accroche",
+      "text": "Ton sac passe. Le portique *sonne*. Et tu as tout +payé+.",
+      "vo": "[tense] Ton sac passe. Le portique sonne. Et tu as tout payé.",
+      "voAlt": [
+        "[firm, matter-of-fact] Ton sac passe. Le portique sonne. Et tu as tout payé."
+      ],
+      "voir": "Plan bas au ras du sol, entre les deux bornes du portique vues d'en bas, l'événement déjà en cours : un sac de courses tenu à bout de bras passe au premier plan sur 40 % de la largeur ; aux rayons X dans le sac, une boîte, et collée dessous une étiquette dont la lamelle frémit en vert veille devant le halo ; derrière, la porte vitrée et la nuit de décembre. Sur « sonne », les voyants des deux bornes passent au rouge signal et pulsent ; sur « payé », le ticket de caisse dépasse de la poche du client."
+    },
+    {
+      "id": "promesse",
+      "hold": 0.3,
+      "text": "Le portique ne cherche pas un voleur. Il a appelé… et ton sac a +répondu+. Mais pourquoi *toi* ?",
+      "vo": "[firm, matter-of-fact] Le portique ne cherche pas un voleur. Il a appelé... et ton sac a répondu. [short pause] Mais pourquoi toi ?",
+      "voir": "De la borne gauche part un anneau d'onde qui traverse le passage et le sac ; dans le sac, la lamelle renvoie une petite onde verte vers la borne droite, qui s'allume ; sur « pourquoi toi ? », gros plan sur le sac : la boîte, l'étiquette dessous, liserée de rouge."
+    },
+    {
+      "id": "scene",
+      "hold": 0.3,
+      "text": "Tout le magasin se *retourne*. Le vigile s'avance. Ce qui a répondu est dans ton sac. Trouve-le avant lui. Sous une boîte… une +étiquette+.",
+      "vo": "[tense] Tout le magasin se retourne. Le vigile s'avance. Ce qui a répondu est dans ton sac. Trouve-le avant lui. Sous une boîte... une étiquette.",
+      "voir": "Même seconde, la caméra se relève derrière le client figé entre les bornes rouges : dans la file des caisses, les clients aux rayons X tournent la tête un par un, le chrono démarre ; près de la porte, le vigile fait un pas vers lui ; on plonge dans le sac : les articles aux rayons X, la boîte, et collée dessous l'étiquette blanche, pleine, sur son halo : c'est elle qu'on ouvre."
+    },
+    {
+      "id": "ouvre",
+      "hold": 0.4,
+      "text": "Alors… on l'ouvre.",
+      "vo": "[calm] Alors... on l'ouvre.",
+      "voAlt": [
+        "[calm] Alors... [short pause] on l'ouvre."
+      ],
+      "voir": "L'étiquette sortie du sac, pleine, de trois quarts sur son halo ; elle s'éclate sur « on »."
+    },
+    {
+      "id": "eclate",
+      "hold": 0.2,
+      "text": "Dans certaines étiquettes, sous une coque de plastique : une bande aimantée, le réglage. Et juste à côté, libre dans sa cavité… le cœur : une +lamelle+ de métal.",
+      "vo": "[conversational, curious] Dans certaines étiquettes, sous une coque de plastique : une bande aimantée, le réglage. Et juste à côté, libre dans sa cavité... le cœur : une lamelle de métal.",
+      "voAlt": [
+        "[curious] Dans certaines étiquettes, sous une coque de plastique : une bande aimantée, le réglage. Et juste à côté, libre dans sa cavité... le cœur : une lamelle de métal."
+      ],
+      "voir": "On descend dans l'étiquette, couche par couche : la coque de plastique se soulève (étiquette « coque ») ; dessous, la bande aimantée, sombre, nommée « réglage », ses lignes de champ esquissées ; à côté, la cavité ; au bout, la lamelle de métal, fine et brillante, isolée sur son halo, liserée de vert : le cœur."
+    },
+    {
+      "id": "principe",
+      "text": "Pourquoi elle répond ? Aimanté, ce métal change de longueur : la magnétostriction. Comme un diapason, la lamelle a sa note : [58 000|cinquante-huit mille] fois par seconde. Joue-la… elle +chante+.",
+      "vo": "[curious] Pourquoi elle répond ? [short pause] Aimanté, ce métal change de longueur : la magnétostriction. Comme un diapason, la lamelle a sa note : cinquante-huit mille fois par seconde. Joue-la... elle chante.",
+      "voir": "Gros plan sur la lamelle : des lignes de champ la traversent, elle s'allonge et se raccourcit (exagéré, étiquette « magnétostriction ») ; à côté d'elle, un diapason qui vibre au même rythme ; « 58 000 / s » dans l'en-tête ; sur « chante », un champ qui pulse à son rythme et la lamelle vibre fort, des ondes vertes en partent."
+    },
+    {
+      "id": "repos",
+      "text": "Ton étiquette n'a pas de pile : elle attend. Dans les bornes, une antenne appelle sur sa note. L'autre écoute. Et ton sac passe… *entre* les deux.",
+      "vo": "[warm, conversational] Ton étiquette n'a pas de pile : elle attend. Dans les bornes, une antenne appelle sur sa note. L'autre écoute. Et ton sac passe... entre les deux.",
+      "voAlt": [
+        "[curious] Ton étiquette n'a pas de pile : elle attend. Dans les bornes, une antenne appelle sur sa note. L'autre écoute. Et ton sac passe... entre les deux."
+      ],
+      "voir": "Dans le sac, l'étiquette au repos : la lamelle immobile, vert pâle, rien d'autre dans la coque ; on recule jusqu'au portique : dans la borne gauche, l'antenne d'émission nommée pulse à intervalles réguliers ; dans la borne droite, l'antenne de réception nommée, immobile, qui écoute ; sur « entre », le sac avance dans le passage."
+    },
+    {
+      "id": "zero",
+      "hold": 0.2,
+      "text": "Tu passes. La borne appelle. Une salve brève, sur sa note. Dans ton sac, la lamelle *vibre*.",
+      "vo": "[firm, matter-of-fact] Tu passes. La borne appelle. Une salve brève, sur sa note. Dans ton sac, la lamelle vibre.",
+      "voir": "Le chrono revient : la vue basse de l'accroche, le sac entre les bornes ; la borne gauche lance une salve, un anneau d'onde court ; on suit l'onde jusque dans le sac : la lamelle se met à vibrer, de plus en plus fort."
+    },
+    {
+      "id": "reponse",
+      "hold": 0.3,
+      "text": "La borne se tait. Mais la lamelle, elle, vibre +encore+. L'autre antenne entend cet écho. Bonne note. Bon rythme. Et le portique… *sonne*.",
+      "vo": "[tense] La borne se tait. Mais la lamelle, elle, vibre encore. L'autre antenne entend cet écho. Bonne note. Bon rythme. Et le portique... sonne.",
+      "voir": "Le climax en grand : la salve s'arrête net, la borne gauche s'éteint ; seule, énorme à l'écran, la lamelle continue de vibrer et ses ondes vertes décroissent ; l'écho file vers la borne droite, l'antenne de réception s'allume ; deux cases s'allument dans la borne, « note » puis « rythme » ; sur « sonne », les deux bornes passent au rouge, plan large du magasin, toutes les têtes tournées vers le client."
+    },
+    {
+      "id": "chute",
+      "hold": 0.4,
+      "text": "Voilà le secret : à la caisse, ta lamelle ne part *pas*. Un champ la désaccorde. Elle reste là… mais +sourde+.",
+      "vo": "[firm, matter-of-fact] Voilà le secret : à la caisse, ta lamelle ne part pas. Un champ la désaccorde. Elle reste là... mais sourde.",
+      "voir": "Retour à la caisse, quelques minutes plus tôt : la boîte glisse sur le plateau de désactivation, un champ le traverse, la bande de réglage passe de l'aimanté (lignes de champ) au neutre ; la lamelle reste en place dans la coque ; sur « sourde », une salve du portique la traverse sans qu'elle bouge ; le nom du compte s'allume."
+    },
+    {
+      "id": "comment",
+      "hold": 0.3,
+      "text": "Alors pourquoi *toi* ? Le plus souvent, la caisse ne l'a pas rendue sourde. Parfois, l'étiquette vient d'un autre magasin. En +commentaire+ : le portique sonne… tu t'arrêtes, ou tu *continues* ?",
+      "vo": "[conversational, curious] Alors pourquoi toi ? [short pause] Le plus souvent, la caisse ne l'a pas rendue sourde. Parfois, l'étiquette vient d'un autre magasin. [short pause] En commentaire : le portique sonne... tu t'arrêtes, ou tu continues ?",
+      "voAlt": [
+        "[curious] Alors pourquoi toi ? [short pause] Le plus souvent, la caisse ne l'a pas rendue sourde. Parfois, l'étiquette vient d'un autre magasin. [short pause] En commentaire : le portique sonne... tu t'arrêtes, ou tu continues ?"
+      ],
+      "voir": "Dans le sac du client : l'étiquette sous la boîte, sa bande de réglage encore aimantée (la caisse l'a ratée) ; puis, dans une poche du sac, l'étiquette d'un autre magasin, elle aussi aimantée ; sur la question, deux cases face à face entre les bornes rouges : un pied qui s'arrête, un pied qui continue vers la porte."
+    },
+    {
+      "id": "like",
+      "text": "+Like+ : pour ton ami qui a déjà rougi entre deux *bornes*.",
+      "vo": "[warm, conversational] Like : [short pause] pour ton ami qui a déjà rougi entre deux bornes.",
+      "voAlt": [
+        "[firm, matter-of-fact] Like : [short pause] pour ton ami qui a déjà rougi entre deux bornes."
+      ],
+      "voir": "Le portique se tait, ses voyants repassent au vert ; un autre client passe sans rien ; les chevrons désignent la colonne de boutons."
+    },
+    {
+      "id": "abo",
+      "hold": 0.2,
+      "text": "+Abonne-toi+ : prochain dossier, à [50|cinquante] kilomètres-heure sur la neige, un pneu été s'arrête une vingtaine de mètres plus loin qu'un pneu *hiver*.",
+      "vo": "[serious] Abonne-toi : [short pause] prochain dossier, à cinquante kilomètres-heure sur la neige, un pneu été s'arrête une vingtaine de mètres plus loin qu'un pneu hiver.",
+      "voir": "Le panneau « S'abonner pour l'ouvrir », le dossier suivant sous scellés (un pneu sur une route enneigée), ses chevrons."
+    },
+    {
+      "id": "boucle",
+      "text": "Et en sortant du magasin…",
+      "vo": "[calm] Et en sortant du magasin,",
+      "voir": "On redescend vers le plan d'ouverture : la sortie du magasin vue d'en bas, entre les deux bornes, le sac qui arrive."
+    }
+  ],
+  "cues": {
+    "choc": "accroche:sonne",
+    "tobench": "ouvre:on-0.14",
+    "explode": "ouvre:on",
+    "tozero": "zero-0.12",
+    "trigger": "reponse:sonne-0.05",
+    "toverdict": "chute-0.12",
+    "verdict": "chute:pas",
+    "tocta": "comment-0.12",
+    "toloop": "boucle-0.12",
+    "rewind": "boucle:sortant"
+  },
+  "bedVolume": 0.8,
+  "sons": [
+    {
+      "id": "065-portique-alarme",
+      "image": "les deux bornes passent au rouge et l'alarme du portique retentit (accroche « sonne », réponse « sonne »)",
+      "duree": 3,
+      "prompt": "Retail store anti-theft security gate alarm at a shop exit: loud repeating electronic two-tone beeping from two pedestals, medium distance, indoor store acoustics with glass doors, isolated, no music"
+    },
+    {
+      "id": "065-amb-magasin",
+      "image": "le magasin plein avant Noël, autour des caisses (accroche, scène, comment)",
+      "duree": 5,
+      "prompt": "Busy supermarket checkout area before Christmas: distant crowd murmur without intelligible words, shopping trolley wheels, faint checkout scanner beeps far away, indoor, isolated, no music"
+    },
+    {
+      "id": "065-sac-courses",
+      "image": "le sac de courses qui passe entre les bornes au premier plan (accroche, repos, zéro, boucle)",
+      "duree": 2,
+      "prompt": "Paper and plastic shopping bag with boxed items swinging and rustling as someone walks past, close, isolated, no music"
+    },
+    {
+      "id": "065-diapason",
+      "image": "le diapason qui vibre à côté de la lamelle, puis la lamelle qui « chante » encore après la salve (principe, réponse « encore »)",
+      "duree": 4,
+      "prompt": "A small steel tuning fork struck lightly once: clear pure high ring that slowly decays to silence, close, quiet room, isolated, no music"
+    },
+    {
+      "id": "065-caisse",
+      "image": "la boîte glisse sur le plateau de la caisse et passe sur le désactivateur (chute)",
+      "duree": 1.5,
+      "prompt": "Cardboard box sliding across a supermarket checkout counter over a scanner glass, followed by one short checkout scanner beep, close, isolated, no music"
+    },
+    {
+      "id": "065-pas-vigile",
+      "image": "le vigile fait un pas vers le client (scène « s'avance »)",
+      "duree": 2,
+      "reserve": true,
+      "prompt": "Two or three firm footsteps of hard-soled shoes on a polished shop floor, approaching, indoor, isolated, no music"
+    }
+  ],
+  "sfx": [
+    {
+      "type": "space",
+      "mix": 0.18
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -16,
+      "curve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          "explode",
+          0.5
+        ],
+        [
+          "tozero",
+          0.9
+        ],
+        [
+          "trigger",
+          1
+        ],
+        [
+          "toverdict",
+          0.45
+        ],
+        [
+          "tocta",
+          0.4
+        ],
+        [
+          "rewind",
+          0.8
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "sig-dossier.wav",
+      "at": 0.02,
+      "gain": -8,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "aspiration.wav",
+      "at": "ouvre-0.7",
+      "to": "ouvre-0.04",
+      "offset": 0.6,
+      "gain": -18
+    },
+    {
+      "type": "hush",
+      "from": "ouvre",
+      "to": "ouvre$+0.02",
+      "depth": -90
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.16",
+      "dur": 0.3,
+      "gain": -5,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.38",
+      "offset": 1.75,
+      "gain": -2,
+      "bus": "main",
+      "dur": 0.55,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "riser.wav",
+      "at": "tozero-2",
+      "to": "tozero",
+      "offset": 1.5,
+      "gain": -22
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "tozero",
+      "gain": -17,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "trigger",
+      "gain": -15,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "impact-sec.wav",
+      "at": "verdict",
+      "gain": -15
+    },
+    {
+      "type": "sample",
+      "file": "sig-boucle.wav",
+      "at": "rewind",
+      "gain": -8,
+      "offset": 0.6
+    }
+  ]
+}
