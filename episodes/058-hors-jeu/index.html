@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fr" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Système Décodé · 058 · Hors-jeu</title>
+    <link rel="stylesheet" href="gen/brand.css" />
+    <script src="gen/gsap.min.js"></script>
+    <style>
+      /* Les dispositifs récurrents (en-tête, étiquettes, titre barré, les trois appels à l'action) sont stylés dans
+         kit/brand.css. Ici : ce qui n'existe que dans cet épisode. */
+
+      /* le second compteur de l'en-tête (.hud__count est signal par défaut) : les mesures du capteur, en veille */
+      #hud-count { color: var(--veille); }
+      /* les étiquettes : couleur fixée par identifiant (.chip--live est signal par défaut) */
+      #chip-toi-a, #chip-mate-a, #chip-passeur-a, #chip-defense-a, #chip-marge-a, #chip-humain-a,
+      #chip-pied-b, #chip-enveloppe-b, #chip-vessie-b, #chip-suspension-b, #chip-image1-b, #chip-image2-b, #chip-attaquant-b,
+      #chip-joueurs-c, #chip-toi-c, #chip-euro-c, #chip-fige-c, #chip-second-c, #chip-mate-c,
+      #chip-humain-f, #chip-var-f, #chip-arbitre-f, #chip-oreillette-f, #chip-5cm-f, #chip-attaquant-f { color: var(--ink); }
+      #chip-capteur-a, #chip-ligne-a, #chip-but-a, #chip-machine-a,
+      #chip-inertiel-b, #chip-500-b, #chip-instant-b, #chip-camera-b, #chip-dix-b,
+      #chip-cameras-c, #chip-squelette-c, #chip-capteur-c, #chip-contact-c, #chip-but-c, #chip-arret-c, #chip-ligne-c,
+      #chip-capteur-f, #chip-machine-f { color: var(--veille); }
+      /* signal : #chip-orteil-a, #chip-refuse-a, #chip-16-b, #chip-pointe-c, #chip-refuse-c, #chip-orteil-f (le défaut de .chip--live) */
+      /* toutes cachées tant qu'un acte ne les fait pas entrer (D.chip : show / hide) */
+      /* le nom du prochain dossier, sous sa barre « classé » qui s'ouvre sur « canon » (fin.js) */
+      #next-title { position: relative; } #next-redact { position: absolute; left: 0; top: 6px; width: 100%; }
+      .chip--live { opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="96.4" data-width="1080" data-height="1920">
+      <canvas id="stage" width="1080" height="1920"></canvas>
+      <div id="vignette" class="layer"></div>
+      <div id="hud-shade"></div>
+      <div id="title-shade"></div>
+      <svg id="leaders" viewBox="0 0 1080 1920"></svg>
+
+      <header id="hud">
+        <div class="hud__tag"><i class="hud__dot"></i><span>Dossier 058</span></div>
+        <div class="hud__title" id="hud-title">Hors-jeu</div>
+        <div class="hud__clock" id="hud-clock">T+0,020 s</div>
+        <div class="hud__count" id="hud-count"><span id="hud-count-l">Mesures</span><b id="hud-count-v">2 010</b></div>
+        <div class="hud__rule"></div>
+        <nav class="hud__acts">
+          <span>01 Menace</span><span>02 Autopsie</span><span>03 Réponse</span>
+          <em class="hud__brand">Système Décodé</em>
+        </nav>
+      </header>
+
+      <!-- 01 · MENACE (acte1.js) -->
+      <div id="chip-capteur-a" class="chip chip--live"><b>Capteur</b></div>
+      <div id="chip-orteil-a" class="chip chip--live"><span>Orteil</span><b>Hors-jeu</b></div>
+      <div id="chip-mate-a" class="chip chip--live"><b>Ton coéquipier</b></div>
+      <div id="chip-toi-a" class="chip chip--live"><b>Toi</b></div>
+      <div id="chip-passeur-a" class="chip chip--live"><b>Passeur</b></div>
+      <div id="chip-ligne-a" class="chip chip--live"><b>Ligne de hors-jeu</b></div>
+      <div id="chip-defense-a" class="chip chip--live"><b>Ligne de défense</b></div>
+      <div id="chip-but-a" class="chip chip--live"><b>But</b></div>
+      <div id="chip-marge-a" class="chip chip--live"><b>Ancienne marge</b></div>
+      <div id="chip-refuse-a" class="chip chip--live"><b>But refusé</b></div>
+      <div id="chip-machine-a" class="chip chip--live"><b>La machine</b></div>
+      <div id="chip-humain-a" class="chip chip--live"><b>Un humain</b></div>
+
+      <!-- 02 · AUTOPSIE (acte2.js) -->
+      <div id="chip-pied-b" class="chip chip--live"><b>Pied</b></div>
+      <div id="chip-enveloppe-b" class="chip chip--live"><b>Enveloppe</b></div>
+      <div id="chip-vessie-b" class="chip chip--live"><b>Vessie</b></div>
+      <div id="chip-suspension-b" class="chip chip--live"><b>Suspension</b></div>
+      <div id="chip-inertiel-b" class="chip chip--live"><b>Capteur inertiel</b></div>
+      <div id="chip-500-b" class="chip chip--live"><b>500 fois par seconde</b></div>
+      <div id="chip-instant-b" class="chip chip--live"><b>Instant de la passe</b></div>
+      <div id="chip-camera-b" class="chip chip--live"><span>Caméra</span><b>50 images par seconde</b></div>
+      <div id="chip-image1-b" class="chip chip--live"><b>Image 1</b></div>
+      <div id="chip-image2-b" class="chip chip--live"><b>Image 2</b></div>
+      <div id="chip-attaquant-b" class="chip chip--live"><b>Attaquant</b></div>
+      <div id="chip-16-b" class="chip chip--live"><span>Environ</span><b>16 centimètres</b></div>
+      <div id="chip-dix-b" class="chip chip--live"><span>Capteur</span><b>10 mesures</b></div>
+
+      <!-- 03 · RÉPONSE (acte3.js) : un seul panneau à la fois dans la zone haute -->
+      <div id="chip-cameras-c" class="chip chip--live"><span>Sous le toit</span><b>Caméras de suivi</b></div>
+      <div id="chip-joueurs-c" class="chip chip--live"><b>22 joueurs</b></div>
+      <div id="chip-squelette-c" class="chip chip--live"><span>Squelette</span><b>29 points</b></div>
+      <div id="chip-capteur-c" class="chip chip--live"><b>Capteur</b></div>
+      <div id="chip-toi-c" class="chip chip--live"><b>Toi</b></div>
+      <div id="chip-euro-c" class="chip chip--live"><span>Euro 2024</span><b>Allemagne–Danemark</b></div>
+      <div id="chip-contact-c" class="chip chip--live"><b>Contact daté</b></div>
+      <div id="chip-but-c" class="chip chip--live"><b>But</b></div>
+      <div id="chip-fige-c" class="chip chip--live"><b>Image du contact</b></div>
+      <div id="chip-arret-c" class="chip chip--live"><span>22 squelettes</span><b>À l'arrêt</b></div>
+      <div id="chip-ligne-c" class="chip chip--live"><b>Ligne de hors-jeu</b></div>
+      <div id="chip-second-c" class="chip chip--live"><b>Avant-dernier défenseur</b></div>
+      <div id="chip-mate-c" class="chip chip--live"><b>Ton coéquipier</b></div>
+      <div id="chip-pointe-c" class="chip chip--live"><b>Pointe de pied</b></div>
+      <div id="chip-refuse-c" class="chip chip--live"><b>But refusé</b></div>
+
+      <!-- fin.js : ce qui est dû -->
+      <div id="chip-capteur-f" class="chip chip--live"><b>Capteur</b></div>
+      <div id="chip-orteil-f" class="chip chip--live"><span>Orteil</span><b>Hors-jeu</b></div>
+      <div id="chip-machine-f" class="chip chip--live"><b>La machine</b></div>
+      <div id="chip-humain-f" class="chip chip--live"><b>Un humain</b></div>
+      <div id="chip-var-f" class="chip chip--live"><span>Arbitre vidéo</span><b>Vérifie</b></div>
+      <div id="chip-arbitre-f" class="chip chip--live"><span>Arbitre</span><b>Décide</b></div>
+      <div id="chip-oreillette-f" class="chip chip--live"><b>Oreillette</b></div>
+      <div id="chip-5cm-f" class="chip chip--live"><span>Ancien système</span><b>Environ 5 centimètres</b></div>
+      <div id="chip-attaquant-f" class="chip chip--live"><b>Attaquant</b></div>
+
+      <!-- la chute (fin.js) : l'idée reçue, barrée, puis corrigée -->
+      <div id="retitle">
+        <div class="kicker" id="retitle-k">Le capteur</div>
+        <div id="retitle-main">
+          <span id="retitle-slot">
+            <span id="retitle-a">Voit l'orteil<i id="retitle-strike"></i></span>
+            <span id="retitle-b" class="is-veille">Date le contact</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- appels à l'action (fin.js) : désignent l'interface, ne la remplacent pas -->
+      <div id="rail-follow" class="rail"><i></i><i></i><i></i></div>
+      <div id="rail-like" class="rail"><i></i><i></i><i></i></div>
+      <div id="rail-comment" class="rail"><i></i><i></i><i></i></div>
+
+      <section id="net" class="panel">
+        <div class="panel__h"><span>Ça remonte chez</span><span id="net-n">1 personne</span></div>
+        <div id="net-grid"><i id="net-wave"></i></div>
+      </section>
+
+      <section id="next">
+        <div class="panel__h"><span>Prochain dossier · 059</span><span>Classé</span></div>
+        <div id="next-title"><span id="next-name">Canon à neige</span><span id="next-redact"></span></div>
+        <!-- un seul fait comme appât ; aucun chiffre qui ne soit déjà sourcé -->
+        <div id="next-fact"><span>Par air sec, il neige à 2 degrés au-dessus de zéro.</span></div>
+        <div id="next-cta"><span>S'abonner pour l'ouvrir</span><span>+</span></div>
+      </section>
+
+      <!-- la question du commentaire posée en DEUX réponses (duelCall, fin.js) : chacune s'allume quand la voix la dit, le film ne
+           répond jamais à la place du spectateur — prendre parti fait commenter. Une question fermée à deux issues seulement. -->
+      <div id="duel">
+        <div class="kicker">Les 5 centimètres ?</div>
+        <div id="duel-row"><span id="duel-a" class="duel__opt">Tu les rends</span><span class="duel__or">ou</span><span id="duel-b" class="duel__opt">Jamais</span></div>
+        <div id="duel-you"><span>À toi · en commentaire</span><i id="duel-caret"></i></div>
+      </div>
+
+      <div id="callouts" class="layer"></div>
+      <div id="hook"></div>
+      <div id="captions"></div>
+      <div id="flash" class="layer"></div>
+
+      <!-- AUDIO:START (généré par scripts/build.mjs — ne pas éditer à la main) -->
+      <audio id="vo" src="audio/voix.wav" data-start="0" data-track-index="10" data-volume="1"></audio>
+      <audio id="bed" src="audio/bed.wav" data-start="0" data-track-index="12" data-volume="0.8"></audio>
+      <!-- AUDIO:END -->
+    </div>
+
+    <script src="gen/episode.data.js"></script>
+    <script src="gen/bundle.js"></script>
+    <script>
+      const tl = window.SD.build();
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,475 @@
+{
+  "id": "058",
+  "serie": "dossier",
+  "slug": "hors-jeu",
+  "title": "Hors-jeu",
+  "fps": 30,
+  "lead": 0.2,
+  "tail": 0.45,
+  "voice": {
+    "name": "Eric",
+    "voiceId": "9osbeK6KzhDRV0yX4rTq",
+    "model": "eleven_v4_turbo",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "speed": 1,
+    "seed": 21,
+    "language": "fr"
+  },
+  "cover": {
+    "at": "eclate$",
+    "title": [
+      "Hors-jeu",
+      "semi-automatique"
+    ],
+    "cam": {
+      "tx": 0,
+      "ty": 24,
+      "tz": 0,
+      "d": 150,
+      "az": -40,
+      "el": 30,
+      "shift": -380,
+      "side": 0,
+      "fov": 28,
+      "roll": 0
+    }
+  },
+  "post": {
+    "keyword": "Hors-jeu semi-automatique",
+    "caption": "Hors-jeu semi-automatique, la VAR du hors-jeu : avec l'ancienne marge, ce but comptait. À l'Euro 2024, une pointe de pied a suffi à le faire tomber. Des caméras sous le toit, vingt-deux squelettes, et un capteur caché au cœur du ballon. Cinq centimètres de marge pour l'attaquant : tu les rends… ou jamais ?",
+    "hashtags": [
+      "#apprendresurtiktok",
+      "#commentcamarche",
+      "#horsjeu",
+      "#football",
+      "#var"
+    ],
+    "pinned": "Tes bras ne comptent pas : au hors-jeu, ton corps s'arrête au bas de l'aisselle. Toi : 5 cm de marge pour l'attaquant, tu les rends… ou jamais ?",
+    "instagram": {
+      "caption": "Tu marques. Un orteil te l'annule. Et ce n'est même pas le tien.\n\nDossier 058 : le hors-jeu semi-automatique ouvert. Sous le toit, des caméras font des vingt-deux joueurs des squelettes de vingt-neuf points ; au cœur du ballon, un capteur suspendu mesure chaque mouvement cinq cents fois par seconde. Euro 2024, Allemagne-Danemark : ce but-là a existé.\n\nCinq centimètres de marge pour l'attaquant : tu les rends… ou jamais ?",
+      "hashtags": [
+        "#horsjeu",
+        "#football",
+        "#var",
+        "#commentcamarche",
+        "#lesaviezvous"
+      ]
+    },
+    "youtube": {
+      "title": "Un orteil annule ton but… et ce n'est même pas le tien : le hors-jeu semi-automatique ouvert",
+      "description": "Dossier 058 — le hors-jeu semi-automatique ouvert : des caméras de suivi sous le toit du stade (une dizaine à l'Euro 2024) font de chacun des vingt-deux joueurs un squelette de vingt-neuf points, cinquante fois par seconde ; au cœur du ballon de l'Euro, un capteur inertiel suspendu mesure chaque mouvement cinq cents fois par seconde. La loi 11 juge la position à l'instant où un coéquipier touche le ballon ; or entre deux images de caméra, un attaquant lancé avance d'environ seize centimètres. Ce que le capteur fait de ces seize centimètres, et qui a vraiment refusé ce but, le film te le montre. La scène est réelle, reconstituée : Allemagne-Danemark, huitième de finale de l'Euro 2024 (29 juin 2024), le but de Joachim Andersen annulé parce que Thomas Delaney était hors-jeu d'une pointe de pied quand Andreas Christensen a prolongé le ballon ; selon ESPN, l'ancien système, avec sa marge de cinq centimètres pour l'attaquant, l'aurait validé. Sources : FIFA, UEFA, loi 11 (The FA), ESPN, heise.\n\nArbitres, joueurs : qu'est-ce qu'on a simplifié ? Et toi : cinq centimètres de marge pour l'attaquant, tu les rends… ou jamais ?",
+      "hashtags": [
+        "#shorts",
+        "#horsjeu",
+        "#football",
+        "#var",
+        "#science"
+      ]
+    }
+  },
+  "sources": [
+    "Allemagne 2-0 Danemark, 8e de finale de l'Euro 2024, 29/06/2024 : le but de Joachim Andersen est annulé, son coéquipier Thomas Delaney était hors-jeu d'une pointe de pied quand le ballon a été prolongé vers lui (le geste exact n'est pas sourcé) (« Un orteil te l'annule. Et ce n'est même pas le tien », « Ton coéquipier la dépasse… d'une pointe de pied » ; « orteil » = la pointe du pied, jamais « la largeur d'un pied ») — ESPN, revue VAR de l'Euro 2024 [S] ; heise [S]",
+    "« Avec l'ancienne marge, ce but comptait » et « L'ancien système laissait 5 cm à l'attaquant » : avec l'ancien système (marge de 5 cm au bénéfice de l'attaquant), le but aurait été validé ; le système semi-automatique de l'Euro n'a pas de marge — ESPN [S] ; heise (« au plus 5 cm ») [S]",
+    "« Un humain : l'arbitre vidéo vérifie, l'arbitre décide » : le VAR contrôle et informe, l'arbitre sur le terrain prend la décision finale — FIFA, inside.fifa.com, SAOT [P]",
+    "« Suspendu… le capteur inertiel. Il mesure chaque mouvement, 500 fois par seconde » : capteur inertiel (IMU) suspendu au centre du ballon, 500 mesures par seconde — ballon de l'Euro 2024 (adidas Fussballliebe, Kinexon) et de la Coupe du monde 2022 — FIFA [P] ; adidas/Kinexon, ESPN, heise [S]",
+    "« Tout le ballon accélère, jusqu'en son centre » ; « Au centre du ballon, le capteur date le contact » ; « il ne voit aucun joueur… il sent un coup de pied et donne l'heure » : l'IMU enregistre le pic d'accélération du contact, le système en tire l'image du point de frappe ; les joueurs sont suivis par les caméras, jamais par le capteur — FIFA [P] (« donne l'heure » : image pour « date le contact »)",
+    "« La règle juge l'instant de la passe » : la position de hors-jeu se juge au moment où un coéquipier joue ou touche le ballon — loi 11, The FA 2025-26 (reproduction de la loi IFAB) [P]",
+    "« Les caméras filment 50 images par seconde » : suivi 50 fois par seconde — FIFA, SAOT Coupe du monde 2022 [P] ; Ligue des champions — ESPN [S]",
+    "« Entre deux, un attaquant lancé avance de 16 centimètres » : 20 ms entre deux images à 50 par seconde, sprint ≈ 8 m/s, 8 × 0,02 = 16 cm — calcul [O] (16 cm par image : aussi un préprint non relu [S]) ; « 10 fois plus souvent » : 500 ÷ 50 — calcul sur [P]",
+    "« Sous le toit, les caméras suivent les 22 joueurs. Chacun devient un squelette de 29 points » — FIFA [P] ; UEFA, Euro 2024 (10 caméras, 29 points) [P] ; heise (SkeleTRACK, les 22 joueurs) [S]",
+    "« L'image du contact se fige, 22 squelettes à l'arrêt, une ligne tombe sur l'avant-dernier défenseur » : le système fixe l'image du point de frappe, fige les squelettes à cet instant et pose la ligne virtuelle sur l'avant-dernier adversaire — FIFA [P] ; loi 11 [P]",
+    "Prochain dossier : « Par air sec, il fait neiger… à 2 degrés au-dessus de zéro » : à +2 °C et 30 % d'humidité, température humide ≈ −2,8 °C, sous le seuil de démarrage ≈ −2,5 °C — docs/faits/059-canon-a-neige.md : Wikipédia EN [S], formule de Stull [O]",
+    "Épinglé : mains et bras ne comptent pas pour le hors-jeu, la limite est le bas de l'aisselle — loi 11, The FA 2025-26 [P]",
+    "Image : la scène reconstitue le cas réel ; la place et la course des joueurs, le geste de Christensen (pied ou tête : non sourcé), le stade, le chrono et le moment du but sont reconstitués ; la voix ne donne aucune distance pour ce cas (« une pointe de pied »), aucune précision chiffrée de la machine et aucun délai de décision",
+    "Image : l'intérieur du ballon (enveloppe, suspension du capteur) est reconstitué de façon générique, sans détail de fabrication ; la salle VAR et l'oreillette de l'arbitre sont reconstituées ; jamais de club ni d'erreur d'arbitrage désignés",
+    "Image : l'en-tête donne le chrono de l'histoire reconstituée (0 = l'instant où le ballon est joué, jamais une heure réelle du match) et compte les mesures du capteur à 500 par seconde depuis T−4 s — illustratif, sur le chiffre FIFA/adidas ci-dessus",
+    "Image : terrain, joueurs, ballon et marge à l'échelle (le dépassement de l'orteil, 3 cm, n'est jamais affiché : la voix dit « une pointe de pied ») ; stade générique, dix caméras de suivi sous le toit (UEFA, Euro 2024 ; la voix ne les compte pas), les 29 points du squelette placés de façon générique ; aucune interface de diffusion, aucun logo, aucun maillot",
+    "Image : la démonstration du principe (un coureur sur deux images de caméra séparées de 16 cm, dix mesures du capteur entre elles) reconstitue le calcul 8 m/s × 0,02 s et 500 ÷ 50 ; la cabine de l'arbitre vidéo est générique (son lieu réel n'est pas dit)"
+  ],
+  "beats": [
+    {
+      "id": "accroche",
+      "text": "Tu marques. Un orteil te l'*annule*. Et ce n'est même pas le tien.",
+      "vo": "[tense] Tu marques. Un orteil te l'annule. Et ce n'est même pas le tien.",
+      "voAlt": [
+        "[firm, matter-of-fact] Tu marques. Un orteil te l'annule. Et ce n'est même pas le tien."
+      ],
+      "voir": "Ras de la pelouse, l'événement déjà en cours : un ballon plein, sur 40 % de la largeur, quitte la chaussure du passeur en se déformant et file vers la caméra ; aux rayons X, au cœur du ballon, le capteur clignote en vert, petit mais lisible ; au premier plan, la ligne de défense tracée sur l'herbe, les crampons d'un défenseur ; derrière, deux attaquants lancés (rayons X) : ton coéquipier collé à la ligne et toi, le buteur, plus loin. Sur « annule », la pointe de pied du coéquipier passe la ligne et s'allume en rouge ; sur « tien », la mise au point glisse de ce pied à son propriétaire, puis à toi."
+    },
+    {
+      "id": "promesse",
+      "hold": 0.3,
+      "text": "Avec l'ancienne marge, ce but *comptait*. Mais qui l'a refusé : la +machine+… ou un humain ?",
+      "vo": "[firm, matter-of-fact] Avec l'ancienne marge, ce but comptait. [short pause] Mais qui l'a refusé : la machine... ou un humain ?",
+      "voir": "On suit le ballon jusqu'au fond du filet, qui gonfle ; la ligne de hors-jeu se pose en travers du terrain sur la pointe de pied ; « comptait » : une ancienne ligne, épaisse, couvre la pointe de pied et le but reste vert ; elle s'amincit d'un coup et le but se barre de rouge ; sur la question, deux silhouettes face à face : une caméra de toit et un arbitre."
+    },
+    {
+      "id": "scene",
+      "hold": 0.3,
+      "text": "Le ballon arrive. Devant, la ligne de défense. Ton coéquipier est à sa hauteur. Ta tâche : dire s'il la dépasse… pile quand le ballon *part*.",
+      "vo": "[tense] Le ballon arrive. Devant, la ligne de défense. Ton coéquipier est à sa hauteur. Ta tâche : dire s'il la dépasse... pile quand le ballon part.",
+      "voir": "Même seconde, rembobinée d'un battement, au ras de l'herbe de trois quarts : le ballon arrive vers le passeur, le chrono démarre ; on glisse le long de la ligne de défense, quatre défenseurs alignés (rayons X), la ligne au sol ; ton coéquipier à sa hauteur, sa pointe de pied à quelques centimètres d'elle ; on finit serré sur le ballon qui touche le pied du passeur, le capteur visible au centre : c'est lui qu'on ouvre."
+    },
+    {
+      "id": "ouvre",
+      "hold": 0.4,
+      "text": "Alors… on l'ouvre.",
+      "vo": "[calm] Alors... on l'ouvre.",
+      "voAlt": [
+        "[calm] Alors... [short pause] on l'ouvre."
+      ],
+      "voir": "Le ballon seul, plein, sur son halo, de trois quarts ; il s'éclate sur « on »."
+    },
+    {
+      "id": "eclate",
+      "hold": 0.2,
+      "text": "Le pied frappe l'enveloppe. Tout le ballon accélère, jusqu'en son centre. Et là, suspendu… le +capteur+ inertiel. Il mesure chaque mouvement, [500|cinq cents] fois par seconde.",
+      "vo": "[conversational, curious] Le pied frappe l'enveloppe. Tout le ballon accélère, jusqu'en son centre. Et là, suspendu... le capteur inertiel. Il mesure chaque mouvement, cinq cents fois par seconde.",
+      "voAlt": [
+        "[curious] Le pied frappe l'enveloppe. Tout le ballon accélère, jusqu'en son centre. Et là, suspendu... le capteur inertiel. Il mesure chaque mouvement, cinq cents fois par seconde."
+      ],
+      "voir": "On suit la frappe de dehors vers dedans, sur le ballon éclaté : une chaussure touche l'enveloppe, dont les panneaux s'écartent (étiquette « enveloppe ») ; une onde d'accélération traverse le ballon de la peau jusqu'au centre ; au centre, tenu par sa suspension (étiquette), le capteur inertiel isolé, le cœur ; sur « cinq cents », il clignote en rafale et un compteur de mesures défile à côté."
+    },
+    {
+      "id": "principe",
+      "text": "Pourquoi lui ? La règle juge l'instant de la passe. Les caméras filment [50|cinquante] images par seconde : entre deux, un attaquant lancé avance d'environ [16|seize] centimètres. Le capteur mesure [10|dix] fois plus +souvent+.",
+      "vo": "[curious] Pourquoi lui ? [short pause] La règle juge l'instant de la passe. Les caméras filment cinquante images par seconde : entre deux, un attaquant lancé avance d'environ seize centimètres. Le capteur mesure dix fois plus souvent.",
+      "voir": "Le contact pied-ballon figé, étiqueté « instant de la passe » ; puis deux images de caméra côte à côte comme deux photogrammes : sur la première, un attaquant lancé, pointe de pied derrière la ligne ; sur la suivante, il a avancé, une flèche rouge de seize centimètres entre ses deux pointes de pied, qui enjambe la ligne ; sous la même course, la frise du capteur : dix traits verts entre les deux images, la pointe de pied datée sur chacun."
+    },
+    {
+      "id": "repos",
+      "text": "Sous le toit, les caméras suivent les [22|vingt-deux] joueurs. Chacun devient un squelette de [29|vingt-neuf] points. Le capteur attend le choc. Et là… tu vas *marquer*.",
+      "vo": "[warm, conversational] Sous le toit, les caméras suivent les vingt-deux joueurs. Chacun devient un squelette de vingt-neuf points. Le capteur attend le choc. Et là... tu vas marquer.",
+      "voAlt": [
+        "[curious] Sous le toit, les caméras suivent les vingt-deux joueurs. Chacun devient un squelette de vingt-neuf points. Le capteur attend le choc. Et là... tu vas marquer."
+      ],
+      "voir": "On remonte du ballon vers le toit du stade : une rangée de caméras sous la toiture, chacune avec son cône de vue sur la pelouse ; les joueurs deviennent des squelettes de vingt-neuf points lumineux qui courent ; on redescend au ballon, son capteur vert qui veille au centre ; sur « marquer », le ballon repart vers le pied du passeur, toi lancé derrière."
+    },
+    {
+      "id": "zero",
+      "hold": 0.2,
+      "text": "Euro [2024|deux mille vingt-quatre], Allemagne-Danemark. Le ballon est touché. Au centre du ballon, le capteur date le contact. Tu *marques*.",
+      "vo": "[firm, matter-of-fact] Euro deux mille vingt-quatre, Allemagne-Danemark. Le ballon est touché. Au centre du ballon, le capteur date le contact. Tu marques.",
+      "voir": "Le chrono revient ; « EURO 2024 · ALLEMAGNE-DANEMARK » dans l'en-tête ; au ras de l'herbe, le pied du passeur prolonge le ballon ; au centre du ballon, le capteur fait un pic, une courbe qui monte d'un coup et se fige sur une heure ; le ballon file, tu frappes, le filet gonfle."
+    },
+    {
+      "id": "reponse",
+      "hold": 0.3,
+      "text": "L'image du contact se fige. [22|Vingt-deux] squelettes, à l'arrêt. Une ligne tombe sur l'avant-dernier adversaire. Ton coéquipier la dépasse… d'une pointe de pied. But *refusé*.",
+      "vo": "[tense] L'image du contact se fige. Vingt-deux squelettes, à l'arrêt. Une ligne tombe sur l'avant-dernier adversaire. Ton coéquipier la dépasse... d'une pointe de pied. But refusé.",
+      "voir": "Le climax en grand : le stade entier se fige à l'image du contact ; plan large en plongée, les vingt-deux squelettes s'arrêtent net en pleine course ; une ligne tombe du ciel, se plaque sur l'avant-dernier défenseur et balaie toute la largeur du terrain ; on plonge au ras de l'herbe sur ton coéquipier : sa pointe de pied dépasse la ligne, rouge ; « refusé » : le ballon ressort du filet, le but se barre."
+    },
+    {
+      "id": "chute",
+      "hold": 0.4,
+      "text": "Voilà son secret : le capteur ne voit *aucun* joueur. Pas même cet orteil. Il sent un contact… et donne l'+heure+.",
+      "vo": "[firm, matter-of-fact] Voilà son secret : le capteur ne voit aucun joueur. Pas même cet orteil. Il sent un contact... et donne l'heure.",
+      "voir": "Retour au cadre de l'accroche, figé : le ballon au ras de l'herbe, la ligne, la pointe de pied ; sur « aucun », les joueurs s'éteignent autour du ballon, seul le capteur reste allumé ; sur « heure », il pose une horloge sur l'instant du contact ; le nom du compte s'allume."
+    },
+    {
+      "id": "comment",
+      "hold": 0.3,
+      "text": "Alors, qui l'a refusé ? Un +humain+ : l'arbitre vidéo vérifie, l'arbitre décide. L'ancien système laissait environ [5|cinq] centimètres à l'attaquant. En +commentaire+ : tu les rends… ou *jamais* ?",
+      "vo": "[conversational, curious] Alors, qui l'a refusé ? [short pause] Un humain : l'arbitre vidéo vérifie, l'arbitre décide. [short pause] L'ancien système laissait environ cinq centimètres à l'attaquant. En commentaire : tu les rends... ou jamais ?",
+      "voAlt": [
+        "[curious] Alors, qui l'a refusé ? [short pause] Un humain : l'arbitre vidéo vérifie, l'arbitre décide. [short pause] L'ancien système laissait environ cinq centimètres à l'attaquant. En commentaire : tu les rends... ou jamais ?"
+      ],
+      "voir": "La salle VAR reconstituée : l'arbitre vidéo devant l'écran fait glisser la ligne et la valide ; sur la pelouse, l'arbitre, main à l'oreillette, décide ; puis l'ancienne ligne épaisse de cinq centimètres revient sur la pointe de pied et la recouvre ; sur la question, deux cases face à face : « rends » et « jamais »."
+    },
+    {
+      "id": "like",
+      "text": "+Like+ : pour ton pote qui crie au vol à chaque *hors-jeu*.",
+      "vo": "[warm, conversational] Like : [short pause] pour ton pote qui crie au vol à chaque hors-jeu.",
+      "voAlt": [
+        "[firm, matter-of-fact] Like : [short pause] pour ton pote qui crie au vol à chaque hors-jeu."
+      ],
+      "voir": "Le match repart, ballon au centre, les squelettes se remettent à courir ; les chevrons désignent la colonne de boutons."
+    },
+    {
+      "id": "abo",
+      "hold": 0.2,
+      "text": "+Abonne-toi+ : prochain dossier, le canon à neige. Par air sec, il fait neiger… à [2|deux] degrés au-dessus de *zéro*.",
+      "vo": "[serious] Abonne-toi : [short pause] prochain dossier, le canon à neige. Par air sec, il fait neiger... à deux degrés au-dessus de zéro.",
+      "voir": "Le panneau « S'abonner pour l'ouvrir », le dossier suivant (le canon à neige) sous scellés, ses chevrons."
+    },
+    {
+      "id": "boucle",
+      "text": "Et au prochain match…",
+      "vo": "[calm] Et au prochain match,",
+      "voir": "On redescend vers le plan d'ouverture : au ras de la pelouse, la ligne de défense au premier plan, le ballon qui arrive sur la chaussure du passeur, le capteur qui clignote."
+    }
+  ],
+  "cues": {
+    "choc": "accroche:annule",
+    "toscene": "scene-0.12",
+    "tobench": "ouvre:on-0.14",
+    "explode": "ouvre:on",
+    "toprincipe": "principe-0.12",
+    "torepos": "repos-0.12",
+    "tozero": "zero-0.12",
+    "contact": "zero:touché",
+    "goal": "zero:marques",
+    "trigger": "reponse:fige-0.05",
+    "fall": "reponse:tombe",
+    "pointe": "reponse:pointe",
+    "refuse": "reponse:refusé",
+    "toverdict": "chute-0.12",
+    "verdict": "chute:aucun",
+    "tocta": "comment-0.12",
+    "var": "comment:vidéo",
+    "decide": "comment:décide",
+    "old": "comment:système",
+    "rends": "comment:rends",
+    "jamais": "comment:jamais",
+    "tolike": "like-0.12",
+    "toabo": "abo-0.12",
+    "toloop": "boucle-0.12",
+    "rewind": "boucle:match"
+  },
+  "bedVolume": 0.8,
+  "sons": [
+    {
+      "id": "058-frappe",
+      "image": "le pied du passeur touche le ballon au ras de l'herbe, le ballon part (accroche, scène, éclaté, zéro)",
+      "duree": 1.5,
+      "prompt": "A leather match football struck by a football boot on a grass pitch: a firm hollow thump, then a short airy whoosh as the ball flies off, close, outdoors, isolated, no music"
+    },
+    {
+      "id": "058-filet",
+      "image": "le ballon entre au fond du filet, qui gonfle (promesse, zéro : marques)",
+      "duree": 2,
+      "prompt": "A football hitting the back of a goal net: a soft rope swish, the net bulging and its ropes rattling against the metal goal frame, close, outdoors, isolated, no music"
+    },
+    {
+      "id": "058-stade",
+      "image": "la rumeur des tribunes pleines pendant l'action (scène, zéro)",
+      "duree": 5,
+      "prompt": "Ambient crowd of a full football stadium during open play: dense murmur, distant chants and claps, rising slightly with anticipation, wide distance, outdoors, isolated, no music"
+    },
+    {
+      "id": "058-foule-but",
+      "image": "les tribunes explosent quand tu marques (zéro : marques)",
+      "duree": 3,
+      "prompt": "Tens of thousands of football fans in a stadium erupting into a goal roar, a sudden burst of cheering and screaming, wide distance, outdoors, isolated, no music"
+    },
+    {
+      "id": "058-foule-retombe",
+      "image": "la clameur retombe quand le but est refusé (réponse : refusé)",
+      "duree": 4,
+      "prompt": "Huge stadium crowd cheering that collapses into a long disappointed groan, then scattered whistles and murmurs, wide distance, outdoors, isolated, no music"
+    },
+    {
+      "id": "058-sifflet",
+      "image": "l'arbitre siffle et annule le but (commentaire : l'arbitre décide)",
+      "duree": 2,
+      "reserve": true,
+      "prompt": "Football referee blowing a metal pea whistle: two short sharp blasts on an open pitch, faint stadium murmur far behind, close, outdoors, isolated, no music"
+    }
+  ],
+  "sfx": [
+    {
+      "type": "space",
+      "mix": 0.18
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -16,
+      "bus": "under",
+      "fade": 0.05,
+      "curve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          "toscene",
+          0.9
+        ],
+        [
+          "ouvre",
+          0.5
+        ],
+        [
+          "toprincipe",
+          0.4
+        ],
+        [
+          "torepos",
+          0.55
+        ],
+        [
+          "tozero",
+          0.9
+        ],
+        [
+          "trigger",
+          1
+        ],
+        [
+          "toverdict",
+          0.45
+        ],
+        [
+          "tocta",
+          0.35
+        ],
+        [
+          "toloop",
+          0.7
+        ],
+        [
+          "rewind",
+          0.8
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "sig-dossier.wav",
+      "at": 0.02,
+      "gain": -8,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": 0.02,
+      "gain": -17,
+      "dur": 0.5,
+      "fade": 0.15
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": 6.78,
+      "gain": -15,
+      "dur": 0.5,
+      "fade": 0.15
+    },
+    {
+      "type": "sample",
+      "file": "reverse-swell.wav",
+      "at": 8.46,
+      "to": "toscene",
+      "offset": 1.92,
+      "gain": -17
+    },
+    {
+      "type": "sample",
+      "file": "impact-sec.wav",
+      "at": 16.52,
+      "gain": -14,
+      "dur": 0.24,
+      "fade": 0.12
+    },
+    {
+      "type": "sample",
+      "file": "aspiration.wav",
+      "at": "ouvre-0.7",
+      "to": "ouvre-0.04",
+      "offset": 0.6,
+      "gain": -18
+    },
+    {
+      "type": "hush",
+      "from": "ouvre",
+      "to": "ouvre$+0.02",
+      "depth": -90
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.16",
+      "dur": 0.3,
+      "gain": -5,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.38",
+      "offset": 1.75,
+      "gain": -2,
+      "bus": "main",
+      "dur": 0.55,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "bip.wav",
+      "at": 23.15,
+      "gain": -22,
+      "dur": 0.6,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "riser.wav",
+      "at": "tozero-2",
+      "to": "tozero",
+      "offset": 1.5,
+      "gain": -22
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "tozero",
+      "gain": -17,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "impact-sec.wav",
+      "at": 52.36,
+      "gain": -14,
+      "dur": 0.24,
+      "fade": 0.12
+    },
+    {
+      "type": "sample",
+      "file": "impact-sec.wav",
+      "at": 55.52,
+      "gain": -13,
+      "dur": 0.24,
+      "fade": 0.12
+    },
+    {
+      "type": "sample",
+      "file": "reverse-swell.wav",
+      "at": "trigger",
+      "to": 58.27,
+      "offset": 1.88,
+      "gain": -13
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": 58.27,
+      "gain": -15,
+      "bus": "main"
+    },
+    {
+      "type": "hush",
+      "from": "reponse$+0.04",
+      "to": "chute-0.04",
+      "depth": -24
+    },
+    {
+      "type": "sample",
+      "file": "impact-sec.wav",
+      "at": "chute:joueur+0.34",
+      "gain": -15
+    },
+    {
+      "type": "sample",
+      "file": "sig-boucle.wav",
+      "at": "rewind",
+      "gain": -8,
+      "offset": 0.9
+    }
+  ]
+}
