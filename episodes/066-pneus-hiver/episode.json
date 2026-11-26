@@ -1,0 +1,368 @@
+{
+  "id": "066",
+  "serie": "dossier",
+  "slug": "pneus-hiver",
+  "title": "Pneus hiver",
+  "fps": 30,
+  "lead": 0.2,
+  "tail": 0.45,
+  "voice": {
+    "name": "Eric",
+    "voiceId": "9osbeK6KzhDRV0yX4rTq",
+    "model": "eleven_v4_turbo",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "speed": 1,
+    "seed": 21,
+    "language": "fr"
+  },
+  "cover": {
+    "at": "eclate$",
+    "title": [
+      "Pneus",
+      "hiver"
+    ],
+    "cam": {
+      "tx": 0,
+      "ty": 8,
+      "tz": 0,
+      "d": 120,
+      "az": -40,
+      "el": 14,
+      "shift": -430,
+      "side": 0,
+      "fov": 28,
+      "roll": 0
+    }
+  },
+  "post": {
+    "keyword": "Pneus hiver",
+    "caption": "Pneus hiver, les « pneus neige » : à cinquante sur la neige, la même voiture s'arrête en trente mètres… ou en près de cinquante en pneus été. On a ouvert la bande de roulement : ses pavés, ses lamelles, sa gomme. Sur tes pneus : le flocon dans la montagne… ou rien ?",
+    "hashtags": [
+      "#apprendresurtiktok",
+      "#commentcamarche",
+      "#pneushiver",
+      "#loimontagne",
+      "#voiture"
+    ],
+    "pinned": "Depuis le 1er novembre 2024, un pneu marqué seulement M+S ne compte plus pour la loi Montagne. Toi : le flocon, ou rien ?",
+    "instagram": {
+      "caption": "Tu freines à cinquante : ta voiture continue. Pneus été, sur la neige. En pneus hiver ? Arrêtée.\n\nDossier 066 : le pneu hiver ouvert. Une bande de roulement, des pavés, des rainures, des lamelles qui s'ouvrent en arêtes… et une gomme qui reste souple quand le froid durcit celle d'un pneu été. Sur la neige, à cinquante : environ trente mètres pour s'arrêter, contre près de cinquante.\n\nSur tes pneus : le flocon dans la montagne… ou rien ?",
+      "hashtags": [
+        "#pneushiver",
+        "#loimontagne",
+        "#voiture",
+        "#commentcamarche",
+        "#lesaviezvous"
+      ]
+    },
+    "youtube": {
+      "title": "Sur la neige, tu freines à cinquante… et ta voiture continue : le pneu hiver ouvert",
+      "description": "Dossier 066 — le pneu hiver ouvert : sa bande de roulement, ses pavés de gomme séparés par des rainures qui évacuent l'eau et la neige fondue, ses lamelles, ces fentes fines qui s'ouvrent au contact du sol et font des arêtes qui agrippent la neige et la glace, et son mélange de gomme (caoutchouc, silice, résines) formulé pour rester souple au froid. Le froid durcit la gomme d'un pneu été, qui épouse moins bien la route : pour un pneu, disent les fabricants, l'hiver commence à sept degrés (un repère de fabricant, pas une loi physique). Sur la neige, de cinquante à zéro, un essai Autobild de 2025 (Audi Q3 Sportback quattro, piste de Vidsel, en Suède) donne environ trente mètres aux meilleurs pneus hiver et près de cinquante à un pneu été. Quand la voiture en pneus hiver s'arrête, celle en pneus été roule encore à environ trente kilomètres-heure (notre calcul, à décélération constante). Pour la loi Montagne, du 1er novembre au 31 mars, dans les communes de 34 départements de massifs, seuls comptent les pneus marqués du flocon dans une montagne à trois pics (3PMSF), ou des chaînes ou chaussettes sur deux roues motrices au moins ; depuis le 1er novembre 2024, un pneu marqué seulement M+S ne suffit plus. Une reconstitution : la scène (un passage piéton sur une route de montagne enneigée) est un scénario ; les distances viennent de l'essai Autobild relayé par testpneus.fr, le mécanisme de Michelin, de Continental, du TCS et de Service-Public.\n\nGaragistes, moniteurs d'auto-école : qu'est-ce qu'on a simplifié ? Et toi : sur tes pneus, le flocon… ou rien ?",
+      "hashtags": [
+        "#shorts",
+        "#pneushiver",
+        "#loimontagne",
+        "#voiture",
+        "#science"
+      ]
+    }
+  },
+  "sources": [
+    "Une même voiture freine de 50 à 0 km/h sur neige tassée : ≈ 30 m en pneus hiver (meilleurs : 29,5 à 30,2 m), ≈ 49 m en pneus été, soit ≈ 20 m de plus — essai Autobild SportsCars 2025 (Audi Q3 Sportback quattro, 235/50 R19, piste de Vidsel, Suède), relayé par testpneus.fr ; article d'origine non lu [S]",
+    "« Toi, tu roules encore à environ trente » : calcul sur l'essai ci-dessus, décélération supposée constante — à 30 m, la voiture en pneus été (arrêt en 49 m) roule encore à ≈ 31 km/h [O]",
+    "« Il te faut encore vingt mètres » : 49 m − 30 m, même essai [S]",
+    "Bande de roulement, pavés, rainures, lamelles (fentes fines découpées dans les pavés, qui s'ouvrent au contact et font des arêtes qui agrippent neige et glace) — dossier 066 § 4 ; rainures : Continental [P fabricant] ; forte lamellisation : Michelin [P fabricant] ; lamelles qui agrippent [S]",
+    "Mélange de gomme (caoutchouc, silice, résines) formulé pour rester souple au froid — Michelin [P fabricant] ; L'Argus [S]",
+    "Principe : une gomme freine en épousant la surface ; le froid durcit la gomme d'un pneu été, celle d'un pneu hiver reste souple — Michelin [P fabricant] ; « les fabricants parlent de sept degrés » : repère de marque (« pour un pneu, l'hiver commence à 7 °C », Michelin), dit comme tel, jamais comme une loi physique [P fabricant]",
+    "« Personne ne le commande » : ce qui le met en jeu, c'est le froid et la neige sous le pneu, pas un capteur — dossier 066 § 4",
+    "Au freinage sur neige : le pneu écrase la neige, les lamelles s'ouvrent, la gomme souple épouse la surface, la voiture s'arrête — dossier 066 § 4 [S] ; « s'ouvrent au contact… puis se referment » à chaque tour : simplification de « elles s'ouvrent au contact »",
+    "Chute « tes freins freinent tes roues ; ta voiture, c'est ta gomme qui l'arrête » : le freinage se fait par les quatre pneus (dossier 066 § 6) ; l'essai le montre — même voiture, mêmes freins, ≈ 30 m contre ≈ 49 m selon les seuls pneus [S] ; formulation de mécanique élémentaire, à confirmer par la contre-vérification",
+    "Le flocon dans une montagne à trois pics (3PMSF, règlement ONU n° 117) est le seul marquage de pneu admis par la loi Montagne ; l'autre option légale : chaînes ou chaussettes sur au moins deux roues motrices ; pneus à clous exemptés — Service-Public A14389 ; Continental [P]. La voix ne dit pas que le 3PMSF garantit le freinage sur glace (faux : l'essai R117 porte surtout sur la traction)",
+    "Loi Montagne : obligation du 01/11/2026 au 31/03/2027 dans les communes (fixées par le préfet) de 34 départements de massifs — Service-Public A14389 [P] (dans les textes de publication, pas dans le film) ; aucune amende n'est évoquée : le décret de sanction n'est jamais paru [S]",
+    "Épinglé : depuis le 01/11/2024, un pneu marqué seulement M+S ne vaut plus pour la loi Montagne — Service-Public ; Continental [P]",
+    "La scène est un scénario : matin gelé sur une petite route de montagne, 50 km/h, neige tassée devant un passage piéton, quelqu'un qui traverse ; aucun cas réel. Les distances sont celles de l'essai Autobild ; la place du passage piéton, le piéton et le « on rejoue » sont reconstitués",
+    "Image : pneus, sculpture, lamelles et pictogramme 3PMSF génériques, reconstitués (aucune marque de pneu) ; les deux voitures sont un modèle générique, pas l'Audi de l'essai"
+  ],
+  "beats": [
+    {
+      "id": "accroche",
+      "text": "Tu freines à [50|cinquante] : ta voiture *continue*. Pneus été, sur la neige. En pneus hiver ? +Arrêtée+.",
+      "vo": "[tense] Tu freines à cinquante : ta voiture continue. Pneus été, sur la neige. En pneus hiver ? Arrêtée.",
+      "voAlt": [
+        "[firm, matter-of-fact] Tu freines à cinquante : ta voiture continue. Pneus été, sur la neige. En pneus hiver ? Arrêtée."
+      ],
+      "voir": "Plan bas au ras de la neige tassée, au bord des bandes blanches d'un passage piéton, l'événement déjà en cours : deux voitures identiques freinent de front vers la caméra ; la tienne (pneus été, liseré rouge) prend 40 % de la largeur, sa roue avant racle et projette une gerbe de neige, elle continue vers nous ; à côté, l'autre (aux rayons X, ses pneus pleins liserés de vert, petits mais lisibles) pique du nez ; sur « Arrêtée », elle s'immobilise net au bord des bandes."
+    },
+    {
+      "id": "promesse",
+      "hold": 0.3,
+      "text": "Dans un essai, tu roules encore à [30|trente]. La différence ? Un seul *symbole*, sur tes pneus.",
+      "vo": "[firm, matter-of-fact] Dans un essai, tu roules encore à trente. [short pause] La différence ? Un seul symbole, sur tes pneus.",
+      "voir": "Les deux vitesses dans l'en-tête : la voiture d'à côté à 0, la tienne qui glisse encore, 30 km/h ; on longe ta voiture jusqu'à son pneu avant, flanc de trois quarts ; sur « dessin », un cadre vide s'allume sur le flanc, à l'endroit du marquage qu'on ne montre qu'à la fin."
+    },
+    {
+      "id": "scene",
+      "hold": 0.3,
+      "text": "Elle s'est arrêtée au bord du passage piéton. Tu glisses dessus… et quelqu'un *traverse*. Il te faut encore [20|vingt] mètres. Ce qui te manque tient dans un +pneu+.",
+      "vo": "[tense] Elle s'est arrêtée au bord du passage piéton. Tu glisses dessus... et quelqu'un traverse. Il te faut encore vingt mètres. Ce qui te manque tient dans un pneu.",
+      "voir": "Même seconde, de trois quarts arrière au-dessus de la petite route de montagne au matin gelé, le chrono tourne : la voiture en pneus hiver arrêtée au ras des bandes ; la tienne glisse à côté et entre sur le passage ; un piéton aux rayons X au milieu des bandes ; une jauge au sol, « + 20 m », de ta roue jusqu'à ton point d'arrêt, au-delà du passage ; sur « pneu », on resserre sur le pneu avant de la voiture arrêtée : c'est lui qu'on ouvre."
+    },
+    {
+      "id": "ouvre",
+      "hold": 0.4,
+      "text": "Alors… on l'ouvre.",
+      "vo": "[calm] Alors... on l'ouvre.",
+      "voAlt": [
+        "[calm] Alors... [short pause] on l'ouvre."
+      ],
+      "voir": "Le pneu hiver sorti de sa jante, plein, sombre aux arêtes claires, sur son halo, de trois quarts ; il s'éclate sur « on »."
+    },
+    {
+      "id": "eclate",
+      "hold": 0.2,
+      "text": "Un pneu hiver touche la neige par sa bande de roulement : des pavés, entre des rainures. Les pavés sont fendus de fines +lamelles+. Et au cœur… son mélange de +gomme+.",
+      "vo": "[conversational, curious] Un pneu hiver touche la neige par sa bande de roulement : des pavés, entre des rainures. Les pavés sont fendus de fines lamelles. Et au cœur... son mélange de gomme.",
+      "voAlt": [
+        "[curious] Un pneu hiver touche la neige par sa bande de roulement : des pavés, entre des rainures. Les pavés sont fendus de fines lamelles. Et au cœur... son mélange de gomme."
+      ],
+      "voir": "On suit le contact d'un bout à l'autre : la bande de roulement posée sur une plaque de neige ; elle se sépare en pavés de gomme, les rainures entre eux nommées ; un pavé isolé grossit, ses fentes fines nommées « lamelles » ; au cœur, un bloc du mélange de gomme isolé, grain de silice visible, liseré vert : le cœur."
+    },
+    {
+      "id": "principe",
+      "text": "Pourquoi il mord ? Pour freiner, une gomme doit épouser le sol. Le froid durcit celle d'un pneu été : sous [7|sept] degrés, disent les fabricants. Celle-ci reste +souple+.",
+      "vo": "[curious] Pourquoi il mord ? [short pause] Pour freiner, une gomme doit épouser le sol. Le froid durcit celle d'un pneu été : sous sept degrés, disent les fabricants. Celle-ci reste souple.",
+      "voir": "Deux pavés de gomme côte à côte, pressés sur une neige bosselée, un thermomètre au-dessus marqué « 7 degrés · repère des fabricants » : sur « épouser », un pavé s'écrase et se moule dans chaque creux ; sur « durcit », le pavé d'été se raidit (liseré rouge), ne touche plus que les sommets des bosses et glisse ; sur « souple », le pavé d'hiver (vert) reste moulé dans la neige."
+    },
+    {
+      "id": "repos",
+      "text": "Personne ne le commande. À chaque tour, ses lamelles s'ouvrent au contact de la neige… puis se referment. Et là, tu *freines*.",
+      "vo": "[warm, conversational] Personne ne le commande. À chaque tour, ses lamelles s'ouvrent au contact de la neige... puis se referment. Et là, tu freines.",
+      "voAlt": [
+        "[curious] Personne ne le commande. À chaque tour, ses lamelles s'ouvrent au contact de la neige... puis se referment. Et là, tu freines."
+      ],
+      "voir": "Le pneu hiver roule sur la route enneigée, vu de côté au ras du sol, rien d'autre que la roue ; dans la zone de contact, chaque pavé qui touche la neige entrouvre ses lamelles puis les referme en repartant, une lueur verte qui veille ; sur « freines », le disque se serre dans la jante et le feu stop s'allume."
+    },
+    {
+      "id": "zero",
+      "hold": 0.2,
+      "text": "On rejoue. [50|Cinquante] à l'heure. Même neige. Cette fois, tu es en pneus +hiver+.",
+      "vo": "[firm, matter-of-fact] On rejoue. Cinquante à l'heure. Même neige. Cette fois, tu es en pneus hiver.",
+      "voir": "Le chrono revient à zéro ; l'image rembobine jusqu'au plan bas de l'accroche : 50 km/h dans l'en-tête, la même neige, les mêmes bandes blanches ; sur « hiver », les quatre pneus de ta voiture passent du rouge au vert."
+    },
+    {
+      "id": "reponse",
+      "hold": 0.3,
+      "text": "Tu freines. Le pneu écrase la neige. Ses lamelles s'ouvrent : des arêtes qui +mordent+. La gomme épouse chaque bosse. [30|Trente] mètres… et tu t'arrêtes au bord du +passage+.",
+      "vo": "[tense] Tu freines. Le pneu écrase la neige. Ses lamelles s'ouvrent : des arêtes qui mordent. La gomme épouse chaque bosse. Trente mètres... et tu t'arrêtes au bord du passage.",
+      "voir": "Le climax en grand, en coupe à travers la zone de contact, plein cadre : le pneu écrase la neige, les pavés se couchent, les lamelles s'ouvrent toutes ensemble en arêtes qui se plantent dans la neige, la gomme se moule dans chaque bosse ; puis on recule d'un coup : ta voiture pique du nez et s'arrête au ras des bandes, le piéton finit de traverser devant le capot ; la jauge au sol se fige sur « 30 m », le chrono s'arrête."
+    },
+    {
+      "id": "chute",
+      "hold": 0.4,
+      "text": "Voilà son secret : tes freins n'arrêtent *pas* ta voiture. Ils freinent tes roues. Ta voiture, c'est ta +gomme+ qui l'arrête.",
+      "vo": "[firm, matter-of-fact] Voilà son secret : tes freins n'arrêtent pas ta voiture. Ils freinent tes roues. Ta voiture, c'est ta gomme qui l'arrête.",
+      "voir": "Ta voiture arrêtée, aux rayons X, de trois quarts : les disques de frein, rougis, serrent les quatre roues ; sur « pas », les freins s'éteignent ; sur « gomme », seules les quatre zones de contact pneu-neige s'allument en vert sous la voiture ; le nom du compte s'allume."
+    },
+    {
+      "id": "comment",
+      "hold": 0.3,
+      "text": "Et ce symbole, sur tes pneus ? Un flocon dans une montagne à trois pics : le seul qui compte pour la loi Montagne. En +commentaire+ : chez toi, le flocon… ou *rien* ?",
+      "vo": "[conversational, curious] Et ce symbole, sur tes pneus ? [short pause] Un flocon dans une montagne à trois pics : le seul qui compte pour la loi Montagne. [short pause] En commentaire : chez toi, le flocon... ou rien ?",
+      "voAlt": [
+        "[curious] Et ce symbole, sur tes pneus ? [short pause] Un flocon dans une montagne à trois pics : le seul qui compte pour la loi Montagne. [short pause] En commentaire : chez toi, le flocon... ou rien ?"
+      ],
+      "voir": "Gros plan sur le flanc du pneu hiver, le cadre vide de la promesse se remplit : le pictogramme gravé, un flocon dans une montagne à trois pics (reconstitution graphique, aucune marque), s'allume en vert ; sur la question, deux flancs face à face : l'un porte le flocon (vert), l'autre est lisse (rouge)."
+    },
+    {
+      "id": "like",
+      "text": "+Like+ : pour celui qui part au ski en pneus *été*.",
+      "vo": "[warm, conversational] Like : [short pause] pour celui qui part au ski en pneus été.",
+      "voAlt": [
+        "[firm, matter-of-fact] Like : [short pause] pour celui qui part au ski en pneus été."
+      ],
+      "voir": "Ta voiture repart du passage piéton et monte la route de montagne vers la station, ses quatre pneus verts ; les chevrons désignent la colonne de boutons."
+    },
+    {
+      "id": "abo",
+      "hold": 0.2,
+      "text": "+Abonne-toi+ : prochain dossier, depuis juillet, toute voiture neuve doit pouvoir freiner *sans toi* devant un piéton.",
+      "vo": "[serious] Abonne-toi : [short pause] prochain dossier, depuis juillet, toute voiture neuve doit pouvoir freiner sans toi devant un piéton.",
+      "voir": "Le panneau « S'abonner pour l'ouvrir », le dossier suivant sous scellés, ses chevrons."
+    },
+    {
+      "id": "boucle",
+      "text": "D'ici là, sur la neige…",
+      "vo": "[calm] D'ici là, sur la neige,",
+      "voir": "On redescend au ras de la neige vers le plan d'ouverture : les bandes blanches du passage, les deux voitures qui arrivent de front et commencent à freiner."
+    }
+  ],
+  "cues": {
+    "choc": "accroche:continue",
+    "tobench": "ouvre:on-0.14",
+    "explode": "ouvre:on",
+    "tozero": "zero-0.12",
+    "trigger": "reponse:lamelles-0.05",
+    "toverdict": "chute-0.12",
+    "verdict": "chute:pas",
+    "tocta": "comment-0.12",
+    "toloop": "boucle-0.12",
+    "rewind": "boucle:neige"
+  },
+  "bedVolume": 0.8,
+  "sons": [
+    {
+      "id": "066-vent-montagne",
+      "image": "le matin gelé sur la petite route de montagne",
+      "reprend": "amb-vent"
+    },
+    {
+      "id": "066-glisse-neige",
+      "image": "ta voiture en pneus été freine et glisse sur la neige tassée, la roue avant racle et projette de la neige (accroche, promesse, scène)",
+      "duree": 3,
+      "prompt": "Car braking hard on packed snow and sliding: tires skidding with a crunchy squeaking scrape, snow spraying from the front wheel, close at road level, outdoors, isolated, no music"
+    },
+    {
+      "id": "066-pneu-mord",
+      "image": "le pneu hiver écrase la neige et mord, la voiture pique du nez et s'arrête net (accroche, réponse)",
+      "duree": 2.5,
+      "prompt": "Car tire braking to a firm stop on packed snow: deep dense crunching as the rubber compacts the snow, ending in one solid final crunch, very close to the wheel, outdoors, isolated, no music"
+    },
+    {
+      "id": "066-pas-neige",
+      "image": "quelqu'un traverse le passage piéton enneigé (scène, réponse)",
+      "duree": 3,
+      "prompt": "Footsteps of one person walking briskly across a road on packed snow: crisp crunching steps, medium-close, outdoors, isolated, no music"
+    },
+    {
+      "id": "066-roule-neige",
+      "image": "le pneu qui tourne sur la route enneigée, ses lamelles qui s'ouvrent au contact (repos, like)",
+      "duree": 4,
+      "prompt": "Car tires rolling at steady speed on a packed snowy road: soft continuous crunching hiss with a muffled rumble, close to the wheel, outdoors, isolated, no music"
+    },
+    {
+      "id": "066-gomme-neige",
+      "image": "deux pavés de gomme pressés sur la neige : le dur crisse et glisse, le souple s'écrase (principe)",
+      "duree": 2,
+      "reserve": true,
+      "prompt": "A hard rubber block pressed and dragged on icy packed snow with a dry squeak, then a soft rubber block pressed into snow with a muffled compressing crunch, close, isolated, no music"
+    }
+  ],
+  "sfx": [
+    {
+      "type": "space",
+      "mix": 0.18
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -16,
+      "curve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          "explode",
+          0.5
+        ],
+        [
+          "tozero",
+          0.9
+        ],
+        [
+          "trigger",
+          1
+        ],
+        [
+          "toverdict",
+          0.45
+        ],
+        [
+          "tocta",
+          0.4
+        ],
+        [
+          "rewind",
+          0.8
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "sig-dossier.wav",
+      "at": 0.02,
+      "gain": -8,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "aspiration.wav",
+      "at": "ouvre-0.7",
+      "to": "ouvre-0.04",
+      "offset": 0.6,
+      "gain": -18
+    },
+    {
+      "type": "hush",
+      "from": "ouvre",
+      "to": "ouvre$+0.02",
+      "depth": -90
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.16",
+      "dur": 0.3,
+      "gain": -5,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.38",
+      "offset": 1.75,
+      "gain": -2,
+      "bus": "main",
+      "dur": 0.55,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "riser.wav",
+      "at": "tozero-2",
+      "to": "tozero",
+      "offset": 1.5,
+      "gain": -22
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "tozero",
+      "gain": -17,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "trigger",
+      "gain": -15,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "impact-sec.wav",
+      "at": "verdict",
+      "gain": -15
+    },
+    {
+      "type": "sample",
+      "file": "sig-boucle.wav",
+      "at": "rewind",
+      "gain": -8,
+      "offset": 0.6
+    }
+  ]
+}
