@@ -1,0 +1,367 @@
+{
+  "id": "067",
+  "serie": "dossier",
+  "slug": "freinage-urgence",
+  "title": "Freinage d'urgence",
+  "fps": 30,
+  "lead": 0.2,
+  "tail": 0.45,
+  "voice": {
+    "name": "Eric",
+    "voiceId": "9osbeK6KzhDRV0yX4rTq",
+    "model": "eleven_v4_turbo",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "speed": 1,
+    "seed": 21,
+    "language": "fr"
+  },
+  "cover": {
+    "at": "eclate$",
+    "title": [
+      "Freinage",
+      "d'urgence"
+    ],
+    "cam": {
+      "tx": 0,
+      "ty": 8,
+      "tz": 0,
+      "d": 120,
+      "az": -40,
+      "el": 14,
+      "shift": -430,
+      "side": 0,
+      "fov": 28,
+      "roll": 0
+    }
+  },
+  "post": {
+    "keyword": "Freinage d'urgence automatique",
+    "caption": "Freinage d'urgence automatique, l'AEB : ta voiture pile avant que ton pied ait bougé. Depuis juillet, toute voiture neuve doit en être capable. Une ombre sort d'entre deux voitures garées : comment sait-elle que c'est quelqu'un, et pas un sac ? Dans le menu de ta voiture, l'aide au freinage d'urgence : activée… ou coupée ?",
+    "hashtags": [
+      "#apprendresurtiktok",
+      "#commentcamarche",
+      "#voiture",
+      "#freinage",
+      "#securiteroutiere"
+    ],
+    "pinned": "Pour la couper, le règlement exige deux gestes, jamais au-dessus de 10 km/h, et un voyant reste allumé. Toi : activée… ou coupée ?",
+    "instagram": {
+      "caption": "Ta voiture pile. Ton pied n'a pas bougé. Elle a freiné sans toi.\n\nDossier 067 : le freinage d'urgence automatique ouvert. Dans la calandre, un radar qui mesure la distance et la vitesse. Derrière le pare-brise, une caméra qui trie ce qu'elle voit. Au milieu, un calculateur qui divise la distance par ta vitesse : le temps avant le choc. Depuis juillet, dans l'Union européenne, plus aucune voiture neuve ne s'immatricule sans lui.\n\nDans le menu de ta voiture, l'aide au freinage d'urgence : activée… ou coupée ?",
+      "hashtags": [
+        "#freinagedurgence",
+        "#voiture",
+        "#securiteroutiere",
+        "#commentcamarche",
+        "#lesaviezvous"
+      ]
+    },
+    "youtube": {
+      "title": "Ta voiture pile… et ton pied n'a pas bougé : le freinage d'urgence automatique ouvert",
+      "description": "Dossier 067 — le freinage d'urgence automatique ouvert (l'AEB, « AEBS » dans le règlement ONU n° 152) : dans la calandre ou le pare-chocs, un radar mesure la distance et la vitesse ; en haut du pare-brise, une caméra détecte et classe les piétons et les cyclistes, même partiellement masqués, avec des algorithmes de traitement d'image et des méthodes d'intelligence artificielle ; entre les deux, un calculateur rapproche les deux flux et compare la trajectoire de la voiture à celle du piéton. Il calcule le temps avant le choc (la distance divisée par la vitesse de rapprochement) et le compare à ce qu'il faut pour s'arrêter : à 50 km/h, en freinant à 5 m/s², la demande minimale fixée par le règlement, environ 19 mètres (notre calcul). Il alerte le conducteur au plus tard au début du freinage d'urgence, puis freine si personne ne réagit ; le conducteur peut reprendre la main à tout moment. Devant un piéton, le règlement l'exige de 20 à 60 km/h, et reconnaît qu'il ne marche pas dans toutes les conditions (météo, adhérence). Depuis le 7 juillet 2026, une voiture neuve ne peut plus être immatriculée dans l'Union européenne sans freinage d'urgence piétons et cyclistes (règlement 2019/2144) ; les voitures déjà en circulation n'y sont pas tenues. Il se coupe dans le menu, avec deux gestes, jamais au-dessus de 10 km/h, un voyant allumé, et se rallume à chaque démarrage. Une reconstitution : la scène est un scénario, celui de l'essai Euro NCAP de l'enfant qui sort de derrière deux voitures garées ; le mécanisme suit le règlement ONU n° 152, le règlement (UE) 2019/2144, Bosch Mobility, Euro NCAP et Service-Public.\n\nGaragistes, moniteurs d'auto-école : qu'est-ce qu'on a simplifié ? Et toi : dans le menu de ta voiture, l'aide au freinage d'urgence… activée, ou coupée ?",
+      "hashtags": [
+        "#shorts",
+        "#freinagedurgence",
+        "#voiture",
+        "#securiteroutiere",
+        "#science"
+      ]
+    }
+  },
+  "sources": [
+    "« Depuis juillet, toute voiture neuve doit en être capable » : depuis le 7 juillet 2026, une voiture neuve (M1/N1) ne peut plus être immatriculée ni mise sur le marché sans freinage d'urgence piétons et cyclistes — règlement (UE) 2019/2144, art. 16 et annexe II, ligne B4 [P, tableau lu aplati : attribution des colonnes déduite] ; service-public.gouv.fr A18954 [S] ; les voitures déjà en circulation n'y sont pas tenues [S]",
+    "« Elle a freiné sans toi », « elle n'agit que si toi, tu ne réagis pas » : le système détecte une collision frontale possible, avertit le conducteur, puis freine pour l'éviter ou l'atténuer si le conducteur ne répond pas ; le conducteur peut reprendre la main à tout moment — règlement ONU n° 152, introduction [P]",
+    "« Dans ta calandre, un radar : la distance, la vitesse » : radar frontal (pare-chocs ou calandre selon les modèles), distance et vitesse relative — Bosch Mobility, AEB sur usagers vulnérables [P fabricant]",
+    "« Derrière le pare-brise, une caméra : elle trie ce qu'elle voit », « La caméra : un piéton » : caméra multifonction en haut du pare-brise, qui détecte et classe piétons et cyclistes, même partiellement masqués — Bosch Mobility, caméra multifonction [P fabricant]",
+    "« Un calculateur » (le cœur) : il rapproche les flux du radar et de la caméra et compare cap et vitesse de la voiture à ceux du piéton — Bosch Mobility [P fabricant]",
+    "« Il divise la distance par ta vitesse : le temps avant le choc ; il le compare à ce qu'il faut pour t'arrêter » : décision sur le temps avant collision (TTC) — FLIR/VSI Labs, MathWorks [S, via recherche] ; simplifié : c'est la vitesse de rapprochement, et le calcul réel des constructeurs n'est pas publié",
+    "« À cinquante, environ dix-neuf mètres » : notre calcul (v²/2a) à 50 km/h et 5,0 m/s², la demande de freinage minimale du règlement ONU n° 152, 5.2.2.2 [P pour 5 m/s², calcul O] ; à l'image, « quatre voitures garées » est un ordre de grandeur (≈ 4,5 m par voiture)",
+    "« Dès vingt kilomètres-heure, elle guette les piétons » : plage de vitesse où le règlement exige qu'elle agisse devant un piéton — règlement ONU n° 152 série 02, 5.2.2.3 (UE 2024/2497) [P]",
+    "« Une alerte. Les freins serrent » : devant un piéton, alerte au plus tard au début du freinage d'urgence, puis demande de freinage d'au moins 5 m/s² au système de freinage de service — règlement ONU n° 152, 5.2.2.1 et 5.2.2.2 [P] ; le bloc hydraulique (ESP) à l'image est reconstitué [O]",
+    "« Elle ne sait pas que c'est un enfant » : elle classe un « piéton » ; aucune source ne dit qu'elle distingue l'âge ; Euro NCAP teste avec une cible enfant — Bosch Mobility [P fabricant] ; Euro NCAP [P]",
+    "« Sa caméra compare cette forme à celles qu'elle a apprises : piéton » : algorithmes classiques de traitement d'image combinés à des méthodes d'intelligence artificielle — Bosch Mobility [P fabricant] ; classification vidéo par comparaison à une base et apprentissage — brevet US 10 444 346 [S, lu via résumé]",
+    "« L'aide au freinage d'urgence… activée, ou coupée ? », « ton ami qui la coupe à chaque démarrage » : coupure possible par une commande, avec deux gestes volontaires, jamais au-dessus de 10 km/h, signal lumineux constant (R152), réactivation automatique à chaque nouveau cycle d'allumage — règlement ONU n° 152, 5.4 [P] ; un constructeur peut prévoir des exceptions (stop/start) : le manuel fait foi",
+    "La scène est un scénario : celui de l'essai Euro NCAP « CPNCO », un enfant qui court de derrière deux véhicules garés devant la voiture, essayé de 10 à 60 km/h, de jour et de nuit — protocole Crash Avoidance Frontal Collisions v1.1, oct. 2025, p. 52-54 [P] ; la pluie n'est pas dans ce protocole, et le règlement ONU n° 152 dit que ses performances ne sont pas atteintes dans toutes les conditions (météo, adhérence) [P] : le film ne dit jamais qu'elle évite l'accident ; aucun cas réel",
+    "Image : la place exacte des capteurs, les flux de données, la planche des formes apprises, la bande des dix-neuf mètres et le bloc hydraulique sont reconstitués ; aucun délai en millisecondes n'est dit ni montré (aucun n'est publié)",
+    "Annonce : au bout de l'aile d'un avion ravitailleur (un avion de ligne), un tuyau de 27 mètres attend le Rafale — fiche du ministère des Armées [P, donné par la consigne du 068 ; à recopier de son dossier de faits]",
+    "Épinglé : deux gestes, jamais au-dessus de 10 km/h, signal lumineux constant — règlement ONU n° 152, 5.4 [P]"
+  ],
+  "beats": [
+    {
+      "id": "accroche",
+      "text": "Ta voiture *pile*. Ton pied n'a pas bougé. Elle a freiné +sans toi+.",
+      "vo": "[tense] Ta voiture pile. Ton pied n'a pas bougé. Elle a freiné sans toi.",
+      "voAlt": [
+        "[firm, matter-of-fact] Ta voiture pile. Ton pied n'a pas bougé. Elle a freiné sans toi."
+      ],
+      "voir": "Plan bas au ras de l'asphalte mouillé, à hauteur d'enfant, entre deux voitures garées : la face avant d'une voiture déjà en plein freinage sur 40 % de la largeur, le nez qui plonge vers nous, l'eau qui gicle sous les pneus avant ; au premier plan, un ballon qui roule ; dans la calandre, le radar en vert veille, en haut du pare-brise la caméra ; dans l'habitacle aux rayons X, le pied du conducteur immobile, loin de la pédale de frein. Sur « pile », le nez plonge ; sur « bougé », gros plan aux rayons X sur le pied qui n'a pas bougé ; sur « sans toi », les étriers serrent les disques et les feux stop s'allument."
+    },
+    {
+      "id": "promesse",
+      "hold": 0.3,
+      "text": "Depuis juillet, toute voiture +neuve+ doit en être capable. Comment sait-elle que c'est quelqu'un… pas un *sac* ?",
+      "vo": "[firm, matter-of-fact] Depuis juillet, toute voiture neuve doit en être capable. [short pause] Comment sait-elle que c'est quelqu'un... pas un sac ?",
+      "voir": "On s'élève au-dessus de la rue sous la pluie : une file de voitures neuves aux rayons X, chacune avec son radar et sa caméra qui s'allument en vert veille, l'en-tête dit « juillet 2026 · voitures neuves » ; sur « Comment sait-elle », retour entre les deux voitures garées : dans l'ombre, une forme floue ; à côté, un sac de courses posé sur la chaussée ; les deux formes face à face, liserées de rouge."
+    },
+    {
+      "id": "scene",
+      "hold": 0.3,
+      "text": "Rue mouillée, à [50|cinquante]. Un ballon roule entre deux voitures garées. Derrière lui, un *enfant* court. Toi, tu n'as rien vu… Elle, +si+. Trouve ce qui l'a vu.",
+      "vo": "[tense] Rue mouillée, à cinquante. Un ballon roule entre deux voitures garées. Derrière lui, un enfant court. Toi, tu n'as rien vu... Elle, si. Trouve ce qui l'a vu.",
+      "voir": "Même rue, une demi-seconde plus tôt, caméra au-dessus du capot : la chaussée luit sous la pluie, « 50 » dans l'en-tête, le chrono démarre ; entre deux voitures garées (la plus petite côté trottoir), le ballon roule sur la chaussée ; derrière, à travers les voitures garées vues aux rayons X, un enfant en rouge signal qui court ; on passe dans l'habitacle : le conducteur aux rayons X, le regard sur le tableau de bord, le pied immobile ; sur « Elle, si », deux points verts s'allument, la caméra en haut du pare-brise et le radar dans la calandre ; sur « Trouve », on se pose sur la face avant de la voiture, pleine, sur son halo : c'est elle qu'on ouvre."
+    },
+    {
+      "id": "ouvre",
+      "hold": 0.4,
+      "text": "Alors… on l'ouvre.",
+      "vo": "[calm] Alors... on l'ouvre.",
+      "voAlt": [
+        "[calm] Alors... [short pause] on l'ouvre."
+      ],
+      "voir": "La face avant de la voiture, pleine, de trois quarts sur son halo (calandre, capot, pare-brise) ; elle s'éclate sur « on »."
+    },
+    {
+      "id": "eclate",
+      "hold": 0.2,
+      "text": "Dans ta calandre, un radar : la distance, la vitesse. Derrière le pare-brise, une caméra : elle trie ce qu'elle voit. Au milieu… le cœur : un +calculateur+.",
+      "vo": "[conversational, curious] Dans ta calandre, un radar : la distance, la vitesse. Derrière le pare-brise, une caméra : elle trie ce qu'elle voit. Au milieu... le cœur : un calculateur.",
+      "voAlt": [
+        "[curious] Dans ta calandre, un radar : la distance, la vitesse. Derrière le pare-brise, une caméra : elle trie ce qu'elle voit. Au milieu... le cœur : un calculateur."
+      ],
+      "voir": "L'éclaté suit le chemin de l'information : la calandre s'écarte, le radar (boîtier plat, étiquette « radar ») lance son faisceau vert en éventail, deux valeurs « distance » et « vitesse » ; on remonte le capot jusqu'en haut du pare-brise : la caméra (étiquette « caméra ») et son cône de vision ; deux fils de données partent des deux et convergent sous le tableau de bord vers un boîtier, le calculateur, isolé sur son halo, liseré de vert : le cœur ; un dernier fil, éteint, file vers le bloc hydraulique près de la roue avant (étiquette « freins »)."
+    },
+    {
+      "id": "principe",
+      "text": "Pourquoi ça marche ? Le calculateur divise la distance par ta vitesse : le +temps+ avant le choc. Il le compare à ce qu'il faut pour t'arrêter : à [50|cinquante], environ [19|dix-neuf] mètres.",
+      "vo": "[curious] Pourquoi ça marche ? [short pause] Le calculateur divise la distance par ta vitesse : le temps avant le choc. Il le compare à ce qu'il faut pour t'arrêter : à cinquante, environ dix-neuf mètres.",
+      "voir": "Du calculateur on sort sur la rue vue de haut : un trait vert va du pare-chocs à la silhouette au bout de la rue, « distance » s'affiche, se divise par « vitesse » et donne un temps qui décompte (étiquette « temps avant le choc ») ; sur « ce qu'il faut pour t'arrêter », une bande verte se déroule sur l'asphalte devant la voiture, longue comme quatre voitures garées, « 19 m » dans l'en-tête ; les deux longueurs côte à côte : la bande est plus courte que la distance, tout reste vert."
+    },
+    {
+      "id": "repos",
+      "text": "Dès [20|vingt] kilomètres-heure, elle guette les piétons. Elle n'agit que si toi, tu ne réagis pas. Et ton pied… n'a pas *bougé*.",
+      "vo": "[warm, conversational] Dès vingt kilomètres-heure, elle guette les piétons. Elle n'agit que si toi, tu ne réagis pas. Et ton pied... n'a pas bougé.",
+      "voAlt": [
+        "[curious] Dès vingt kilomètres-heure, elle guette les piétons. Elle n'agit que si toi, tu ne réagis pas. Et ton pied... n'a pas bougé."
+      ],
+      "voir": "Au repos : la voiture roule sous la pluie, vue de trois quarts arrière en hauteur ; le compteur glisse de 20 à 60 dans l'en-tête, le faisceau du radar et le cône de la caméra balaient la chaussée en vert pâle, calmes ; dans l'habitacle aux rayons X, le pied du conducteur au-dessus des pédales et une étiquette « conducteur d'abord » ; sur « n'a pas bougé », gros plan sur le pied immobile, la pédale de frein liserée de rouge."
+    },
+    {
+      "id": "zero",
+      "hold": 0.2,
+      "text": "Le ballon passe. L'enfant sort d'entre les voitures. Il court. Droit devant ton *capot*.",
+      "vo": "[firm, matter-of-fact] Le ballon passe. L'enfant sort d'entre les voitures. Il court. Droit devant ton capot.",
+      "voir": "Le chrono revient : la vue basse de l'accroche, côté trottoir, entre les deux voitures garées ; le ballon traverse devant la calandre ; l'enfant, silhouette pleine en rouge signal, jaillit d'entre les voitures garées à quelques mètres du pare-chocs ; la voiture arrive, l'eau gicle ; aux rayons X, le pied du conducteur toujours immobile."
+    },
+    {
+      "id": "reponse",
+      "hold": 0.3,
+      "text": "Le radar : ça traverse. La caméra : un *piéton*. Le calculateur : trop court. Une alerte. Les freins serrent. Sans ton pied. Et ta voiture… +pile+.",
+      "vo": "[tense] Le radar : ça traverse. La caméra : un piéton. Le calculateur : trop court. Une alerte. Les freins serrent. Sans ton pied. Et ta voiture... pile.",
+      "voir": "Le climax en grand, le mécanisme bouge : le faisceau du radar accroche la silhouette, un trait vert la suit ; la caméra l'encadre, l'étiquette « piéton » s'allume ; dans le calculateur, la bande des 19 m dépasse la distance qui reste, la case « trop court » passe au rouge ; voyant d'alerte au tableau de bord ; le fil de commande s'allume jusqu'au bloc hydraulique, le liquide pousse vers les quatre étriers qui serrent les disques, feux stop allumés ; le pied n'a pas bougé ; sur « pile », plan large bas : le nez plonge, la voiture s'arrête net, l'enfant revenu au bord du trottoir, le ballon qui roule encore."
+    },
+    {
+      "id": "chute",
+      "hold": 0.4,
+      "text": "Voilà son secret : elle ne sait *pas* que c'est un enfant. Elle calcule qu'il ne te reste plus assez de +temps+.",
+      "vo": "[firm, matter-of-fact] Voilà son secret : elle ne sait pas que c'est un enfant. Elle calcule qu'il ne te reste plus assez de temps.",
+      "voir": "Le nom du compte s'allume ; on entre dans la caméra : ce qu'elle voit vraiment, la silhouette réduite à un cadre étiqueté « piéton », sans visage, sans âge ; sur « temps », retour à la rue vue de haut : la distance qui restait et la bande des 19 m superposées, la bande la plus longue ; le temps avant le choc gelé dans l'en-tête."
+    },
+    {
+      "id": "comment",
+      "hold": 0.3,
+      "text": "Alors, quelqu'un… ou un sac ? Sa caméra compare cette forme à celles qu'elle a apprises : +piéton+. En +commentaire+ : dans le menu de ta voiture, l'aide au freinage d'urgence… activée, ou *coupée* ?",
+      "vo": "[conversational, curious] Alors, quelqu'un... ou un sac ? [short pause] Sa caméra compare cette forme à celles qu'elle a apprises : piéton. [short pause] En commentaire : dans le menu de ta voiture, l'aide au freinage d'urgence... activée, ou coupée ?",
+      "voAlt": [
+        "[curious] Alors, quelqu'un... ou un sac ? [short pause] Sa caméra compare cette forme à celles qu'elle a apprises : piéton. [short pause] En commentaire : dans le menu de ta voiture, l'aide au freinage d'urgence... activée, ou coupée ?"
+      ],
+      "voir": "Dans la caméra : la silhouette de l'enfant et le sac de courses côte à côte ; derrière chacun défile une planche de formes apprises (piétons, cyclistes) ; la silhouette trouve sa place, étiquette « piéton » en vert ; le sac, aucune ; sur la question, l'écran du menu de la voiture, l'interrupteur « freinage d'urgence » : deux cases face à face, « activée » en vert, « coupée » en rouge avec le voyant."
+    },
+    {
+      "id": "like",
+      "text": "+Like+ : pour ton ami qui la coupe à chaque *démarrage*.",
+      "vo": "[warm, conversational] Like : [short pause] pour ton ami qui la coupe à chaque démarrage.",
+      "voAlt": [
+        "[firm, matter-of-fact] Like : [short pause] pour ton ami qui la coupe à chaque démarrage."
+      ],
+      "voir": "Le tableau de bord vu de l'habitacle : dans le menu, l'interrupteur passe sur « coupé », un voyant s'allume ; contact coupé, redémarrage : le voyant s'éteint, le radar et la caméra repassent au vert ; les chevrons désignent la colonne de boutons."
+    },
+    {
+      "id": "abo",
+      "hold": 0.2,
+      "text": "+Abonne-toi+ : prochain dossier, au bout de l'aile d'un avion de ligne, un tuyau de [27|vingt-sept] mètres attend ton *Rafale*.",
+      "vo": "[serious] Abonne-toi : [short pause] prochain dossier, au bout de l'aile d'un avion de ligne, un tuyau de vingt-sept mètres attend ton Rafale.",
+      "voir": "Le panneau « S'abonner pour l'ouvrir », le dossier suivant sous scellés (un Rafale derrière l'aile d'un avion ravitailleur, un tuyau qui se déroule au bout de l'aile), ses chevrons."
+    },
+    {
+      "id": "boucle",
+      "text": "En bas, sous la pluie…",
+      "vo": "[calm] En bas, sous la pluie,",
+      "voir": "On redescend du ciel vers le plan d'ouverture : la pluie, la rue mouillée vue au ras de l'asphalte, entre les deux voitures garées, la voiture qui arrive."
+    }
+  ],
+  "cues": {
+    "choc": "accroche:pile",
+    "tobench": "ouvre:on-0.14",
+    "explode": "ouvre:on",
+    "tozero": "zero-0.12",
+    "trigger": "reponse:serrent-0.05",
+    "toverdict": "chute-0.12",
+    "verdict": "chute:pas",
+    "tocta": "comment-0.12",
+    "toloop": "boucle-0.12",
+    "rewind": "boucle:sous"
+  },
+  "bedVolume": 0.8,
+  "sons": [
+    {
+      "reprend": "amb-pluie",
+      "image": "la pluie sur la rue mouillée, de l'accroche à la boucle (accroche, scène, repos, zéro, boucle)"
+    },
+    {
+      "id": "067-freinage-mouille",
+      "image": "le nez plonge et la voiture pile sur l'asphalte mouillé, l'ABS qui tressaute (accroche « pile », réponse « serrent » → « pile »)",
+      "duree": 3,
+      "prompt": "A passenger car doing a full emergency stop on wet asphalt from city speed: tires hissing through standing water, rapid ABS brake pulsing judder, suspension dipping, the car coming to a sudden halt, close, outdoor in light rain, isolated, no music"
+    },
+    {
+      "id": "067-ballon",
+      "image": "le ballon qui rebondit puis roule sur la chaussée mouillée entre les voitures garées (scène « roule », zéro « passe »)",
+      "duree": 2,
+      "prompt": "A child's inflatable rubber football bouncing twice on wet asphalt then rolling away with small water splashes, close, outdoor street, isolated, no music"
+    },
+    {
+      "id": "067-alerte-collision",
+      "image": "l'alerte de collision au tableau de bord, juste avant le freinage (réponse « Une alerte »)",
+      "duree": 1.5,
+      "prompt": "Car dashboard forward collision warning: a rapid series of urgent high-pitched electronic beeps heard from inside a car cabin, close, isolated, no music"
+    },
+    {
+      "id": "067-pas-enfant",
+      "image": "l'enfant qui sort en courant d'entre les voitures garées (scène « court », zéro « court »)",
+      "duree": 2,
+      "reserve": true,
+      "prompt": "Small child's sneakers running fast on wet pavement and splashing through a shallow puddle, close, outdoor in rain, isolated, no music"
+    },
+    {
+      "reprend": "bip",
+      "image": "l'interrupteur du menu de la voiture, activé ou coupé (comment, like)"
+    }
+  ],
+  "sfx": [
+    {
+      "type": "space",
+      "mix": 0.18
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -16,
+      "curve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          "explode",
+          0.5
+        ],
+        [
+          "tozero",
+          0.9
+        ],
+        [
+          "trigger",
+          1
+        ],
+        [
+          "toverdict",
+          0.45
+        ],
+        [
+          "tocta",
+          0.4
+        ],
+        [
+          "rewind",
+          0.8
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "sig-dossier.wav",
+      "at": 0.02,
+      "gain": -8,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "aspiration.wav",
+      "at": "ouvre-0.7",
+      "to": "ouvre-0.04",
+      "offset": 0.6,
+      "gain": -18
+    },
+    {
+      "type": "hush",
+      "from": "ouvre",
+      "to": "ouvre$+0.02",
+      "depth": -90
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.16",
+      "dur": 0.3,
+      "gain": -5,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.38",
+      "offset": 1.75,
+      "gain": -2,
+      "bus": "main",
+      "dur": 0.55,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "riser.wav",
+      "at": "tozero-2",
+      "to": "tozero",
+      "offset": 1.5,
+      "gain": -22
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "tozero",
+      "gain": -17,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "trigger",
+      "gain": -15,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "impact-sec.wav",
+      "at": "verdict",
+      "gain": -15
+    },
+    {
+      "type": "sample",
+      "file": "sig-boucle.wav",
+      "at": "rewind",
+      "gain": -8,
+      "offset": 0.6
+    }
+  ]
+}
