@@ -1,0 +1,37 @@
+# L08 · l'architecte — journal
+
+2026-11-25. Rôle : contrat, bouchons des trois décors, six fichiers de chapitres (bouchons qui construisent, coutures posées), page, repères, grille de sons, `docs/L08-decors.md`, `docs/L08-actes.md`. Voix réelle : 590,5 s, 81 phrases, 13 chapitres, 4 coupures pub. Aucun sous-agent. **14 images lues** (planche de vérification des bouchons 8, planche des six candidates 6). `npm run check -- L08` passe.
+
+## Ce qui est fait
+
+- **`src/plan.js`** (sans import) : **une maquette à ×10 partout** (1 cm du monde = 1 mm du vrai : la lentille fait 14 cm, l'œil 24 cm, un moule 25 cm, la presse 30 m) ; ce qu'elle exagère est écrit (l'épaisseur de la lentille ×3 et la bande de papier pareil, le film de larmes, l'amibe, les molécules). Trois lieux, chacun son origine : OEIL (`EYE`, `FACE`, `FINGER`, `SEAT`, `RAIN`, `AMOEBA` — l'œil gauche regarde −x, nez −z, tempe +z), BANC (`BENCH.k` par objet : le banc est mis à l'échelle de l'objet — ×20 pour la Merkur —, `LENS`, `PAPER`, `FILET`, `GEL`, `TORN`, `MERKUR`, `TRIO`, `DOCS`), USINE (`LINE`, `PALLET` 8 moules du brevet, `HERO.slot`, `MOULD`, `QUARTZ`, `ST` dix stations, `ROOM`). `SET`, `ITEM`, `KIND` y vivent (les décors les lisent sans importer `world.js`). **Convention d'azimut vérifiée sur planche** : az 0 = caméra sur +z ; l'œil (qui regarde −x) vu à az −12 a sa cornée à gauche de l'image.
+- **`src/world.js`** : `STEPS` (5, comme la voix compte : moules, goutte, lumière, bain, boîte), `CHAP_STEP`, `CARD` (« Dossier L08 · Une goutte, sans air » ; la carte du test dit « Le contrôle »), `REST` / `FIRST` (≈ 95 nombres commentés, aucun nom GSAP), `AT` (oeil, banc(item), usine), `heroAt`, `LOOK`/`CLOSE`/`SHARP`, `VIEW` (≈ 55 poses, six candidates), `POSE0` = hook1, `HAND` (cinq coutures), **`ride`** (la caméra suit la palette du héros : `S.ride` 1, `S.rideAt`), `buildWorld` (trois groupes, un visible ; la lentille passe du banc à l'œil et au bout du doigt par positions monde, sans re-création ; le moule, la cuvette et le blister suivent le créneau du héros ; la paire de quartz va sur sa petite ligne ; le banc mis à l'échelle de l'objet), `span`, `cardAt`, `onFrame`, `seam`.
+- **Bouchons** : `lentille.js`, `oeil.js`, `machines.js` — l'interface définitive en tête (exports, ancres `A`, nombres lus), volumes gris aux bonnes places.
+- **Chapitres** : `c1-ouverture` (0 → 69,46), `c2-oeil` (→ 176,11), `c3-wichterle` (→ 273,61), `c4-goutte` (→ 368,98), `c5-bain-controle` (→ 478,08), `c6-chez-toi` (→ 590,47) — bouchons qui construisent, coutures posées, les lieux visités. `chapters.js`.
+- **`main.js`** : `ride` au réalisateur ; l'en-tête lit l'étape et UNE lecture, l'oxygène en % de l'air libre (100 · ≈ 33 % signal · « < 1 % » · « ÷ 300 », veille) ou la température (121 °C) ; son libellé change ; le nom de l'étape devient « Le contrôle » pendant le test (`ctrl`).
+- **`index.html`** : « Dossier L08 · Une goutte, sans air », le libellé de la lecture, le titre de la chute (« Ce que tu poses sur ton œil » · « Un bout de plastique » barré · « Un filet gorgé d'eau »). Aucun bloc TikTok.
+- **`episode.json`** : **252 repères `k…`** ajoutés (aucun ne porte un nom de beat), tous comparés au mot visé (`.cache/planches/L08/architecte/cues.cjs --check` : 0 écart) ; `thumb` provisoire (hook4, au repère `miniature`, avec son état) ; `sfx` : ambiances par lieu (tension sur l'accroche, intérieur, usine 244 → 492, intérieur), tension sous le test et sous l'amibe, **les sons du sujet dans les souffles** (engrenages, hydraulique, goutte, aspiration + clic pour la fermeture sous vide, tunnel UV, pièces qui glissent pour le démoulage, plouf, opercule, vapeur), deux « wow » (`bulle$`, `test4$` — le plus gros, avec le jet d'air), un `hush` sur la chute ; une ligne de `sources` sur ce que l'image reconstitue. Beats, `text`, `vo` : pas touchés.
+- **`docs/L08-decors.md`** (trois sections) et **`docs/L08-actes.md`** (haut commun, six sections phrase par phrase sur les vrais instants, la part du cadre, les coutures, les candidates notées).
+
+## Décisions
+
+- **Trois décors** : `lentille.js` (le système plein et la pièce maîtresse : la goutte → la lentille entre les coques, le champ sombre, le blister — le plus lourd en états), `oeil.js` (l'œil aux rayons X ET la maquette du filet : deux choses dans un fichier faute d'un quatrième agent — l'oxygène et l'amibe y sont dessinés par la même main dans l'œil et dans le filet), `machines.js` (la ligne avec les briques du kit, et sur le banc la Merkur, le tour, les deux brevets). Rien d'importé d'un autre film (consigne : un long n'est pas un gabarit).
+- **Les sons ratés** : `L08-moules-ferment` (muet) → `aspiration` (la cloche qui vide l'air, dans le souffle après « sous vide ») + `clic-mecanisme` (les coques qui se posent, à `vide$`) ; `L08-demoulage` (−37,9 LUFS) → `pieces-glissent` (dans le souffle avant « La lentille reste… »). `L08-presse-injection` et `L08-autoclave` reprennent `hydraulique` et `vapeur`, `L08-merkur` reprend `engrenages` (comme prévu par le script).
+- **La couleur de l'oxygène raconte le paradoxe** : veille dans l'œil, signal au moule (`block`), la même molécule ; l'en-tête aussi : « < 1 % » et « ÷ 300 » sont verts à l'usine, « ≈ 33 % » est rouge dans l'œil.
+- **Le découpage des chapitres** (six fichiers, 69 à 112 s) : le film ne se coupe pas en six aux cartes sans dépasser 110 s ; deux coutures sont DANS un chapitre, sur un même lieu (c23 : la coupelle de Prague → le moule de 1957 ; c56 : l'autoclave → le bac de rejet). c6 fait 112 s et 16 phrases (dont les appels et la boucle, plus simples) ; c5 109 s et 17 phrases (le test est court phrase par phrase).
+- **Le Merkur est reconstitué**, pas la photo Wikimedia (domaine public déclaré, mais la télécharger demande l'accord de Merwan) : sans bicyclette, sans cuisine, sans table de Noël.
+- **La miniature** : au repère `miniature` (16,27 : « chasser l'air jusqu'à la dernière bulle »), donc payée dans les 30 premières secondes ; l'image est hook4 (la lentille dans son moule, en coupe, sous l'UV).
+
+## Provisoire (à recaler par le chef de production sur les vrais décors, AVANT les chapitres)
+
+- **Toutes les poses de `VIEW`** (posées sur bouchons ; vues : `hook1`, `eye34`, `eyeWide`, `lens`, `merkur`, `dose`, `uvWide`, `lineWide` et les six candidates) et `POSE0` (= hook1) ; `FIRST` = l'état de hook1.
+- **Les cinq `HAND`** : leurs `from` / `to` reprennent des poses de `VIEW`.
+- `thumb.cam` (= hook4, `side` −420, `roll` −5) et son `state`.
+- `BENCH.k` (l'échelle du banc par objet) : vérifié pour la lentille (1) et la Merkur (20) seulement.
+- `SEAT.at`, `FINGER.near` : la lentille au bout du doigt et sur la cornée se rejoignent par interpolation (`onEye`) — à regarder sur le vrai doigt.
+
+## À changer ailleurs
+
+- `episode.json`, beat `prague` → `chap` « Noël 1961 : une machine en jeu de construction » déborde de la carte de 177 px (`check`, info) : le titre est au scénariste. Proposition : « Noël 1961 : la machine en Merkur » (je n'ai pas touché aux beats).
+- `kit/lib/long.js · lineHud` : comme au L07, le libellé de la lecture et le nom de l'étape se changent à la main dans `main.js` (`stage.onProject`) ; un paramètre `label: () => string` et `name: (k) => string` éviterait la recopie.
+- `check` : un contraste à 4,17:1 sur le nom du compte (`header > em`) à 426,4 s, sur les bouchons gris clairs (la cuvette vue de dessus) ; à revoir sur les vrais décors (le champ sombre est noir).

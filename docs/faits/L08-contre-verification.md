@@ -1,0 +1,70 @@
+# L08 — Contre-vérification du script (lentille de contact)
+
+Relu : 81 phrases (`episodes/L08-lentille-de-contact/episode.json`), contre `docs/faits/L08-lentille-de-contact.md` et 13 requêtes web.
+
+## Verdict
+
+**13 phrases à corriger** (promesse, principe, silicone, verre, purge, quatre, menage, masque, bord, colle, rare, chute, cadence). Dont 4 vraiment fausses ou datées à l'envers : `purge` (l'éviction de l'institut date de 1970-71, pas d'avant Noël 1961), `rare` (« neuf sur dix » : le CDC dit ≈ 85 %, d'autres 80 %), `masque`/`bord` (procédé de 1998 dit au présent), `principe` (« pas d'oxygène de l'intérieur » : l'humeur aqueuse et la conjonctive en apportent, surtout paupière fermée). Les 68 autres tiennent.
+
+## Points demandés
+
+1. `unique` : **tient.** Brevets : les moules de coulée sont en plastique injecté (polypropylène, polystyrène, PMMA), jetés puis recyclés après la lentille ; les moules réutilisables sont en verre/quartz. Le dossier dit polystyrène (brevet 6 039 899) : la voix ne nomme pas la matière, rien à changer.
+2. `calcul`, `bain` : **tiennent.** Brevets US 3 496 254 et apparentés : le moule est plus petit que la lentille finale d'un facteur déterminé par expérience pour chaque mélange ; le gonflement aide aussi à décoller la lentille du moule. Aucun pourcentage dit, bien.
+3. `menage` : **à corriger (léger).** L'extraction des résidus au bain est la pratique du moulage par coulée, mais « sur ton œil, ça irriterait » est une conséquence non sourcée, et la variante Lightstream n'a justement pas d'extraction. Dire le but, pas la conséquence.
+4. `masque`, `bord` : **à corriger.** Source unique : article de 1998 sur Focus Dailies. Alcon confirme aujourd'hui seulement que Total1 utilise « LightStream » ; rien ne confirme les moules en quartz ni le masque pour le produit actuel. Le présent (« va plus loin », « Chez lui ») affirme plus que la source. 75 µm « à peu près l'épaisseur d'un cheveu » : tient (cheveu 50-100 µm).
+5. `test`, `test2`, `mesure` : **tiennent.** Inspection de 100 % des lentilles : Focus Dailies 1998 + usage général ; éclairage rasant en saline, corps sombre, bord en anneau : source Basler (marketing) mais physiquement exact (champ sombre). Prélèvement par lot : 1998. Puissance et diamètre : mesures standard, [S].
+6. `verre`, `verre2`, `pmma`, `pmma2` : `verre` **à corriger** (« près de deux centimètres » : Fick 18-21 mm, Kalt 16-22 mm : « environ »). 1888 et « en Europe » tiennent (Fick à Zurich, Kalt à Paris, Müller à Wiesbaden 1887-88 ; priorité disputée, la phrase ne tranche pas). `verre2` tient. `pmma` tient (PMMA des verrières d'avion : exact ; lentille cornéenne 1949 : [S] Wikipedia, Tuohy 1948 non confirmé, reste ouvert). `pmma2` tient (pompe lacrymale des lentilles rigides).
+7. `prague`, `purge`, `noel`, `quatre` : `prague` tient (Lím, collaborateur de Wichterle, co-auteur de *Nature* 1960 ; « collègue » acceptable). **`purge` à corriger** : Science History Institute : licencié de l'université en 1958, fondateur de l'institut en 1959, **écarté de l'institut en 1970-71** (« Deux mille mots »). Radio Prague : le **ministère de la Santé arrête ses recherches en 1961**, il continue chez lui. « Le régime l'écarte de son institut » place l'éviction avant Noël 1961 : faux. `noel` tient (Merkur et dynamo concordants ; « chez lui » exact). **`quatre` à corriger** : « le lendemain » est divergent (CL Spectrum : machine le 24, lentilles le 25 ; Science History : tout au soir du 24 ; autre source : essai clinique le 26). Dire « ce Noël-là ».
+8. `amibe`, `colle`, `rare`, `regle` : `amibe` tient (MSD : amibes dans l'eau du robinet et les douches ; CDC : eau douce, salée, piscines). `colle` **à corriger pour l'oreille** (« Le filet la retient » : « la » désigne la lentille ou l'amibe ?) ; l'adhérence de l'amibe à la lentille est documentée. **`rare` à corriger** : « bien moins d'un porteur sur dix mille » tient (CDC 1 à 2 par million ; UK < 1 sur 20 000), mais « plus de neuf malades sur dix » : MSD > 90 %, CDC ≈ 85 %, fiche pro 80 %. « La grande majorité » est vrai de toutes les sources. « Peut abîmer la vue pour de bon » tient. `regle` tient (CDC : retirer avant nage et douche, jamais d'eau pour le stockage).
+9. `promesse`, `epaisseur` : `epaisseur` **tient** : mesures 0,056 à 0,243 mm selon la puissance, 0,08 mm typique à −3,00 D ; « souvent moins d'un dixième » est juste (une lentille d'hypermétrope forte dépasse, le « souvent » couvre). `promesse` : « au centre, souvent plus fin qu'une feuille de papier » tient ; en revanche **« chaque matin »** est faux pour les mensuelles et les lentilles non quotidiennes, et le chiffre (150 millions) date de 2012 : à corriger.
+10. `eclate` : **tient** (souple : avant convexe, arrière concave ; cohérent avec `formes` : moule creux → face avant bombée, moule bombé → face arrière creusée).
+11. `silicone` **à corriger (léger)** : « cinq à six fois » [S] Wikipedia ; l'ordre de grandeur est juste (Dk 121 contre ~25) mais le facteur varie selon les produits. `manque` tient (œdème, néovascularisation depuis le limbe vers le centre ; « pour aller chercher l'air » = simplification acceptable). `flotte` tient (lentille souple : échange lacrymal faible, « un peu » est le bon mot). `derriere` tient (cul-de-sac conjonctival).
+
+## Phrase par phrase
+
+accroche tient · **promesse à corriger** (chaque matin) · paradoxe tient · curiosite tient · defi tient · ouvre tient · eclate tient · epaisseur tient · coeur tient (38 à 69 % d'eau) · gel tient · avant tient · **principe à corriger** · larmes tient · mur tient · **silicone à corriger (léger)** · manque tient · nuit tient (un tiers : PMC) · **verre à corriger** (environ) · verre2 tient · pmma tient · pmma2 tient · dur tient · prague tient · bords tient ([S] Wikipedia seule : une centaine de lentilles en 1957, bords déchirés ; reste ouvert) · **purge à corriger** · noel tient · tourne tient (la courbure d'un liquide en rotation croît avec la vitesse ; le brevet dit que la puissance dépend de la forme du moule, de la vitesse et de l'inclinaison) · **quatre à corriger** · monde tient (droits vendus en 1965, vente aux États-Unis 1971) · relance2 tient · trois tient · moules tient (0,8 / ≈ 0,6 mm ; 3 à 12 s) · formes tient · courbure tient · unique tient · goutte tient (≈ 60 µl, brevet) · recette tient · exces tient · bulle tient · vide tient (5-7 mbar ≈ 0,6 % de l'air) · fige tient · uv tient · chaines tient · oxygene tient (≈ 300 fois moins, brevet) · azote tient · **masque à corriger** · **bord à corriger** · seuil tient · demoule tient · bain tient · calcul tient · **menage à corriger (léger)** · mouille tient · rappel tient · test tient · test2 tient · test3 tient · test4 tient · reponse tient · mesure tient · sterile tient · blister tient · autoclave tient (≈ 121 °C, [S] brevets) · duree tient (20 à 30 min, [S]) · cuite tient (voir « reste ouvert ») · perce tient · **cadence à corriger (léger)** · doigt tient · flotte tient · derriere tient · coince tient · **chute à corriger (léger)** · du tient · amibe tient · **colle à corriger (clarté)** · **rare à corriger** · regle tient · comment tient · like tient · abo tient · boucle tient.
+
+## Phrases de remplacement
+
+(`text` et `vo` gardent les mêmes mots ; balises inchangées.)
+
+- `promesse` : « Et plus de cent cinquante millions de gens posent un plastique dessus. Au centre, souvent plus fin qu'une feuille de papier. »
+- `principe` : « Ta cornée, la vitre bombée devant ton iris, est transparente parce qu'aucun vaisseau sanguin ne la traverse. Pas de sang... donc pas d'oxygène apporté par le sang. » (Si trop lourd : « …donc rien à attendre du sang. »)
+- `silicone` : « Les lentilles récentes ajoutent du silicone. Lui laisse passer l'oxygène sans avoir besoin d'eau : plusieurs fois plus qu'un gel classique. »
+- `verre` : « En mille huit cent quatre-vingt-huit, en Europe, les premières lentilles de contact sont en verre soufflé. De grandes coques, posées sur tout le blanc de l'œil. Environ deux centimètres de large. »
+- `purge` : « Puis le ministère de la Santé arrête ses recherches. Wichterle continue... chez lui. »
+- `quatre` : « Les quatre premières lentilles souples sortent de la machine ce Noël-là. Quelques mois plus tard, il en a fait des milliers. »
+- `menage` : « Le bain fait aussi le ménage. Ce qui ne s'est pas accroché sort du filet, et part dans l'eau. On n'en veut pas sur ton œil. »
+- `masque` : « Une autre méthode va plus loin : des moules en quartz et en verre, qui resservent. Un masque arrête la lumière au bord de la lentille. Ce qui reste dans l'ombre ne prend pas... et part au rinçage, à l'eau pure. »
+- `bord` : « Là, le bord n'est même pas moulé. Il est dessiné par la lumière. À peu près l'épaisseur d'un cheveu. »
+- `colle` : « Sur une lentille, tout change. L'amibe s'accroche au filet, et reste plaquée contre ta cornée, des heures durant. Là, elle peut s'installer, et l'attaquer. »
+- `rare` : « C'est rare : bien moins d'un porteur sur dix mille, chaque année. Mais la grande majorité des malades portent des lentilles. Et cette infection peut abîmer la vue pour de bon. »
+- `cadence` : « Et la chaîne ne s'arrête jamais. Rien que pour les États-Unis, un seul fabricant en produit plus d'un milliard et demi par an. Une cinquantaine par seconde, en moyenne. »
+- `chute` : « Alors non, tu ne poses pas un bout de plastique sur ton œil. Tu poses un filet gorgé d'eau, qui tient en forme. Et ce filet boit tout ce qu'on lui donne... même le pire. » (« de l'eau » seul était faux pour une lentille à 38 % d'eau.)
+
+## Ligne « image » par chapitre
+
+1. **Accroche (accroche → defi)** : la phrase la plus dure est « ils posent un plastique dessus » sur la cornée en coupe rayons X ; montrer l'air qui entre à travers la lentille, jamais « un mur » qui étouffe. L'image ne doit pas faire dire que la lentille étouffe l'œil.
+2. **Anatomie (ouvre → gel)** : l'éclaté en deux faces (avant bombée, arrière creusée) sur 14 mm, puis un zoom sur le filet et l'eau entre les mailles. Ne pas montrer une lentille « pleine » et opaque : la voix dit gel.
+3. **Respiration (avant → nuit)** : l'oxygène qui se dissout dans la larme puis entre dans la cornée ; jamais de vaisseaux dans la cornée saine. À la phrase `manque`, les vaisseaux poussent depuis le bord (limbe) vers le centre, pas depuis le centre. À la nuit, un tiers seulement, ne pas dessiner « zéro ».
+4. **Histoire (verre → relance2)** : verre de 20 mm sur tout le blanc, PMMA sur la cornée seule, puis Prague. La phrase la plus difficile : `noel`/`tourne` (Merkur, dynamo, goutte qui s'étale) ; la photo Wikimedia de la machine est déclarée domaine public. Ne pas montrer de bicyclette ni de cuisine ni de table de Noël (non sourcés). Ne pas figurer le ministère ni un institut qui chasse Wichterle.
+5. **Moules (trois → unique)** : demi-coques de moins d'un millimètre, l'une creuse (avant), l'autre bombée (arrière). Ne pas montrer de moule en métal ou en verre ici (celui-ci est un plastique injecté à usage unique) ; la courbure fausse doit se voir sur l'œil, lentille qui flotte contre lentille qui serre.
+6. **Dose et vide (goutte → fige)** : la goutte de 60 µl dans la coque creuse, l'anneau de surplus, la deuxième coque qui descend sous vide, aucune bulle. Image difficile : le surplus en anneau doit être visible sans être confondu avec le bord de la lentille.
+7. **UV et oxygène (uv → masque, bord)** : tunnel UV, chaînes qui se lient. À `oxygene`/`azote`, l'azote ne doit pas ressembler à un gaz « poison » : c'est un abri. Le masque et le bord à 75 µm s'illustrent comme « une autre méthode », sur un moule de quartz, jamais comme le procédé général de la fabrication.
+8. **Démoulage et bain (seuil → rappel)** : chauffage de la coque arrière, lentille qui reste sur l'avant, bain où le filet gonfle. Le gonflement se voit comme un changement de taille modeste (quelques dizaines de pourcents au plus), pas un ballon ; ne pas chiffrer. Le bain contient de l'eau pure, jamais teintée.
+9. **Inspection (test → mesure)** : caméra en champ sombre : corps sombre, anneau lumineux, bulle et poussière qui brillent, bord ébréché qui brise l'anneau. La phrase `reponse` ne doit pas laisser croire que la lentille est « parfaite » : « sans défaut visible ».
+10. **Stérilisation (sterile → cadence)** : blister, opercule scellé à chaud, autoclave ≈ 121 °C. La voix dit « intacte » : ne pas montrer de lentilles déformées dans la boîte sans dire qu'elles sont rejetées. Cadence : une cinquantaine par seconde, une moyenne, pas un compteur exact.
+11. **Toi, l'eau, l'amibe (doigt → boucle)** : lentille sur la larme, paupière qui la recentre ; cul-de-sac conjonctival en coupe, lentille coincée sous la paupière supérieure et jamais derrière l'œil. À `colle`, l'amibe s'accroche au filet : l'amibe n'entre pas dans le gel et ne traverse pas la cornée saine, elle s'installe contre la surface. La goutte d'eau du robinet porte l'amibe ; pas de piscine « infectée » à chaque fois.
+
+## Reste ouvert
+
+- Le moulage par coulée « fabrique la plupart des lentilles jetables » (`trois`) : [S], aucun document de fabricant actuel lu ; vrai en usage courant, non prouvé par une source primaire.
+- Lightstream : l'usage actuel de moules en quartz et du masque est non confirmé ; `masque` et `bord` sont corrigés pour ne pas l'affirmer.
+- Lentille cornéenne en PMMA « en 1949 » : [S] Wikipedia, Tuohy 1948 non confirmé.
+- `bords` (1957, une centaine de lentilles, bords déchirés) : une seule source secondaire.
+- `cuite` : la logique « on stérilise dans l'emballage final car plus personne ne l'ouvre » n'est nommément trouvée nulle part ; juste en soi, reste en [O]. Une lentille silicone-hydrogel peut se déformer à l'autoclave : « ressort intacte » vaut pour celles qui passent.
+- `goutte` : « soixante microlitres » vient d'un brevet (≈ 60 µl) ; la dose actuelle d'un fabricant précis n'est pas lue.
+- `test2` : éclairage de biais, bord en anneau : source marketing (Basler) ; physiquement cohérent.
+- Cas Iowa 2002-2017 et ratios du Royaume-Uni : non utilisés dans le script, rien à changer.
+
+Requêtes web utilisées : 13 sur 20.
