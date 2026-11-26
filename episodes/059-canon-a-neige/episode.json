@@ -1,0 +1,448 @@
+{
+  "id": "059",
+  "serie": "dossier",
+  "slug": "canon-a-neige",
+  "title": "Canon à neige",
+  "fps": 30,
+  "lead": 0.2,
+  "tail": 0.45,
+  "voice": {
+    "name": "Eric",
+    "voiceId": "9osbeK6KzhDRV0yX4rTq",
+    "model": "eleven_v4_turbo",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "speed": 1,
+    "seed": 21,
+    "language": "fr"
+  },
+  "cover": {
+    "at": "eclate$",
+    "title": [
+      "Canon",
+      "à neige"
+    ],
+    "cam": {
+      "tx": -10,
+      "ty": 240,
+      "tz": 0,
+      "d": 1450,
+      "az": -40,
+      "el": 28,
+      "fov": 30,
+      "shift": -430,
+      "side": 0,
+      "roll": 0
+    }
+  },
+  "post": {
+    "keyword": "Canon à neige",
+    "caption": "Canon à neige, l'enneigeur des stations : à plus deux degrés, il fabrique de la neige sur une piste encore verte. Et par une nuit à moins deux, il peut s'arrêter net, sans être en panne. Tu préfères la neige du canon… ou celle du ciel ?",
+    "hashtags": [
+      "#apprendresurtiktok",
+      "#commentcamarche",
+      "#canonaneige",
+      "#ski",
+      "#montagne"
+    ],
+    "pinned": "Un mètre cube d'eau donne environ deux mètres cubes de neige de canon. Toi : la neige du canon, ou celle du ciel ?",
+    "instagram": {
+      "caption": "Plus deux degrés : ce canon neige. Moins deux, parfois : ta piste reste verte.\n\nDossier 059 : le canon à neige ouvert. Ses vannes, une couronne de buses, des buses de nucléation qui gèlent les premiers grains, l'hélice qui lance les gouttes dans la nuit… et des sondes qui lisent l'air. Un gramme d'eau qui s'évapore suffit à en geler environ sept.\n\nToi : tu préfères la neige du canon… ou celle du ciel ?",
+      "hashtags": [
+        "#canonaneige",
+        "#ski",
+        "#montagne",
+        "#commentcamarche",
+        "#lesaviezvous"
+      ]
+    },
+    "youtube": {
+      "title": "Plus deux degrés et ce canon neige… moins deux et il s'arrête : le canon à neige ouvert",
+      "description": "Dossier 059 — le canon à neige ouvert, un enneigeur à ventilateur : ses électrovannes, sa couronne de buses, des buses de nucléation où de l'air comprimé, en se détendant, gèle les premiers grains de glace, et l'hélice qui lance les gouttes. Le reste gèle en vol : l'air arrache de l'eau à chaque goutte, et cette évaporation la refroidit — un gramme évaporé suffit à en geler environ sept. Ses sondes mesurent la température et l'humidité de l'air pour en tirer la température humide ; un canon démarre vers moins deux et demi. Une reconstitution : la scène (une nuit avant l'ouverture, le brouillard qui monte) est un scénario ; le mécanisme suit Wikipédia (Snowmaking, Canon à neige), le brevet US 2 676 471 déposé en 1950, l'article de Rougeaux (Revue générale du froid, 2010) et TechnoAlpin.\n\nPisteurs, techniciens de l'enneigement : qu'est-ce qu'on a simplifié ? Et toi : tu préfères la neige du canon… ou celle du ciel ?",
+      "hashtags": [
+        "#shorts",
+        "#canonaneige",
+        "#ski",
+        "#montagne",
+        "#science"
+      ]
+    }
+  },
+  "sources": [
+    "À plus deux degrés par air sec (30 % d'humidité), la température humide vaut −2,8 °C : un canon peut neiger (« presque moins trois ») — Wikipédia EN, Snowmaking, tableau des températures humides [S]",
+    "À moins deux degrés dans le brouillard (100 % d'humidité), la température humide reste vers −2,0 °C, au-dessus du seuil de démarrage : pas de neige — formule de Stull (2011), calcul du dossier de faits § 4 [O]",
+    "Le pilotage ne lance un canon que si les conditions sont bonnes et le coupe au-delà d'une température humide maxi et d'un vent maxi réglables (« il refuse », « il s'arrête ») — Wikipédia EN, Snowmaking [S]",
+    "Une goutte n'a que le temps de son vol pour geler (10 à 20 s de vol selon les brevets lus par la contre-vérification) — Stratton, Science of Snowmaking (extrait de recherche, page non lue) ; ordre de grandeur, aucune durée chiffrée dite [O]",
+    "Une goutte qui ne gèle pas retombe en eau ; selon le rapport eau/air, on obtient une neige plus sèche, plus humide, « voire une couche de glace » — brevet US 2 676 471 (Pierce, déposé le 14/12/1950), résumé Google Patents [P]",
+    "Des électrovannes d'eau par rampe de buses ; une couronne de buses d'eau portant plusieurs buses de nucléation (TechnoAlpin : 18 à 24 buses, 6 à 8 nucléateurs), aucun nombre dit — contre-vérification du 18/11 [S]",
+    "Les buses de nucléation mêlent l'eau à de l'air comprimé qui se détend : il refroidit fortement les fines gouttelettes, une partie gèle et sert de germes (« les premiers grains ») ; le gros du refroidissement d'une goutte en vol vient de l'évaporation — brevet US 2 676 471 [P] ; Wikipédia EN [S]",
+    "Le ventilateur (hélice) donne la trajectoire, donc le temps de vol des gouttes — Wikipédia FR et EN [S]",
+    "La goutte en vol perd de la chaleur en s'évaporant, d'autant plus que l'air est sec — Wikipédia EN, Snowmaking [S]",
+    "Un gramme d'eau évaporé absorbe de quoi en geler environ sept (chaleur latente ≈ 2 500 J/g contre 334 J/g) — constantes physiques, calcul du dossier de faits § 4 [O]",
+    "Des sondes de température et d'humidité et un logiciel calculent la température humide près de chaque zone à enneiger (« ses sondes », jamais « une station météo ») — Rougeaux 2010, Revue générale du froid, résumé IIF-IIR [S]",
+    "Un canon démarre vers −2,5 °C de température humide — Wikipédia EN, Snowmaking ; TechnoAlpin « autour de −2,5 °C » (via recherche) [S]",
+    "Quand l'air se refroidit en se chargeant d'eau (de +2 °C à 30 % vers −2 °C à 100 %), la température humide remonte de −2,8 à −2,0 °C — Wikipédia EN [S] et formule de Stull [O]",
+    "La séquence d'arrêt montrée (vannes qui se ferment, hélice qui ralentit) est reconstituée : les sources disent seulement que la commande coupe le canon — dossier de faits § 2 et § 3 [S]",
+    "Ce n'est pas le thermomètre qui fait la neige, c'est la sécheresse de l'air (chute) — dossier de faits § 6, chute 1 [S/O]",
+    "Épinglé : un mètre cube d'eau donne environ deux mètres cubes de neige (« 2 à 2,2 m³ ») — Wikipédia FR ; alti-mag.com citant Domaines skiables de France [S]",
+    "Prochain dossier : à partir du 1er décembre 2026, Enedis déplace les heures creuses de 9,3 millions de foyers, progressivement jusqu'à fin octobre 2027 — Enedis, 10/11/2026 (consigne du lot, dossier 060) [S]",
+    "La scène est un scénario typique : une nuit sans neige naturelle, une piste encore en herbe, une station qui ouvre samedi, un brouillard qui fait passer l'air de +2 à −2 °C ; aucun cas daté n'a été trouvé — dossier de faits § 2",
+    "L'image reconstitue : un enneigeur à ventilateur sur une tour de 3 m (capot, hélice, couronne de buses en trois rampes, buses de nucléation sur sa moitié basse, électrovannes, compresseur embarqué, sonde, armoire), d'après Wikipédia FR/EN et TechnoAlpin, sans modèle précis ; la goutte suivie, les billes « 1 g / 7 g » et les deux tas sont des maquettes agrandies, aucune taille affichée ; la nuit, la piste en herbe, le panneau et le banc de brouillard sont un scénario ; l'en-tête affiche les valeurs de la table (+2 °C à 30 % → −2,8 ; −2 °C à 100 % → −2,0 ; démarrage vers −2,5), au niveau de la mer"
+  ],
+  "beats": [
+    {
+      "id": "accroche",
+      "text": "Plus [2|deux] degrés, ce canon +neige+. Moins [2|deux], parfois, ta piste reste *verte*.",
+      "vo": "[tense] Plus deux degrés, ce canon neige. Moins deux, parfois, ta piste reste verte.",
+      "voAlt": [
+        "[firm, matter-of-fact] Plus deux degrés, ce canon neige. Moins deux, parfois, ta piste reste verte."
+      ],
+      "voir": "De nuit, caméra au ras de la piste : l'enneigeur à ventilateur, noir sur le halo d'un projecteur, crache sa gerbe vers la caméra sur 40 % de la largeur (gouttes sombres près des buses, blanches plus loin), derrière lui la piste encore en herbe verte, l'en-tête affiche AIR +2 °C ; sur « Moins deux », l'en-tête plonge à −2 °C, un voile de brouillard passe, la gerbe se tarit et l'herbe reste verte."
+    },
+    {
+      "id": "promesse",
+      "hold": 0.3,
+      "text": "Il n'est pas en panne : il +refuse+. Alors pourquoi plus [2|deux], oui… et moins [2|deux], *non* ?",
+      "vo": "[firm, matter-of-fact] Il n'est pas en panne : il refuse. [short pause] Alors pourquoi plus deux, oui... et moins deux, non ?",
+      "voir": "Le canon arrêté dans le brouillard, intact, le voyant vert de son armoire allumé (rien n'est cassé) ; puis deux vignettes côte à côte, +2 °C la gerbe blanche, −2 °C le canon muet, qui s'allument sur « oui » et sur « non »."
+    },
+    {
+      "id": "scene",
+      "hold": 0.3,
+      "text": "Sous la gerbe, encore de l'*herbe*. Ta station ouvre samedi. Chaque goutte n'a que son vol pour geler. Sinon… elle retombe en *eau*. Suis-la, depuis la tête du +canon+.",
+      "vo": "[tense] Sous la gerbe, encore de l'herbe. Ta station ouvre samedi. Chaque goutte n'a que son vol pour geler. Sinon... elle retombe en eau. Suis-la, depuis la tête du canon.",
+      "voir": "Retour à +2 °C, caméra au sol sous la gerbe : l'herbe verte qui commence à poudrer, un panneau de piste « OUVERTURE SAMEDI » au bord ; une goutte suivie en vol, le chrono de son vol tourne dans l'en-tête ; une goutte restée sombre s'écrase en éclaboussure sur l'herbe ; la caméra remonte la gerbe jusqu'à la tête du canon, plein cadre."
+    },
+    {
+      "id": "ouvre",
+      "hold": 0.4,
+      "text": "Alors… on l'ouvre.",
+      "vo": "[calm] Alors... on l'ouvre.",
+      "voAlt": [
+        "[calm] Alors... [short pause] on l'ouvre."
+      ],
+      "voir": "La tête du canon de trois quarts sur son halo ; l'éclaté s'ouvre sur « l'ouvre » : capot, hélice, couronne de buses et mât se séparent."
+    },
+    {
+      "id": "eclate",
+      "hold": 0.2,
+      "text": "L'eau passe ses vannes, puis une couronne de buses. Et sur cette couronne… des buses de +nucléation+ : leur air comprimé gèle les premiers grains.",
+      "vo": "[conversational, curious] L'eau passe ses vannes, puis une couronne de buses. Et sur cette couronne... des buses de nucléation : leur air comprimé gèle les premiers grains.",
+      "voAlt": [
+        "[curious] L'eau passe ses vannes, puis une couronne de buses. Et sur cette couronne... des buses de nucléation : leur air comprimé gèle les premiers grains."
+      ],
+      "voir": "Vue éclatée de trois quarts, pièces nommées : l'eau (filet lumineux) monte le mât, passe les électrovannes qui s'ouvrent, court dans la couronne où les buses s'allument une à une ; on isole sur la couronne les buses de nucléation (plusieurs, aucun nombre affiché), le compresseur embarqué y pousse l'air comprimé, et à leur sortie de minuscules grains blancs naissent dans le brouillard d'eau."
+    },
+    {
+      "id": "principe",
+      "text": "Et le reste ? L'hélice lance les gouttes dans la nuit. Un air +sec+ leur arrache de l'eau. En s'évaporant, cette eau refroidit la goutte : chaque gramme parti en gèle environ [7|sept].",
+      "vo": "[curious] Et le reste ? [short pause] L'hélice lance les gouttes dans la nuit. Un air sec leur arrache de l'eau. En s'évaporant, cette eau refroidit la goutte : chaque gramme parti en gèle environ sept.",
+      "voir": "L'hélice tourne derrière la couronne et projette les gouttes ; très gros plan sur une goutte en vol : une vapeur fine s'arrache de sa surface vers l'air sec, la goutte se couvre de glace de l'extérieur vers le cœur ; en bas, une petite bille « 1 g évaporé » contre sept billes « 7 g gelés » qui blanchissent."
+    },
+    {
+      "id": "repos",
+      "text": "Ses sondes mesurent le froid et l'eau dans l'air. Il en tire la température +humide+. Il démarre vers moins [2,5|deux et demi]. Et là… le *brouillard* monte.",
+      "vo": "[warm, conversational] Ses sondes mesurent le froid et l'eau dans l'air. Il en tire la température humide. Il démarre vers moins deux et demi. Et là... le brouillard monte.",
+      "voAlt": [
+        "[curious] Ses sondes mesurent le froid et l'eau dans l'air. Il en tire la température humide. Il démarre vers moins deux et demi. Et là... le brouillard monte."
+      ],
+      "voir": "Le mât reconstitué, la gerbe en marche : la sonde nommée en gros plan, ses deux lectures (froid, eau dans l'air) fusionnent en une jauge « TEMPÉRATURE HUMIDE » qui s'installe dans l'en-tête, une ligne de seuil à −2,5, l'aiguille juste dessous ; au fond, au ras de la piste, un banc de brouillard s'avance vers le canon."
+    },
+    {
+      "id": "zero",
+      "hold": 0.2,
+      "text": "Le thermomètre descend. Moins [2|deux]. Mais l'air se gorge d'eau. Et la température humide… *remonte*.",
+      "vo": "[firm, matter-of-fact] Le thermomètre descend. Moins deux. Mais l'air se gorge d'eau. Et la température humide... remonte.",
+      "voir": "Le brouillard roule sur la piste et avale le canon ; dans l'en-tête, le thermomètre tombe de +2 à −2 pendant que l'aiguille de la température humide remonte vers la ligne de −2,5 : les deux aiguilles se croisent."
+    },
+    {
+      "id": "reponse",
+      "hold": 0.3,
+      "text": "Moins [2|deux], en température humide. Trop *chaud*. Trop de gouttes retomberaient en eau, sur ta piste. Alors ses vannes se +ferment+. L'hélice ralentit. Plus assez froid… et il s'arrête.",
+      "vo": "[tense] Moins deux, en température humide. Trop chaud. Trop de gouttes retomberaient en eau, sur ta piste. Alors ses vannes se ferment. L'hélice ralentit. Plus assez froid... et il s'arrête.",
+      "voir": "En grand : l'aiguille franchit −2,5 et se fige à −2 (rouge) ; dans la gerbe, des gouttes restent sombres et tombent vers l'herbe ; plan serré, les électrovannes claquent fermées une à une, la couronne de buses s'éteint, l'hélice ralentit jusqu'à l'arrêt ; on recule : le canon immobile dans le brouillard, l'herbe sèche dessous."
+    },
+    {
+      "id": "chute",
+      "hold": 0.4,
+      "text": "Voilà son secret : ce n'est *pas* le thermomètre qui décide. C'est le froid, et la +sécheresse+ de l'air.",
+      "vo": "[firm, matter-of-fact] Voilà son secret : ce n'est pas le thermomètre qui décide. C'est le froid, et la sécheresse de l'air.",
+      "voir": "Le thermomètre de l'en-tête barré ; écran partagé : à gauche +2 °C air sec, la gerbe blanche ; à droite −2 °C brouillard, le canon éteint ; « SEC » s'allume en vert au-dessus de la gerbe et le nom du compte s'allume."
+    },
+    {
+      "id": "comment",
+      "hold": 0.3,
+      "text": "Et plus [2|deux], alors ? Par air sec, ça fait presque moins [3|trois], en température humide : assez pour neiger. En +commentaire+ : tu préfères la neige du canon… ou celle du *ciel* ?",
+      "vo": "[conversational, curious] Et plus deux, alors ? [short pause] Par air sec, ça fait presque moins trois, en température humide : assez pour neiger. [short pause] En commentaire : tu préfères la neige du canon... ou celle du ciel ?",
+      "voAlt": [
+        "[curious] Et plus deux, alors ? [short pause] Par air sec, ça fait presque moins trois, en température humide : assez pour neiger. [short pause] En commentaire : tu préfères la neige du canon... ou celle du ciel ?"
+      ],
+      "voir": "Retour à la nuit de +2 °C : la jauge humide descend à −2,8, sous la ligne de −2,5, et la gerbe repart blanche ; puis deux tas côte à côte sous le projecteur, grains de canon à gauche, flocons du ciel à droite, le choix du commentaire."
+    },
+    {
+      "id": "like",
+      "text": "+Like+ : pour ton ami qui croit qu'à plus [2|deux], c'est *fichu*.",
+      "vo": "[warm, conversational] Like : [short pause] pour ton ami qui croit qu'à plus deux, c'est fichu.",
+      "voAlt": [
+        "[firm, matter-of-fact] Like : [short pause] pour ton ami qui croit qu'à plus deux, c'est fichu."
+      ],
+      "voir": "Un thermomètre de tableau de bord qui affiche +2 °C, devant la gerbe blanche du canon ; les chevrons montrent le bouton like."
+    },
+    {
+      "id": "abo",
+      "hold": 0.2,
+      "text": "+Abonne-toi+ : prochain dossier, dès le [1er|premier] décembre, Enedis commence à *déplacer* les heures creuses de [9,3|neuf virgule trois] millions de foyers.",
+      "vo": "[serious] Abonne-toi : [short pause] prochain dossier, dès le premier décembre, Enedis commence à déplacer les heures creuses de neuf virgule trois millions de foyers.",
+      "voir": "Le panneau du prochain dossier : un compteur électrique dont la plage des heures creuses glisse sur une horloge de vingt-quatre heures ; « S'abonner pour l'ouvrir » et ses chevrons."
+    },
+    {
+      "id": "boucle",
+      "text": "Et la nuit, quand il fait…",
+      "vo": "[calm] Et la nuit, quand il fait,",
+      "voir": "Retour au ras de la piste, la nuit ; la gerbe repart vers la caméra, l'en-tête remonte à +2 °C ; la dernière image est la première."
+    }
+  ],
+  "cues": {
+    "choc": "accroche:neige",
+    "dry": "accroche:Moins",
+    "verte": "accroche:verte",
+    "panne": "promesse:panne",
+    "refuse": "promesse:refuse",
+    "plusdeux": "promesse:plus",
+    "oui": "promesse:oui",
+    "moinsdeux": "promesse:moins",
+    "non": "promesse:non",
+    "toscene": "scene-0.12",
+    "herbe": "scene:herbe",
+    "samedi": "scene:samedi",
+    "goutte": "scene:goutte",
+    "vol": "scene:vol",
+    "geler": "scene:geler",
+    "sinon": "scene:Sinon",
+    "eau": "scene:eau",
+    "suis": "scene:Suis",
+    "tete": "scene:tête",
+    "tobench": "ouvre:on-0.14",
+    "explode": "ouvre:on",
+    "vannes": "eclate:vannes",
+    "couronne": "eclate:couronne",
+    "buses": "eclate:buses",
+    "cette": "eclate:cette",
+    "nucleation": "eclate:nucléation",
+    "comprime": "eclate:comprimé",
+    "grains": "eclate:grains",
+    "topiste": "principe-0.12",
+    "reste": "principe:reste",
+    "helice": "principe:hélice",
+    "nuit": "principe:nuit",
+    "sec": "principe:sec",
+    "arrache": "principe:arrache",
+    "evapore": "principe:évaporant",
+    "refroidit": "principe:refroidit",
+    "gramme": "principe:gramme",
+    "sept": "principe:sept",
+    "torepos": "repos-0.12",
+    "sondes": "repos:sondes",
+    "froid": "repos:froid",
+    "humide": "repos:humide",
+    "demarre": "repos:démarre",
+    "seuil": "repos:2",
+    "brouillard": "repos:brouillard",
+    "monte": "repos:monte",
+    "tozero": "zero-0.12",
+    "descend": "zero:descend",
+    "zmoins": "zero:Moins",
+    "gorge": "zero:gorge",
+    "remonte": "zero:remonte",
+    "toreponse": "reponse-0.12",
+    "chaud": "reponse:chaud",
+    "retombent": "reponse:retomberaient",
+    "tapiste": "reponse:piste",
+    "tovannes": "reponse:Alors-0.08",
+    "rvannes": "reponse:vannes",
+    "trigger": "reponse:ferment-0.05",
+    "ferment": "reponse:ferment",
+    "rhelice": "reponse:hélice",
+    "ralentit": "reponse:ralentit",
+    "assez": "reponse:assez",
+    "arrete": "reponse:arrête",
+    "toverdict": "chute-0.12",
+    "secret": "chute:secret",
+    "verdict": "chute:pas",
+    "thermometre": "chute:thermomètre",
+    "cfroid": "chute:froid",
+    "secheresse": "chute:sécheresse",
+    "tocta": "comment-0.12",
+    "airsec": "comment:sec",
+    "trois": "comment:3",
+    "neiger": "comment:neiger",
+    "commentaire": "comment:commentaire",
+    "canon": "comment:canon",
+    "ciel": "comment:ciel",
+    "tolike": "like-0.12",
+    "fichu": "like:fichu",
+    "toabo": "abo-0.05",
+    "prochain": "abo:prochain",
+    "dossier": "abo:dossier",
+    "enedis": "abo:Enedis",
+    "deplacer": "abo:déplacer",
+    "millions": "abo:millions",
+    "toloop": "boucle-0.12",
+    "rewind": "boucle:quand"
+  },
+  "bedVolume": 0.8,
+  "sons": [
+    {
+      "id": "059-vent-nuit",
+      "image": "le vent de nuit au ras de la piste, autour du canon",
+      "reprend": "amb-vent"
+    },
+    {
+      "id": "059-canon-souffle",
+      "image": "le canon en marche : l'hélice souffle et la gerbe d'eau pulvérisée siffle vers la caméra (accroche, scène, principe, comment, boucle)",
+      "duree": 5,
+      "prompt": "Fan-type snow cannon running at night on a ski slope: a powerful electric fan roaring steadily and a fine high-pressure water mist hissing out of many small nozzles, medium distance, outdoors, isolated, no music"
+    },
+    {
+      "id": "059-air-comprime",
+      "image": "la buse de nucléation : l'air comprimé fuse avec l'eau et gèle les premiers grains (éclaté)",
+      "duree": 2,
+      "prompt": "Compressed air bursting through a tiny metal nozzle mixed with water: a sharp steady high hiss with a fine spray texture, close, isolated, no music"
+    },
+    {
+      "id": "059-goutte-herbe",
+      "image": "une goutte restée en eau s'écrase sur l'herbe sous la gerbe (scène, réponse)",
+      "duree": 2,
+      "prompt": "Large cold water drops falling and splattering onto short wet grass at night, a few distinct wet pats and small splashes, close, isolated, no music"
+    },
+    {
+      "id": "059-vannes-ferment",
+      "image": "les électrovannes du canon claquent fermées une à une, l'eau coupée (réponse)",
+      "duree": 2,
+      "prompt": "Industrial solenoid water valves snapping shut one after another on a pressurized pipe: three sharp metallic clacks, each followed by a short hiss of water pressure cut off, close, isolated, no music"
+    },
+    {
+      "id": "059-helice-ralentit",
+      "image": "l'hélice du canon ralentit jusqu'à l'arrêt dans le brouillard (réponse)",
+      "duree": 4,
+      "prompt": "Large electric fan of a snow cannon winding down from full speed to a complete stop: falling motor whine and slowing blade whoosh, last slow rotations, medium distance, outdoors, isolated, no music"
+    }
+  ],
+  "sfx": [
+    {
+      "type": "space",
+      "mix": 0.18
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -16,
+      "curve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          "explode",
+          0.5
+        ],
+        [
+          "tozero",
+          0.9
+        ],
+        [
+          "trigger",
+          1
+        ],
+        [
+          "toverdict",
+          0.45
+        ],
+        [
+          "tocta",
+          0.4
+        ],
+        [
+          "rewind",
+          0.8
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "sig-dossier.wav",
+      "at": 0.02,
+      "gain": -8,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "aspiration.wav",
+      "at": "ouvre-0.7",
+      "to": "ouvre-0.04",
+      "offset": 0.6,
+      "gain": -18
+    },
+    {
+      "type": "hush",
+      "from": "ouvre",
+      "to": "ouvre$+0.02",
+      "depth": -90
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.16",
+      "dur": 0.3,
+      "gain": -5,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.38",
+      "offset": 1.75,
+      "gain": -2,
+      "bus": "main",
+      "dur": 0.55,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "riser.wav",
+      "at": "tozero-2",
+      "to": "tozero",
+      "offset": 1.5,
+      "gain": -22
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "tozero",
+      "gain": -17,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "reponse$+0.03",
+      "gain": -15,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "impact-sec.wav",
+      "at": "toverdict",
+      "gain": -15
+    },
+    {
+      "type": "sample",
+      "file": "sig-boucle.wav",
+      "at": "boucle$+0.03",
+      "gain": -8,
+      "offset": 0.6
+    }
+  ]
+}
