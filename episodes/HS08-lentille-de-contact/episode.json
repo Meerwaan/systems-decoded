@@ -1,0 +1,404 @@
+{
+  "id": "HS08",
+  "serie": "hors-serie",
+  "slug": "lentille-de-contact",
+  "title": "Lentille de contact",
+  "fps": 30,
+  "lead": 0.2,
+  "tail": 0.45,
+  "voice": {
+    "name": "Eric",
+    "voiceId": "9osbeK6KzhDRV0yX4rTq",
+    "model": "eleven_v4_turbo",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "speed": 1,
+    "seed": 21,
+    "language": "fr"
+  },
+  "cover": {
+    "at": "explode+0.96",
+    "title": [
+      "Lentille de contact"
+    ],
+    "cam": {
+      "tx": 0,
+      "ty": 16,
+      "tz": 0,
+      "d": 74,
+      "az": -30,
+      "el": 16,
+      "fov": 34,
+      "shift": -430,
+      "side": 0,
+      "roll": 0,
+      "dof": 0
+    },
+    "tone": "signal",
+    "tagStyle": "solid",
+    "tagSize": 50,
+    "foot": "Film complet · 9 min 50",
+    "note": "CHOISIE 26/11 sur une planche de quatre à 270 et 130 px (.cache/planches/HS08/couv-planche.jpg) : la vue éclatée de la lentille du L08 (face avant levée, anneau du bord, face arrière), la DA de la grille ; le moule sous UV (miniature du L08) se lisait comme un bol, l'œil comme un enchevêtrement de cils à 130 px. Le pied (9 min 50) : rendu du L08 relu le 26/11, 590,5 s."
+  },
+  "post": {
+    "keyword": "lentilles de contact",
+    "caption": "Lentilles de contact : un liquide de chez toi ne doit jamais les toucher. Tu le croises tous les jours… ou presque jamais ?",
+    "hashtags": [
+      "#lentillesdecontact",
+      "#lentilles",
+      "#commentcestfait",
+      "#fabrication",
+      "#apprendresurtiktok"
+    ],
+    "pinned": "Le film complet (10 min) : lien en bio, ou cherche « Système Décodé lentilles » sur YouTube. Ce liquide : tous les jours… ou presque jamais ?",
+    "lien": "Le L08 d'abord : en ligne et public le 26/11 à 18 h (sinon le 27/11, même heure). Puis les liens : TikTok, lien du L08 en bio ; Instagram, lien du L08 en bio + une story à autocollant de lien (npm run social -- --only stories, ou les visuels de npm run pont -- L08), gardée « À la une ». Puis HS08, APRÈS le L08, vers 19 h 30 (entre 19 h et 22 h), sur les quatre plateformes ; aucun autre court ce soir-là (pas de dossier à 20 h). Shorts : YouTube Studio → Contenu → le Short → « Vidéo associée » → le L08, au moment de publier. Facebook : le lien du L08 en premier commentaire. Enfin, depuis le téléphone : le lien du Short s'affiche, le lien en bio ouvre le L08.",
+    "instagram": {
+      "caption": "Lentilles de contact, comment on les fabrique : ton œil respire, et tu poses un plastique dessus. Ta cornée n'a aucun vaisseau sanguin : elle prend son oxygène directement dans l'air.\n\nLe plus souvent, ta lentille naît d'une goutte de 60 microlitres, entre deux coques de plastique. Une seule bulle d'air prise entre les deux, et elle naît trouée.\n\nLe film complet, dix minutes, du moule au blister, t'attend sur notre chaîne YouTube : le lien est en bio.\n\nChez toi, un liquide ne doit jamais toucher ta lentille. Tu le croises tous les jours… ou presque jamais ?",
+      "hashtags": [
+        "#lentillesdecontact",
+        "#lentilles",
+        "#commentcestfait",
+        "#fabrication",
+        "#lesaviezvous"
+      ]
+    },
+    "youtube": {
+      "keyword": "lentilles de contact",
+      "title": "Lentilles de contact : un liquide de chez toi ne doit jamais les toucher… tu sais lequel ?",
+      "description": "Lentilles de contact : ton œil respire à travers ce plastique, souvent plus fin qu'une feuille de papier au centre. Le plus souvent, il naît d'une goutte, entre deux coques, sans une seule bulle d'air, puis passe devant une caméra qui ne laisse rien passer. Le film complet (9 min 50), du moule au blister, est lié juste sous ce Short.\n\nChez toi, un liquide ne doit jamais toucher ta lentille : tu le croises tous les jours… ou presque jamais ?",
+      "hashtags": [
+        "#shorts",
+        "#lentillesdecontact",
+        "#lentilles",
+        "#fabrication",
+        "#commentcestfait"
+      ]
+    }
+  },
+  "sources": [
+    "Hors-série 08 (25/11) : la promo du L08 (la lentille de contact, comment on la fabrique). Aucun fait neuf : chaque phrase est payée par un beat de episodes/L08-lentille-de-contact/episode.json, dont les sources (brevets US 6 039 899, 2 976 576, 3 408 429 ; Contact Lens Spectrum 1998 ; CDC ; MSD Manuals) font foi ; les chiffres sont recopiés tels que le L08 les dit. La C est la question du L08 (son fil « du », ouvert par curiosite, payé par du, amibe, colle, rare, regle) : jamais payée ici, et rien à l'image ne montre l'eau, un robinet ni une douche. Le morceau payé est le fil « bulle » (bulle → vide), pris dans le fil « air » du L08 : la promo dit pourquoi on chasse les bulles et comment ; le L08 garde la vraie raison du paradoxe (oxygene, azote : l'oxygène bloque la réaction). Le test (le contrôle à la caméra) est joué en entier ; le L08 garde son pourquoi (reponse : chaque lentille a d'abord été regardée par un autre), le titre (comment l'oxygène traverse : mur, silicone), Wichterle, le bain, l'autoclave, la chute et le « derrière ton œil ».",
+    "accroche ← L08 accroche (« Ton œil respire »), promesse (« plus de 150 millions de gens posent un plastique dessus », dit à la 2ᵉ personne).",
+    "promesse ← L08 accroche (« Ta cornée n'a aucun vaisseau sanguin : elle prend son oxygène directement dans l'air »), principe.",
+    "curiosite ← L08 curiosite (« Et chez toi, il y a un liquide qu'il ne doit jamais toucher. Lequel… ») — la C (fil du), NON payée ici : la réponse (du, amibe, colle, rare, regle) reste au long.",
+    "scene ← L08 mur (« Pose une lentille, et tu glisses un mur entre ton œil et l'air »), manque (« Sans assez d'oxygène, la cornée gonfle »), promesse (« Au centre, souvent plus fin qu'une feuille de papier »), epaisseur.",
+    "ouvre ← L08 ouvre ; l'éclaté de la lentille du long (eclate) s'ouvre sur le mot.",
+    "eclate ← L08 trois (« C'est le moulage qui fabrique la plupart des lentilles jetables » → « le plus souvent »), moules (« des demi-coques »), formes (« L'une est creuse »), goutte (« Une buse dépose une goutte dans la demi-coque creuse : 60 microlitres d'un liquide clair »).",
+    "bulle ← L08 bulle (« Car le vrai danger, ici, c'est l'air. Une seule bulle prise entre les coques… et la lentille naît trouée »), unique — ouvre le fil « bulle ».",
+    "vide ← L08 vide (« Alors la deuxième coque descend sous vide. Il reste moins d'un centième de l'air ambiant. Le liquide s'étale entre les deux… sans une bulle ») — le morceau payé (paye). Le L08 garde la suite du fil air (fige, oxygene, azote).",
+    "uv ← L08 fige (« il faut le figer »), uv (« un tunnel de lumière ultraviolette »), chaines (« Le liquide devient solide »).",
+    "relance ← L08 defi (« Mais avant de quitter l'usine, chaque lentille passera sous un œil qui ne pardonne rien »).",
+    "test ← L08 test (« Chaque lentille passe devant une caméra »), test2 (« éclairée de biais… Son bord dessine un anneau de lumière »), test3 (« Une bulle ? Elle brille… Un bord ébréché ? L'anneau se brise »), test4 (« Rejetée »). Le pourquoi (reponse) et ce qui suit (demoule, bain, blister, autoclave) restent au long.",
+    "comment ← L08 curiosite (la C revient), du (« l'eau du robinet. Celle de ta douche » : tous les jours), regle (« jamais d'eau. Ni pour rincer tes lentilles, ni pour leur étui ») — dit le mot cherché (« lentilles de contact ») ; question à deux camps ; la réponse est dans le long.",
+    "youtube ← la voix du L08 (590,0 s ≈ dix minutes) ; à relire sur le rendu du L08.",
+    "boucle ← L08 boucle (« sous lequel ton œil respire »), accroche (« Ton œil respire ») ; aucun fait nouveau."
+  ],
+  "beats": [
+    {
+      "id": "accroche",
+      "text": "Ton œil *respire*. Tu poses un *plastique* dessus.",
+      "vo": "[tense] Ton œil respire. Tu poses un plastique dessus."
+    },
+    {
+      "id": "promesse",
+      "text": "Sans vaisseau sanguin, ta cornée prend son oxygène dans l'*air*.",
+      "vo": "Sans vaisseau sanguin, ta cornée prend son oxygène dans l'air."
+    },
+    {
+      "id": "curiosite",
+      "fil": "du",
+      "hold": 0.3,
+      "text": "Chez toi, un liquide ne doit jamais toucher ta *lentille*. Lequel ?",
+      "vo": "[curious] Chez toi, un liquide ne doit jamais toucher ta lentille. Lequel ?"
+    },
+    {
+      "id": "scene",
+      "hold": 0.2,
+      "text": "Pose-la : tu glisses un mur entre ton œil et l'air. Sans assez d'oxygène, ta cornée *gonfle*. Et ce mur, au centre… souvent plus fin qu'une feuille de papier.",
+      "vo": "[tense] Pose-la : tu glisses un mur entre ton œil et l'air. Sans assez d'oxygène, ta cornée gonfle. Et ce mur, au centre... souvent plus fin qu'une feuille de papier."
+    },
+    {
+      "id": "ouvre",
+      "hold": 0.4,
+      "voAlt": [
+        "[calm] Alors... [short pause] on l'ouvre."
+      ],
+      "text": "Alors… on l'ouvre.",
+      "vo": "[calm] Alors... on l'ouvre."
+    },
+    {
+      "id": "eclate",
+      "hold": 0.2,
+      "text": "Le plus souvent, elle naît entre deux coques de plastique. Dans la creuse, une goutte : [60|soixante] microlitres d'un liquide clair.",
+      "vo": "[conversational, curious] Le plus souvent, elle naît entre deux coques de plastique. Dans la creuse, une goutte : soixante microlitres d'un liquide clair."
+    },
+    {
+      "id": "bulle",
+      "fil": "bulle",
+      "hold": 0.3,
+      "text": "Le vrai danger, ici, c'est l'air. Une seule *bulle* prise entre les coques… et ta lentille naît trouée.",
+      "vo": "[curious] Le vrai danger, ici, c'est l'air. Une seule bulle prise entre les coques... et ta lentille naît trouée."
+    },
+    {
+      "id": "vide",
+      "paie": "bulle",
+      "paye": true,
+      "hold": 0.25,
+      "text": "La deuxième coque descend sous vide : il reste moins d'un centième de l'air ambiant. Et le liquide s'étale… sans une +bulle+.",
+      "vo": "[warm, conversational] La deuxième coque descend sous vide : il reste moins d'un centième de l'air ambiant. Et le liquide s'étale... sans une bulle."
+    },
+    {
+      "id": "uv",
+      "text": "Puis un tunnel de lumière ultraviolette le fige : le liquide devient +solide+.",
+      "vo": "[conversational, curious] Puis un tunnel de lumière ultraviolette le fige : le liquide devient solide."
+    },
+    {
+      "id": "relance",
+      "hold": 0.2,
+      "text": "Mais avant de quitter l'usine, chaque lentille passe devant un œil qui ne pardonne *rien*.",
+      "vo": "[curious] Mais avant de quitter l'usine, chaque lentille passe devant un œil qui ne pardonne rien."
+    },
+    {
+      "id": "test",
+      "hold": 0.4,
+      "text": "Une caméra. Éclairée de biais, son bord dessine un anneau de lumière. Une bulle ? Elle brille. Un bord ébréché ? L'anneau se brise. *Rejetée*.",
+      "vo": "[tense] Une caméra. Éclairée de biais, son bord dessine un anneau de lumière. Une bulle ? Elle brille. Un bord ébréché ? L'anneau se brise. Rejetée."
+    },
+    {
+      "id": "comment",
+      "hold": 0.3,
+      "text": "Et ce liquide, interdit sur tes lentilles de contact : tu le croises tous les jours… ou presque jamais ? Dis-le en +commentaire+.",
+      "vo": "[conversational, curious] Et ce liquide, interdit sur tes lentilles de contact : tu le croises tous les jours... ou presque jamais ? Dis-le en commentaire."
+    },
+    {
+      "id": "youtube",
+      "text": "Le film entier, dix minutes : notre +chaîne+ YouTube, lien en bio.",
+      "vo": "[warm, conversational] Le film entier, dix minutes : notre chaîne YouTube, lien en bio."
+    },
+    {
+      "id": "boucle",
+      "text": "Et sous ce plastique, ton œil…",
+      "vo": "[calm] Et sous ce plastique, ton œil,"
+    }
+  ],
+  "cues": {
+    "choc": "accroche:respire",
+    "fil1": "curiosite$",
+    "fil2": "bulle$",
+    "paid": "vide:bulle",
+    "explode": "ouvre:on",
+    "test": "test",
+    "reject": "test:rejetée",
+    "verdict": "youtube:chaîne",
+    "toloop": "boucle-0.12",
+    "rewind": "boucle:œil"
+  },
+  "bedVolume": 0.8,
+  "sons": [
+    {
+      "id": "HS08-goutte-dose",
+      "image": "la buse dépose la goutte dans la coque creuse (eclate)",
+      "reprend": "L08-goutte-dose"
+    },
+    {
+      "id": "HS08-moules-ferment",
+      "image": "la deuxième coque descend sous vide et se pose (vide)",
+      "reprend": "L08-moules-ferment"
+    },
+    {
+      "id": "HS08-tunnel-uv",
+      "image": "les lampes du tunnel UV s'allument (uv)",
+      "reprend": "L08-tunnel-uv"
+    },
+    {
+      "id": "HS08-rejet-souffle",
+      "image": "le jet d'air chasse la lentille rejetée (test)",
+      "reprend": "L08-rejet-souffle"
+    }
+  ],
+  "sfx": [
+    {
+      "type": "space",
+      "mix": 0.18
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -16,
+      "curve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          "scene",
+          1
+        ],
+        [
+          "explode",
+          0.4
+        ],
+        [
+          "test",
+          1
+        ],
+        [
+          "youtube",
+          0.45
+        ],
+        [
+          "rewind",
+          0.8
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "sig-dossier.wav",
+      "at": 0.02,
+      "gain": -8,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": "promesse-0.14",
+      "gain": -22,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-lent.wav",
+      "at": "curiosite-0.16",
+      "gain": -23,
+      "fade": 0.3
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": "scene-0.16",
+      "gain": -22,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "aspiration.wav",
+      "at": "ouvre-0.7",
+      "to": "ouvre-0.04",
+      "offset": 0.6,
+      "gain": -18
+    },
+    {
+      "type": "hush",
+      "from": "ouvre",
+      "to": "ouvre$+0.02",
+      "depth": -90
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.16",
+      "dur": 0.3,
+      "gain": -5,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.38",
+      "offset": 1.75,
+      "gain": -2,
+      "bus": "main",
+      "dur": 0.55,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "riser.wav",
+      "at": "test-2",
+      "to": "test",
+      "offset": 1.5,
+      "gain": -22
+    },
+    {
+      "type": "sample",
+      "file": "amb-usine.wav",
+      "loop": true,
+      "from": "eclate-0.3",
+      "to": "comment-0.15",
+      "gain": -27,
+      "bus": "under",
+      "fade": 0.3
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": "scene:et#2-0.32",
+      "gain": -21,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": "eclate-0.34",
+      "gain": -21,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "L08-goutte-dose.wav",
+      "at": "eclate:goutte$+0.02",
+      "gain": -19
+    },
+    {
+      "type": "sample",
+      "file": "L08-moules-ferment.wav",
+      "at": "vide$+0.03",
+      "gain": -19
+    },
+    {
+      "type": "sample",
+      "file": "L08-tunnel-uv.wav",
+      "at": "uv-0.12",
+      "gain": -20
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": "relance-0.3",
+      "gain": -21,
+      "fade": 0.2
+    },
+    {
+      "type": "drop",
+      "at": "test$",
+      "pre": 0.5
+    },
+    {
+      "type": "sample",
+      "file": "L08-rejet-souffle.wav",
+      "at": "test$+0.04",
+      "gain": -14,
+      "bus": "main"
+    },
+    {
+      "type": "braam",
+      "at": "comment$",
+      "gain": -15,
+      "dur": 2.2
+    },
+    {
+      "type": "sample",
+      "file": "sig-boucle.wav",
+      "at": "rewind",
+      "gain": -8,
+      "offset": 0.6
+    }
+  ],
+  "acts": [
+    "01 Menace",
+    "02 L'usine",
+    "03 Rendez-vous"
+  ]
+}

@@ -214,7 +214,7 @@ const MIST_VERT = /* glsl */ `
     float across = length(cross(T, normalize(p - cameraPosition)));
     k *= mix(0.2, 1.0, across * across);
     vec3 col = mix(uInk * 0.02, uInk, white);
-    float dens = k * mix(0.12, 0.03, white) * (1.0 - 0.5 * wet);
+    float dens = k * mix(0.12, 0.03, white) * (1.0 - 0.5 * wet) * (1.0 - 0.6 * smoothstep(0.55, 1.0, u)); // it thins as its snow falls out
     vC = vec4(col * dens, dens * mix(1.0, 0.4, white));
   }`;
 const MIST_FRAG = /* glsl */ `
@@ -262,7 +262,7 @@ const FALL_VERT = /* glsl */ `
     if (k < 0.002) { ${HIDE} }
     gl_Position = streak(ca, cb, max(2.0, truePx), uKind < 0.5 ? 5.0 : 9.0);
     vec3 col = uKind < 0.5 ? uInk * 0.95 : uSig * 0.85;
-    vC = vec4(col * k * 0.8, k * 0.8 * (uKind < 0.5 ? 0.45 : 0.4));
+    vC = vec4(col * k * 0.9, k * 0.9 * (uKind < 0.5 ? 0.45 : 0.3));
   }`;
 
 // the drops seen from close (hero, companions, beads, the drop that stays water, its splash): a sphere traced in the
@@ -315,7 +315,7 @@ const BALL_FRAG = /* glsl */ `
       vec3 hot = uSig * (0.3 + 0.45 * l + 0.7 * fr) + uInk * sp * 1.4;
       water = mix(water, hot, vTint);
       // seen through the ice in front of it: thin ice, the water shows
-      col = mix(frost, water, exp(-uSigma * max(0.0, c0 - t0) / vR));
+      col = mix(frost * 0.6, water, exp(-0.35 * uSigma * max(0.0, c0 - t0) / vR)); // a thin skin of ice: the water shows through
     } else {
       col = frost;
       a = 1.0 - exp(-uSigma * ((t1 - t0) / vR + 0.5));
@@ -542,7 +542,7 @@ export function buildGerbe() {
     vertexShader: FALL_VERT,
     fragmentShader: STREAK_FRAG,
   });
-  const rain = new THREE.Mesh(fillFall(1600, 620, 140, 0.6), rainMat);
+  const rain = new THREE.Mesh(fillFall(2400, 620, 140, 1.5), rainMat);
 
   for (const [m, order] of [[mist, 5], [drops, 6], [nucl, 7], [snow, 6], [rain, 6]]) {
     m.frustumCulled = false;
@@ -786,7 +786,7 @@ export function buildGerbe() {
         const o = i * 6;
         curveInto(cp, Math.min(1, Math.max(0, fl + comp[o])));
         const w = Math.sin(time * 0.6 + comp[o + 5]) * 3;
-        setBall(COMP + i, cp[0] + DROP.off[0] + w, cp[1] + DROP.off[1] + comp[o + 1] + w * 0.7, cp[2] + DROP.off[2] + comp[o + 2], comp[o + 3], clamp01(ice * comp[o + 4]), hero, 0, 1);
+        setBall(COMP + i, cp[0] + DROP.off[0] + w, cp[1] + DROP.off[1] + comp[o + 1] + w * 0.7, cp[2] + DROP.off[2] + comp[o + 2], comp[o + 3], clamp01(ice * comp[o + 4]), hero * (1 - sstep(0, 0.2, P.beads)), 0, 1);
       }
       VU.uHC.value.set(hx, hy, hz);
       VU.uHT.value.set(ht[0], ht[1], ht[2]);

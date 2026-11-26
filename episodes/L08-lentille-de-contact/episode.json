@@ -1,0 +1,1384 @@
+{
+  "id": "L08",
+  "slug": "lentille-de-contact",
+  "title": "La lentille de contact",
+  "format": "long",
+  "fps": 30,
+  "lead": 0.2,
+  "tail": 0.45,
+  "voice": {
+    "name": "Eric",
+    "voiceId": "9osbeK6KzhDRV0yX4rTq",
+    "model": "eleven_v4_turbo",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "speed": 1,
+    "seed": 21,
+    "language": "fr",
+    "parts": [
+      "ouvre",
+      "principe",
+      "verre",
+      "prague",
+      "trois",
+      "goutte",
+      "uv",
+      "demoule",
+      "test",
+      "blister",
+      "flotte",
+      "du"
+    ]
+  },
+  "post": {
+    "youtube": {
+      "title": "Ton œil respire à travers ce plastique : comment on fabrique les lentilles de contact",
+      "titleNote": "Un seul titre (règle du 12/11). L'accroche d'abord : le paradoxe dit dans les six premières secondes (« Ton œil respire », 0,3 s ; « un plastique dessus », ≈ 6 s), 38 caractères avant les deux points ; puis ce que les gens tapent : autocomplétion YouTube relevée le 20/11, « lentille de contact » (racine, la plus tapée) et « fabrication lentilles de contact » (la seule suggestion de « fabrication lentille ») ; « comment sont fabriqu… » ne propose aucune lentille : le créneau est libre. La miniature (« NÉE SANS AIR ») donne l'autre moitié du paradoxe, sans un mot du titre.",
+      "keyword": "lentilles de contact",
+      "descriptionTemplate": "Comment on fabrique les lentilles de contact : une goutte de liquide, deux moules, un flash de lumière… et pas une seule bulle d'air.\nTon œil respire l'air, directement : ce gel plus fin qu'une feuille doit le laisser passer. On suit sa fabrication de A à Z, du moule au blister.\n\nChapitres\n__CHAPITRES__\n\nSources : brevet US 6 039 899 (moulage par coulée : moules injectés, dose, fermeture sous vide, polymérisation UV) ; brevet US 2 976 576 (Wichterle et Lím, gels hydrophiles, 1956-1961) ; brevet US 3 408 429 (Wichterle, moulage par centrifugation) ; Contact Lens Spectrum (mars 1998, fabrication des Focus Dailies) ; Johnson & Johnson (communiqué du 15/06/2026) ; CDC (règles d'hygiène des lentilles) ; MSD Manuals (kératite amibienne) ; Radio Prague international (histoire de Wichterle).\n\nSystème Décodé : on ouvre ce que tu utilises tous les jours sans jamais le voir. Abonne-toi : on se retrouve très vite, dans une autre usine.\n\nSous la douche, tes lentilles : tu les gardes… ou tu les retires ?",
+      "hashtags": [
+        "#lentillesdecontact",
+        "#commentcestfait",
+        "#fabrication"
+      ],
+      "pinned": "Réutilisables : un risque d'amibe près de 4 fois plus haut qu'en journalières. Sous la douche, tes lentilles : tu les gardes… ou tu les retires ?",
+      "endScreen": "Les 15 dernières secondes laissent la moitié droite de l'image libre pour l'écran de fin.",
+      "description": "Comment on fabrique les lentilles de contact : une goutte de liquide, deux moules, un flash de lumière… et pas une seule bulle d'air.\nTon œil respire l'air, directement : ce gel plus fin qu'une feuille doit le laisser passer. On suit sa fabrication de A à Z, du moule au blister.\n\nChapitres\n00:00 Ton œil respire l'air\n00:30 On l'ouvre\n01:09 Pourquoi ta lentille laisse passer l'air\n01:57 Avant : du verre soufflé sur l'œil\n02:41 Noël 1961 : un jeu de construction\n03:50 Étape 1 : deux moules en plastique\n04:33 Étape 2 : une goutte, sous vide\n05:13 Étape 3 : la lumière, à l'abri de l'air\n06:08 Étape 4 : le démoulage et le bain\n06:51 Le test : un œil pour chaque lentille\n07:30 Étape 5 : scellée, puis cuite\n08:21 Une lentille peut-elle passer derrière ton œil ?\n08:51 Le liquide qui ne doit jamais toucher ta lentille\n\nSources : brevet US 6 039 899 (moulage par coulée : moules injectés, dose, fermeture sous vide, polymérisation UV) ; brevet US 2 976 576 (Wichterle et Lím, gels hydrophiles, 1956-1961) ; brevet US 3 408 429 (Wichterle, moulage par centrifugation) ; Contact Lens Spectrum (mars 1998, fabrication des Focus Dailies) ; Johnson & Johnson (communiqué du 15/06/2026) ; CDC (règles d'hygiène des lentilles) ; MSD Manuals (kératite amibienne) ; Radio Prague international (histoire de Wichterle).\n\nSystème Décodé : on ouvre ce que tu utilises tous les jours sans jamais le voir. Abonne-toi : on se retrouve très vite, dans une autre usine.\n\nSous la douche, tes lentilles : tu les gardes… ou tu les retires ?",
+      "chapters": [
+        "00:00 Ton œil respire l'air",
+        "00:30 On l'ouvre",
+        "01:09 Pourquoi ta lentille laisse passer l'air",
+        "01:57 Avant : du verre soufflé sur l'œil",
+        "02:41 Noël 1961 : un jeu de construction",
+        "03:50 Étape 1 : deux moules en plastique",
+        "04:33 Étape 2 : une goutte, sous vide",
+        "05:13 Étape 3 : la lumière, à l'abri de l'air",
+        "06:08 Étape 4 : le démoulage et le bain",
+        "06:51 Le test : un œil pour chaque lentille",
+        "07:30 Étape 5 : scellée, puis cuite",
+        "08:21 Une lentille peut-elle passer derrière ton œil ?",
+        "08:51 Le liquide qui ne doit jamais toucher ta lentille"
+      ]
+    }
+  },
+  "thumb": {
+    "at": "miniature",
+    "title": [
+      "NÉE",
+      "SANS AIR"
+    ],
+    "tone": "signal",
+    "tag": "1 GOUTTE · 0 BULLE",
+    "tagStyle": "solid",
+    "cam": {
+      "tx": 7081,
+      "ty": 936.5,
+      "tz": -140,
+      "d": 22,
+      "az": 6,
+      "el": 5,
+      "fov": 36,
+      "shift": 0,
+      "side": -420,
+      "roll": -5,
+      "drift": 0,
+      "dof": 0
+    },
+    "state": {
+      "set": 2,
+      "along": 7500,
+      "queue": 1,
+      "fc": 1,
+      "bc": 1,
+      "close": 1,
+      "dose": 1,
+      "cure": 1,
+      "uv": 1,
+      "n2": 1,
+      "cut": 1,
+      "bubble": 0,
+      "mood": 0
+    },
+    "grade": {
+      "contrast": 1.32,
+      "saturation": 1.15
+    },
+    "note": "CHOISIE 26/11 par le chef sur deux planches à 160 px (8 candidates) : la lentille qui prend sous l UV entre ses deux coques en coupe (moule-uv-large, d 22), sans bulle (bubble 0 : la miniature dit « 0 bulle »)."
+  },
+  "sources": [
+    "Brevet US 6 039 899 (Google Patents, lu en partie) : moules avant et arrière en polystyrène injecté (0,8 et ≈ 0,6 mm), cycle 3 à 12 s ; dose ≈ 60 µl volontairement en excès (anneau de surplus qui reste sur le moule arrière) ; monomère dégazé ; fermeture sous vide 5 à 7 mbar contre les bulles ; pré-cuisson sous azote puis tunnel UV, l'oxygène à l'interface ≈ 300 fois inférieur à l'air (il inhibe la polymérisation) ; démoulage en chauffant le moule arrière, la lentille reste sur l'avant.",
+    "Contact Lens Spectrum, mars 1998 (fabrication des Focus Dailies, Alcon/CIBA « Lightstream ») : moules réutilisables en quartz et en verre, masque qui limite la lumière UV à la lentille, le polymère non réticulé lavé à l'eau forme le bord (≈ 75 µm), chaque lentille inspectée par machine, lots échantillonnés, blister saline, stérilisation.",
+    "Brevet US 2 976 576 (Wichterle et Lím, déposé 1956, délivré 1961) : gels hydrophiles ; l'objet sec est dur et ne retrouve sa forme et sa taille qu'au contact de l'eau.",
+    "Brevet US 3 408 429 (Wichterle, priorité 1963, délivré 1968) : moulage par centrifugation dans un moule ouvert en rotation ; la puissance dépend de la forme du fond du moule, de la vitesse de rotation et de l'inclinaison de l'axe.",
+    "Histoire de Wichterle (Radio Prague international, Contact Lens Spectrum 2021, Wikipedia, concordants) : lentilles moulées en moules fermés vers 1957, bords déchirés ; écarté de son institut en 1958, recherches annulées par le ministère en 1961 ; Noël 1961, machine bâtie avec le jeu Merkur d'un de ses fils et une dynamo de vélo, quatre premières lentilles le 25/12 ; des milliers dans les mois suivants (5 200 à 5 500 selon la source : aucun chiffre dit) ; droits américains vendus en 1965, mise en vente aux États-Unis en 1971 après accord de la FDA (Soflens, Bausch & Lomb).",
+    "Lentilles en verre soufflé de 1888 (Fick, Müller), 18 à 21 mm, sur la sclère ; PMMA (plexiglas) : lentille entièrement plastique en 1939, lentille cornéenne en 1949 (Wikipedia « Contact lens »).",
+    "Cornée sans vaisseaux, oxygène pris dans l'air par le film lacrymal ; œil fermé ≈ un tiers de la pression d'oxygène de l'air libre (PMC4101817) ; pour un hydrogel la transmission d'oxygène dépend de la teneur en eau ; une silicone-hydrogel laisse passer 5 à 6 fois plus d'oxygène (Wikipedia) ; manque d'oxygène : œdème de la cornée, néovascularisation.",
+    "Fiches Acuvue Oasys 1-Day (J&J) : 14,3 mm, 0,085 mm au centre (pour une puissance courante), 38 % d'eau ; teneur en eau des lentilles souples de 38 % à 69 % (Focus Dailies, 1998).",
+    "Silicone-hydrogels : silicone hydrophobe rendu mouillable par traitement plasma de la surface ou par un agent mouillant interne (PVP) (brevets cités par une recherche, non ouverts).",
+    "Autoclave des lentilles dans leur blister scellé : ≈ 121 °C, 20 à 30 minutes, sous pression (brevets cités par une recherche, non ouverts).",
+    "Johnson & Johnson, communiqué du 15/06/2026 : plus de 1,7 milliard de lentilles Acuvue par an pour les patients américains ; ≈ 54 par seconde en moyenne (calcul, ordre de grandeur).",
+    "Porteurs dans le monde : plus de 150 millions (2012, Wikipedia).",
+    "CDC (cdc.gov/contact-lenses/prevention) : retirer les lentilles avant de nager ou de se doucher, jamais d'eau pour les rincer ni pour l'étui. Kératite à Acanthamoeba : 1 à 2 cas par million de porteurs par an aux États-Unis (CDC, cité) ; plus de 90 % des cas chez des porteurs de lentilles (MSD Manuals) ; lentilles réutilisables : risque ≈ 3,8 fois celui des journalières (Carnt et al., Ophthalmology, 2018, via résumés).",
+    "La lentille ne peut pas passer derrière l'œil : la conjonctive forme un cul-de-sac (sources d'ophtalmologues, secondaires).",
+    "L'image reconstitue (architecte, 25/11) : une maquette à ×10 (1 cm = 1 mm), aucune grandeur affichée ; l'épaisseur de la lentille (×3) et le film de larmes sont exagérés pour se lire, l'amibe est agrandie ; le filet de molécules est un schéma ; la machine Merkur de 1961 est reconstituée d'après les récits concordants (bâti Merkur, dynamo de vélo, petits moules ouverts en rotation), pas d'après la photo ; les pages des brevets US 2 976 576 et US 3 408 429 sont des reconstitutions ; la ligne d'usine (presse, dose, vide, tunnel UV sous azote, démoulage, bain, caméra, blister, autoclave) suit le brevet US 6 039 899 et Contact Lens Spectrum 1998, son agencement et sa cadence à l'image sont reconstitués."
+  ],
+  "beats": [
+    {
+      "id": "accroche",
+      "chap": "Ton œil respire l'air",
+      "text": "Ton œil *respire*. Ta cornée n'a aucun vaisseau sanguin : elle prend son oxygène directement dans l'air.",
+      "vo": "[tense] Ton œil respire. Ta cornée n'a aucun vaisseau sanguin : elle prend son oxygène directement dans l'air."
+    },
+    {
+      "id": "promesse",
+      "text": "Et plus de [150|cent cinquante] millions de gens posent un *plastique* dessus. Au centre, souvent plus fin qu'une feuille de papier.",
+      "vo": "[conversational, curious] Et plus de cent cinquante millions de gens posent un plastique dessus. Au centre, souvent plus fin qu'une feuille de papier."
+    },
+    {
+      "id": "paradoxe",
+      "fil": "air",
+      "text": "Un plastique que l'air doit traverser. Et pourtant, pour le fabriquer… il faudra chasser l'air, jusqu'à la dernière *bulle*.",
+      "vo": "[curious] Un plastique que l'air doit traverser. Et pourtant, pour le fabriquer... il faudra chasser l'air, jusqu'à la dernière bulle."
+    },
+    {
+      "id": "curiosite",
+      "fil": "du",
+      "hold": 0.3,
+      "text": "Et chez toi, il y a un liquide qu'il ne doit jamais toucher. Lequel… tu le sauras à la fin.",
+      "vo": "[serious] Et chez toi, il y a un liquide qu'il ne doit jamais toucher. Lequel... tu le sauras à la fin."
+    },
+    {
+      "id": "defi",
+      "fil": "test",
+      "hold": 1.2,
+      "text": "Mais avant de quitter l'usine, chaque lentille passera sous un œil qui ne pardonne rien. Au moindre défaut… elle est *jetée*.",
+      "vo": "[conversational, curious] Mais avant de quitter l'usine, chaque lentille passera sous un œil qui ne pardonne rien. Au moindre défaut... elle est jetée."
+    },
+    {
+      "id": "ouvre",
+      "chap": "On l'ouvre",
+      "hold": 0.4,
+      "text": "Alors… on l'ouvre.",
+      "vo": "[calm] Alors... on l'ouvre.",
+      "voAlt": [
+        "[calm] Alors... [short pause] on l'ouvre."
+      ]
+    },
+    {
+      "id": "eclate",
+      "text": "Ta lentille, d'abord. Environ [14|quatorze] millimètres de large. Une face avant, bombée, qui corrige ta vue. Une face arrière, creusée, qui épouse ton œil. Et tout autour, un bord très fin.",
+      "vo": "[warm, conversational] Ta lentille, d'abord. Environ quatorze millimètres de large. Une face avant, bombée, qui corrige ta vue. Une face arrière, creusée, qui épouse ton œil. Et tout autour, un bord très fin."
+    },
+    {
+      "id": "epaisseur",
+      "text": "Au centre, souvent moins d'un dixième de millimètre. Et ce n'est même pas un plastique plein.",
+      "vo": "[curious] Au centre, souvent moins d'un dixième de millimètre. Et ce n'est même pas un plastique plein."
+    },
+    {
+      "id": "coeur",
+      "text": "Regarde de plus près. C'est un +filet+ de molécules, maille après maille. Et entre les mailles… de l'eau. Entre un tiers et deux tiers de son poids.",
+      "vo": "[conversational, curious] Regarde de plus près. C'est un filet de molécules, maille après maille. Et entre les mailles... de l'eau. Entre un tiers et deux tiers de son poids."
+    },
+    {
+      "id": "gel",
+      "text": "Ta lentille est un gel. Mouillée, elle est souple. Sèche, elle devient dure… et cassante.",
+      "vo": "[warm, conversational] Ta lentille est un gel. Mouillée, elle est souple. Sèche, elle devient dure... et cassante."
+    },
+    {
+      "id": "avant",
+      "hold": 1.2,
+      "text": "Et ce gel, tu le poses sur un organe qui respire. Alors comment l'oxygène passe-t-il… à travers ?",
+      "vo": "[curious] Et ce gel, tu le poses sur un organe qui respire. Alors comment l'oxygène passe-t-il... à travers ?"
+    },
+    {
+      "id": "principe",
+      "chap": "Pourquoi ta lentille laisse passer l'air",
+      "text": "Ta cornée, la vitre bombée devant ton iris, est transparente parce qu'aucun vaisseau sanguin ne la traverse. Pas de sang… donc pas d'oxygène apporté par le sang.",
+      "vo": "[conversational, curious] Ta cornée, la vitre bombée devant ton iris, est transparente parce qu'aucun vaisseau sanguin ne la traverse. Pas de sang... donc pas d'oxygène apporté par le sang."
+    },
+    {
+      "id": "larmes",
+      "text": "Alors elle le prend dehors. L'oxygène de l'air se dissout dans tes larmes, et entre dans la cornée. Toute la journée.",
+      "vo": "[warm, conversational] Alors elle le prend dehors. L'oxygène de l'air se dissout dans tes larmes, et entre dans la cornée. Toute la journée."
+    },
+    {
+      "id": "mur",
+      "text": "Pose une lentille, et tu glisses un mur entre ton œil et l'air. Ce mur doit laisser passer l'oxygène. Dans un gel classique, il passe par l'eau : plus il y a d'eau, plus il en passe.",
+      "vo": "[curious] Pose une lentille, et tu glisses un mur entre ton œil et l'air. Ce mur doit laisser passer l'oxygène. Dans un gel classique, il passe par l'eau : plus il y a d'eau, plus il en passe."
+    },
+    {
+      "id": "silicone",
+      "text": "Les lentilles récentes ajoutent du +silicone+. Lui laisse passer l'oxygène sans avoir besoin d'eau : plusieurs fois plus qu'un gel classique.",
+      "vo": "[conversational, curious] Les lentilles récentes ajoutent du silicone. Lui laisse passer l'oxygène sans avoir besoin d'eau : plusieurs fois plus qu'un gel classique."
+    },
+    {
+      "id": "manque",
+      "text": "Sans assez d'oxygène, la cornée gonfle, et la vue se trouble. À la longue, des vaisseaux sanguins se mettent à *pousser* vers le centre… pour aller chercher l'air.",
+      "vo": "[serious] Sans assez d'oxygène, la cornée gonfle, et la vue se trouble. À la longue, des vaisseaux sanguins se mettent à pousser vers le centre... pour aller chercher l'air."
+    },
+    {
+      "id": "nuit",
+      "fil": "air",
+      "midroll": true,
+      "hold": 1.2,
+      "text": "Paupière fermée, ton œil n'en reçoit plus qu'environ un tiers. Et laisser passer l'air… c'est justement ce que les premières lentilles ne savaient pas faire.",
+      "vo": "[curious] Paupière fermée, ton œil n'en reçoit plus qu'environ un tiers. Et laisser passer l'air... c'est justement ce que les premières lentilles ne savaient pas faire."
+    },
+    {
+      "id": "verre",
+      "chap": "Avant : du verre soufflé sur l'œil",
+      "text": "En [1888|mille huit cent quatre-vingt-huit], en Europe, les premières lentilles de contact sont en verre soufflé. De grandes coques, posées sur tout le blanc de l'œil. Environ deux centimètres de large.",
+      "vo": "[warm, conversational] En mille huit cent quatre-vingt-huit, en Europe, les premières lentilles de contact sont en verre soufflé. De grandes coques, posées sur tout le blanc de l'œil. Environ deux centimètres de large."
+    },
+    {
+      "id": "verre2",
+      "text": "Elles corrigent la vue. Mais le verre ne laisse pas passer l'air. L'œil les supporte mal… et pas longtemps.",
+      "vo": "[curious] Elles corrigent la vue. Mais le verre ne laisse pas passer l'air. L'œil les supporte mal... et pas longtemps."
+    },
+    {
+      "id": "pmma",
+      "text": "Puis vient le plastique. Le plexiglas, celui des cockpits d'avion. En [1949|mille neuf cent quarante-neuf], on taille des lentilles plus petites, posées sur la cornée seule.",
+      "vo": "[conversational, curious] Puis vient le plastique. Le plexiglas, celui des cockpits d'avion. En mille neuf cent quarante-neuf, on taille des lentilles plus petites, posées sur la cornée seule."
+    },
+    {
+      "id": "pmma2",
+      "text": "Seul problème : le plexiglas ne laisse passer presque aucun oxygène. La lentille tient parce qu'elle bouge : à chaque clignement, elle glisse, et un peu de larme fraîche passe dessous.",
+      "vo": "[amused] Seul problème : le plexiglas ne laisse passer presque aucun oxygène. La lentille tient parce qu'elle bouge : à chaque clignement, elle glisse, et un peu de larme fraîche passe dessous."
+    },
+    {
+      "id": "dur",
+      "hold": 1.2,
+      "text": "Une lentille dure, qu'on sent sur l'œil. Pour faire mieux, il fallait une matière presque impossible : un plastique mou, transparent… et plein d'eau.",
+      "vo": "[curious] Une lentille dure, qu'on sent sur l'œil. Pour faire mieux, il fallait une matière presque impossible : un plastique mou, transparent... et plein d'eau."
+    },
+    {
+      "id": "prague",
+      "chap": "Noël 1961 : un jeu de construction",
+      "fil": "du",
+      "text": "Prague, années cinquante. Le chimiste Otto Wichterle et son collègue Drahoslav Lím mettent au point un gel qui boit l'eau. N'importe quelle eau. Sec, il est dur. Mouillé, il devient souple… et reste transparent.",
+      "vo": "[warm, conversational] Prague, années cinquante. Le chimiste Otto Wichterle et son collègue Drahoslav Lím mettent au point un gel qui boit l'eau. N'importe quelle eau. Sec, il est dur. Mouillé, il devient souple... et reste transparent."
+    },
+    {
+      "id": "bords",
+      "fil": "test",
+      "text": "Vers [1957|mille neuf cent cinquante-sept], il en tire une centaine de lentilles, dans des moules fermés. Leurs bords se *déchirent*. Un bord déchiré : c'est exactement ce qu'on cherchera, au contrôle.",
+      "vo": "[conversational, curious] Vers mille neuf cent cinquante-sept, il en tire une centaine de lentilles, dans des moules fermés. Leurs bords se déchirent. Un bord déchiré : c'est exactement ce qu'on cherchera, au contrôle."
+    },
+    {
+      "id": "purge",
+      "text": "Puis le ministère de la Santé arrête ses recherches. Wichterle continue… chez lui.",
+      "vo": "[serious] Puis le ministère de la Santé arrête ses recherches. Wichterle continue... chez lui."
+    },
+    {
+      "id": "noel",
+      "text": "Noël [1961|mille neuf cent soixante et un]. Il prend le jeu de construction de son fils, un Merkur. Pour moteur, une dynamo de vélo. Et il bâtit une machine qui fait tourner de petits moules ouverts.",
+      "vo": "[curious] Noël mille neuf cent soixante et un. Il prend le jeu de construction de son fils, un Merkur. Pour moteur, une dynamo de vélo. Et il bâtit une machine qui fait tourner de petits moules ouverts."
+    },
+    {
+      "id": "tourne",
+      "text": "Dans chaque moule, une goutte de liquide. En tournant, elle s'étale en coupe, jusqu'au bord. Plus le moule tourne vite, plus la courbe se creuse. Et cette courbe… c'est ta correction.",
+      "vo": "[conversational, curious] Dans chaque moule, une goutte de liquide. En tournant, elle s'étale en coupe, jusqu'au bord. Plus le moule tourne vite, plus la courbe se creuse. Et cette courbe... c'est ta correction."
+    },
+    {
+      "id": "quatre",
+      "text": "Les quatre premières lentilles souples sortent de la machine ce Noël-là. Quelques mois plus tard, il en a fait des milliers.",
+      "vo": "[warm, conversational] Les quatre premières lentilles souples sortent de la machine ce Noël-là. Quelques mois plus tard, il en a fait des milliers."
+    },
+    {
+      "id": "monde",
+      "text": "Les droits de son invention partent aux États-Unis. En [1971|mille neuf cent soixante et onze], la lentille souple y est mise en vente.",
+      "vo": "[curious] Les droits de son invention partent aux États-Unis. En mille neuf cent soixante et onze, la lentille souple y est mise en vente."
+    },
+    {
+      "id": "relance2",
+      "midroll": true,
+      "hold": 1.2,
+      "text": "Mais sa machine les faisait une à une. Aujourd'hui, il en faut des milliards chaque année. Alors comment fabrique-t-on autant de gouttes… parfaites ?",
+      "vo": "[conversational, curious] Mais sa machine les faisait une à une. Aujourd'hui, il en faut des milliards chaque année. Alors comment fabrique-t-on autant de gouttes... parfaites ?"
+    },
+    {
+      "id": "trois",
+      "chap": "Étape 1 : deux moules en plastique",
+      "text": "Il existe trois façons de faire une lentille. La tailler au diamant dans un bloc sec, pour le sur-mesure. La centrifuger, comme Wichterle. Ou la mouler. C'est le moulage qui fabrique la plupart des lentilles jetables.",
+      "vo": "[warm, conversational] Il existe trois façons de faire une lentille. La tailler au diamant dans un bloc sec, pour le sur-mesure. La centrifuger, comme Wichterle. Ou la mouler. C'est le moulage qui fabrique la plupart des lentilles jetables."
+    },
+    {
+      "id": "moules",
+      "text": "Première étape, donc : les moules. Du plastique fondu est injecté dans une presse. En quelques secondes, il en sort des demi-coques de moins d'un millimètre d'épaisseur.",
+      "vo": "[curious] Première étape, donc : les moules. Du plastique fondu est injecté dans une presse. En quelques secondes, il en sort des demi-coques de moins d'un millimètre d'épaisseur."
+    },
+    {
+      "id": "formes",
+      "text": "L'une est creuse : elle donnera la face avant. L'autre est bombée : elle donnera la face arrière. Leur surface deviendra celle de ta lentille.",
+      "vo": "[conversational, curious] L'une est creuse : elle donnera la face avant. L'autre est bombée : elle donnera la face arrière. Leur surface deviendra celle de ta lentille."
+    },
+    {
+      "id": "courbure",
+      "text": "Une courbure à peine fausse… et sur ton œil, la lentille flotte, ou elle *serre*.",
+      "vo": "[serious] Une courbure à peine fausse... et sur ton œil, la lentille flotte, ou elle serre."
+    },
+    {
+      "id": "unique",
+      "fil": "air",
+      "hold": 1.2,
+      "text": "Ces moules-là ne servent qu'une fois. Reste à les remplir : une goutte, et pas une seule bulle d'air. C'est là que tout peut rater…",
+      "vo": "[curious] Ces moules-là ne servent qu'une fois. Reste à les remplir : une goutte, et pas une seule bulle d'air. C'est là que tout peut rater..."
+    },
+    {
+      "id": "goutte",
+      "chap": "Étape 2 : une goutte, sous vide",
+      "text": "Deuxième étape. Une buse dépose une goutte dans la demi-coque creuse : [60|soixante] microlitres d'un liquide clair. La recette de ta lentille.",
+      "vo": "[warm, conversational] Deuxième étape. Une buse dépose une goutte dans la demi-coque creuse : soixante microlitres d'un liquide clair. La recette de ta lentille."
+    },
+    {
+      "id": "recette",
+      "text": "Dedans, de petites molécules qui ne demandent qu'à s'accrocher les unes aux autres. Et un déclencheur, qui attend la lumière.",
+      "vo": "[conversational, curious] Dedans, de petites molécules qui ne demandent qu'à s'accrocher les unes aux autres. Et un déclencheur, qui attend la lumière."
+    },
+    {
+      "id": "exces",
+      "text": "On en met trop, exprès. Quand les coques se refermeront, le surplus débordera tout autour, en anneau.",
+      "vo": "[curious] On en met trop, exprès. Quand les coques se refermeront, le surplus débordera tout autour, en anneau."
+    },
+    {
+      "id": "bulle",
+      "fil": "air",
+      "text": "Car le vrai danger, ici, c'est l'air. Une seule *bulle* prise entre les coques… et la lentille naît trouée.",
+      "vo": "[serious] Car le vrai danger, ici, c'est l'air. Une seule bulle prise entre les coques... et la lentille naît trouée."
+    },
+    {
+      "id": "vide",
+      "text": "Alors la deuxième coque descend sous vide. Il reste moins d'un centième de l'air ambiant. Le liquide s'étale entre les deux… sans une bulle.",
+      "vo": "[conversational, curious] Alors la deuxième coque descend sous vide. Il reste moins d'un centième de l'air ambiant. Le liquide s'étale entre les deux... sans une bulle."
+    },
+    {
+      "id": "fige",
+      "hold": 1.2,
+      "text": "Entre les coques, ce n'est encore qu'un liquide. Pour en faire une lentille, il faut le figer. Et là, un deuxième ennemi attend… l'*oxygène*.",
+      "vo": "[curious] Entre les coques, ce n'est encore qu'un liquide. Pour en faire une lentille, il faut le figer. Et là, un deuxième ennemi attend... l'oxygène."
+    },
+    {
+      "id": "uv",
+      "chap": "Étape 3 : la lumière, à l'abri de l'air",
+      "text": "Troisième étape. Les moules entrent dans un tunnel de lumière ultraviolette. Le déclencheur capte la lumière… et réveille les molécules.",
+      "vo": "[warm, conversational] Troisième étape. Les moules entrent dans un tunnel de lumière ultraviolette. Le déclencheur capte la lumière... et réveille les molécules."
+    },
+    {
+      "id": "chaines",
+      "text": "Elles s'accrochent les unes aux autres, en longues chaînes. Les chaînes se lient entre elles. Le +filet+ se tisse. Le liquide devient solide.",
+      "vo": "[conversational, curious] Elles s'accrochent les unes aux autres, en longues chaînes. Les chaînes se lient entre elles. Le filet se tisse. Le liquide devient solide."
+    },
+    {
+      "id": "oxygene",
+      "paie": "air",
+      "text": "Mais l'oxygène bloque cette réaction : là où il y en a, le liquide ne prend pas. Contre le moule, il en faut environ [300|trois cents] fois moins que dans l'air.",
+      "vo": "[curious] Mais l'oxygène bloque cette réaction : là où il y en a, le liquide ne prend pas. Contre le moule, il en faut environ trois cents fois moins que dans l'air."
+    },
+    {
+      "id": "azote",
+      "text": "Voilà le paradoxe. Cette lentille est faite pour laisser passer l'oxygène… et elle ne peut naître qu'à l'abri de l'oxygène. Sous vide, puis sous azote.",
+      "vo": "[amused] Voilà le paradoxe. Cette lentille est faite pour laisser passer l'oxygène... et elle ne peut naître qu'à l'abri de l'oxygène. Sous vide, puis sous azote."
+    },
+    {
+      "id": "masque",
+      "fil": "du",
+      "text": "Une autre méthode va plus loin : des moules en quartz et en verre, qui resservent. Un masque arrête la lumière au bord de la lentille. Ce qui reste dans l'ombre ne prend pas… et part au rinçage, à l'eau pure.",
+      "vo": "[conversational, curious] Une autre méthode va plus loin : des moules en quartz et en verre, qui resservent. Un masque arrête la lumière au bord de la lentille. Ce qui reste dans l'ombre ne prend pas... et part au rinçage, à l'eau pure."
+    },
+    {
+      "id": "bord",
+      "text": "Là, le bord n'est même pas moulé. Il est dessiné par la lumière. À peu près l'épaisseur d'un cheveu.",
+      "vo": "[warm, conversational] Là, le bord n'est même pas moulé. Il est dessiné par la lumière. À peu près l'épaisseur d'un cheveu."
+    },
+    {
+      "id": "seuil",
+      "fil": "test",
+      "midroll": true,
+      "hold": 1.2,
+      "text": "La lentille est née. Il reste à la laver… puis à la regarder, une par une. Si tu veux voir celles qu'on jette… +abonne-toi+, on y arrive.",
+      "vo": "[conversational, curious] La lentille est née. Il reste à la laver... puis à la regarder, une par une. Si tu veux voir celles qu'on jette... abonne-toi, on y arrive."
+    },
+    {
+      "id": "demoule",
+      "chap": "Étape 4 : le démoulage et le bain",
+      "text": "Quatrième étape. On chauffe la coque arrière, et on sépare les deux. La lentille reste sur la coque avant. L'anneau de surplus, lui, part avec l'autre.",
+      "vo": "[warm, conversational] Quatrième étape. On chauffe la coque arrière, et on sépare les deux. La lentille reste sur la coque avant. L'anneau de surplus, lui, part avec l'autre."
+    },
+    {
+      "id": "bain",
+      "text": "Puis la lentille plonge dans un bain. Et là, le filet se met à boire. Il gonfle, se décolle du moule, et prend sa taille définitive.",
+      "vo": "[curious] Puis la lentille plonge dans un bain. Et là, le filet se met à boire. Il gonfle, se décolle du moule, et prend sa taille définitive."
+    },
+    {
+      "id": "calcul",
+      "text": "Ce gonflement est prévu dès le dessin du moule. La lentille n'a sa vraie forme… qu'une fois mouillée.",
+      "vo": "[conversational, curious] Ce gonflement est prévu dès le dessin du moule. La lentille n'a sa vraie forme... qu'une fois mouillée."
+    },
+    {
+      "id": "menage",
+      "text": "Le bain fait aussi le ménage. Ce qui ne s'est pas accroché sort du filet, et part dans l'eau. On n'en veut pas sur ton œil.",
+      "vo": "[warm, conversational] Le bain fait aussi le ménage. Ce qui ne s'est pas accroché sort du filet, et part dans l'eau. On n'en veut pas sur ton œil."
+    },
+    {
+      "id": "mouille",
+      "text": "Et le silicone pose un problème : il repousse l'eau. Une larme glisserait dessus sans s'étaler. Alors on traite sa surface, ou on mêle au gel un agent qui la rend mouillable.",
+      "vo": "[conversational, curious] Et le silicone pose un problème : il repousse l'eau. Une larme glisserait dessus sans s'étaler. Alors on traite sa surface, ou on mêle au gel un agent qui la rend mouillable."
+    },
+    {
+      "id": "rappel",
+      "fil": "du",
+      "hold": 1.2,
+      "text": "Retiens bien ça : ce filet boit l'eau qu'on lui donne. Ici, une eau pure. Chez toi… pas *forcément*.",
+      "vo": "[serious] Retiens bien ça : ce filet boit l'eau qu'on lui donne. Ici, une eau pure. Chez toi... pas forcément."
+    },
+    {
+      "id": "test",
+      "chap": "Le test : un œil pour chaque lentille",
+      "text": "Chaque lentille passe devant une caméra. Pas une sur mille. *Toutes*.",
+      "vo": "[curious] Chaque lentille passe devant une caméra. Pas une sur mille. Toutes."
+    },
+    {
+      "id": "test2",
+      "text": "Elle baigne dans l'eau salée, éclairée de biais. Son corps reste sombre. Son bord dessine un anneau de lumière. Et chaque défaut… s'allume.",
+      "vo": "[conversational, curious] Elle baigne dans l'eau salée, éclairée de biais. Son corps reste sombre. Son bord dessine un anneau de lumière. Et chaque défaut... s'allume."
+    },
+    {
+      "id": "test3",
+      "text": "Une bulle ? Elle brille. Une poussière ? Elle brille. Un bord ébréché ? L'anneau se brise.",
+      "vo": "[curious] Une bulle ? Elle brille. Une poussière ? Elle brille. Un bord ébréché ? L'anneau se brise."
+    },
+    {
+      "id": "test4",
+      "text": "La machine ne discute pas. *Rejetée*.",
+      "vo": "[conversational, curious] La machine ne discute pas. Rejetée."
+    },
+    {
+      "id": "reponse",
+      "paie": "test",
+      "hold": 0.3,
+      "text": "Et c'est voulu. Avant de toucher ton œil, chaque lentille a d'abord été regardée par un autre. Ce qui passe… est sans défaut visible.",
+      "vo": "[warm, conversational] Et c'est voulu. Avant de toucher ton œil, chaque lentille a d'abord été regardée par un autre. Ce qui passe... est sans défaut visible."
+    },
+    {
+      "id": "mesure",
+      "text": "Et dans chaque lot, quelques-unes sont prélevées et mesurées : leur puissance, leur diamètre.",
+      "vo": "[curious] Et dans chaque lot, quelques-unes sont prélevées et mesurées : leur puissance, leur diamètre."
+    },
+    {
+      "id": "sterile",
+      "hold": 1.2,
+      "text": "La lentille est prête. Mais elle n'est pas encore stérile. Pour ça… on va l'enfermer, et la *cuire*.",
+      "vo": "[conversational, curious] La lentille est prête. Mais elle n'est pas encore stérile. Pour ça... on va l'enfermer, et la cuire."
+    },
+    {
+      "id": "blister",
+      "chap": "Étape 5 : scellée, puis cuite",
+      "text": "Cinquième étape. La lentille est déposée dans une petite coque de plastique, remplie d'eau salée. Puis un opercule d'aluminium est scellé dessus, à chaud.",
+      "vo": "[warm, conversational] Cinquième étape. La lentille est déposée dans une petite coque de plastique, remplie d'eau salée. Puis un opercule d'aluminium est scellé dessus, à chaud."
+    },
+    {
+      "id": "autoclave",
+      "text": "Le tout part à l'autoclave : une grande cocotte-minute industrielle. Vapeur sous pression, autour de [121|cent vingt et un] degrés.",
+      "vo": "[curious] Le tout part à l'autoclave : une grande cocotte-minute industrielle. Vapeur sous pression, autour de cent vingt et un degrés."
+    },
+    {
+      "id": "duree",
+      "text": "Vingt à trente minutes. De quoi rendre stérile tout ce qui est enfermé dans la boîte.",
+      "vo": "[conversational, curious] Vingt à trente minutes. De quoi rendre stérile tout ce qui est enfermé dans la boîte."
+    },
+    {
+      "id": "cuite",
+      "text": "Oui, on cuit ta lentille dans sa boîte. Et elle doit en ressortir intacte. C'est même pour ça qu'on la stérilise là : plus personne ne l'ouvrira avant toi.",
+      "vo": "[amused] Oui, on cuit ta lentille dans sa boîte. Et elle doit en ressortir intacte. C'est même pour ça qu'on la stérilise là : plus personne ne l'ouvrira avant toi."
+    },
+    {
+      "id": "perce",
+      "text": "Un opercule percé, une coque fendue… et elle n'est plus stérile. Ce blister-là se *jette*.",
+      "vo": "[serious] Un opercule percé, une coque fendue... et elle n'est plus stérile. Ce blister-là se jette."
+    },
+    {
+      "id": "cadence",
+      "text": "Et la chaîne ne s'arrête jamais. Rien que pour les États-Unis, un seul fabricant en produit plus d'un milliard et demi par an. Une cinquantaine par seconde, en moyenne.",
+      "vo": "[warm, conversational] Et la chaîne ne s'arrête jamais. Rien que pour les États-Unis, un seul fabricant en produit plus d'un milliard et demi par an. Une cinquantaine par seconde, en moyenne."
+    },
+    {
+      "id": "doigt",
+      "midroll": true,
+      "hold": 1.2,
+      "text": "Puis un matin, elle arrive au bout de ton doigt. Il reste à la poser… et à faire taire une peur que beaucoup ont. Et si elle passait *derrière* ton œil ?",
+      "vo": "[curious] Puis un matin, elle arrive au bout de ton doigt. Il reste à la poser... et à faire taire une peur que beaucoup ont. Et si elle passait derrière ton œil ?"
+    },
+    {
+      "id": "flotte",
+      "chap": "Une lentille peut-elle passer derrière ton œil ?",
+      "text": "Sur ton œil, la lentille ne colle pas. Elle flotte sur tes larmes. À chaque clignement, ta paupière la recentre… et renouvelle un peu la larme dessous.",
+      "vo": "[warm, conversational] Sur ton œil, la lentille ne colle pas. Elle flotte sur tes larmes. À chaque clignement, ta paupière la recentre... et renouvelle un peu la larme dessous."
+    },
+    {
+      "id": "derriere",
+      "text": "Et non, elle ne peut pas passer derrière. La fine peau qui couvre le blanc de ton œil se replie, et remonte tapisser l'intérieur de ta paupière. C'est un cul-de-sac. Fermé.",
+      "vo": "[amused] Et non, elle ne peut pas passer derrière. La fine peau qui couvre le blanc de ton œil se replie, et remonte tapisser l'intérieur de ta paupière. C'est un cul-de-sac. Fermé."
+    },
+    {
+      "id": "coince",
+      "text": "Au pire, elle se glisse sous la paupière du haut. Elle s'y cache. Elle ne s'y perd pas.",
+      "vo": "[conversational, curious] Au pire, elle se glisse sous la paupière du haut. Elle s'y cache. Elle ne s'y perd pas."
+    },
+    {
+      "id": "chute",
+      "hold": 0.4,
+      "text": "Alors non, tu ne poses pas un bout de plastique sur ton œil. Tu poses un filet gorgé d'+eau+, qui tient en forme. Et ce filet boit tout ce qu'on lui donne… même le *pire*.",
+      "vo": "[warm, conversational] Alors non, tu ne poses pas un bout de plastique sur ton œil. Tu poses un filet gorgé d'eau, qui tient en forme. Et ce filet boit tout ce qu'on lui donne... même le pire."
+    },
+    {
+      "id": "du",
+      "chap": "Le liquide qui ne doit jamais toucher ta lentille",
+      "paie": "du",
+      "text": "Le liquide du début, c'est l'eau du robinet. Celle de ta douche. Et toute eau qui n'est pas stérile : la piscine, le lac, la mer.",
+      "vo": "[serious] Le liquide du début, c'est l'eau du robinet. Celle de ta douche. Et toute eau qui n'est pas stérile : la piscine, le lac, la mer."
+    },
+    {
+      "id": "amibe",
+      "text": "Elle n'est pas stérile. Elle peut contenir une amibe microscopique : l'*acanthamoeba*.",
+      "vo": "[curious] Elle n'est pas stérile. Elle peut contenir une amibe microscopique : l'acanthamoeba."
+    },
+    {
+      "id": "colle",
+      "text": "Sur une lentille, tout change. L'amibe s'accroche au filet… et reste plaquée contre ta cornée, des heures durant. Là, elle peut s'installer, et l'attaquer.",
+      "vo": "[conversational, curious] Sur une lentille, tout change. L'amibe s'accroche au filet... et reste plaquée contre ta cornée, des heures durant. Là, elle peut s'installer, et l'attaquer."
+    },
+    {
+      "id": "rare",
+      "text": "C'est rare : bien moins d'un porteur sur dix mille, chaque année. Mais la grande majorité des malades portent des lentilles. Et cette infection peut abîmer la vue pour de bon.",
+      "vo": "[warm, conversational] C'est rare : bien moins d'un porteur sur dix mille, chaque année. Mais la grande majorité des malades portent des lentilles. Et cette infection peut abîmer la vue pour de bon."
+    },
+    {
+      "id": "regle",
+      "text": "Alors la règle tient en une ligne : jamais d'eau. Ni pour rincer tes lentilles, ni pour leur étui. Et on les retire avant la douche, ou la baignade.",
+      "vo": "[curious] Alors la règle tient en une ligne : jamais d'eau. Ni pour rincer tes lentilles, ni pour leur étui. Et on les retire avant la douche, ou la baignade."
+    },
+    {
+      "id": "comment",
+      "hold": 0.3,
+      "text": "Alors dis-moi en +commentaire+, sans tricher : sous la douche, tes lentilles… tu les gardes, ou tu les retires ?",
+      "vo": "[conversational, curious] Alors dis-moi en commentaire, sans tricher : [short pause] sous la douche, tes lentilles... tu les gardes, ou tu les retires ?"
+    },
+    {
+      "id": "like",
+      "text": "Et envoie cette vidéo à quelqu'un qui porte des lentilles, et qui les rince au robinet. Si tu as appris quelque chose, un petit +like+.",
+      "vo": "[warm] Et envoie cette vidéo à quelqu'un qui porte des lentilles, et qui les rince au robinet. Si tu as appris quelque chose, un petit like."
+    },
+    {
+      "id": "abo",
+      "text": "On se retrouve très vite, dans une autre usine, devant un autre objet que tu portes sans y penser.",
+      "vo": "[warm] On se retrouve très vite, dans une autre usine, devant un autre objet que tu portes sans y penser."
+    },
+    {
+      "id": "boucle",
+      "text": "Comme celui-là… sous lequel ton œil respire…",
+      "vo": "[calm] Comme celui-là... sous lequel ton œil respire,"
+    }
+  ],
+  "cues": {
+    "titre": "promesse:plastique",
+    "miniature": "paradoxe:chasser",
+    "tobench": "ouvre:on-0.14",
+    "explode": "ouvre:on",
+    "toloop": "boucle-0.12",
+    "rewind": "boucle:respire",
+    "kRespire": "accroche:respire",
+    "kCornee": "accroche:cornée",
+    "kVaisseau": "accroche:vaisseau",
+    "kDirect": "accroche:directement",
+    "kMillions": "promesse:millions",
+    "kDessus": "promesse:dessus",
+    "kFeuille": "promesse:feuille",
+    "kTraverser": "paradoxe:traverser",
+    "kFabriquer": "paradoxe:fabriquer",
+    "kDerniere": "paradoxe:dernière",
+    "kLiquide": "curiosite:liquide",
+    "kLequel": "curiosite:lequel",
+    "kQuitter": "defi:quitter",
+    "kPardonne": "defi:pardonne",
+    "kDefaut": "defi:défaut",
+    "kJetee": "defi:jetée",
+    "kQuatorze": "eclate:millimètres",
+    "kBombee": "eclate:bombée",
+    "kCreusee": "eclate:creusée",
+    "kBord": "eclate:bord",
+    "kDixieme": "epaisseur:dixième",
+    "kPlein": "epaisseur:plein",
+    "kRegarde": "coeur:regarde",
+    "kFilet": "coeur:filet",
+    "kMailles": "coeur:mailles",
+    "kTiers": "coeur:tiers",
+    "kGel": "gel:gel",
+    "kMouillee": "gel:mouillée",
+    "kSeche": "gel:sèche",
+    "kCassante": "gel:cassante",
+    "kOrgane": "avant:organe",
+    "kTravers": "avant:travers",
+    "kVitre": "principe:vitre",
+    "kTransparente": "principe:transparente",
+    "kDonc": "principe:donc",
+    "kDissout": "larmes:dissout",
+    "kJournee": "larmes:journée",
+    "kMur": "mur:mur",
+    "kClassique": "mur:classique",
+    "kSilicone": "silicone:silicone",
+    "kSansEau": "silicone:besoin",
+    "kGonfle": "manque:gonfle",
+    "kTrouble": "manque:trouble",
+    "kPousser": "manque:pousser",
+    "kFermee": "nuit:fermée",
+    "kTiersNuit": "nuit:tiers",
+    "kPremieres": "nuit:premières",
+    "kSouffle": "verre:soufflé",
+    "kBlanc": "verre:blanc",
+    "kPasserAir": "verre2:passer",
+    "kSupporte": "verre2:supporte",
+    "kPlexiglas": "pmma:plexiglas",
+    "kSeule": "pmma:seule",
+    "kClignement": "pmma2:clignement",
+    "kGlisse": "pmma2:glisse",
+    "kFraiche": "pmma2:fraîche",
+    "kDure": "dur:dure",
+    "kImpossible": "dur:impossible",
+    "kPleinEau": "dur:plein",
+    "kWichterle": "prague:wichterle",
+    "kBoit": "prague:boit",
+    "kSec": "prague:sec",
+    "kMouille": "prague:mouillé",
+    "kFermes": "bords:fermés",
+    "kDechirent": "bords:déchirent",
+    "kControle": "bords:contrôle",
+    "kMinistere": "purge:ministère",
+    "kChezLui": "purge:chez",
+    "kMerkur": "noel:merkur",
+    "kDynamo": "noel:dynamo",
+    "kBatit": "noel:bâtit",
+    "kOuverts": "noel:ouverts",
+    "kGoutteM": "tourne:goutte",
+    "kEtale": "tourne:s'étale",
+    "kVite": "tourne:vite",
+    "kCreuse": "tourne:creuse",
+    "kCorrection": "tourne:correction",
+    "kQuatre": "quatre:quatre",
+    "kMilliers": "quatre:milliers",
+    "kEtatsUnis": "monde:états-unis",
+    "kVente": "monde:vente",
+    "kUneAUne": "relance2:faisait",
+    "kMilliards": "relance2:milliards",
+    "kParfaites": "relance2:parfaites",
+    "kDiamant": "trois:diamant",
+    "kCentrifuger": "trois:centrifuger",
+    "kMouler": "trois:mouler",
+    "kJetables": "trois:jetables",
+    "kPresse": "moules:presse",
+    "kQuelques": "moules:quelques",
+    "kDemiCoques": "moules:demi-coques",
+    "kCreuseFC": "formes:creuse",
+    "kBombeeBC": "formes:bombée",
+    "kSurface": "formes:surface",
+    "kFausse": "courbure:fausse",
+    "kFlotte": "courbure:flotte",
+    "kSerre": "courbure:serre",
+    "kUneFois": "unique:qu'une",
+    "kRemplir": "unique:remplir",
+    "kRater": "unique:rater",
+    "kBuse": "goutte:buse",
+    "kGoutte": "goutte:goutte",
+    "kMicrolitres": "goutte:microlitres",
+    "kRecette": "goutte:recette",
+    "kMolecules": "recette:molécules",
+    "kAccrocher": "recette:s'accrocher",
+    "kDeclencheur": "recette:déclencheur",
+    "kExpres": "exces:exprès",
+    "kSurplus": "exces:surplus",
+    "kAnneau": "exces:anneau",
+    "kDanger": "bulle:danger",
+    "kBulleSeule": "bulle:bulle",
+    "kTrouee": "bulle:trouée",
+    "kDescend": "vide:descend",
+    "kReste": "vide:reste",
+    "kCentieme": "vide:centième",
+    "kEtale2": "vide:s'étale",
+    "kSansBulle": "vide:bulle",
+    "kFiger": "fige:figer",
+    "kEnnemi": "fige:ennemi",
+    "kOxygeneFige": "fige:l'oxygène",
+    "kTunnel": "uv:tunnel",
+    "kUltra": "uv:ultraviolette",
+    "kDeclenche": "uv:déclencheur",
+    "kReveille": "uv:réveille",
+    "kChaines": "chaines:chaînes",
+    "kLient": "chaines:lient",
+    "kTisse": "chaines:tisse",
+    "kSolide": "chaines:solide",
+    "kBloque": "oxygene:bloque",
+    "kPrendPas": "oxygene:prend",
+    "kFois": "oxygene:fois",
+    "kParadoxe2": "azote:paradoxe",
+    "kAbri": "azote:l'abri",
+    "kAzote": "azote:azote",
+    "kQuartz": "masque:quartz",
+    "kMasque": "masque:masque",
+    "kOmbre": "masque:l'ombre",
+    "kRincage": "masque:rinçage",
+    "kDessine": "bord:dessiné",
+    "kCheveu": "bord:cheveu",
+    "kNee": "seuil:née",
+    "kRegarder": "seuil:regarder",
+    "kAbonne": "seuil:abonne-toi",
+    "kChauffe": "demoule:chauffe",
+    "kSepare": "demoule:sépare",
+    "kResteFC": "demoule:reste",
+    "kAnneauPart": "demoule:l'anneau",
+    "kPlonge": "bain:plonge",
+    "kBoire": "bain:boire",
+    "kGonfleBain": "bain:gonfle",
+    "kDecolle": "bain:décolle",
+    "kDefinitive": "bain:définitive",
+    "kPrevu": "calcul:prévu",
+    "kMouillee2": "calcul:mouillée",
+    "kMenage": "menage:ménage",
+    "kSort": "menage:sort",
+    "kRepousse": "mouille:repousse",
+    "kGlisserait": "mouille:glisserait",
+    "kTraite": "mouille:traite",
+    "kMouillable": "mouille:mouillable",
+    "kBoitRappel": "rappel:boit",
+    "kPure": "rappel:pure",
+    "kChezToi": "rappel:chez",
+    "kCamera": "test:caméra",
+    "kToutes": "test:toutes",
+    "kSalee": "test2:salée",
+    "kBiais": "test2:biais",
+    "kSombre": "test2:sombre",
+    "kAnneauLum": "test2:anneau",
+    "kAllume": "test2:s'allume",
+    "kBulleT": "test3:bulle",
+    "kPoussiere": "test3:poussière",
+    "kEbreche": "test3:ébréché",
+    "kBrise": "test3:brise",
+    "kDiscute": "test4:discute",
+    "kRejetee": "test4:rejetée",
+    "kVoulu": "reponse:voulu",
+    "kRegardee": "reponse:regardée",
+    "kVisible": "reponse:visible",
+    "kPrelevees": "mesure:prélevées",
+    "kPuissance": "mesure:puissance",
+    "kDiametre": "mesure:diamètre",
+    "kSterile": "sterile:stérile",
+    "kCuire": "sterile:cuire",
+    "kCoque": "blister:coque",
+    "kSalee2": "blister:salée",
+    "kOpercule": "blister:opercule",
+    "kScelle": "blister:scellé",
+    "kAutoclave": "autoclave:l'autoclave",
+    "kCocotte": "autoclave:cocotte-minute",
+    "kVapeur": "autoclave:vapeur",
+    "kDegres": "autoclave:degrés",
+    "kMinutes": "duree:minutes",
+    "kEnferme": "duree:enfermé",
+    "kCuit": "cuite:cuit",
+    "kIntacte": "cuite:intacte",
+    "kPersonne": "cuite:personne",
+    "kPerce": "perce:percé",
+    "kFendue": "perce:fendue",
+    "kJette": "perce:jette",
+    "kChaine": "cadence:chaîne",
+    "kMilliard": "cadence:milliard",
+    "kSeconde": "cadence:seconde",
+    "kDoigt": "doigt:doigt",
+    "kPoser": "doigt:poser",
+    "kPeur": "doigt:peur",
+    "kDerriereQ": "doigt:derrière",
+    "kColleP": "flotte:colle",
+    "kFlotteL": "flotte:flotte",
+    "kClignement2": "flotte:clignement",
+    "kRecentre": "flotte:recentre",
+    "kRenouvelle": "flotte:renouvelle",
+    "kNon": "derriere:non",
+    "kReplie": "derriere:replie",
+    "kRemonte": "derriere:remonte",
+    "kCulDeSac": "derriere:cul-de-sac",
+    "kFerme": "derriere:fermé",
+    "kGlisseP": "coince:glisse",
+    "kCache": "coince:cache",
+    "kPerd": "coince:perd",
+    "kPlastiqueC": "chute:plastique",
+    "kFiletC": "chute:filet",
+    "kPire": "chute:pire",
+    "kRobinet": "du:robinet",
+    "kDouche": "du:douche",
+    "kPiscine": "du:piscine",
+    "kMer": "du:mer",
+    "kAmibe": "amibe:amibe",
+    "kAcanth": "amibe:l'acanthamoeba",
+    "kChange": "colle:change",
+    "kAccroche": "colle:s'accroche",
+    "kPlaquee": "colle:plaquée",
+    "kHeures": "colle:heures",
+    "kAttaquer": "colle:l'attaquer",
+    "kRare": "rare:rare",
+    "kDix": "rare:dix",
+    "kMajorite": "rare:majorité",
+    "kBon": "rare:bon",
+    "kJamais": "regle:jamais",
+    "kRincer": "regle:rincer",
+    "kEtui": "regle:étui",
+    "kRetire": "regle:retire",
+    "kCommentaire": "comment:commentaire",
+    "kDouche2": "comment:douche",
+    "kGardes": "comment:gardes",
+    "kRetires": "comment:retires",
+    "kEnvoie": "like:envoie",
+    "kRince": "like:rince",
+    "kLike": "like:like",
+    "kUsine2": "abo:usine",
+    "kPortes": "abo:portes"
+  },
+  "bedVolume": 0.8,
+  "sons": [
+    {
+      "id": "L08-presse-injection",
+      "image": "la presse à injecter se ferme et éjecte les demi-coques de plastique (étape 1)",
+      "reprend": "hydraulique"
+    },
+    {
+      "id": "L08-goutte-dose",
+      "image": "la buse dépose une goutte de liquide dans la demi-coque creuse (étape 2)",
+      "duree": 1,
+      "prompt": "A single tiny drop of clear viscous liquid dispensed from a precision nozzle into a small plastic cup: a soft, wet, intimate drip with a faint suction pop as the nozzle lifts, very close-mic, clean lab, isolated, no reverb, no music"
+    },
+    {
+      "id": "L08-moules-ferment",
+      "image": "la coque bombée descend sous vide et se pose sur la coque creuse, le surplus déborde (étape 2)",
+      "duree": 1.5,
+      "prompt": "Two small lightweight plastic mold halves pressed together inside a vacuum chamber: a short soft hiss of air being pumped out, then one muted plastic click as the halves seat, very close-mic, isolated, no music"
+    },
+    {
+      "id": "L08-tunnel-uv",
+      "image": "les moules entrent dans le tunnel de lumière ultraviolette, les lampes s'allument (étape 3)",
+      "duree": 2,
+      "prompt": "Bank of ultraviolet curing lamps switching on: a quick electrical ignition tick followed by a steady thin high-pitched electric hum with a faint fluorescent buzz, industrial lab, close, isolated, no music"
+    },
+    {
+      "id": "L08-demoulage",
+      "image": "on sépare les deux coques, la lentille reste sur la coque avant (étape 4)",
+      "duree": 1,
+      "prompt": "Two thin plastic mold halves pried apart: one crisp light plastic snap with a tiny sticky peel, very close-mic, isolated, no reverb, no music"
+    },
+    {
+      "id": "L08-bain-plouf",
+      "image": "la lentille plonge dans le bain d'eau (étape 4)",
+      "duree": 1,
+      "prompt": "A tiny soft object dropped into a small bath of water: one delicate high little plop with a few fine bubbles, very close-mic, clean, isolated, no music"
+    },
+    {
+      "id": "L08-rejet-souffle",
+      "image": "une lentille défectueuse est chassée de la ligne par un jet d'air (le test)",
+      "duree": 1,
+      "prompt": "A short sharp pneumatic air jet puff ejecting a small object from a conveyor: one quick crisp pssht burst of compressed air, close-mic, isolated, no music"
+    },
+    {
+      "id": "L08-opercule-scelle",
+      "image": "l'opercule d'aluminium est scellé à chaud sur le blister (étape 5)",
+      "duree": 1.5,
+      "prompt": "A heated sealing press pressing an aluminium foil lid onto a small plastic blister: a firm muffled mechanical press thunk with a brief soft sizzle of hot foil, close-mic, isolated, no music"
+    },
+    {
+      "id": "L08-autoclave",
+      "image": "la vapeur sous pression envahit l'autoclave (étape 5)",
+      "reprend": "vapeur"
+    },
+    {
+      "id": "L08-merkur",
+      "image": "les engrenages du jeu Merkur tournent sous la dynamo de Wichterle (Noël 1961)",
+      "reprend": "engrenages"
+    },
+    {
+      "id": "L08-douche",
+      "reserve": true,
+      "image": "la douche coule sur ton visage et ta lentille (le liquide du début : 532,65 → 540,8 ; 560,13 → 565,6 ; 574,43 → 575,28)",
+      "duree": 5,
+      "prompt": "A home shower running in a small tiled bathroom: a steady soft spray of water falling on skin and on a tiled floor, even and continuous with no start or stop, close, indoor, isolated, no voices, no music"
+    }
+  ],
+  "sfx": [
+    {
+      "type": "space",
+      "mix": 0.22,
+      "size": 0.84,
+      "damp": 0.35
+    },
+    {
+      "type": "music",
+      "width": 0.7,
+      "sections": "chapters",
+      "skip": [
+        "ouvre"
+      ],
+      "drop": 0.5,
+      "gain": -21,
+      "phone": 0.25,
+      "curve": [
+        [
+          0,
+          0.9,
+          0.5
+        ],
+        [
+          "ouvre-0.4",
+          0.55,
+          0
+        ],
+        [
+          "trois-1",
+          1,
+          0.55
+        ],
+        [
+          "test-1",
+          1,
+          0.85
+        ],
+        [
+          "chute",
+          0.7,
+          0
+        ],
+        [
+          "boucle",
+          0.8,
+          0.5
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "amb-usine.wav",
+      "loop": true,
+      "from": "defi-0.15",
+      "to": "ouvre",
+      "gain": -27
+    },
+    {
+      "type": "sample",
+      "file": "amb-interieur-nuit.wav",
+      "loop": true,
+      "from": "ouvre$+0.1",
+      "to": "kMilliards-0.2",
+      "gain": -25
+    },
+    {
+      "type": "sample",
+      "file": "amb-usine.wav",
+      "loop": true,
+      "from": "kMilliards-0.2",
+      "to": "doigt-0.15",
+      "gain": -24,
+      "curve": [
+        [
+          "kMilliards",
+          1
+        ],
+        [
+          "trois",
+          0.55
+        ],
+        [
+          "moules",
+          0.8
+        ],
+        [
+          "goutte-1",
+          1
+        ],
+        [
+          "test-1",
+          0.8
+        ],
+        [
+          "cadence",
+          1
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "amb-interieur-nuit.wav",
+      "loop": true,
+      "from": "doigt-0.15",
+      "to": "abo",
+      "gain": -25
+    },
+    {
+      "type": "sample",
+      "file": "amb-interieur-nuit.wav",
+      "loop": true,
+      "from": "toloop",
+      "gain": -25
+    },
+    {
+      "type": "sample",
+      "file": "engrenages.wav",
+      "loop": true,
+      "from": "kBatit-0.1",
+      "to": "monde-0.16",
+      "gain": -25,
+      "bus": "under"
+    },
+    {
+      "type": "sample",
+      "file": "engrenages.wav",
+      "loop": true,
+      "from": "relance2-0.16",
+      "to": "kMilliards-0.2",
+      "gain": -25,
+      "bus": "under"
+    },
+    {
+      "type": "sample",
+      "file": "vapeur.wav",
+      "loop": true,
+      "from": "kVapeur-0.12",
+      "to": "kPersonne-0.05",
+      "gain": -22,
+      "fade": 0.3,
+      "bus": "under"
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "to": "ouvre",
+      "gain": -23,
+      "curve": [
+        [
+          0,
+          0.6
+        ],
+        [
+          "defi",
+          1
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": "kGonfle-0.4",
+      "to": "nuit$+0.25",
+      "gain": -25
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": "bulle-0.2",
+      "to": "bulle$",
+      "gain": -24
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": "kEnnemi-0.2",
+      "to": "uv-0.95",
+      "gain": -25
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": "oxygene-0.15",
+      "to": "azote",
+      "gain": -25
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": "test-0.9",
+      "to": "test4$+0.3",
+      "gain": -23,
+      "curve": [
+        [
+          "test",
+          0.5
+        ],
+        [
+          "test3",
+          1
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": "kPeur-0.3",
+      "to": "doigt$+0.25",
+      "gain": -25
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": "amibe",
+      "to": "regle",
+      "gain": -24
+    },
+    {
+      "type": "sample",
+      "file": "sig-dossier.wav",
+      "at": 0.02,
+      "gain": -10,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "L08-rejet-souffle.wav",
+      "at": "defi$+0.02",
+      "gain": -19
+    },
+    {
+      "type": "sample",
+      "file": "aspiration.wav",
+      "at": "ouvre-0.7",
+      "to": "ouvre-0.04",
+      "offset": 0.6,
+      "gain": -18
+    },
+    {
+      "type": "hush",
+      "from": "ouvre",
+      "to": "ouvre$+0.02",
+      "depth": -90
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.16",
+      "dur": 0.3,
+      "gain": -6,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.38",
+      "offset": 1.75,
+      "dur": 0.34,
+      "fade": 0.18,
+      "gain": -4,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": "principe-0.9",
+      "gain": -21,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": "verre-0.9",
+      "gain": -21,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": "prague-0.9",
+      "gain": -21,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": "trois-0.9",
+      "gain": -21,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": "goutte-0.9",
+      "gain": -21,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": "uv-0.9",
+      "gain": -21,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": "demoule-0.9",
+      "gain": -21,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": "test-0.9",
+      "gain": -21,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": "blister-0.9",
+      "gain": -21,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": "flotte-0.9",
+      "gain": -21,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "L08-goutte-dose.wav",
+      "at": "kGoutteM+0.36",
+      "gain": -22
+    },
+    {
+      "type": "sample",
+      "file": "hydraulique.wav",
+      "at": "kQuelques-0.45",
+      "dur": 2,
+      "fade": 0.6,
+      "gain": -23
+    },
+    {
+      "type": "sample",
+      "file": "L08-goutte-dose.wav",
+      "at": "kMicrolitres-0.75",
+      "gain": -20
+    },
+    {
+      "type": "drop",
+      "at": "bulle$",
+      "pre": 0.55
+    },
+    {
+      "type": "sample",
+      "file": "aspiration.wav",
+      "at": "kReste-0.5",
+      "dur": 1.2,
+      "fade": 0.4,
+      "gain": -25
+    },
+    {
+      "type": "sample",
+      "file": "clic-mecanisme.wav",
+      "at": "vide$+0.05",
+      "gain": -21
+    },
+    {
+      "type": "sample",
+      "file": "L08-tunnel-uv.wav",
+      "at": "kDeclenche-0.42",
+      "gain": -22
+    },
+    {
+      "type": "sample",
+      "file": "pieces-glissent.wav",
+      "at": "kResteFC-0.85",
+      "dur": 1.2,
+      "fade": 0.4,
+      "gain": -24
+    },
+    {
+      "type": "sample",
+      "file": "L08-bain-plouf.wav",
+      "at": "kBoire-1.15",
+      "gain": -20
+    },
+    {
+      "type": "drop",
+      "at": "test4$",
+      "pre": 0.6
+    },
+    {
+      "type": "sample",
+      "file": "L08-rejet-souffle.wav",
+      "at": "test4$+0.04",
+      "gain": -14,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "L08-opercule-scelle.wav",
+      "at": "blister$+0.04",
+      "gain": -20
+    },
+    {
+      "type": "sample",
+      "file": "verrou.wav",
+      "at": "kVapeur-0.38",
+      "gain": -19
+    },
+    {
+      "type": "hush",
+      "from": "coince$",
+      "to": "chute$",
+      "depth": -10
+    },
+    {
+      "type": "sample",
+      "file": "impact-sec.wav",
+      "at": "chute$+0.04",
+      "gain": -15
+    },
+    {
+      "type": "sample",
+      "file": "sig-boucle.wav",
+      "at": "rewind",
+      "offset": 0.6,
+      "gain": -10
+    },
+    {
+      "type": "sample",
+      "file": "L08-douche.wav",
+      "loop": true,
+      "fade": 0.4,
+      "bus": "under",
+      "from": "du-0.16",
+      "to": "kPiscine+1.3",
+      "gain": -24
+    },
+    {
+      "type": "sample",
+      "file": "L08-douche.wav",
+      "loop": true,
+      "fade": 0.4,
+      "bus": "under",
+      "from": "rare:infection-0.5",
+      "to": "kJamais+0.8",
+      "gain": -24
+    },
+    {
+      "type": "sample",
+      "file": "L08-douche.wav",
+      "loop": true,
+      "fade": 0.4,
+      "bus": "under",
+      "from": "kGardes-0.2",
+      "to": "kRetires-0.15",
+      "gain": -26
+    }
+  ]
+}
