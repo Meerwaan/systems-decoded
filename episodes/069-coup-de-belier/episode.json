@@ -1,0 +1,363 @@
+{
+  "id": "069",
+  "serie": "dossier",
+  "slug": "coup-de-belier",
+  "title": "Coup de bélier",
+  "fps": 30,
+  "lead": 0.2,
+  "tail": 0.45,
+  "voice": {
+    "name": "Eric",
+    "voiceId": "9osbeK6KzhDRV0yX4rTq",
+    "model": "eleven_v4_turbo",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "speed": 1,
+    "seed": 21,
+    "language": "fr"
+  },
+  "cover": {
+    "at": "eclate$",
+    "title": [
+      "Coup de",
+      "bélier"
+    ],
+    "cam": {
+      "tx": 0,
+      "ty": 8,
+      "tz": 0,
+      "d": 120,
+      "az": -40,
+      "el": 14,
+      "shift": -430,
+      "side": 0,
+      "fov": 28,
+      "roll": 0
+    }
+  },
+  "post": {
+    "keyword": "Coup de bélier",
+    "caption": "Coup de bélier, le bang dans les tuyaux : ton mur cogne juste quand la machine coupe l'eau, et personne n'y touche. Ce qui frappe, c'est l'eau elle-même. Chez toi, quand la machine finit de remplir : ça cogne… ou pas ?",
+    "hashtags": [
+      "#apprendresurtiktok",
+      "#commentcamarche",
+      "#plomberie",
+      "#maison",
+      "#bricolage"
+    ],
+    "pinned": "Fin XVIIIe siècle, Montgolfier en a fait une pompe sans moteur : le bélier hydraulique. Toi : quand ta machine finit de remplir, ça cogne, ou pas ?",
+    "instagram": {
+      "caption": "Ton mur cogne. Personne n'y touche : ta machine coupe l'eau.\n\nDossier 069 : le coup de bélier ouvert. En fin de remplissage, l'électrovanne de ta machine arrête net l'eau qui roulait dans le tuyau. L'eau ne se comprime presque pas : sa vitesse devient pression, et une onde remonte tes tuyaux à plus de trois mille kilomètres-heure. Sur le robinet, un petit cylindre de laiton l'attend.\n\nChez toi, quand la machine finit de remplir : ça cogne… ou pas ?",
+      "hashtags": [
+        "#plomberie",
+        "#maison",
+        "#bricolage",
+        "#commentcamarche",
+        "#lesaviezvous"
+      ]
+    },
+    "youtube": {
+      "title": "Ton mur cogne… et personne n'y touche : le coup de bélier ouvert",
+      "description": "Dossier 069 — le coup de bélier ouvert : pourquoi ton mur cogne quand le lave-linge ou le lave-vaisselle finit de remplir. En fin de remplissage, l'électrovanne de la machine se ferme en une fraction de seconde et arrête net l'eau qui roulait dans le tuyau. L'eau ne se comprime presque pas : sa vitesse devient pression (la relation de Joukowsky, 1898), environ dix bars de plus pour chaque mètre par seconde d'eau arrêtée net, une valeur idéalisée. Cette surpression part de la vanne et remonte la tuyauterie à la vitesse d'une onde : environ 885 mètres par seconde dans du PER, environ 1 400 dans du cuivre, soit plus de 3 000 km/h. La fermeture est dite brusque quand elle dure moins que l'aller-retour de l'onde (environ 14 millièmes de seconde pour 10 m de cuivre, dans l'exemple du fabricant) : le coup part alors en entier. L'anti-bélier se visse sur l'arrivée d'eau de la machine : un corps en laiton, un piston à deux joints toriques, d'un côté l'eau du réseau, de l'autre une chambre fermée avec de l'air et un ressort. Quand l'onde arrive, le piston recule et comprime l'air : plus de 60 % du coup absorbé, selon l'essai KIWA cité par le fabricant. Une reconstitution : la scène est un scénario ; le mécanisme suit les fiches Caleffi (série 525), Wikipédia (Coup de bélier, Water hammer), lmnoeng.com et ISTA.\n\nPlombiers, chauffagistes : qu'est-ce qu'on a simplifié ? Et toi : chez toi, quand la machine finit de remplir, ça cogne… ou pas ?",
+      "hashtags": [
+        "#shorts",
+        "#plomberie",
+        "#maison",
+        "#bricolage",
+        "#science"
+      ]
+    }
+  },
+  "sources": [
+    "La scène est un scénario : un lave-linge qui finit de remplir, le raccord qui saute dans ses colliers, la fuite possible et le voisin sont reconstitués à l'image ; aucun cas daté en maison",
+    "Une vanne qui se ferme vite (électrovanne, mitigeur) crée le coup de bélier ; lave-linge et lave-vaisselle cités comme causes, à leur alimentation en eau — Caleffi fiche 01020 FR [P] ; ISTA, Wikipédia FR « Coup de bélier » [S]",
+    "L'onde file à 885 m/s dans du PER, ≈ 1 400 m/s dans du cuivre : plus de 3 000 km/h — Caleffi 01020 FR [P] ; conversion 885 m/s = 3 186 km/h [O]",
+    "La surpression part de la vanne vers l'amont et se répercute dans la tuyauterie — Caleffi 01020 FR [P]",
+    "À force, les coups de bélier abîment les raccords et peuvent provoquer des fuites — ISTA [S]",
+    "L'anti-bélier se visse sur l'arrivée d'eau de la machine (modèle lave-linge 3/4\", près de l'organe de coupure) — Caleffi série 525, fiches 01020 FR et 03521 EN [P]",
+    "Ses pièces : corps cylindrique en laiton chromé, chambre ouverte reliée au tube, piston à deux joints toriques, chambre fermée remplie d'air, ressort inox — Caleffi 01020 FR et 03521 EN [P]",
+    "L'eau ne se comprime presque pas ; arrêtée net, sa vitesse devient pression : ΔP = ρ·c·Δv (Joukowsky) — Wikipédia EN « Water hammer », lmnoeng.com [P pour la formule]",
+    "≈ 10 bars de plus par mètre par seconde d'eau arrêtée net (c = 1 000 m/s, valeur idéalisée) — calcul [O], même exemple chez lmnoeng.com",
+    "Fermeture brusque = plus courte que l'aller-retour de l'onde (2L/c) : la surpression part en entier ; plus lente, elle est atténuée — Caleffi 01020 FR, lmnoeng.com [P]",
+    "L'électrovanne se ferme « en une fraction de seconde » (30 ms à 2 s selon les modèles) — brevet US 12 281 719 via résumé, Tameson [S/O] ; d'où la formulation sans chiffre",
+    "Au repos, l'eau du réseau appuie sur le piston (pression d'utilisation mini 3 bar) — Caleffi 01020 FR [P]",
+    "Le piston recule, comprime l'air et le ressort ; plus de 60 % d'absorption (essai KIWA, BRL K632/02) — Caleffi 01020 FR [P, revendication du fabricant]",
+    "Un tube plus rigide propage une onde plus rapide et un coup plus fort (cuivre 28,5 bar contre PE-X 18 bar dans le même exemple) : on n'arrête pas le coup avec du dur — Caleffi 01020 FR [P]",
+    "Prochain dossier (070) : un obus de 14-18 déterré cent ans plus tard peut encore partir, l'explosif devenant avec l'âge plus sensible aux chocs — préfecture du Haut-Rhin (fait validé du 070)",
+    "Épinglé : Montgolfier invente le bélier hydraulique à la fin du XVIIIe siècle (1792 selon Wikipédia FR, 1796 selon d'autres sources : date non dite), qui se sert du coup de bélier — Wikipédia FR [S]"
+  ],
+  "beats": [
+    {
+      "id": "accroche",
+      "voAlt": [
+        "[firm, matter-of-fact] Ton mur cogne. Personne n'y touche : ta machine coupe l'eau."
+      ],
+      "text": "Ton mur *cogne*. Personne n'y touche : ta machine coupe l'+eau+.",
+      "vo": "[tense] Ton mur cogne. Personne n'y touche : ta machine coupe l'eau.",
+      "voir": "Plan bas au ras du carrelage de la buanderie (030), personne dans la pièce : le mur aux rayons X, dedans le tube d'arrivée plein ; sur « cogne », le tube saute dans ses colliers et le plâtre tremble ; à droite le lave-linge, son électrovanne visible en transparence vient de claquer et un front rouge part d'elle vers le mur ; au pied du mur, le robinet, encore nu."
+    },
+    {
+      "id": "promesse",
+      "hold": 0.3,
+      "text": "C'est l'eau elle-même : une onde qui file dans tes tuyaux à plus de [3 000|trois mille] *kilomètres-heure*. Qu'est-ce qui l'arrête… avant ton raccord ?",
+      "vo": "[firm, matter-of-fact] C'est l'eau elle-même : une onde qui file dans tes tuyaux à plus de trois mille kilomètres-heure. [short pause] Qu'est-ce qui l'arrête... avant ton raccord ?",
+      "voir": "On plonge dans le tube aux rayons X : l'eau en filets clairs, le front de pression rouge file de la machine vers le mur, un compteur s'emballe au-delà de 3 000 km/h ; sur « raccord », la caméra rattrape le front sur le raccord coudé caché dans le mur, qui blanchit sous le choc."
+    },
+    {
+      "id": "scene",
+      "hold": 0.3,
+      "text": "Dans le mur, ton raccord *saute* dans ses colliers. À chaque remplissage. À force, il peut fuir… en silence. Ce qui le protège, cherche-le sur ton +robinet+.",
+      "vo": "[tense] Dans le mur, ton raccord saute dans ses colliers. À chaque remplissage. À force, il peut fuir... en silence. Ce qui le protège, cherche-le sur ton robinet.",
+      "voir": "Même instant, dans le mur : le raccord coudé saute dans ses colliers au passage du front rouge ; le chrono du remplissage tourne dans le HUD, un compteur de remplissages défile et le raccord encaisse à chaque fois ; au filetage une goutte perle, une tache sombre s'étend dans le plâtre, invisible côté pièce ; puis la caméra suit le tube hors du mur jusqu'au robinet derrière la machine, où un petit cylindre de laiton s'allume, seul en lumière."
+    },
+    {
+      "id": "ouvre",
+      "hold": 0.4,
+      "voAlt": [
+        "[calm] Alors... [short pause] on l'ouvre."
+      ],
+      "text": "Alors… on l'ouvre.",
+      "vo": "[calm] Alors... on l'ouvre.",
+      "voir": "Gros plan de trois quarts sur le cylindre de laiton vissé au robinet, plein sur son halo ; sur « on l'ouvre », la vue éclatée s'ouvre sur son axe : raccord, corps, piston, joints, ressort."
+    },
+    {
+      "id": "eclate",
+      "hold": 0.2,
+      "voAlt": [
+        "[curious] L'anti-bélier : un cylindre de laiton. L'eau y entre, et bute sur un piston. Derrière lui... le cœur : de l'air enfermé, et un ressort."
+      ],
+      "text": "L'anti-bélier : un cylindre de laiton. L'eau y entre, et bute sur un piston. Derrière lui… le cœur : de l'+air+ enfermé, et un ressort.",
+      "vo": "[conversational, curious] L'anti-bélier : un cylindre de laiton. L'eau y entre, et bute sur un piston. Derrière lui... le cœur : de l'air enfermé, et un ressort.",
+      "voir": "Éclaté nommé, on suit le chemin de l'eau : le corps de laiton (étiquette), l'eau claire entre par le raccord et vient buter contre le piston et ses deux joints ; la caméra passe derrière lui : la chambre fermée s'allume, l'air (vert veille) et le ressort inox, « le cœur »."
+    },
+    {
+      "id": "principe",
+      "text": "Pourquoi ça cogne ? L'eau ne se comprime presque pas. Arrêtée net, sa vitesse devient pression : le *coup de bélier*. Environ [10|dix] bars de plus, pour chaque mètre par seconde d'eau arrêtée.",
+      "vo": "[curious] Pourquoi ça cogne ? [short pause] L'eau ne se comprime presque pas. Arrêtée net, sa vitesse devient pression : le coup de bélier. Environ dix bars de plus, pour chaque mètre par seconde d'eau arrêtée.",
+      "voir": "En coupe dans le tube, devant l'électrovanne : la colonne d'eau file vers le clapet qui se ferme ; à l'arrêt, ses filets s'écrasent contre lui sans pouvoir se tasser et virent en une bande rouge de pression ; une jauge gagne dix bars à chaque cran de vitesse (un, puis deux mètres par seconde) ; « coup de bélier » s'écrit sur la bande rouge."
+    },
+    {
+      "id": "repos",
+      "voAlt": [
+        "[curious] Ton réseau appuie déjà sur le piston. Derrière, l'air attend. Mais si la vanne ferme plus vite que l'aller-retour de l'onde... le coup part en entier."
+      ],
+      "text": "Ton réseau appuie déjà sur le piston. Derrière, l'air attend. Mais si la vanne ferme plus vite que l'aller-retour de l'onde… le coup part en *entier*.",
+      "vo": "[warm, conversational] Ton réseau appuie déjà sur le piston. Derrière, l'air attend. Mais si la vanne ferme plus vite que l'aller-retour de l'onde... le coup part en entier.",
+      "voir": "L'anti-bélier remonté sur le robinet, au repos : l'eau du réseau appuie doucement sur le piston, l'air vert immobile derrière ; puis plan large sur tout le tube, de la machine au mur : un trait lumineux fait l'aller-retour de l'onde pendant que le clapet de l'électrovanne se ferme plus vite que lui ; le front rouge enfle d'un coup."
+    },
+    {
+      "id": "zero",
+      "hold": 0.2,
+      "text": "*Zéro*. La machine a fini de remplir. Sa vanne claque. En une fraction de seconde. L'eau est arrêtée net.",
+      "vo": "[firm, matter-of-fact] Zéro. La machine a fini de remplir. Sa vanne claque. En une fraction de seconde. L'eau est arrêtée net.",
+      "voir": "Chrono à zéro : le voyant de remplissage du lave-linge s'éteint, l'électrovanne aux rayons X claque, son clapet tombe ; la colonne d'eau s'arrête net contre lui, filets figés, le front rouge naît au clapet."
+    },
+    {
+      "id": "reponse",
+      "hold": 0.3,
+      "text": "L'onde part. Mais en route, l'eau trouve où aller. Le piston +recule+. L'air se comprime. Plus de [60|soixante] pour cent du coup… absorbé. Ton raccord tient.",
+      "vo": "[tense] L'onde part. Mais en route, l'eau trouve où aller. Le piston recule. L'air se comprime. Plus de soixante pour cent du coup... absorbé. Ton raccord tient.",
+      "voir": "Le climax en grand, de trois quarts : le front rouge part de la vanne, remonte le flexible et entre dans l'anti-bélier ; le piston recule sur toute sa course, l'air vert se comprime, le ressort se tasse ; le front en ressort pâle et mince (jauge : plus de soixante pour cent absorbés) ; raccord sur le mur : le raccord reste immobile dans ses colliers."
+    },
+    {
+      "id": "chute",
+      "hold": 0.4,
+      "text": "Voilà le secret : un coup de bélier ne s'arrête *pas* avec du dur. Pour calmer l'eau… on lui donne de l'+air+.",
+      "vo": "[firm, matter-of-fact] Voilà le secret : un coup de bélier ne s'arrête pas avec du dur. Pour calmer l'eau... on lui donne de l'air.",
+      "voir": "Côte à côte : à gauche un tube de cuivre rigide où le front rouge rebondit d'un bout à l'autre, à droite la chambre d'air de l'anti-bélier qui l'avale ; sur « air », la chambre s'allume en vert et le nom du compte s'allume."
+    },
+    {
+      "id": "comment",
+      "hold": 0.3,
+      "voAlt": [
+        "[curious] Qu'est-ce qui l'arrête avant ton raccord ? [short pause] Un piston... et un peu d'air. [short pause] En commentaire : chez toi, quand la machine finit de remplir, ça cogne... ou pas ?"
+      ],
+      "text": "Qu'est-ce qui l'arrête avant ton raccord ? Un piston… et un peu d'+air+. En +commentaire+ : chez toi, quand la machine finit de remplir, ça cogne… ou *pas* ?",
+      "vo": "[conversational, curious] Qu'est-ce qui l'arrête avant ton raccord ? [short pause] Un piston... et un peu d'air. [short pause] En commentaire : chez toi, quand la machine finit de remplir, ça cogne... ou pas ?",
+      "voir": "Retour au robinet derrière la machine : le cylindre de laiton, piston et air visibles en transparence ; puis la buanderie entière, la machine qui finit de remplir ; panneau de la question à deux camps, « ça cogne » contre « pas »."
+    },
+    {
+      "id": "like",
+      "voAlt": [
+        "[firm, matter-of-fact] Like : [short pause] pour ton voisin, dont le mur cogne à chaque lessive."
+      ],
+      "text": "+Like+ : pour ton voisin, dont le mur cogne à chaque *lessive*.",
+      "vo": "[warm, conversational] Like : [short pause] pour ton voisin, dont le mur cogne à chaque lessive.",
+      "voir": "On traverse la cloison : chez le voisin, le même tube saute encore dans ses colliers, sans anti-bélier sur son robinet ; chevrons vers le bouton like."
+    },
+    {
+      "id": "abo",
+      "hold": 0.2,
+      "text": "+Abonne-toi+ : prochain dossier, un obus de [14-18|quatorze-dix-huit] qu'une charrue déterre, cent ans plus tard… et il peut encore *partir*.",
+      "vo": "[serious] Abonne-toi : [short pause] prochain dossier, un obus de quatorze-dix-huit qu'une charrue déterre, cent ans plus tard... et il peut encore partir.",
+      "voir": "Panneau du prochain dossier : un obus rouillé à moitié sorti d'un sillon, le soc de la charrue juste au-dessus ; chevrons « S'abonner pour l'ouvrir »."
+    },
+    {
+      "id": "boucle",
+      "text": "En attendant, chez toi…",
+      "vo": "[calm] En attendant, chez toi,",
+      "voir": "On revient dans la buanderie, plan bas au ras du carrelage, le mur aux rayons X et le tube encore immobile : la dernière image raccorde sur la première."
+    }
+  ],
+  "cues": {
+    "choc": "accroche:cogne",
+    "tobench": "ouvre:on-0.14",
+    "explode": "ouvre:on",
+    "tozero": "zero-0.12",
+    "trigger": "reponse:recule-0.05",
+    "toverdict": "chute-0.12",
+    "verdict": "chute:pas",
+    "tocta": "comment-0.12",
+    "toloop": "boucle-0.12",
+    "rewind": "boucle:chez"
+  },
+  "bedVolume": 0.8,
+  "sons": [
+    {
+      "id": "069-electrovanne",
+      "image": "l'électrovanne du lave-linge claque en fin de remplissage (accroche, principe, zéro « claque »)",
+      "duree": 1,
+      "prompt": "Washing machine water inlet solenoid valve snapping shut at the end of filling: a sharp electric clack of the plunger inside a plastic valve body, water flow cut instantly, close-mic, isolated, no music"
+    },
+    {
+      "id": "069-belier-mur",
+      "image": "le coup dans le mur juste après la fermeture : le tube d'arrivée cogne dans la cloison (accroche « cogne », promesse)",
+      "duree": 2,
+      "prompt": "Domestic water hammer: one loud dull thud of a copper water pipe banging inside a plaster wall right after a valve shuts, short metallic shudder of the pipe, heard from inside a small tiled laundry room, isolated, no music"
+    },
+    {
+      "id": "069-raccord-colliers",
+      "image": "le raccord qui saute dans ses colliers à chaque passage de l'onde (scène « saute », like)",
+      "duree": 1.5,
+      "prompt": "Copper pipe rattling hard in its plastic wall clips: three quick knocks and a brief metallic buzz of a brass elbow fitting, close-mic inside a wall cavity, isolated, no music"
+    },
+    {
+      "id": "069-remplissage",
+      "image": "le lave-linge qui remplit, l'eau qui file dans le flexible et le tube (accroche, scène, comment)",
+      "duree": 4,
+      "prompt": "Front-loading washing machine filling with water: steady rush of water through the inlet hose into the detergent drawer and drum, soft hiss and splashing, medium distance in a small tiled laundry room, isolated, no music"
+    },
+    {
+      "id": "069-piston-air",
+      "image": "le piston de l'anti-bélier recule et comprime son air (réponse « recule », chute « air »)",
+      "reprend": "hydraulique"
+    }
+  ],
+  "sfx": [
+    {
+      "type": "space",
+      "mix": 0.18
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -16,
+      "curve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          "explode",
+          0.5
+        ],
+        [
+          "tozero",
+          0.9
+        ],
+        [
+          "trigger",
+          1
+        ],
+        [
+          "toverdict",
+          0.45
+        ],
+        [
+          "tocta",
+          0.4
+        ],
+        [
+          "rewind",
+          0.8
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "sig-dossier.wav",
+      "at": 0.02,
+      "gain": -8,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "aspiration.wav",
+      "at": "ouvre-0.7",
+      "to": "ouvre-0.04",
+      "offset": 0.6,
+      "gain": -18
+    },
+    {
+      "type": "hush",
+      "from": "ouvre",
+      "to": "ouvre$+0.02",
+      "depth": -90
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.16",
+      "dur": 0.3,
+      "gain": -5,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.38",
+      "offset": 1.75,
+      "gain": -2,
+      "bus": "main",
+      "dur": 0.55,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "riser.wav",
+      "at": "tozero-2",
+      "to": "tozero",
+      "offset": 1.5,
+      "gain": -22
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "tozero",
+      "gain": -17,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "trigger",
+      "gain": -15,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "impact-sec.wav",
+      "at": "verdict",
+      "gain": -15
+    },
+    {
+      "type": "sample",
+      "file": "sig-boucle.wav",
+      "at": "rewind",
+      "gain": -8,
+      "offset": 0.6
+    }
+  ]
+}
