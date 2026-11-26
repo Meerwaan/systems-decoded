@@ -1,0 +1,279 @@
+{
+  "id": "070",
+  "serie": "dossier",
+  "slug": "obus",
+  "title": "L'obus",
+  "fps": 30,
+  "lead": 0.2,
+  "tail": 0.45,
+  "voice": {
+    "name": "Eric",
+    "voiceId": "9osbeK6KzhDRV0yX4rTq",
+    "model": "eleven_v4_turbo",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "speed": 1,
+    "seed": 21,
+    "language": "fr"
+  },
+  "cover": {
+    "at": "eclate$",
+    "title": [
+      "L'obus"
+    ],
+    "cam": {
+      "tx": 0,
+      "ty": 8,
+      "tz": 0,
+      "d": 120,
+      "az": -40,
+      "el": 14,
+      "shift": -430,
+      "side": 0,
+      "fov": 28,
+      "roll": 0
+    }
+  },
+  "post": {
+    "caption": "Le mot que les gens cherchent, et son synonyme courant : (« ESP, le contrôle de trajectoire : »). Puis l'accroche prolongée, sans la répéter ni dire la chute. Puis la question du commentaire : ceci… ou cela ?",
+    "hashtags": [
+      "#apprendresurtiktok",
+      "#commentcamarche",
+      "#sujet1",
+      "#sujet2",
+      "#communaute"
+    ],
+    "pinned": "150 caractères au plus : un fait vrai du dossier que le film ne dit pas, puis la question à deux camps. « Toi : ceci, ou cela ? »"
+  },
+  "sources": [],
+  "beats": [
+    {
+      "id": "accroche",
+      "text": "Ta main *glisse*. Le mot-choc tombe avant trois secondes.",
+      "vo": "[tense] Ta main glisse. Le mot-choc tombe avant trois secondes.",
+      "voAlt": [
+        "[firm, matter-of-fact] Ta main glisse. Le mot-choc tombe avant trois secondes."
+      ]
+    },
+    {
+      "id": "promesse",
+      "hold": 0.3,
+      "text": "Un fait qu'on a du mal à croire : pas un +soulagement+. Et la question… qu'on ne paie qu'à la *fin*.",
+      "vo": "[firm, matter-of-fact] Un fait qu'on a du mal à croire : pas un soulagement. [short pause] Et la question... qu'on ne paie qu'à la fin."
+    },
+    {
+      "id": "scene",
+      "hold": 0.3,
+      "text": "Même seconde, même lieu. Une image par phrase, l'enjeu monte. Ta tâche, avant qu'il soit *trop* tard.",
+      "vo": "[tense] Même seconde, même lieu. Une image par phrase, l'enjeu monte. Ta tâche, avant qu'il soit trop tard."
+    },
+    {
+      "id": "ouvre",
+      "hold": 0.4,
+      "text": "Alors… on l'ouvre.",
+      "vo": "[calm] Alors... on l'ouvre.",
+      "voAlt": [
+        "[calm] Alors... [short pause] on l'ouvre."
+      ]
+    },
+    {
+      "id": "eclate",
+      "hold": 0.2,
+      "text": "On suit la pièce qui agit, d'un bout à l'autre. Et au bout… +le cœur+.",
+      "vo": "[conversational, curious] On suit la pièce qui agit, d'un bout à l'autre. Et au bout... le cœur.",
+      "voAlt": [
+        "[curious] On suit la pièce qui agit, d'un bout à l'autre. Et au bout... le cœur."
+      ]
+    },
+    {
+      "id": "principe",
+      "text": "Pourquoi ça marche ? La loi physique, en mots simples. Et un +chiffre+ qu'on retient.",
+      "vo": "[curious] Pourquoi ça marche ? [short pause] La loi physique, en mots simples. Et un chiffre qu'on retient."
+    },
+    {
+      "id": "repos",
+      "text": "Comment il attend, sans bruit. Et sa dernière phrase *retend*.",
+      "vo": "[warm, conversational] Comment il attend, sans bruit. Et sa dernière phrase retend.",
+      "voAlt": [
+        "[curious] Comment il attend, sans bruit. Et sa dernière phrase retend."
+      ]
+    },
+    {
+      "id": "zero",
+      "hold": 0.2,
+      "text": "*Zéro*. Le danger arrive. Des points. Pas de virgules.",
+      "vo": "[firm, matter-of-fact] Zéro. Le danger arrive. Des points. Pas de virgules."
+    },
+    {
+      "id": "reponse",
+      "hold": 0.3,
+      "text": "Le système agit. Mot par mot. Et pour la première fois… il +réagit+.",
+      "vo": "[tense] Le système agit. Mot par mot. Et pour la première fois... il réagit."
+    },
+    {
+      "id": "chute",
+      "hold": 0.4,
+      "text": "Voilà son secret : ce n'est *pas* ce que tu croyais. C'est +l'inverse+.",
+      "vo": "[firm, matter-of-fact] Voilà son secret : ce n'est pas ce que tu croyais. C'est l'inverse."
+    },
+    {
+      "id": "comment",
+      "hold": 0.3,
+      "text": "Et la question du début ? Sa réponse, en une phrase. En +commentaire+ : toi, tu savais lire ça… ou *pas* ?",
+      "vo": "[conversational, curious] Et la question du début ? [short pause] Sa réponse, en une phrase. [short pause] En commentaire : toi, tu savais lire ça... ou pas ?",
+      "voAlt": [
+        "[curious] Et la question du début ? [short pause] Sa réponse, en une phrase. [short pause] En commentaire : toi, tu savais lire ça... ou pas ?"
+      ]
+    },
+    {
+      "id": "like",
+      "text": "+Like+ : une raison tirée de l'histoire, pour quelqu'un d'autre.",
+      "vo": "[warm, conversational] Like : [short pause] une raison tirée de l'histoire, pour quelqu'un d'autre.",
+      "voAlt": [
+        "[firm, matter-of-fact] Like : [short pause] une raison tirée de l'histoire, pour quelqu'un d'autre."
+      ]
+    },
+    {
+      "id": "abo",
+      "hold": 0.2,
+      "text": "+Abonne-toi+ : prochain dossier, un seul fait, et il *menace*.",
+      "vo": "[serious] Abonne-toi : [short pause] prochain dossier, un seul fait, et il menace."
+    },
+    {
+      "id": "boucle",
+      "text": "Ici, tout commence toujours par…",
+      "vo": "[calm] Ici, tout commence toujours par,"
+    }
+  ],
+  "cues": {
+    "choc": "accroche:glisse",
+    "tobench": "ouvre:on-0.14",
+    "explode": "ouvre:on",
+    "tozero": "zero-0.12",
+    "trigger": "reponse:réagit-0.05",
+    "toverdict": "chute-0.12",
+    "verdict": "chute:pas",
+    "tocta": "comment-0.12",
+    "toloop": "boucle-0.12",
+    "rewind": "boucle:toujours"
+  },
+  "bedVolume": 0.8,
+  "sons": [],
+  "sfx": [
+    {
+      "type": "space",
+      "mix": 0.18
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -16,
+      "curve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          "explode",
+          0.5
+        ],
+        [
+          "tozero",
+          0.9
+        ],
+        [
+          "trigger",
+          1
+        ],
+        [
+          "toverdict",
+          0.45
+        ],
+        [
+          "tocta",
+          0.4
+        ],
+        [
+          "rewind",
+          0.8
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "sig-dossier.wav",
+      "at": 0.02,
+      "gain": -8,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "aspiration.wav",
+      "at": "ouvre-0.7",
+      "to": "ouvre-0.04",
+      "offset": 0.6,
+      "gain": -18
+    },
+    {
+      "type": "hush",
+      "from": "ouvre",
+      "to": "ouvre$+0.02",
+      "depth": -90
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.16",
+      "dur": 0.3,
+      "gain": -5,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.38",
+      "offset": 1.75,
+      "gain": -2,
+      "bus": "main",
+      "dur": 0.55,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "riser.wav",
+      "at": "tozero-2",
+      "to": "tozero",
+      "offset": 1.5,
+      "gain": -22
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "tozero",
+      "gain": -17,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "trigger",
+      "gain": -15,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "impact-sec.wav",
+      "at": "verdict",
+      "gain": -15
+    },
+    {
+      "type": "sample",
+      "file": "sig-boucle.wav",
+      "at": "rewind",
+      "gain": -8,
+      "offset": 0.6
+    }
+  ]
+}
