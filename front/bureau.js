@@ -771,7 +771,9 @@
     const rows = [];
     const v = d.files.video;
     if (film) rows.push(h("button", { type: "button", class: "row", onclick: () => playFilm(d) }, h("span", { class: "row__ico" }, icon("play")), h("span", { class: "row__t", text: film.mute ? "Voir l'aperçu muet" : "Regarder le film" }), h("span", { class: "row__v" }, icon("chev"))));
-    if (v) rows.push(h("a", { class: "row", href: `${v.url}?dl=1`, download: `${d.dir}.mp4` }, h("span", { class: "row__ico row__ico--go" }, icon("download")), h("span", { class: "row__t" }, "Télécharger la vidéo", IOS ? h("small", { text: "Puis dans Fichiers : Partager › Enregistrer la vidéo" }) : null), h("span", { class: "row__v" }, h("b", { text: size(v.bytes) }))));
+    const tk = tiktokFile(d);
+    if (v) rows.push(h("a", { class: "row", href: `${v.url}?dl=1`, download: `${d.dir}.mp4` }, h("span", { class: "row__ico row__ico--go" }, icon("download")), h("span", { class: "row__t" }, tk ? "Télécharger la vidéo complète" : "Télécharger la vidéo", tk ? h("small", { text: "Instagram, Facebook, YouTube" }) : IOS ? h("small", { text: "Puis dans Fichiers : Partager › Enregistrer la vidéo" }) : null), h("span", { class: "row__v" }, h("b", { text: size(v.bytes) }))));
+    if (tk) rows.push(tiktokRow(d, tk));
     if (d.files.cover && !d.long) rows.push(h("a", { class: "row", href: `${d.files.cover.url}?dl=1`, download: `${d.dir}-couverture.png` }, h("span", { class: "row__ico" }, icon("image")), h("span", { class: "row__t", text: "Couverture" }), h("span", { class: "row__v" }, "PNG", icon("download"))));
     if (canShareVideo && v) rows.push(shareRow(d));
     const w = when(d);
@@ -835,6 +837,24 @@
   }
 
   /** Une carte par plateforme : ce qu'il faut copier, et « Publié ». */
+  // la version TikTok (npm run coupe, pilote du 26/11) : le film arrêté sur la question du commentaire.
+  // Seulement si elle est plus récente que le film : un film rendu de nouveau sans nouvelle coupe ne la propose plus.
+  function tiktokFile(d) {
+    const t = d.files && d.files.tiktok;
+    const v = d.files && d.files.video;
+    return t && v && t.mtime >= v.mtime ? t : null;
+  }
+
+  function tiktokRow(d, t) {
+    return h(
+      "a",
+      { class: "row", href: `${t.url}?dl=1`, download: `${d.dir}-tiktok.mp4` },
+      h("span", { class: "row__ico row__ico--go" }, icon("download")),
+      h("span", { class: "row__t" }, "Télécharger la version TikTok", h("small", { text: "S'arrête sur la question du commentaire" })),
+      h("span", { class: "row__v" }, h("b", { text: size(t.bytes) })),
+    );
+  }
+
   function platCard(d, p) {
     const done = isOn(d, p.id);
     const k = `${d.dir}:${p.id}`;
@@ -877,6 +897,8 @@
     const post = d.post || {};
     const out = [];
     if (platform === "tiktok") {
+      const tk = tiktokFile(d);
+      if (tk) out.push(h("div", { class: "group", style: "margin-bottom:12px" }, tiktokRow(d, tk)));
       const tags = (post.hashtags || []).join(" ");
       if (post.caption || tags) out.push(field("Légende + hashtags", post.caption || "", { tags }));
       else out.push(missing("La légende TikTok"));
