@@ -14,7 +14,7 @@
 // is on (a cut changes it). The camera the shots move is `D.C`; the stage's own `cam` is C plus — when
 // the film gives a `ride` — the travel of what it follows.
 import { makeTiming, threadCues } from "./timing.js";
-import { buildCaptions, buildHook, setAct, brandHud, threadPop, cliffCut } from "./overlay.js";
+import { buildCaptions, buildHook, setAct, brandHud, threadPop, cliffCut, titleCard } from "./overlay.js";
 import { buildChapters, buildKeywords } from "./long.js";
 
 export const DEG = Math.PI / 180;
@@ -379,6 +379,7 @@ export function createDirector({ EP = window.__EPISODE, stage, first, pose0, rid
   const captionStyle = (opts) => Object.assign(capStyle, opts);
   const commit = ({ hook = ["accroche", "promesse"], captions = {}, long = null } = {}) => {
     brandHud(tl, { decodedAt, resetAt });
+    if (!long && EP.hookTitle) titleCard(tl, EP);
     if (long) {
       // the long format: chapter cards and keywords, no captions (the words go in the .srt)
       const chapters = buildChapters($("chapters"), EP, tl, long.chapters);

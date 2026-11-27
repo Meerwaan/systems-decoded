@@ -478,3 +478,30 @@ export function cliffCut(tl, stage, at, { dur = 0.6, snap = 0.12, stamp = null, 
 }
 
 export const pad2 = (n) => String(Math.floor(n)).padStart(2, "0");
+
+/**
+ * LE TITRE-CHOC (26/11, pilote 057-058) — the promise of the film, whole, on the very first frame: two short lines
+ * in the top slot, read at 270 px without the sound, gone once the accroche has been said (the hook cards and the
+ * captions take over). Why: on every TikTok curve of October-November, 12 to 23 points leave in the first second,
+ * while the word-by-word hook only completes its sentence at ≈ 4 s; a scroller with the sound off sees "TA…".
+ *   EP.hookTitle   ["25 kg de béton", "dans ta *machine*"]  or  { lines: […], until: seconds }   (*mot* = signal)
+ * One panel in the top slot at a time: nothing else may sit there before `until` (default: end of the accroche).
+ */
+export function titleCard(tl, EP) {
+  const spec = Array.isArray(EP.hookTitle) ? { lines: EP.hookTitle } : EP.hookTitle;
+  const node = el("div", "ttl");
+  for (const line of spec.lines) {
+    const row = el("div", "ttl__l");
+    for (const part of line.split(/(\*[^*]+\*)/).filter(Boolean)) {
+      const sig = /^\*.*\*$/.test(part);
+      row.append(sig ? el("span", "ttl__s", part.slice(1, -1)) : document.createTextNode(part));
+    }
+    node.append(row);
+  }
+  const root = document.getElementById("root");
+  root.insertBefore(node, document.getElementById("callouts") ?? null);
+  const until = spec.until ?? EP.beats[0].end;
+  tl.set(node, { opacity: 1, y: 0 }, 0);
+  tl.to(node, { opacity: 0, y: -22, duration: 0.24, ease: "power2.in" }, until - 0.24);
+  return node;
+}

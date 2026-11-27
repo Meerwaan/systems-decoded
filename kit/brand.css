@@ -261,6 +261,16 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 /* waiting words: readable at once on the first frame, dim by colour so that their shadow stays whole */
 .hook__w { display: inline-block; color: var(--ink); opacity: 0; visibility: hidden; }
 
+/* LE TITRE-CHOC (26/11, pilote 057-058) — overlay.js · titleCard : la promesse entière dès la première image, dans la
+   zone haute, lue à 270 px sans le son ; partie quand l'accroche est dite. Opt-in : episode.json → hookTitle. */
+.ttl {
+  position: absolute; left: var(--safe-l); right: var(--safe-r); top: calc(var(--slot-top) + 8px);
+  text-align: center; pointer-events: none; color: var(--ink);
+  text-shadow: 0 4px 0 rgba(0, 0, 0, 0.75), 0 0 6px rgba(0, 0, 0, 0.95), 0 0 18px rgba(0, 0, 0, 0.9), 0 0 54px rgba(0, 0, 0, 0.95), 0 0 90px rgba(0, 0, 0, 0.8);
+}
+.ttl__l { font: 800 120px/1.08 var(--display); letter-spacing: 0.004em; word-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
+.ttl__s { color: var(--signal); }
+
 /* #versus   two durations side by side: the bar that is too long is the story */
 #versus { left: var(--safe-l); right: var(--safe-r); top: var(--slot-top); }
 .vs { margin-top: 24px; }
