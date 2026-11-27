@@ -11963,7 +11963,33 @@
         },
         {
           "nom": "decors",
-          "debut": "2026-11-26T17:31:32.372Z"
+          "debut": "2026-11-26T17:31:32.372Z",
+          "fin": "2026-11-26T18:53:19.375Z"
+        },
+        {
+          "nom": "actes",
+          "debut": "2026-11-26T18:53:19.375Z",
+          "fin": "2026-11-26T19:18:55.313Z"
+        },
+        {
+          "nom": "relecture",
+          "debut": "2026-11-26T19:18:55.313Z",
+          "fin": "2026-11-26T19:20:25.671Z"
+        },
+        {
+          "nom": "brouillon",
+          "debut": "2026-11-26T19:20:25.671Z",
+          "fin": "2026-11-26T19:23:32.678Z"
+        },
+        {
+          "nom": "passe",
+          "debut": "2026-11-26T19:23:32.678Z",
+          "fin": "2026-11-26T21:17:48.691Z"
+        },
+        {
+          "nom": "rendu",
+          "debut": "2026-11-26T21:17:48.691Z",
+          "fin": "2026-11-26T21:22:45.704Z"
         }
       ],
       "agents": [
@@ -11990,6 +12016,114 @@
           "minutes": 29,
           "outils": 71,
           "images": 19
+        },
+        {
+          "nom": "piste",
+          "genre": "decor",
+          "modele": "opus",
+          "jetons": 316581,
+          "minutes": 23,
+          "outils": 58,
+          "images": 32
+        },
+        {
+          "nom": "gerbe",
+          "genre": "decor",
+          "modele": "opus",
+          "jetons": 336539,
+          "minutes": 26,
+          "outils": 41,
+          "images": 9
+        },
+        {
+          "nom": "model",
+          "genre": "decor",
+          "modele": "opus",
+          "jetons": 374422,
+          "minutes": 33,
+          "outils": 40,
+          "images": 30
+        },
+        {
+          "nom": "decorateur",
+          "genre": "decorateur",
+          "modele": "opus",
+          "jetons": 276514,
+          "minutes": 17,
+          "outils": 52,
+          "images": 24
+        },
+        {
+          "nom": "acte1",
+          "genre": "acte",
+          "modele": "opus",
+          "jetons": 332356,
+          "minutes": 23,
+          "outils": 55,
+          "images": 26
+        },
+        {
+          "nom": "acte2",
+          "genre": "acte",
+          "modele": "opus",
+          "jetons": 321453,
+          "minutes": 20,
+          "outils": 53,
+          "images": 26
+        },
+        {
+          "nom": "acte3",
+          "genre": "acte",
+          "modele": "opus",
+          "jetons": 347576,
+          "minutes": 24,
+          "outils": 69,
+          "images": 26
+        },
+        {
+          "nom": "fin",
+          "genre": "acte",
+          "modele": "opus",
+          "jetons": 274123,
+          "minutes": 14,
+          "outils": 37,
+          "images": 26
+        },
+        {
+          "nom": "retouche-acte1",
+          "genre": "retoucheur",
+          "modele": "opus",
+          "jetons": 246003,
+          "minutes": 17,
+          "outils": 45,
+          "images": 4
+        },
+        {
+          "nom": "retouche-acte2",
+          "genre": "retoucheur",
+          "modele": "opus",
+          "jetons": 219598,
+          "minutes": 15,
+          "outils": 45,
+          "images": 5
+        },
+        {
+          "nom": "retouche-acte3",
+          "genre": "retoucheur",
+          "modele": "opus",
+          "jetons": 223118,
+          "minutes": 15,
+          "outils": 54,
+          "images": 7
+        },
+        {
+          "nom": "monteur-son",
+          "genre": "monteur-son",
+          "modele": "opus",
+          "jetons": 270362,
+          "minutes": 13,
+          "outils": 35,
+          "images": 1
         }
       ],
       "jauges": [
@@ -12004,6 +12138,42 @@
           "quoi": "",
           "session": 13,
           "hebdo": 72
+        },
+        {
+          "t": "2026-11-26T18:53:16.265Z",
+          "quoi": "",
+          "session": 45,
+          "hebdo": 76
+        },
+        {
+          "t": "2026-11-26T19:23:33.451Z",
+          "quoi": "",
+          "session": 74,
+          "hebdo": 80
+        },
+        {
+          "t": "2026-11-26T19:46:10.613Z",
+          "quoi": "",
+          "session": 86,
+          "hebdo": 82
+        },
+        {
+          "t": "2026-11-26T21:03:27.411Z",
+          "quoi": "",
+          "session": 2,
+          "hebdo": 84
+        },
+        {
+          "t": "2026-11-26T21:22:46.429Z",
+          "quoi": "",
+          "session": 13,
+          "hebdo": 85
+        },
+        {
+          "t": "2026-11-26T21:22:54.374Z",
+          "quoi": "",
+          "session": 13,
+          "hebdo": 86
         }
       ]
     },

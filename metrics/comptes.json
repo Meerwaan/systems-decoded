@@ -339,19 +339,36 @@
     },
     "2026-11-26": {
       "tiktok": {
-        "abonnes": 2604,
-        "likes": 31600,
-        "videos": 65
+        "abonnes": 2605,
+        "likes": 31700,
+        "videos": 66
       },
       "youtube": {
         "abonnes": 1290,
         "approx": true,
-        "videos": 70
+        "videos": 71
       },
       "instagram": {
         "abonnes": 42000,
         "approx": true,
-        "videos": 64
+        "videos": 65
+      }
+    },
+    "2026-11-27": {
+      "youtube": {
+        "abonnes": 1290,
+        "approx": true,
+        "videos": 71
+      },
+      "instagram": {
+        "abonnes": 42000,
+        "approx": true,
+        "videos": 66
+      },
+      "tiktok": {
+        "abonnes": 2606,
+        "likes": 31800,
+        "videos": 67
       }
     }
   }
