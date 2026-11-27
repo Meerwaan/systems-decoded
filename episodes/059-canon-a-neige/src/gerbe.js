@@ -158,6 +158,7 @@ const DROPS_VERT = /* glsl */ `
     float u = uOf(tau);
     float life = smoothstep(0.0, 0.02, tau) * (1.0 - smoothstep(uMode < 0.5 ? 0.9 : 0.7, 1.0, tau));
     float k = g * life * clamp(truePx / 2.0, 0.22, 1.0) * smoothstep(30.0, 140.0, cb.w) * fogged(b.x) * cleared(b);
+    k *= (0.5 + 0.5 * clamp(uRk * 1.667 - 0.667, 0.0, 1.0)) * (1.0 - smoothstep(9.0, 22.0, truePx)); // a weaker fan, a thinner jet; a drop as wide as a finger in front of the lens is a veil
     if (k < 0.002) { ${HIDE} }
     gl_Position = streak(ca, cb, max(2.0, truePx), 6.0);
     vec3 col; float add;
@@ -166,7 +167,7 @@ const DROPS_VERT = /* glsl */ `
       float white = ice * smoothstep(0.04 + 0.1 * aMore.x, 0.26 + 0.22 * aMore.x, u);
       float wet = (1.0 - ice) * smoothstep(0.1, 0.5, u);
       col = mix(uInk * 0.03, uInk * 1.1, white);
-      col = mix(col, uSig * 0.62, wet);
+      col = mix(col, uSig * 0.42, wet); // the water that will not freeze: dark, then the threat's colour
       add = max(0.62 * white, 0.35 * wet); // the white ones add light, the dark ones hide what is behind them
     } else {
       col = uInk * 1.45;
@@ -213,8 +214,9 @@ const MIST_VERT = /* glsl */ `
     // seen along its axis the cloud stacks thirty metres of puffs: each one thins so that the plume keeps its grain
     float across = length(cross(T, normalize(p - cameraPosition)));
     k *= mix(0.2, 1.0, across * across);
+    k *= 1.0 - smoothstep(650.0, 1500.0, size * uPx / max(depth, 1.0)); // a puff wider than the picture is a veil, never a cloud
     vec3 col = mix(uInk * 0.02, uInk, white);
-    float dens = k * mix(0.12, 0.03, white) * (1.0 - 0.5 * wet) * (1.0 - 0.6 * smoothstep(0.55, 1.0, u)); // it thins as its snow falls out
+    float dens = k * (0.35 + 0.65 * smoothstep(0.0, 1.0, uRk * 1.667 - 0.667)) * mix(0.12, 0.03, white) * (1.0 - 0.5 * wet) * (1.0 - 0.6 * smoothstep(0.55, 1.0, u)); // it thins as its snow falls out
     vC = vec4(col * dens, dens * mix(1.0, 0.4, white));
   }`;
 const MIST_FRAG = /* glsl */ `
@@ -259,18 +261,19 @@ const FALL_VERT = /* glsl */ `
     if (cb.w < 8.0 || ca.w < 8.0) { ${HIDE} }
     float truePx = uW * aMore.z * uPx / cb.w;
     float k = g * smoothstep(0.0, 0.08, f) * (1.0 - smoothstep(0.88, 1.0, f)) * clamp(truePx / 2.0, 0.25, 1.0) * smoothstep(25.0, 120.0, cb.w) * fogged(b.x);
+    k *= 1.0 - smoothstep(6.0, 16.0, truePx); // through a long lens, the flakes just in front would be a veil
     if (k < 0.002) { ${HIDE} }
-    gl_Position = streak(ca, cb, max(2.0, truePx), uKind < 0.5 ? 5.0 : 9.0);
-    vec3 col = uKind < 0.5 ? uInk * 0.95 : uSig * 0.85;
+    gl_Position = streak(ca, cb, max(2.0, truePx), uKind < 0.5 ? 5.0 : 16.0);
+    vec3 col = uKind < 0.5 ? uInk * 0.95 : uSig * 1.15;
     vC = vec4(col * k * 0.9, k * 0.9 * (uKind < 0.5 ? 0.45 : 0.3));
   }`;
 
 // the drops seen from close (hero, companions, beads, the drop that stays water, its splash): a sphere traced in the
 // fragment shader — dark glossy water at the core, white ice growing from the skin, seen through as a shell
 const BALL_VERT = /* glsl */ `
-  attribute vec4 aProps; // ice · alpha · signal tint · companion (fades when the camera is far from the hero drop)
+  attribute vec4 aProps; // ice · alpha · signal tint · 1 a companion (fades when the camera is far from the hero drop), −1 the hero
   uniform vec3 uDrop;
-  varying vec3 vP, vC; varying float vR, vIce, vA, vTint;
+  varying vec3 vP, vC; varying float vR, vIce, vA, vTint, vHero;
   void main() {
     mat4 m = modelMatrix * instanceMatrix;
     vR = length((m * vec4(1.0, 0.0, 0.0, 0.0)).xyz);
@@ -280,50 +283,73 @@ const BALL_VERT = /* glsl */ `
     vP = mv.xyz;
     vIce = aProps.x;
     vTint = aProps.z;
+    vHero = aProps.w < -0.5 ? 1.0 : 0.0;
     float far = aProps.w > 0.5 ? 1.0 - smoothstep(420.0, 1100.0, distance(cameraPosition, uDrop)) : 1.0;
     vA = aProps.y * far;
     gl_Position = projectionMatrix * mv;
   }`;
 const BALL_FRAG = /* glsl */ `
-  uniform vec3 uKey, uInk, uSig; uniform float uSigma;
-  varying vec3 vP, vC; varying float vR, vIce, vA, vTint;
+  uniform vec3 uKey, uInk, uSig;
+  varying vec3 vP, vC; varying float vR, vIce, vA, vTint, vHero;
+  vec3 waterAt(vec3 n, vec3 rd, vec3 key, float tint) {
+    float fr = pow(clamp(1.0 + dot(rd, n), 0.0, 1.0), 2.2);
+    float l = clamp(dot(n, key), 0.0, 1.0);
+    return mix(uInk * (0.012 + 0.035 * l + 0.5 * fr), uSig * (0.3 + 0.45 * l + 0.7 * fr), tint);
+  }
   void main() {
     if (vA < 0.003 || vR < 1e-3) discard;
     vec3 rd = normalize(vP);
     float bq = dot(rd, vC);
-    float cc = dot(vC, vC);
-    float h = bq * bq - (cc - vR * vR);
+    float h = bq * bq - (dot(vC, vC) - vR * vR);
     if (h <= 0.0) discard;
-    float sh = sqrt(h);
-    float t0 = bq - sh, t1 = bq + sh;
-    vec3 n0 = normalize(rd * t0 - vC);
+    float t0 = bq - sqrt(h);
     vec3 key = normalize((viewMatrix * vec4(uKey, 0.0)).xyz);
-    float rim = pow(clamp(1.0 + dot(rd, n0), 0.0, 1.0), 3.0);
-    float lam = clamp(dot(n0, key), 0.0, 1.0);
-    vec3 frost = uInk * (0.36 + 0.62 * lam + 0.32 * rim);
-    float ri = vR * (1.0 - clamp(vIce, 0.0, 1.0)); // the water core, shrinking
-    float hi = bq * bq - (cc - ri * ri);
-    vec3 col;
-    float a = 1.0;
-    if (ri > 0.02 * vR && hi > 0.0) {
-      float c0 = bq - sqrt(hi);
-      vec3 nc = normalize(rd * c0 - vC);
-      float fr = pow(clamp(1.0 + dot(rd, nc), 0.0, 1.0), 2.2);
-      float sp = pow(clamp(dot(reflect(rd, nc), key), 0.0, 1.0), 60.0);
-      float l = clamp(dot(nc, key), 0.0, 1.0);
-      vec3 water = uInk * (0.012 + 0.035 * l + 0.5 * fr) + uInk * sp * 2.4;
-      vec3 hot = uSig * (0.3 + 0.45 * l + 0.7 * fr) + uInk * sp * 1.4;
-      water = mix(water, hot, vTint);
-      // seen through the ice in front of it: thin ice, the water shows
-      col = mix(frost * 0.6, water, exp(-0.35 * uSigma * max(0.0, c0 - t0) / vR)); // a thin skin of ice: the water shows through
-    } else {
-      col = frost;
-      a = 1.0 - exp(-uSigma * ((t1 - t0) / vR + 0.5));
+    float ice = clamp(vIce, 0.0, 1.0);
+    vec3 p = rd * t0 - vC; // where the ray enters, from the centre
+    vec3 n = p / vR;
+    // THE HERO DROP IS CUT OPEN as its ice sets in: a corner taken out of it (an eighth at most, its point toward the
+    // lens), and on its three faces the section — the white shell of ice, the dark water still inside, the freezing
+    // front in needles between them. The knife goes in with the ice: at 0 nothing is cut, from 0.15 the eighth is out.
+    float open = smoothstep(0.0, 0.15, ice) * vHero;
+    if (open > 0.01) {
+      vec3 dv = normalize(-vC + vec3(0.25, 0.3, 0.0) * length(vC)); // the corner points at the lens, a little up and right
+      vec3 ea = normalize(vec3(0.0, 1.0, 0.0) - dv * dv.y);
+      vec3 eb = cross(dv, ea);
+      vec3 e0 = dv * 0.57735 + 0.8165 * ea;
+      vec3 e1 = dv * 0.57735 + 0.8165 * (-0.5 * ea + 0.866 * eb);
+      vec3 e2 = dv * 0.57735 + 0.8165 * (-0.5 * ea - 0.866 * eb);
+      float c = (1.0 - open) * vR * 0.57735;
+      if (dot(p, e0) > c && dot(p, e1) > c && dot(p, e2) > c) {
+        float te = 1e9;
+        vec3 fn = e0;
+        float r0 = dot(rd, e0), r1 = dot(rd, e1), r2 = dot(rd, e2);
+        if (r0 < -1e-6) { float t = (c + dot(vC, e0)) / r0; if (t > t0 && t < te) { te = t; fn = e0; } }
+        if (r1 < -1e-6) { float t = (c + dot(vC, e1)) / r1; if (t > t0 && t < te) { te = t; fn = e1; } }
+        if (r2 < -1e-6) { float t = (c + dot(vC, e2)) / r2; if (t > t0 && t < te) { te = t; fn = e2; } }
+        vec3 pe = rd * te - vC;
+        float r = length(pe);
+        if (te > 1e8 || r > vR) discard; // through the notch: nothing there
+        float lf = clamp(dot(fn, key), 0.0, 1.0) * 0.65 + 0.35;
+        vec3 q = pe - fn * dot(pe, fn);
+        float ang = atan(dot(q, cross(fn, dv)), dot(q, dv) + 1e-4);
+        float ri = vR * (1.0 - ice) * (1.0 + ice * (1.0 - ice) * (0.22 * sin(ang * 13.0 + 1.7) + 0.12 * sin(ang * 29.0 + 0.3)));
+        float needles = 0.86 + 0.14 * sin(ang * 46.0 + r / vR * 9.0);
+        vec3 shell = uInk * (0.3 + 0.62 * lf) * needles;
+        vec3 core = mix(uInk * (0.025 + 0.06 * lf), uSig * (0.25 + 0.35 * lf), vTint);
+        vec3 col = mix(core, shell, smoothstep(ri - 0.05 * vR, ri + 0.05 * vR, r));
+        col = mix(col, uInk * 0.95, smoothstep(0.92 * vR, vR, r) * 0.5); // the lip of the cut catches the light
+        gl_FragColor = vec4(col * vA, vA);
+        return;
+      }
     }
-    float glint = pow(clamp(dot(reflect(rd, n0), key), 0.0, 1.0), 90.0);
-    col += uInk * glint * 1.1 * clamp(vIce * 3.0, 0.0, 1.0);
-    float alpha = a * vA;
-    gl_FragColor = vec4(col * alpha, alpha);
+    // the outer skin: dark glossy water, whitening as it freezes
+    float lam = clamp(dot(n, key), 0.0, 1.0);
+    float rim = pow(clamp(1.0 + dot(rd, n), 0.0, 1.0), 3.0);
+    vec3 frost = uInk * (0.2 + 0.58 * lam + 0.28 * rim);
+    vec3 col = mix(waterAt(n, rd, key, vTint), frost, smoothstep(0.0, 0.3, ice));
+    float glint = pow(clamp(dot(reflect(rd, n), key), 0.0, 1.0), mix(60.0, 25.0, ice));
+    col += uInk * glint * mix(2.4, 0.5, ice);
+    gl_FragColor = vec4(col * vA, vA);
   }`;
 
 // the vapour torn off the hero drop (and off the first bead): fine strands, a pulse running out along each
@@ -384,12 +410,12 @@ const STAIN_FRAG = /* glsl */ `
   void main() {
     float r = length(vP);
     float ang = atan(vP.y, vP.x + 1e-4);
-    float edge = uRad * (1.0 + 0.12 * sin(ang * 7.0 + 1.3) + 0.07 * sin(ang * 13.0 + 0.4));
-    float stain = (1.0 - smoothstep(edge - 2.5, edge, r)) * step(0.01, uRad);
-    float ring = exp(-pow((r - uRing) / 2.2, 2.0)) * uRingA;
-    float a = stain * 0.55 + ring * 0.25;
+    float edge = uRad * (1.0 + 0.07 * sin(ang * 5.0 + 1.3) + 0.05 * sin(ang * 11.0 + 0.4) + 0.03 * sin(ang * 23.0 + 2.1));
+    float stain = (1.0 - smoothstep(edge - 3.0, edge, r)) * step(0.01, uRad) * (0.75 + 0.25 * smoothstep(0.0, edge, r));
+    float ring = exp(-pow((r - uRing) / 1.4, 2.0)) * uRingA;
+    float a = stain * 0.5 + ring * 0.2;
     if (a < 0.002) discard;
-    gl_FragColor = vec4(uSig * (stain * 0.42 + ring * 1.1), a);
+    gl_FragColor = vec4(uSig * (stain * 0.16 + ring * 0.45), a); // wet grass: dark, tinted — the ring and the droplets do the talking
   }`;
 
 /* ───────────────────────────────────────────────────────────── geometry helpers */
@@ -567,7 +593,7 @@ export function buildGerbe() {
     depthWrite: true,
     blending: THREE.NormalBlending,
     premultipliedAlpha: true,
-    uniforms: { uDrop: U.uDrop, uKey: { value: new THREE.Vector3(-1, 1.15, 0.95).normalize() }, uInk: U.uInk, uSig: U.uSig, uSigma: { value: 1.25 } },
+    uniforms: { uDrop: U.uDrop, uKey: { value: new THREE.Vector3(-1, 1.15, 0.95).normalize() }, uInk: U.uInk, uSig: U.uSig },
     vertexShader: BALL_VERT,
     fragmentShader: BALL_FRAG,
   });
@@ -604,7 +630,7 @@ export function buildGerbe() {
   }
   // the splash: its droplets thrown round the impact
   const crown = new Float32Array(NCROWN * 4); // angle · reach · height · r
-  for (let i = 0; i < NCROWN; i++) crown.set([((i + 0.4 * rand()) / NCROWN) * Math.PI * 2, 10 + 18 * rand(), 5 + 9 * rand(), 0.75 + 0.6 * rand()], i * 4);
+  for (let i = 0; i < NCROWN; i++) crown.set([((i + 0.4 * rand()) / NCROWN) * Math.PI * 2, 10 + 18 * rand(), 5 + 9 * rand(), 0.55 + 0.45 * rand()], i * 4);
   const WET0 = plumeAt(0.5);
   WET0[1] -= 0.45 * plumeR(0.5);
   WET0[2] = SPLASH[2];
@@ -687,7 +713,7 @@ export function buildGerbe() {
   const ax = new THREE.Vector3();
   const grainAt = [PILES.at[0], PILES.at[1], PILES.at[2] - PILES.gap / 2];
   const flakeAt = [PILES.at[0], PILES.at[1], PILES.at[2] + PILES.gap / 2];
-  const grains = pileOf(420, new THREE.SphereGeometry(1, 14, 10), solid(0xe3dfd4, { rough: 0.5 }), grainAt, PILES.r * 0.78, (c, H) => {
+  const grains = pileOf(420, new THREE.SphereGeometry(1, 14, 10), solid(0xaeaaa0, { rough: 0.55 }), grainAt, PILES.r * 0.78, (c, H) => {
     const rho = PILES.r * Math.sqrt(rand());
     const phi = rand() * Math.PI * 2;
     const s = 1.55 + 0.7 * rand();
@@ -696,7 +722,7 @@ export function buildGerbe() {
     const x = c[0] + rho * Math.cos(phi), z = c[2] + rho * Math.sin(phi);
     return { p: [x, groundAt(x) + h + s * 0.8, z], q: [0, 0, 0, 1], s, h };
   });
-  const flakes = pileOf(130, flakeGeometry(), solid(0xe9e4d8, { rough: 0.55, double: true }), flakeAt, PILES.r * 0.62, (c, H) => {
+  const flakes = pileOf(130, flakeGeometry(), solid(0xbdb9af, { rough: 0.6, double: true }), flakeAt, PILES.r * 0.62, (c, H) => {
     const rho = PILES.r * Math.sqrt(rand());
     const phi = rand() * Math.PI * 2;
     const h = H * (1 - (rho / PILES.r) ** 2) * Math.pow(rand(), 0.35);
@@ -756,8 +782,8 @@ export function buildGerbe() {
       // the fan folds the curve: a shorter throw, a lower arc, a narrower cone — never a slower clock
       const fan = clamp01(P.fan);
       const k = 0.22 + 0.78 * fan;
-      U.uC1.value.set(P0.x + (P1.x - P0.x) * k, P0.y + (P1.y - P0.y) * k - (1 - fan) * 120, 0);
-      const kl = Math.pow(fan, 0.8);
+      U.uC1.value.set(P0.x + (P1.x - P0.x) * k, P0.y + (P1.y - P0.y) * k - (1 - fan) * 230, 0);
+      const kl = Math.pow(fan, 1.2);
       U.uC2.value.set(SHORT.x + (P2.x - SHORT.x) * kl, SHORT.y + (P2.y - SHORT.y) * kl, 0);
       U.uRk.value = 0.4 + 0.6 * fan;
       nuclMat.uniforms.uNucl.value = clamp01(P.nucl);
@@ -781,7 +807,7 @@ export function buildGerbe() {
       U.uDrop.value.set(hx, hy, hz);
       U.uClear.value = hero;
       const ice = clamp01(P.ice);
-      setBall(HERO, hx, hy, hz, DROP.r, ice, hero, 0, 0);
+      setBall(HERO, hx, hy, hz, DROP.r, ice, hero, 0, -1);
       for (let i = 0; i < NCOMP; i++) {
         const o = i * 6;
         curveInto(cp, Math.min(1, Math.max(0, fl + comp[o])));
@@ -820,7 +846,7 @@ export function buildGerbe() {
       const wy = WET0[1] + (SPLASH[1] + DROP.r - WET0[1]) * tf * tf;
       const wz = WET0[2] + (SPLASH[2] - WET0[2]) * tf;
       const squash = sstep(0.8, 0.835, sp);
-      setBall(WET, wx, wy - squash * DROP.r * 0.8, wz, DROP.r * (1 - 0.85 * squash), 0, sp > 0.004 ? 1 - squash : 0, 0.3, 0);
+      setBall(WET, wx, wy - squash * DROP.r * 0.8, wz, DROP.r * (1 - 0.85 * squash), 0, sp > 0.004 ? 1 - squash : 0, 0.12, 0);
       const tc = clamp01((sp - 0.8) / 0.17);
       for (let i = 0; i < NCROWN; i++) {
         const o = i * 4;
@@ -828,11 +854,11 @@ export function buildGerbe() {
         const x = SPLASH[0] + Math.cos(crown[o]) * reach;
         const z = SPLASH[2] + Math.sin(crown[o]) * reach;
         const y = groundAt(x) + crown[o + 3] * 0.7 + 4 * crown[o + 2] * tc * (1 - tc);
-        setBall(CROWN + i, x, y, z, crown[o + 3], 0, sp > 0.8 ? sstep(0.8, 0.82, sp) : 0, 1, 0);
+        setBall(CROWN + i, x, y, z, crown[o + 3], 0, sp > 0.8 ? sstep(0.8, 0.82, sp) : 0, 0.75, 0);
       }
       const spread = sstep(0.8, 1, sp);
-      SU.uRad.value = sp > 0.8 ? 4 + 26 * (1 - (1 - spread) * (1 - spread)) : 0;
-      SU.uRing.value = 6 + 44 * spread;
+      SU.uRad.value = sp > 0.8 ? 3 + 17 * (1 - (1 - spread) * (1 - spread)) : 0;
+      SU.uRing.value = 5 + 38 * spread;
       SU.uRingA.value = sp > 0.8 ? 1 - spread : 0;
       stain.visible = sp > 0.8;
       balls.instanceMatrix.needsUpdate = true;

@@ -26,11 +26,11 @@
       "tx": -10,
       "ty": 240,
       "tz": 0,
-      "d": 1450,
+      "d": 1650,
       "az": -40,
       "el": 28,
       "fov": 30,
-      "shift": -430,
+      "shift": -520,
       "side": 0,
       "roll": 0
     }
@@ -326,6 +326,20 @@
       "image": "l'hélice du canon ralentit jusqu'à l'arrêt dans le brouillard (réponse)",
       "duree": 4,
       "prompt": "Large electric fan of a snow cannon winding down from full speed to a complete stop: falling motor whine and slowing blade whoosh, last slow rotations, medium distance, outdoors, isolated, no music"
+    },
+    {
+      "id": "059-helice-demarre",
+      "image": "l'hélice du canon se lance de l'arrêt à pleine vitesse, puis la gerbe part (repos « Il démarre » 45,08 ; fin « assez pour neiger » 72,69)",
+      "duree": 3.5,
+      "prompt": "Large electric fan of a snow cannon spinning up from a standstill to full speed outdoors at night: a rising motor whine and an accelerating blade whoosh, then a fine water mist starting to hiss out of small nozzles, medium distance, isolated, no music",
+      "reserve": true
+    },
+    {
+      "id": "059-goutte-gele",
+      "image": "en très gros plan, la goutte qui gèle de la coque vers le cœur (principe « cette eau refroidit la goutte », 37,24 → 38,3)",
+      "duree": 1.5,
+      "prompt": "A single cold water droplet freezing in close-up: a fine crisp crackle of ice crystals spreading through it, ending on one tiny glassy tick, very close, quiet, isolated, no music",
+      "reserve": true
     }
   ],
   "sfx": [
@@ -335,10 +349,93 @@
     },
     {
       "type": "sample",
+      "file": "amb-vent.wav",
+      "loop": true,
+      "from": 0,
+      "to": "ouvre-0.04",
+      "gain": -28,
+      "bus": "under",
+      "fade": 0.3,
+      "curve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          "dry",
+          1
+        ],
+        [
+          "toscene",
+          0.9
+        ],
+        [
+          "tete",
+          0.8
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "amb-vent.wav",
+      "loop": true,
+      "from": "topiste",
+      "to": 93,
+      "gain": -28,
+      "bus": "under",
+      "fade": 0.3,
+      "curve": [
+        [
+          "topiste",
+          0.7
+        ],
+        [
+          "torepos",
+          0.8
+        ],
+        [
+          "brouillard",
+          1
+        ],
+        [
+          "gorge",
+          0.7
+        ],
+        [
+          "remonte",
+          0.55
+        ],
+        [
+          "toverdict",
+          0.45
+        ],
+        [
+          "cfroid",
+          0.6
+        ],
+        [
+          "tocta",
+          0.85
+        ],
+        [
+          "tolike",
+          0.75
+        ],
+        [
+          "toloop",
+          0.8
+        ]
+      ]
+    },
+    {
+      "type": "sample",
       "file": "amb-tension.wav",
       "loop": true,
       "from": 0,
+      "to": 93,
       "gain": -16,
+      "bus": "under",
+      "fade": 0.05,
       "curve": [
         [
           0,
@@ -346,7 +443,15 @@
         ],
         [
           "explode",
+          0.35
+        ],
+        [
+          "torepos",
           0.5
+        ],
+        [
+          "brouillard",
+          0.8
         ],
         [
           "tozero",
@@ -357,12 +462,20 @@
           1
         ],
         [
+          "arrete",
+          0.5
+        ],
+        [
           "toverdict",
           0.45
         ],
         [
           "tocta",
-          0.4
+          0.3
+        ],
+        [
+          "toloop",
+          0.6
         ],
         [
           "rewind",
@@ -372,10 +485,279 @@
     },
     {
       "type": "sample",
+      "file": "059-canon-souffle.wav",
+      "loop": true,
+      "offset": 2.4,
+      "bus": "under",
+      "from": 8.4,
+      "to": 10.6,
+      "gain": -26,
+      "fade": 0.4
+    },
+    {
+      "type": "sample",
+      "file": "059-canon-souffle.wav",
+      "loop": true,
+      "offset": 2.4,
+      "bus": "under",
+      "from": "toscene",
+      "to": "ouvre-0.04",
+      "gain": -27,
+      "fade": 0.25,
+      "curve": [
+        [
+          "toscene",
+          0.85
+        ],
+        [
+          "samedi",
+          0.7
+        ],
+        [
+          "goutte",
+          0.8
+        ],
+        [
+          "tete",
+          1
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "059-canon-souffle.wav",
+      "loop": true,
+      "offset": 2.4,
+      "bus": "under",
+      "from": "toscene+1.1",
+      "to": "ouvre-0.04",
+      "gain": -27,
+      "fade": 0.25,
+      "curve": [
+        [
+          "toscene",
+          0.85
+        ],
+        [
+          "samedi",
+          0.7
+        ],
+        [
+          "goutte",
+          0.8
+        ],
+        [
+          "tete",
+          1
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "059-canon-souffle.wav",
+      "loop": true,
+      "offset": 2.4,
+      "bus": "under",
+      "from": "topiste",
+      "to": "torepos",
+      "gain": -27,
+      "fade": 0.1,
+      "curve": [
+        [
+          "topiste",
+          1
+        ],
+        [
+          "sec",
+          0.6
+        ],
+        [
+          "torepos",
+          0.6
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "059-canon-souffle.wav",
+      "loop": true,
+      "offset": 2.4,
+      "bus": "under",
+      "from": "topiste+1.1",
+      "to": "torepos",
+      "gain": -27,
+      "fade": 0.1,
+      "curve": [
+        [
+          "topiste",
+          1
+        ],
+        [
+          "sec",
+          0.6
+        ],
+        [
+          "torepos",
+          0.6
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "059-canon-souffle.wav",
+      "loop": true,
+      "offset": 2.4,
+      "bus": "under",
+      "from": "demarre",
+      "to": 61,
+      "gain": -27,
+      "fade": 0.9,
+      "curve": [
+        [
+          "demarre",
+          0.8
+        ],
+        [
+          "seuil",
+          1
+        ],
+        [
+          "tozero",
+          0.9
+        ],
+        [
+          "gorge",
+          0.8
+        ],
+        [
+          "toreponse",
+          0.9
+        ],
+        [
+          "tovannes",
+          0.8
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "059-canon-souffle.wav",
+      "loop": true,
+      "offset": 2.4,
+      "bus": "under",
+      "from": "demarre+1.1",
+      "to": 61,
+      "gain": -27,
+      "fade": 0.9,
+      "curve": [
+        [
+          "demarre",
+          0.8
+        ],
+        [
+          "seuil",
+          1
+        ],
+        [
+          "tozero",
+          0.9
+        ],
+        [
+          "gorge",
+          0.8
+        ],
+        [
+          "toreponse",
+          0.9
+        ],
+        [
+          "tovannes",
+          0.8
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "059-canon-souffle.wav",
+      "loop": true,
+      "offset": 2.4,
+      "bus": "under",
+      "from": 72.69,
+      "to": 93,
+      "gain": -27,
+      "fade": 1.2,
+      "curve": [
+        [
+          72.69,
+          0.8
+        ],
+        [
+          "neiger",
+          1
+        ],
+        [
+          75.3,
+          0.75
+        ],
+        [
+          "tolike",
+          0.9
+        ],
+        [
+          "toloop",
+          1
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "059-canon-souffle.wav",
+      "loop": true,
+      "offset": 2.4,
+      "bus": "under",
+      "from": 73.79,
+      "to": 93,
+      "gain": -27,
+      "fade": 1.2,
+      "curve": [
+        [
+          72.69,
+          0.8
+        ],
+        [
+          "neiger",
+          1
+        ],
+        [
+          75.3,
+          0.75
+        ],
+        [
+          "tolike",
+          0.9
+        ],
+        [
+          "toloop",
+          1
+        ]
+      ]
+    },
+    {
+      "type": "sample",
       "file": "sig-dossier.wav",
       "at": 0.02,
       "gain": -8,
       "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "059-canon-souffle.wav",
+      "at": 0.02,
+      "offset": 1.6,
+      "dur": 3.4,
+      "fade": 0.4,
+      "gain": -20,
+      "bus": "under"
     },
     {
       "type": "sample",
@@ -411,11 +793,94 @@
     },
     {
       "type": "sample",
+      "file": "069-electrovanne.wav",
+      "at": 59.89,
+      "gain": -6,
+      "pan": 0
+    },
+    {
+      "type": "sample",
+      "file": "069-electrovanne.wav",
+      "at": 60.08,
+      "gain": -7,
+      "pan": -0.25
+    },
+    {
+      "type": "sample",
+      "file": "069-electrovanne.wav",
+      "at": 60.26,
+      "gain": -6,
+      "pan": 0.25
+    },
+    {
+      "type": "sample",
+      "file": "059-helice-ralentit.wav",
+      "at": "rhelice-0.08",
+      "offset": 0.8,
+      "dur": 2.9,
+      "fade": 0.6,
+      "gain": -16
+    },
+    {
+      "type": "hush",
+      "from": "arrete",
+      "to": "toverdict-0.12",
+      "depth": -14
+    },
+    {
+      "type": "sample",
+      "file": "impact-sec.wav",
+      "at": "toverdict",
+      "gain": -11
+    },
+    {
+      "type": "sample",
+      "file": "sig-boucle.wav",
+      "at": "rewind",
+      "offset": 0.6,
+      "gain": -8
+    },
+    {
+      "type": "sample",
+      "file": "059-helice-ralentit.wav",
+      "at": 2.93,
+      "offset": 1,
+      "dur": 2.6,
+      "fade": 0.8,
+      "gain": -18
+    },
+    {
+      "type": "sample",
+      "file": "059-goutte-herbe.wav",
+      "at": 18.43,
+      "dur": 0.7,
+      "fade": 0.3,
+      "gain": -14
+    },
+    {
+      "type": "sample",
+      "file": "069-electrovanne.wav",
+      "at": 24.42,
+      "gain": -10,
+      "pan": -0.15
+    },
+    {
+      "type": "sample",
+      "file": "059-air-comprime.wav",
+      "loop": true,
+      "from": "eclate:leur",
+      "to": "topiste",
+      "fade": 0.5,
+      "gain": -24,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
       "file": "riser.wav",
       "at": "tozero-2",
       "to": "tozero",
       "offset": 1.5,
-      "gain": -22
+      "gain": -24
     },
     {
       "type": "sample",
@@ -426,23 +891,11 @@
     },
     {
       "type": "sample",
-      "file": "impact-lourd.wav",
-      "at": "reponse$+0.03",
-      "gain": -15,
-      "bus": "main"
-    },
-    {
-      "type": "sample",
-      "file": "impact-sec.wav",
-      "at": "toverdict",
-      "gain": -15
-    },
-    {
-      "type": "sample",
-      "file": "sig-boucle.wav",
-      "at": "boucle$+0.03",
-      "gain": -8,
-      "offset": 0.6
+      "file": "059-goutte-herbe.wav",
+      "at": "tapiste",
+      "dur": 0.6,
+      "fade": 0.25,
+      "gain": -16
     }
   ]
 }

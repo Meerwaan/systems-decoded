@@ -86,7 +86,9 @@ export const BEADS = { r: 2.2, gap: 6.5 };
 
 /* ───────────── what stands around (piste.js) ───────────── */
 /** The floodlight up the piste, behind the cannon from the hook: the halo the cannon stands black on. */
-export const LAMP = { at: [1600, groundAt(1600) + 800, -700], pole: [1600, groundAt(1600), -700] };
+export const LAMP = { at: [3000, 1347, -1560], pole: [3000, groundAt(3000), -1560] };
+/** The second floodlight, down the piste on its −z edge: from behind the cannon (POSE0) its halo stands behind the cowling. */
+export const LAMP2 = { at: [-4200, 887, -1650], pole: [-4200, groundAt(-4200), -1650] };
 /** The piste's sign (« OUVERTURE SAMEDI » is a chip of index.html, anchored on A.sign: no text in 3D). */
 export const SIGN = { at: [-700, groundAt(-700), 620], w: 120, h: 70, post: 130, yaw: -40 };
 /** The fog bank: it rolls UP the piste from the valley. Its front at x = mix(from, to, fog); its height and depth. */

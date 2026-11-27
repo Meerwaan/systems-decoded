@@ -27,7 +27,7 @@ import * as THREE from "three";
 import { makeBench, setMood } from "@kit/blocks.js";
 import {
   DEG, SLOPE, groundAt, PISTE, PAD, TOWER, PIVOT, ELEV, AXIS, UPV, barrelPt, BARREL, FAN, RING, NUCL, MOUTH, VALVES,
-  COMPRESSOR, PROBE, CABINET, HYDRANT, SYSTEM, BENCHAT, LAND, plumeAt, plumeR, NEAR, DROP, SPLASH, BEADS, LAMP, SIGN,
+  COMPRESSOR, PROBE, CABINET, HYDRANT, SYSTEM, BENCHAT, LAND, plumeAt, plumeR, NEAR, DROP, SPLASH, BEADS, LAMP, LAMP2, SIGN,
   FOG, PILES,
 } from "./plan.js";
 import { buildCanon } from "./model.js";
@@ -59,14 +59,14 @@ const CLOSE = { dof: LOOK.dof };
 // fog will come from. The plume is the halo the solid cannon stands dark on.
 // PROVISIONAL (candidate a, set on BOUCHONS: « éclairé » 34 % on grey stubs): the planche of the four candidates
 // (docs/059-actes.md) chooses it on the real sets, and it is pasted here before the acts are staged.
-export const POSE0 = { tx: -250, ty: 310, tz: 0, d: 900, az: 70, el: -4, fov: 40, shift: 120, side: 0, roll: 0, drift: 0, dof: 0 };
+export const POSE0 = { tx: -250, ty: 310, tz: 0, d: 900, az: 70, el: -4, fov: 40, shift: 120, side: 80, roll: 0, drift: 0, dof: 0 };
 
 export const FIRST = {
   set: SET.PISTE,
   /* ── the piste (piste.js) ── */
   shell: 1, //    the X-ray of the place: the slope's grid and its grass, the sign, the floodlight's pole, the far crests (0–1)
   flood: 1, //    the floodlight on: its lamp, its cone, the halo behind the cannon (0–1)
-  fog: 0, //      the fog bank: 0 far down the valley, unseen → 0.6 at the tower's foot → 1 it has swallowed the cannon
+  fog: 0, //      the fog bank's front at mix(FOG.from, FOG.to, fog): 0 unseen down the valley → 0.45 ≈ 33 m below → 0.8 ≈ 7 m below → 1 past the tower, the cannon inside
   powder: 0.12, // the snow on the grass where the plume lands: 0 grass only → 1 the piste white under the plume
   /* ── the plume (gerbe.js) ── */
   spray: 1, //    the plume's life: 0 nothing → 1 full (the front runs out from the ring to the ground) → 2 empty again
@@ -119,11 +119,11 @@ export const VIEW = {
   // the sign at the piste's edge, the plume behind it (« Ta station ouvre samedi »)
   sign: { ...P, tx: SIGN.at[0], ty: SIGN.at[1] + 110, tz: SIGN.at[2], d: 520, az: -62, el: 4, fov: 32, shift: 120 },
   // side-on to the plume, the hero drop crossing right → left (« Chaque goutte n'a que son vol ») — tx/ty/tz follow it
-  drop: { ...P, ...CLOSE, tx: MID[0], ty: MID[1] - 30, tz: MID[2] + 45, d: 180, az: -8, el: 4, fov: 30, shift: 60 },
+  drop: { ...P, ...CLOSE, tx: MID[0], ty: MID[1] - 30, tz: MID[2] + 45, d: 90, az: -8, el: 4, fov: 30, shift: 60 },
   // the drop that stays water, on the grass (« elle retombe en eau »)
   splash: { ...P, ...CLOSE, tx: SPLASH[0], ty: SPLASH[1] + 12, tz: SPLASH[2], d: 230, az: -40, el: 12, fov: 30, shift: 100 },
   // the cannon's head 3/4 front on the halo, full frame (« depuis la tête du canon »): act 2 cuts to the bench from it
-  head: { ...P, ...CLOSE, tx: -30, ty: 300, tz: 0, d: 520, az: -58, el: 8, fov: 30, shift: 130 },
+  head: { ...P, ...CLOSE, tx: -30, ty: 300, tz: 0, d: 770, az: -57, el: -10, fov: 30, shift: -20, side: -40 },
   // wide and low beside the piste: the cannon, the whole plume arching downhill, the fog coming up the valley
   wide: { ...P, tx: -1100, ty: 200, tz: 0, d: 3400, az: -32, el: 6, fov: 36, shift: 120 },
   // from up the piste behind the cannon, looking downhill: the fog bank rolling up toward it (« le brouillard monte »)
@@ -133,18 +133,18 @@ export const VIEW = {
   // the probe on its arm (« Ses sondes mesurent le froid et l'eau dans l'air »)
   probe: { ...P, ...CLOSE, tx: PX, ty: PY, tz: PZ, d: 150, az: -28, el: 8, fov: 30, shift: 110 },
   // the comment's two piles under the floodlight
-  piles: { ...P, ...CLOSE, tx: PILES.at[0], ty: PILES.at[1] + 18, tz: PILES.at[2], d: 300, az: -40, el: 20, fov: 30, shift: 120 },
+  piles: { ...P, ...CLOSE, tx: PILES.at[0], ty: PILES.at[1] + 11, tz: PILES.at[2] + 2, d: 450, az: -62, el: 22, fov: 30, shift: 120 },
   /* ── the system, on the piste or on the bench (the bench stands at the origin: same poses) ── */
   // the whole cannon 3/4 front, everything in frame: the tower, the barrel, the ring
   whole: { ...P, tx: CX, ty: CY, tz: CZ, d: 1250, az: -44, el: 16, fov: 30, shift: 150, side: 40 },
   // the exploded view, in ONE vertical frame (fs SIZE)
-  exploded: { ...P, tx: CX, ty: CY + 30, tz: CZ, d: 1450, az: -40, el: 20, fov: 30, shift: 150, side: 40 },
+  exploded: { ...P, tx: -40, ty: 285, tz: 30, d: 1200, az: -55, el: 18, fov: 30, shift: 100, side: 0 },
   // the ring and its nozzles, 3/4 front (« une couronne de buses »)
   ring: { ...P, ...CLOSE, tx: MX, ty: MY, tz: MZ, d: 330, az: -64, el: 10, fov: 30, shift: 120 },
   // the nucleators on the ring's lower half (« des buses de nucléation »)
-  nucl: { ...P, ...CLOSE, tx: NUCLAT[0], ty: NUCLAT[1] + 6, tz: NUCLAT[2], d: 170, az: -70, el: 4, fov: 30, shift: 110 },
+  nucl: { ...P, ...CLOSE, tx: -88, ty: 262, tz: 20, d: 230, az: -25, el: -14, fov: 30, shift: 120 },
   // the valves under the barrel (« L'eau passe ses vannes »)
-  valves: { ...P, ...CLOSE, tx: VX, ty: VY, tz: VZ, d: 210, az: -36, el: 14, fov: 30, shift: 110 },
+  valves: { ...P, ...CLOSE, tx: -45, ty: 234, tz: 0, d: 230, az: -10, el: -4, fov: 30, shift: 120 },
   // into the mouth, the fan behind the ring (« L'hélice lance les gouttes »)
   fan: { ...P, tx: FANAT[0], ty: FANAT[1], tz: FANAT[2], d: 430, az: -74, el: 14, fov: 30, shift: 120 },
 };
@@ -222,6 +222,6 @@ export function buildWorld(stage) {
 
 export {
   DEG, SLOPE, groundAt, PISTE, PAD, TOWER, PIVOT, ELEV, AXIS, UPV, barrelPt, BARREL, FAN, RING, NUCL, MOUTH, VALVES,
-  COMPRESSOR, PROBE, CABINET, HYDRANT, SYSTEM, BENCHAT, LAND, plumeAt, plumeR, NEAR, DROP, SPLASH, BEADS, LAMP, SIGN,
+  COMPRESSOR, PROBE, CABINET, HYDRANT, SYSTEM, BENCHAT, LAND, plumeAt, plumeR, NEAR, DROP, SPLASH, BEADS, LAMP, LAMP2, SIGN,
   FOG, PILES,
 };

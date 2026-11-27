@@ -17,7 +17,7 @@
 //     mood    the stage's mood (0 veille → 1 signal): the low horizon over the valley warms with it
 //
 // HOW IT IS DRAWN. No floor: the slope is a grid of lines (fading where it is seen grazing, and far), and the grass is
-// ≈ 65 000 blades in tufts, dark ink strokes never thinner than 1.9 px that do not move; it is by their shape that one
+// ≈ 90 000 blades in tufts (a dense lawn where the close-ups look), dark ink strokes never thinner than 1.9 px that do not move; it is by their shape that one
 // reads « still grass », not by a colour. Two floodlights (a mast of glass, a solid head, a lens, a faint beam, a pool
 // of light on the grass, a halo with a bright heart and a long tail that shows where the lamp looks at you): LAMP up
 // the piste (the halo behind the head seen from the valley side, candidate b), LAMP2 down the piste on its −z edge
@@ -28,7 +28,8 @@ import * as THREE from "three";
 import { BRAND } from "@kit/brand.js";
 import { rng } from "@kit/rng.js";
 import { solid, glow, glass, asShell, edgesOf, setGlow } from "@kit/build3d.js";
-import { SLOPE, DEG, groundAt, PISTE, LAMP, SIGN, FOG, LAND } from "./plan.js";
+import { SLOPE, DEG, groundAt, PISTE, LAMP, LAMP2, SIGN, FOG, LAND } from "./plan.js";
+import { dressPiste } from "./habillage.js"; // the decorator's file: the firs of the forest edge, the piste's poles
 
 const TAN = Math.tan(SLOPE * DEG);
 const INK = new THREE.Color(BRAND.ink);
@@ -41,13 +42,12 @@ const sst = (a, b, x) => {
   return t * t * (3 - 2 * t);
 };
 
-/** The second floodlight, DOWN the piste on its −z edge: seen from behind the cannon (POSE0, candidate a), its halo
- *  stands right behind the cowling. PROVISIONAL here: to move into plan.js (« À changer ailleurs », journal). */
-const LAMP2 = { at: [-3970, groundAt(-3970) + 1330, -2050], pole: [-3970, groundAt(-3970), -2050] };
-/** Where each floodlight looks: LAMP down the piste under the plume, LAMP2 up at the cannon's foot. */
+/** Where each floodlight looks: LAMP down the piste under the plume, LAMP2 up at the cannon's foot. (LAMP verified on
+ *  planche at [3000, 1347, −1560], pole on the ground below: from candidate b its halo frames the top of the cowling —
+ *  « À changer ailleurs » in the journal.) */
 const LAMPS = [
-  { ...LAMP, aim: [-1700, groundAt(-1700), 300] },
-  { ...LAMP2, aim: [-300, groundAt(-300), 0] },
+  { ...LAMP, aim: [-1700, groundAt(-1700), 300], halo: 1300 },
+  { ...LAMP2, aim: [-300, groundAt(-300), 0], halo: 1700 },
 ];
 const BEAM = { inner: 11, outer: 24, reach: 4200 }; // degrees (half-angles), cm: the pool fades past `reach`
 const COSIN = Math.cos(BEAM.inner * DEG);
@@ -167,7 +167,7 @@ function makeSky(SH) {
           float air = sky * (0.040 * exp(-above / 0.05) + 0.006);
           float off = 3.14159265 - abs(a);              // how far from straight down the valley
           float sector = exp(-off * off / 0.62);
-          float warm = uMood * sector * sky * (0.66 * exp(-above / 0.020) + 0.24 * exp(-above / 0.08));
+          float warm = uMood * sector * sky * (0.66 * exp(-above / 0.020) + 0.15 * exp(-above / 0.06));
           float hot = uMood * sector;
           vec3 col = uInk * (lines * (1.0 - 0.7 * hot) + air) + uSignal * (warm + lines * 0.75 * hot);
           gl_FragColor = vec4(col * uAmount, 1.0);
@@ -294,6 +294,7 @@ function makeGrass(shared) {
   const field = (x0, x1, z0, z1, cell) => {
     for (let x = x0; x < x1; x += cell) for (let z = z0; z < z1; z += cell) tuft(x + R() * cell, z + R() * cell);
   };
+  field(-1750, -1050, -420, 520, 13); //   a lawn where the close-ups look: under the plume, the splash (SPLASH)
   field(-3800, 1800, -2300, 2300, 46); //  where the cameras look: the cannon, under the plume, the sign
   field(-6500, -3800, -2300, 2300, 80); // down the valley
   field(1800, 5200, -2300, 2300, 80); //   up to the crest
@@ -313,6 +314,7 @@ function makeGrass(shared) {
       uniforms: { ...shared, uInk: { value: INK.clone() }, uView: { value: VIEWPORT } },
       transparent: true,
       depthWrite: false,
+      side: THREE.DoubleSide, // the strips turn clockwise on screen
       vertexShader: /* glsl */ `
         attribute float aT, aSide, aShade; attribute vec3 aRoot; attribute vec4 aBlade;
         uniform vec3 uInk; uniform vec2 uView; uniform float uAmount;
@@ -343,9 +345,9 @@ function makeGrass(shared) {
           float depth = snowAt(aRoot.xz) * L * 1.25 * (0.35 + 0.65 * uPowder);
           vCut = off.y - depth;
           float lit = lampAt(aRoot);
-          float shade = mix(0.12, 0.31, t) * (0.75 + 0.5 * aShade) + min(lit, 1.4) * 0.42 * (0.35 + 0.65 * t);
+          float shade = mix(0.07, 0.21, t) * (0.75 + 0.5 * aShade) + min(lit, 1.0) * 0.15 * (0.3 + 0.7 * t);
           vCol = uInk * shade;
-          vA = uAmount * sst(2.5, 6.0, L * ppu) * sst(10.0, 40.0, c.w);
+          vA = uAmount * sst(5.0, 13.0, L * ppu) * sst(10.0, 40.0, c.w); // a blade under ≈ 9 px is not drawn: no speckle
         }`,
       fragmentShader: /* glsl */ `
         varying float vA, vSide, vEdge, vCut; varying vec3 vCol;
@@ -380,11 +382,14 @@ function makeHalo(center, dir, radius) {
       blending: THREE.AdditiveBlending,
       vertexShader: /* glsl */ `
         uniform vec3 uCenter, uDir; uniform float uRadius, uMist; uniform vec2 uView;
-        varying vec2 vUv; varying float vFace;
+        varying vec2 vUv; varying float vFace, vHud;
+        float sst(float a, float b, float x) { float t = clamp((x - a) / (b - a), 0.0, 1.0); return t * t * (3.0 - 2.0 * t); }
         void main() {
           vec4 c = projectionMatrix * viewMatrix * vec4(uCenter, 1.0);
           float ppu = projectionMatrix[1][1] * uView.y * 0.5 / max(c.w, 1.0);
           float r = clamp(uRadius * (1.0 + 0.6 * uMist) * ppu, 150.0, 1150.0);
+          // a halo that rises behind the header (y < ≈ 410 px) melts into the dark before it gets there
+          vHud = 1.0 - sst(0.55, 0.7, c.y / max(c.w, 1.0));
           vFace = dot(normalize(cameraPosition - uCenter), uDir);
           vUv = position.xy;
           c.xy += position.xy * r * 2.0 / uView * c.w;
@@ -392,17 +397,17 @@ function makeHalo(center, dir, radius) {
         }`,
       fragmentShader: /* glsl */ `
         uniform vec3 uInk; uniform float uAmount, uMist;
-        varying vec2 vUv; varying float vFace;
+        varying vec2 vUv; varying float vFace, vHud;
         float sst(float a, float b, float x) { float t = clamp((x - a) / (b - a), 0.0, 1.0); return t * t * (3.0 - 2.0 * t); }
         void main() {
           float r2 = dot(vUv, vUv);
           if (r2 > 1.0 || uAmount < 0.002) discard;
           float face = 0.14 + 0.86 * sst(0.5, 0.95, vFace);
           float heart = exp(-r2 / 0.0011) * 1.7 * (1.0 - 0.45 * uMist);
-          float body = exp(-r2 / 0.02) * (0.5 + 0.25 * uMist);
-          float tail = exp(-sqrt(r2) / 0.2) * 0.22 * (1.0 - r2) * (1.0 + 0.6 * uMist);
+          float body = exp(-r2 / 0.04) * (0.46 + 0.25 * uMist);
+          float tail = exp(-sqrt(r2) / 0.24) * 0.24 * (1.0 - r2) * (1.0 + 0.6 * uMist);
           float streak = exp(-abs(vUv.y) / 0.011) * (1.0 - abs(vUv.x)) * 0.09;
-          float k = (heart * (0.4 + 0.6 * face) + (body + tail + streak) * face) * uAmount;
+          float k = (heart * (0.4 + 0.6 * face) + (body + tail + streak) * face) * uAmount * vHud;
           gl_FragColor = vec4(uInk * k, 1.0);
         }`,
     }),
@@ -498,8 +503,10 @@ function makeFog(shared) {
         ${GL_BASE}
         void main() {
           float x = aPuff.x + uTime * (3.0 + 5.0 * aSeed.x);
-          float m = sst(-150.0, 750.0, uFront - x + (aSeed.y - 0.5) * 900.0);
-          vec3 c = vec3(x, x * ${f(TAN)} + aPuff.z, aPuff.y);
+          float behind = uFront - x + (aSeed.y - 0.5) * 900.0;
+          float m = sst(-150.0, 750.0, behind);
+          // a tongue at the front, fuller behind it: the bank deepens toward the valley it comes from
+          vec3 c = vec3(x, x * ${f(TAN)} + aPuff.z * (0.7 + 0.5 * sst(0.0, 3200.0, behind)), aPuff.y);
           vec4 mv = viewMatrix * modelMatrix * vec4(c, 1.0);
           float r = aPuff.w * (0.7 + 0.3 * m);
           float dist = -mv.z;
@@ -530,7 +537,7 @@ function makeFog(shared) {
           float billow = sst(0.3, 0.78, n + body * 0.35 - 0.08);
           float a = vA * body * billow * 0.3 * sst(-25.0, 40.0, vGround);
           if (a < 0.002) discard;
-          vec3 col = uInk * (0.27 + 0.13 * vTop + 0.55 * min(vLit, 1.2));
+          vec3 col = uInk * ((0.22 + 0.13 * vSeed.y) * (0.8 + 0.4 * n) + 0.14 * vTop + 0.55 * min(vLit, 1.2));
           gl_FragColor = vec4(col, a);
         }`,
     }),
@@ -611,7 +618,7 @@ export function buildPiste() {
       face.position.z = 12.4;
       h.add(face);
     }
-    const halo = makeHalo(at.clone().add(dir.clone().multiplyScalar(18)), dir, 1250);
+    const halo = makeHalo(at.clone().add(dir.clone().multiplyScalar(18)), dir, L.halo);
     group.add(halo.mesh);
     halos.push(halo);
     const beam = makeBeam(L.at, dir, BEAM.reach);
@@ -619,7 +626,7 @@ export function buildPiste() {
     beams.push(beam);
     lampX.push(L.at[0]);
   }
-  anchor("lamp", LAMP.at);
+  anchor("lamp", LAMPS[0].at);
 
   /* ── the sign: a blank board on two posts (the chip writes « Ouverture / Samedi » on it) ── */
   const signMat = glass(BRAND.ink, { base: 0.05, rim: 0.4, power: 2.4, edge: 0.5 });
@@ -655,6 +662,7 @@ export function buildPiste() {
 
   anchor("land", LAND);
   anchor("crest", [PISTE.x1, groundAt(PISTE.x1), 0]);
+  const dress = dressPiste(); group.add(dress.group);
 
   const solids = [headMat, barMat];
   const glasses = [mastMat, signMat, postMat];
@@ -693,6 +701,7 @@ export function buildPiste() {
         halos[i].uniforms.uMist.value = amount * sst(lampX[i] - 600, lampX[i] + 900, front);
         beams[i].uniforms.uAmount.value = fl * sh;
       }
+      dress.update(P);
     },
   };
 }
