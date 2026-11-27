@@ -21,7 +21,7 @@ Total : **court ≈ 4 M** de jetons d'agents (3,0 à 5,5 M, 026 → 030), ≈ 55
 
 ## 2. La chaîne d'un court (voix enregistrée → film)
 
-Avant : la conversation principale garde Merwan — sujet, `faits` (sonnet), `scenariste` (session) et `contre-verif` (sonnet), en parallèle de plusieurs dossiers (`docs/salle-d-ecriture.md`), **accroches et devis voix en un seul oui pour tout le lot** (`npm run salle`), voix. Puis elle lance UN agent : `chef-de-production`, « Dossier 031, de l'architecte au rendu » + deux lignes.
+Avant : la conversation principale garde Merwan — sujet, `faits` (sonnet), `scenariste` (session), `accroche` (session, un pour tout le lot) et `contre-verif` (sonnet), en parallèle de plusieurs dossiers (`docs/salle-d-ecriture.md`), **accroches et devis voix en un seul oui pour tout le lot** (`npm run salle`), voix. Puis elle lance UN agent : `chef-de-production`, « Dossier 031, de l'architecte au rendu » + deux lignes.
 
 | Étape | Qui (type, modèle) | Parallèle | Durée visée | Ce que le chef lit |
 | --- | --- | --- | --- | --- |

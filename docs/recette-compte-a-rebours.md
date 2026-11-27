@@ -70,7 +70,7 @@ Pas de like dans ce format : il est court, et les likes viennent seuls (`docs/me
 ## La fabrication
 
 - `npm run new -- CR01 hudson "Hudson"` : un court du modèle `kit/template`, étiqueté « Compte à rebours ». Le script remplace les beats du modèle par ceux de ce format ; `npm run script` vérifie ce fichier.
-- La chaîne d'un court, allégée : `faits` (sonnet) sur le rapport officiel → `scenariste` avec ce fichier → `contre-verif` → un seul message à Merwan (accroche, coût) → voix → architecte (le décor existe : `world.js`, la page, les horloges, les repères) → première image sur planche de quatre → un agent par fichier d'acte, **quatre** à la fois au plus (CR01 : cinq fichiers pour ≈ 150 s) → relecture → rendu.
+- La chaîne d'un court, allégée : `faits` (sonnet) sur le rapport officiel → `scenariste` avec ce fichier → `accroche` (dans le lot de la semaine, avec les courts) → `contre-verif` → un seul message à Merwan (accroche, coût) → voix → architecte (le décor existe : `world.js`, la page, les horloges, les repères) → première image sur planche de quatre → un agent par fichier d'acte, **quatre** à la fois au plus (CR01 : cinq fichiers pour ≈ 150 s) → relecture → rendu.
 - Coût visé : la moitié d'un dossier (pas de décor, pas de décorateur, pas d'éclaté).
 
 ## La publication des pilotes

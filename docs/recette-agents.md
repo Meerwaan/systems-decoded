@@ -1,6 +1,6 @@
 # La recette des agents (chaîne courte)
 
-Ce que reçoit tout agent qui modélise un décor ou un système, ou qui monte un acte. Depuis le 27/10, chaque rôle est un **type d'agent** défini une fois dans `.claude/agents/` (`architecte`, `decor`, `decorateur`, `acte`, `chapitre`, `retoucheur`, `faits`, `scenariste`, `contre-verif`, `chef-de-production` ; le `scenariste` ne modélise rien : sa recette est `docs/recette-script.md`, sa chaîne `docs/salle-d-ecriture.md`) qui renvoie ici : la consigne de celui qui orchestre ne dit plus que le dossier, le fichier et deux ou trois lignes propres au dossier — l'API à rendre et la liste fermée des images à réussir sont dans `docs/<ep>-decors.md` et `docs/<ep>-actes.md`, écrits par l'architecte. La chaîne entière : `docs/chaine-optimisee.md`.
+Ce que reçoit tout agent qui modélise un décor ou un système, ou qui monte un acte. Depuis le 27/10, chaque rôle est un **type d'agent** défini une fois dans `.claude/agents/` (`architecte`, `decor`, `decorateur`, `acte`, `chapitre`, `retoucheur`, `faits`, `scenariste`, `accroche`, `contre-verif`, `chef-de-production` ; le `scenariste` et l'`accroche` ne modélisent rien : sa recette est `docs/recette-script.md`, sa chaîne `docs/salle-d-ecriture.md`) qui renvoie ici : la consigne de celui qui orchestre ne dit plus que le dossier, le fichier et deux ou trois lignes propres au dossier — l'API à rendre et la liste fermée des images à réussir sont dans `docs/<ep>-decors.md` et `docs/<ep>-actes.md`, écrits par l'architecte. La chaîne entière : `docs/chaine-optimisee.md`.
 
 ## Le cadre
 
