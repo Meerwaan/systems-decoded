@@ -35,6 +35,13 @@
       "roll": 0
     }
   },
+  "hookTitle": {
+    "lines": [
+      "Un *orteil*",
+      "annule ton but"
+    ],
+    "until": 1.42
+  },
   "post": {
     "keyword": "Hors-jeu semi-automatique",
     "caption": "Hors-jeu semi-automatique, la VAR du hors-jeu : avec l'ancienne marge, ce but comptait. À l'Euro 2024, une pointe de pied a suffi à le faire tomber. Des caméras sous le toit, vingt-deux squelettes, et un capteur caché au cœur du ballon. Cinq centimètres de marge pour l'attaquant : tu les rends… ou jamais ?",
