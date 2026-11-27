@@ -34,6 +34,7 @@ export async function build(dir, { quiet = false } = {}) {
     beats: sched.beats,
     cues: sched.cues,
     extra: ep.extra ?? {},
+    hookTitle: ep.hookTitle ?? null,
   };
   fs.writeFileSync(path.join(gen, "episode.data.js"), `window.__EPISODE = ${JSON.stringify(data)};\n`);
 

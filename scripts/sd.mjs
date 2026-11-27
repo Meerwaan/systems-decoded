@@ -28,7 +28,7 @@ if (flags.verbose) process.env.SD_VERBOSE = "1";
 
 // Every working command leaves one line in metrics/commandes.jsonl (what ran, on which episode, how long):
 // `npm run metrics` reads them back. Servers and one-line lookups are not timed.
-const TIMED = new Set(["build", "voice", "sfx", "snap", "check", "lint", "render", "review", "look", "cover", "phone", "qa"]);
+const TIMED = new Set(["build", "voice", "sfx", "snap", "check", "lint", "render", "review", "look", "cover", "phone", "coupe", "qa"]);
 const metric = { t: new Date().toISOString(), cmd, ep: /^(\d{3}|L\d{2}|HS\d{2})/.exec(args[0] ?? "")?.[0] };
 const started = Date.now();
 if (flags.draft) metric.draft = true;
@@ -119,6 +119,7 @@ const HELP = `
   npm run sfx     -- <ep>                        régénère l'habillage sonore (audio/bed.wav) — le build le fait seul quand le timing bouge
   npm run script  -- <ep>                        affiche le script, le minutage et les cues
   npm run salle   -- <ep> [<ep>…]                salle d'écriture : chaque accroche, ses mots, ses ⚠/✗ d'écriture et le devis voix (rien n'est enregistré)
+  npm run accroches [-- <ep> …] [--top 12]       banque d'accroches : chaque accroche publiée et sa tenue TikTok à 1, 3 et 10 s, puis celles du lot (agent accroche)
   npm run snap    -- <ep> [--at 1,5,12] [--zoom sel]   images de contrôle (PNG)
   npm run review  -- <ep> [--from s --to s] [--every s]   planche-contact : une image par phrase et par repère (renders/<ep>-planche.jpg)
   npm run look    -- <ep> --at 0.04,beat:mot+0.2 | --file essais.json   images d'essai côte à côte, chacune avec sa pose de caméra si on veut (renders/<ep>-essais.jpg)
@@ -132,6 +133,7 @@ const HELP = `
   npm run cover   -- <ep> [--alt 2|3]   (un long : renders/<ep>-miniature[-2|-3].png, depuis thumb, thumb2, thumb3)
   npm run cover   -- <ep>                        couverture de grille (PNG 1080×1920 dans renders/)
   npm run phone   -- <ep>                        copie du film sous 30 Mio (renders/<ep>-iphone.mp4) : ce que l'app Claude peut envoyer au téléphone hors du Wi-Fi
+  npm run coupe   -- <ep> [--apres comment] [--marge 0.6]   version TikTok : le film arrêté sur la question du commentaire (renders/<ep>-tiktok.mp4)
   npm run brand                                  exporte la photo de profil (brand/avatar.svg → .png)
   npm run chrono  -- <ep> <étape> | stop | agent <nom> --jetons N | jauge --session N --hebdo N   le chronomètre de la fabrication
   npm run metrics [-- <ep>]                      ce que coûte un dossier (temps, jetons, calcul) et ce qu'il rapporte (audience)
@@ -248,6 +250,12 @@ try {
       }
       break;
     }
+    case "accroches": {
+      // the hook bank: every published hook next to its 1/3/10 s hold on TikTok, then the lot being written
+      const { accroches } = await import("./accroches.mjs");
+      accroches(args, { top: flags.top ? Number(flags.top) : undefined });
+      break;
+    }
     case "salle": {
       // the writers' room: every script of a batch, its numbers, its checks and its voice quote — nothing recorded
       const { salle } = await import("./salle.mjs");
@@ -328,6 +336,14 @@ try {
         out: flags.out ? path.resolve(String(flags.out)) : null, // a trial goes outside renders/: Merwan sees renders/
         gpu: !!flags.gpu,
       });
+      break;
+    }
+    case "coupe": {
+      const { coupe } = await import("./coupe.mjs");
+      const opts = {};
+      if (flags.apres) opts.apres = String(flags.apres);
+      if (flags.marge != null) opts.marge = Number(flags.marge);
+      coupe(resolveEpisode(args[0]), opts);
       break;
     }
     case "phone": {

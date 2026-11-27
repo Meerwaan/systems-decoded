@@ -329,6 +329,7 @@ function dossiers() {
         cover: rendered(`${dir}-couverture.png`),
         preview: rendered(`${dir}-apercu.mp4`),
         phone: rendered(`${dir}-iphone.mp4`), // the copy under 30 Mio (npm run phone): what the page plays, when it is the same film
+        tiktok: rendered(`${dir}-tiktok.mp4`), // the film stopped on the comment question (npm run coupe): what goes on TikTok
         mute: rendered(`${dir}-apercu-muet.mp4`), // a film waiting for its voice
       };
       if (files.cover) files.thumb = { url: `/vignette/${encodeURIComponent(dir)}`, mtime: files.cover.mtime };
