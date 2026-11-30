@@ -318,6 +318,27 @@ export function makeDresser({ order = 26, tone = 1, seed = 11 } = {}) {
       return api;
     },
     /**
+     * A front-loading washing machine standing on the floor (`at`: the middle of its base, front +z turned by `rotY`):
+     * its case, the control strip with its knob and the drawer, the porthole — a thick ring and its glass — and the
+     * drum's mouth behind it. A bathroom, a kitchen, « chez toi » (060: under the water heater, the heures creuses).
+     */
+    washer({ at, w = 60, h = 85, d = 58, rotY = 0 }) {
+      const m = matrix({ at, rotY });
+      part(m, G.flat, box(w, h, d, 1.2), { pos: [0, h / 2, 0], lines: "fine" });
+      const fz = d / 2 + 0.1; // its front
+      line(m, L.faint, [-w / 2 + 1, h - 12, fz], [w / 2 - 1, h - 12, fz]); // the control strip's lower edge
+      const [x0, x1] = [-w / 2 + 3, -w / 2 + 19]; // the detergent drawer
+      for (const [a, b] of [[[x0, h - 3], [x1, h - 3]], [[x0, h - 10], [x1, h - 10]], [[x0, h - 3], [x0, h - 10]], [[x1, h - 3], [x1, h - 10]]])
+        line(m, L.faint, [...a, fz], [...b, fz]);
+      part(m, G.round, cyl(2.4, 1.6, 0.4, 28), { pos: [w * 0.22, h - 6.5, fz + 0.6], rotX: 90 * DEG }); // the knob
+      const py = h * 0.45;
+      const r = w * 0.27;
+      part(m, G.round, new THREE.TorusGeometry(r, 2.2, 12, 64), { pos: [0, py, fz + 1.4] }); // the porthole's ring
+      part(m, G.round, cyl(r - 1.5, 1.2, 0.3, 48), { pos: [0, py, fz + 1.8], rotX: 90 * DEG }); // its glass
+      ringLine(m, L.faint, [0, py, fz - 6], r * 0.92, 40, "xy"); // the drum's mouth, behind
+      return api;
+    },
+    /**
      * A drawer trolley on casters (the anaesthetist's cart, a workshop's): its body, the seams and handles of its
      * drawers on its front (+z, turned by `rotY`), a rim round its top; `syringes`: that many lying on it, ready.
      */

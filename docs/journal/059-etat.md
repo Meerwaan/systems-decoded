@@ -54,3 +54,8 @@ architecte → décors → habillage → image 0 (planche de 4) → actes-maj �
 - Pour la conversation principale : 059-vannes-ferment raté dans la banque (à refaire ou retirer) ; réserve 059-helice-demarre + 059-goutte-gele (56 cr) facultative ; kit : keyFigure négatif (trait d'union), `.co__t` XL dans brand.css.
 - Jetons d'agents du dossier ≈ 4,8 M (architecte 0,38 · décors 1,03 · décorateur 0,28 · actes 1,28 · retouches 0,69 · son 0,27).
 - Jauge de fin : fenêtre 13 %, hebdo 86 % (remise à zéro hebdo 27/11 07:00 UTC).
+
+## 27/11 19:30 — passe plan de décembre (titre-choc + version TikTok)
+- Titre-choc rendu : « À −2 °C, / ce canon *refuse* » (`hookTitle`, validé par Merwan le 27/11). Lisible à 270 px sans le son (gerbe grise derrière, zone haute vide, sujet éclairé 66 %). Le `check` signalait un chevauchement avec le chiffre géant « −2 DEGRÉS » (acte 1, 2,77 → 4,92 s) : `hookTitle` passe en forme objet avec `until: 2.7` (comme le 058), le texte et la scène sont inchangés ; le chiffre prend la relève à « Moins deux ». `renders/059-canon-a-neige.mp4` remplacé (92,14 s).
+- Version TikTok : `renders/059-canon-a-neige-tiktok.mp4`, 78,9 s (−14 %), arrêtée sur « …ou celle du ciel ? » ; copie téléphone `…-iphone.mp4` 29,1 Mio ; textes `node scripts/posts.mjs` (titre 87 car., légende IG 405 car.).
+- qa final : ✓ aucune image parasite · ✓ voix calée (écart 0 ms, corrélation min 0,978) · −14,05 LUFS, crête vraie −1,68 dBTP · première seconde éclairée 66 % · aucun son sur un mot. Reste à Merwan : écoute en cabine (voix notée « MÊME TON PARTOUT »).

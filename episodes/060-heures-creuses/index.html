@@ -13,12 +13,14 @@
       /* le second compteur de l'en-tête (.hud__count est signal par défaut) */
       #hud-count { color: var(--ink); }
       /* les étiquettes : couleur fixée par identifiant (.chip--live est signal par défaut) */
-      #chip-toi { color: var(--ink); }
-      #chip-coeur { color: var(--veille); }
+      #chip-commande, #chip-repos, #chip-nuit, #chip-auto { color: var(--veille); }
+      #chip-pleines { color: var(--signal); }
+      /* hidden until an act brings them (D.chip) */
+      #chip-commande, #chip-repos, #chip-nuit, #chip-auto, #chip-pleines { opacity: 0; }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="91.733" data-width="1080" data-height="1920">
+    <div id="root" data-labels="xl" data-composition-id="main" data-start="0" data-duration="91.733" data-width="1080" data-height="1920">
       <canvas id="stage" width="1080" height="1920"></canvas>
       <div id="vignette" class="layer"></div>
       <div id="hud-shade"></div>
@@ -28,8 +30,8 @@
       <header id="hud">
         <div class="hud__tag"><i class="hud__dot"></i><span>Dossier 060</span></div>
         <div class="hud__title" id="hud-title">Heures creuses</div>
-        <div class="hud__clock" id="hud-clock">T−3,0 s</div>
-        <div class="hud__count" id="hud-count"><span id="hud-count-l">Mesure</span><b id="hud-count-v">0</b></div>
+        <div class="hud__clock" id="hud-clock">12:00:00</div>
+        <div class="hud__count" id="hud-count"><span id="hud-count-l">Heures</span><b id="hud-count-v">creuses</b></div>
         <div class="hud__rule"></div>
         <nav class="hud__acts">
           <span>01 Menace</span><span>02 Autopsie</span><span>03 Réponse</span>
@@ -37,22 +39,27 @@
         </nav>
       </header>
 
-      <!-- 01 · MENACE (acte1.js) -->
-      <div id="chip-toi" class="chip chip--live"><b>Toi</b></div>
+      <!-- 02 · AUTOPSIE (acte2b.js) : le principe — un nom par étiquette, aucun chiffre (les chiffres dits sont des keyFigure) -->
+      <div id="chip-commande" class="chip chip--live"><span>Le petit courant</span><b>Commande</b></div>
 
-      <!-- 02 · AUTOPSIE (acte2.js) -->
-      <div id="chip-coeur" class="chip chip--live"><span>Le cœur</span><b>En veille</b></div>
+      <!-- 03 · RÉPONSE (acte3.js) : une seule chose à la fois dans la zone haute -->
+      <div id="chip-repos" class="chip chip--live"><span>Contacteurs</span><b>Au repos</b></div>
+      <div id="chip-nuit" class="chip chip--live"><span>La chauffe</span><b>Passe à la nuit</b></div>
+
+      <!-- fin.js : la manette (le commentaire) -->
+      <div id="chip-auto" class="chip chip--live"><span>Manette</span><b>Auto</b></div>
+      <div id="chip-pleines" class="chip chip--live"><span>Marche forcée</span><b>Heures pleines</b></div>
 
 
       <!-- 03 · RÉPONSE (acte3.js) : un seul panneau à la fois dans la zone haute -->
 
       <!-- la chute (fin.js) : l'idée reçue, barrée, puis corrigée -->
       <div id="retitle">
-        <div class="kicker" id="retitle-k">Ce qui te sauve</div>
+        <div class="kicker" id="retitle-k">Heures creuses</div>
         <div id="retitle-main">
           <span id="retitle-slot">
-            <span id="retitle-a">L'idée reçue<i id="retitle-strike"></i></span>
-            <span id="retitle-b" class="is-veille">La vérité</span>
+            <span id="retitle-a">Seulement la nuit<i id="retitle-strike"></i></span>
+            <span id="retitle-b" class="is-veille">Le réseau choisit</span>
           </span>
         </div>
       </div>
@@ -68,10 +75,10 @@
       </section>
 
       <section id="next">
-        <div class="panel__h"><span>Prochain dossier · 000</span><span>Classé</span></div>
+        <div class="panel__h"><span>Prochain dossier · 061</span><span>Classé</span></div>
         <div id="next-title"><span id="next-redact"></span></div>
         <!-- un seul fait comme appât ; aucun chiffre qui ne soit déjà sourcé -->
-        <div id="next-fact"><span>Un fait, un seul.</span></div>
+        <div id="next-fact"><span>Son test : un seul cycle. La vraie alerte en fait trois.</span></div>
         <div id="next-cta"><span>S'abonner pour l'ouvrir</span><span>+</span></div>
       </section>
 
@@ -86,14 +93,9 @@
       <!-- la question du commentaire posée en DEUX réponses (duelCall, fin.js) : chacune s'allume quand la voix la dit, le film ne
            répond jamais à la place du spectateur — prendre parti fait commenter. Une question fermée à deux issues seulement. -->
       <div id="duel">
-        <div class="kicker">La tienne ?</div>
-        <div id="duel-row"><span id="duel-a" class="duel__opt">Réponse A</span><span class="duel__or">ou</span><span id="duel-b" class="duel__opt">Réponse B</span></div>
+        <div class="kicker">Ta manette ?</div>
+        <div id="duel-row"><span id="duel-a" class="duel__opt">Auto</span><span class="duel__or">ou</span><span id="duel-b" class="duel__opt">Marche forcée</span></div>
         <div id="duel-you"><span>À toi · en commentaire</span><i id="duel-caret"></i></div>
-      </div>
-      <div id="cta-field">
-        <div class="kicker">La question de l'accroche ?</div>
-        <!-- la réponse est déjà là, à chasse fixe : elle se révèle par sa largeur (commentCall, chars = son nombre de lettres) -->
-        <div id="cta-field-v"><span id="cta-typed" class="is-veille">RÉPONSE</span><span id="cta-caret"></span></div>
       </div>
 
       <div id="callouts" class="layer"></div>

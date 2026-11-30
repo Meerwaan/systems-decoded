@@ -90,6 +90,7 @@ L'habillage suit un nombre qui existe déjà : le `shell` du décor (quand le d�
 | `trolley({ at, w, d, h, drawers, syringes })` | un chariot à tiroirs sur roulettes (anesthésie, atelier), façade vers +z, quelques seringues posées dessus (024) |
 | `drip({ at, h, bags })` | un pied à perfusion : piètement à cinq branches, barre, poches (la plus entamée plus basse), tubulures enroulées (024) |
 | `boom({ from, at, w, h })` | un bras de plafond et son écran, un tracé de cœur fixe dessus — jamais un balayage (024) |
+| `washer({ at, w, h, d, rotY })` | un lave-linge à hublot posé au sol, façade vers +z : caisse, bandeau, bac, bouton, hublot (060) |
 
 Les objets sont aux dimensions réelles en centimètres ; ceux qui ont une face (`socket`, `clock`, `window`) la tournent avec `rotY`. **Le catalogue grandit dossier après dossier** : une brique écrite pour un épisode et qui resservira entre dans `details.js`, avec sa ligne dans ce tableau. Pour les longs, les prochaines à écrire sont celles de l'usine : chemins de câbles et tuyauteries au plafond, marquages au sol en pointillé, palettes, rampes de lumière, poussière dans un faisceau, silhouettes de verre au loin.
 

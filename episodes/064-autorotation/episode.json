@@ -84,6 +84,10 @@
     "Annonce du dossier suivant (065, portique antivol) : dans certaines étiquettes acousto-magnétiques, une lamelle résonne à 58 kHz — brevet [P], dossier de faits du 065 ; « certaines », jamais « toutes »",
     "Image : l'hélicoptère (silhouette d'AS350), le col, la cabine, la chaîne levier-pales-transmission, la roue libre, les flèches d'air et l'indicateur à double aiguille sont reconstitués ; aucune image réelle du col ; le disque qui touche la poutre de queue à l'arrondi (BEA § 3) n'est ni montré ni dit ; la voix ne juge pas le pilote (le BEA ne recherche aucune faute)"
   ],
+  "hookTitle": [
+    "Autorotation :",
+    "tu es *dedans*"
+  ],
   "beats": [
     {
       "id": "accroche",
@@ -92,7 +96,7 @@
       "voAlt": [
         "[firm, matter-of-fact] Ton moteur lâche. Et ton hélico ne tombe pas comme une pierre."
       ],
-      "voir": "Contre-plongée très basse sous l'hélicoptère, l'événement déjà en cours : un AS350 aux rayons X sur 40 % de la largeur, vu de trois quarts dessous, au-dessus d'un col alpin ; une fumée noire sort du capot moteur (signal) ; les pales encore floues, le moyeu rotor plein liseré de vert, petit mais lisible ; l'herbe d'altitude se couche sous le souffle et le sol monte vers nous. Sur « pas », il descend sans chuter : le disque tourne, régulier, et l'hélico glisse le long de la pente."
+      "voir": "Contre-plongée au ras de l'herbe du col alpin, l'événement déjà en cours : l'hélicoptère (silhouette d'AS350) plein, arêtes claires, éclairé de côté par le soleil bas de fin de journée, vu de trois quarts dessous sur 40 % de la largeur, qui descend vers nous ; une fumée noire sort du capot moteur (signal) ; par la bulle de la cabine, en verre aux rayons X, quatre silhouettes pleines : toi aux commandes, la main gauche sur le levier, et tes trois passagers ; les pales encore floues, le moyeu rotor plein liseré de vert, petit mais lisible ; l'herbe d'altitude se couche sous le souffle. Derrière lui, la paroi du col dans l'ombre : le fond reste sombre dans la zone haute, qui est au titre-choc, rien d'autre avant sa sortie (le disque flou affleure sous le titre) ; l'hélico cadré dessous, éclairé sur plus d'un quart de sa bande. Sur « pas », il descend sans chuter : le disque tourne, régulier, et l'hélico glisse le long de la pente."
     },
     {
       "id": "promesse",

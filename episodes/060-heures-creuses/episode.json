@@ -23,16 +23,23 @@
       "creuses"
     ],
     "cam": {
-      "tx": 0,
-      "ty": 8,
-      "tz": 0,
-      "d": 120,
-      "az": -40,
-      "el": 14,
-      "shift": -430,
+      "tx": 4,
+      "ty": 17,
+      "tz": 3,
+      "d": 165,
+      "az": -38,
+      "el": 30,
+      "shift": -400,
       "side": 0,
-      "fov": 28,
+      "fov": 30,
       "roll": 0
+    },
+    "state": {
+      "heart": 0,
+      "coil": 1,
+      "litCoil": 1,
+      "dry": 1,
+      "litContacts": 1
     }
   },
   "post": {
@@ -82,7 +89,13 @@
     "Les heures creuses sont déterminées par le gestionnaire du réseau — CRE, FAQ du 06/02/2025 [P]",
     "Sélecteur du contacteur à trois positions (arrêt, auto, marche forcée) ; en marche forcée, le ballon chauffe aussi en heures pleines — Choisir, TotalEnergies [S]",
     "Épinglé : heures pleines / heures creuses lancées dans les années 60 avec les premières centrales nucléaires — CRE, FAQ du 06/02/2025 [P]",
-    "Prochain dossier (061) : le test du premier mercredi ne dure qu'un cycle (1 min 41 s), la vraie alerte en fait trois — arrêté du 23/03/2007 [P, donné par la consigne]"
+    "Prochain dossier (061) : le test du premier mercredi ne dure qu'un cycle (1 min 41 s), la vraie alerte en fait trois — arrêté du 23/03/2007 [P, donné par la consigne]",
+    "L'image reconstitue : l'intérieur du contacteur (bobine, armature, deux contacts : le principe est sourcé [S], le dessin est illustratif) ; le cadran de 24 h sur l'écran du Linky (le vrai Linky n'affiche pas ce cadran : une image du calendrier) ; la place du ballon derrière le mur ; les points des foyers sur la carte (aucun nombre de ballons n'est sourcé, aucun n'est affiché) ; la courbe du réseau (sa forme est illustrative : seuls 1 GW à 12 h et 2,4 GW à 12 h 30 sont sourcés) ; les rangées de tableaux. Aucune coupure à l'image : en 2022 la chauffe se déplace vers la nuit (Enedis, 16/11/2022)",
+    "L'en-tête : l'heure de l'histoire (scénario : midi pile, l'hiver ; en 2022, de 11 h 59 min 50 s à 12 h 30) et la plage où est le compteur, « heures creuses » ou « pleines » (scénario pour aujourd'hui ; en 2022, la chauffe liée aux heures creuses de 12 h à 14 h — Enedis, 16/11/2022 [P])"
+  ],
+  "hookTitle": [
+    "Heures creuses",
+    "ça *change*"
   ],
   "beats": [
     {
@@ -92,7 +105,7 @@
       "voAlt": [
         "[firm, matter-of-fact] Ton tableau électrique fait clac. Personne n'y a touché."
       ],
-      "voir": "Contre-plongée sur le tableau d'un couloir vide, porte ouverte : le contacteur jour-nuit aux rayons X sur 40 % de la largeur, sa bobine pleine tire l'armature et les deux contacts claquent fermés dès l'image 1 ; derrière, flou, la cuve du ballon aux rayons X où la résistance passe du gris à l'orange signal (code de chaleur, pas une incandescence). Aucune main dans le cadre."
+      "voir": "Contre-plongée au ras du bas du tableau, dans le couloir sombre d'un appartement, porte du placard ouverte, l'événement déjà en cours : le contacteur jour-nuit plein, arêtes claires, éclairé sur son halo, de trois quarts sur 40 % de la largeur, capot de verre : sa bobine tire l'armature et ses deux contacts claquent fermés dès l'image 1 (un bref éclat au contact), sa manette immobile et sans texte ; autour, le reste du tableau aux rayons X ; derrière lui, dans le mur, la cuve du ballon aux rayons X où la résistance passe du gris à l'orange signal (code de chaleur, pas une incandescence). Aucune main dans le cadre. Le haut du placard reste noir : la zone haute est au titre-choc, rien d'autre (ni étiquette, ni chiffre, ni Linky) avant sa sortie ; le contacteur cadré dessous, éclairé sur plus d'un quart de sa bande."
     },
     {
       "id": "promesse",
@@ -199,13 +212,33 @@
   ],
   "cues": {
     "choc": "accroche:clac",
-    "tobench": "ouvre:on-0.14",
+    "pile": "scene:pile",
+    "eteint": "scene:éteindre",
+    "obeir": "scene:obéir",
+    "tobench": "ouvre-0.12",
     "explode": "ouvre:on",
-    "tozero": "zero-0.12",
-    "trigger": "reponse:repos-0.05",
+    "sec": "eclate:sec",
+    "ampere": "eclate:ampères",
+    "bobine": "eclate:bobine",
+    "toprincipe": "principe-0.12",
+    "k20": "principe:vingt",
+    "reecrit": "repos:réécrit",
+    "tozero": "zero-0.3",
+    "midi22": "zero:midi",
+    "ferment": "reponse:ferment",
+    "trigger": "reponse:repos",
+    "k43": "reponse:quatre",
+    "nuit": "reponse:nuit",
+    "k24": "reponse:deux",
     "toverdict": "chute-0.12",
     "verdict": "chute:plus",
+    "vrai": "chute:celles",
     "tocta": "comment-0.12",
+    "auto2": "comment:auto#2",
+    "forcee2": "comment:forcée#2",
+    "k93": "promesse:neuf",
+    "cycle": "abo:cycle",
+    "trois": "abo:trois",
     "toloop": "boucle-0.12",
     "rewind": "boucle:hurle"
   },
@@ -263,31 +296,62 @@
       "file": "amb-tension.wav",
       "loop": true,
       "from": 0,
-      "gain": -16,
+      "to": 92,
+      "gain": -19,
+      "bus": "under",
+      "fade": 0.05,
       "curve": [
         [
           0,
           0.8
         ],
         [
+          "obeir",
+          0.9
+        ],
+        [
+          "tobench",
+          0.6
+        ],
+        [
           "explode",
-          0.5
+          0.35
+        ],
+        [
+          "toprincipe",
+          0.4
+        ],
+        [
+          "reecrit",
+          0.6
         ],
         [
           "tozero",
           0.9
         ],
         [
+          "midi22",
+          1
+        ],
+        [
           "trigger",
           1
         ],
         [
-          "toverdict",
+          "trigger+0.5",
           0.45
         ],
         [
-          "tocta",
+          "toverdict",
           0.4
+        ],
+        [
+          "tocta",
+          0.3
+        ],
+        [
+          "toloop",
+          0.6
         ],
         [
           "rewind",
@@ -297,9 +361,312 @@
     },
     {
       "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "to": 92,
+      "gain": -19,
+      "bus": "under",
+      "fade": 0.05,
+      "curve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          "obeir",
+          0.9
+        ],
+        [
+          "tobench",
+          0.6
+        ],
+        [
+          "explode",
+          0.35
+        ],
+        [
+          "toprincipe",
+          0.4
+        ],
+        [
+          "reecrit",
+          0.6
+        ],
+        [
+          "tozero",
+          0.9
+        ],
+        [
+          "midi22",
+          1
+        ],
+        [
+          "trigger",
+          1
+        ],
+        [
+          "trigger+0.5",
+          0.45
+        ],
+        [
+          "toverdict",
+          0.4
+        ],
+        [
+          "tocta",
+          0.3
+        ],
+        [
+          "toloop",
+          0.6
+        ],
+        [
+          "rewind",
+          0.8
+        ]
+      ],
+      "offset": 5
+    },
+    {
+      "type": "sample",
+      "file": "amb-interieur-nuit.wav",
+      "loop": true,
+      "from": 0,
+      "to": "promesse:Dès-0.12",
+      "gain": -27,
+      "bus": "under",
+      "fade": 0.08
+    },
+    {
+      "type": "sample",
+      "file": "amb-interieur-nuit.wav",
+      "loop": true,
+      "from": "promesse:Ta-0.13",
+      "to": "tobench",
+      "gain": -27,
+      "bus": "under",
+      "fade": 0.08
+    },
+    {
+      "type": "sample",
+      "file": "amb-interieur-nuit.wav",
+      "loop": true,
+      "from": "toprincipe",
+      "to": "repos-0.12",
+      "gain": -27,
+      "bus": "under",
+      "fade": 0.08
+    },
+    {
+      "type": "sample",
+      "file": "amb-interieur-nuit.wav",
+      "loop": true,
+      "from": "reponse:Les-0.12",
+      "to": "nuit",
+      "gain": -27,
+      "bus": "under",
+      "fade": 0.08
+    },
+    {
+      "type": "sample",
+      "file": "amb-interieur-nuit.wav",
+      "loop": true,
+      "from": "tocta",
+      "to": "abo-0.24",
+      "gain": -27,
+      "bus": "under",
+      "fade": 0.08
+    },
+    {
+      "type": "sample",
+      "file": "amb-interieur-nuit.wav",
+      "loop": true,
+      "from": "toloop",
+      "to": 92,
+      "gain": -27,
+      "bus": "under",
+      "fade": 0.08
+    },
+    {
+      "type": "sample",
+      "file": "amb-electrique.wav",
+      "loop": true,
+      "from": "promesse:Dès-0.12",
+      "to": "promesse:Ta-0.13",
+      "gain": -28,
+      "bus": "under",
+      "fade": 0.08
+    },
+    {
+      "type": "sample",
+      "file": "amb-electrique.wav",
+      "loop": true,
+      "from": "bobine-0.05",
+      "to": "toprincipe",
+      "gain": -30,
+      "bus": "under",
+      "fade": 0.25
+    },
+    {
+      "type": "sample",
+      "file": "amb-electrique.wav",
+      "loop": true,
+      "from": "tozero",
+      "to": "reponse:Les-0.12",
+      "gain": -28,
+      "bus": "under",
+      "fade": 0.08,
+      "curve": [
+        [
+          "tozero",
+          0.7
+        ],
+        [
+          "zero:ballons",
+          1
+        ],
+        [
+          "reponse:pile",
+          1
+        ],
+        [
+          "reponse:pile$+0.25",
+          0.5
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "amb-electrique.wav",
+      "loop": true,
+      "from": "nuit",
+      "to": "toverdict",
+      "gain": -28,
+      "bus": "under",
+      "fade": 0.08,
+      "curve": [
+        [
+          "nuit",
+          0.8
+        ],
+        [
+          "k24",
+          0.8
+        ],
+        [
+          "reponse:moins",
+          0.35
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "060-resistance-chauffe.wav",
+      "loop": true,
+      "from": 0.2,
+      "to": 2.6,
+      "offset": 0.4,
+      "gain": -8,
+      "bus": "under",
+      "fade": 0.3,
+      "curve": [
+        [
+          0.2,
+          0.4
+        ],
+        [
+          1.6,
+          1
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "060-resistance-chauffe.wav",
+      "loop": true,
+      "from": "scene:chauffer",
+      "to": "eteint+0.02",
+      "offset": 0.4,
+      "gain": -8,
+      "bus": "under",
+      "fade": 0.04
+    },
+    {
+      "type": "sample",
+      "file": "060-resistance-chauffe.wav",
+      "loop": true,
+      "from": "eteint+0.45",
+      "to": "eteint+1.65",
+      "offset": 0.4,
+      "gain": -8,
+      "bus": "under",
+      "fade": 0.5
+    },
+    {
+      "type": "sample",
+      "file": "060-resistance-chauffe.wav",
+      "loop": true,
+      "from": "principe:chauffe",
+      "to": "repos-0.12",
+      "offset": 0.4,
+      "gain": -8,
+      "bus": "under",
+      "fade": 0.15
+    },
+    {
+      "type": "sample",
+      "file": "amb-vent.wav",
+      "loop": true,
+      "from": "abo-0.24",
+      "to": "toloop",
+      "gain": -30,
+      "bus": "under",
+      "fade": 0.08
+    },
+    {
+      "type": "sample",
+      "file": "061-sirene-montee.wav",
+      "loop": true,
+      "from": "abo:test",
+      "to": 89,
+      "gain": -29,
+      "bus": "under",
+      "fade": 0.3
+    },
+    {
+      "type": "sample",
+      "file": "061-sirene-descente.wav",
+      "loop": true,
+      "from": 88.85,
+      "to": 91.73,
+      "gain": -29,
+      "bus": "under",
+      "fade": 0.35
+    },
+    {
+      "type": "sample",
       "file": "sig-dossier.wav",
       "at": 0.02,
       "gain": -8,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "060-contacteur-ferme.wav",
+      "at": 0.09,
+      "dur": 0.45,
+      "fade": 0.15,
+      "gain": -3,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "060-contacteur-ferme.wav",
+      "at": "scene:pile$-0.02",
+      "dur": 0.45,
+      "fade": 0.15,
+      "gain": -5,
       "bus": "main"
     },
     {
@@ -336,38 +703,99 @@
     },
     {
       "type": "sample",
-      "file": "riser.wav",
-      "at": "tozero-2",
-      "to": "tozero",
-      "offset": 1.5,
-      "gain": -22
+      "file": "060-contact-sec.wav",
+      "at": "eclate:contact$+0.01",
+      "dur": 0.1,
+      "fade": 0.03,
+      "gain": -12,
+      "bus": "main"
     },
     {
       "type": "sample",
-      "file": "impact-lourd.wav",
-      "at": "tozero",
+      "file": "060-contacteur-retombe.wav",
+      "at": "eclate:contacts$+0.09",
+      "dur": 0.35,
+      "fade": 0.1,
       "gain": -17,
       "bus": "main"
     },
     {
       "type": "sample",
-      "file": "impact-lourd.wav",
-      "at": "trigger",
-      "gain": -15,
+      "file": "060-contact-sec.wav",
+      "at": "principe:Un$",
+      "dur": 0.1,
+      "fade": 0.03,
+      "gain": -12,
       "bus": "main"
     },
     {
       "type": "sample",
+      "file": "060-contacteur-ferme.wav",
+      "at": "principe:ferme-0.04",
+      "dur": 0.45,
+      "fade": 0.15,
+      "gain": -6,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "060-contacteur-ferme.wav",
+      "at": "repos:heures-0.30",
+      "dur": 0.45,
+      "fade": 0.15,
+      "gain": -6,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "060-contacteur-retombe.wav",
+      "at": "repos:jour-0.07",
+      "dur": 0.35,
+      "fade": 0.1,
+      "gain": -14,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "tozero",
+      "gain": -19,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "060-vague-contacteurs.wav",
+      "at": "reponse:pile-0.04",
+      "dur": 0.75,
+      "fade": 0.3,
+      "gain": -1,
+      "bus": "main"
+    },
+    {
+      "type": "hush",
+      "from": "reponse:moins$",
+      "to": "toverdict-0.08",
+      "depth": -14
+    },
+    {
+      "type": "sample",
       "file": "impact-sec.wav",
-      "at": "verdict",
-      "gain": -15
+      "at": "toverdict",
+      "gain": -11
+    },
+    {
+      "type": "sample",
+      "file": "disjoncteur.wav",
+      "at": "comment:forcée$+0.01",
+      "gain": -16,
+      "bus": "main"
     },
     {
       "type": "sample",
       "file": "sig-boucle.wav",
-      "at": "rewind",
-      "gain": -8,
-      "offset": 0.6
+      "at": "rewind-0.22",
+      "offset": 0.6,
+      "gain": -8
     }
   ]
 }

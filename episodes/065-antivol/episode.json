@@ -84,6 +84,10 @@
     "Annonce : à 50 km/h sur la neige, ≈ 49 m pour s'arrêter en pneu été contre ≈ 30 m en pneu hiver (« une vingtaine de mètres plus loin ») — essai Autobild 2025 via testpneus.fr [S]",
     "Épinglé : l'étiquette RF, circuit accordé sur 8,2 MHz, rendue inutilisable à la caisse par un champ fort qui claque son condensateur — en.wikipedia EAS [S, article signalé peu sourcé]"
   ],
+  "hookTitle": [
+    "Tu as payé,",
+    "l'antivol *sonne*"
+  ],
   "beats": [
     {
       "id": "accroche",
@@ -92,7 +96,7 @@
       "voAlt": [
         "[firm, matter-of-fact] Ton sac passe. Le portique sonne. Et tu as tout payé."
       ],
-      "voir": "Plan bas au ras du sol, entre les deux bornes du portique vues d'en bas, l'événement déjà en cours : un sac de courses tenu à bout de bras passe au premier plan sur 40 % de la largeur ; aux rayons X dans le sac, une boîte, et collée dessous une étiquette dont la lamelle frémit en vert veille devant le halo ; derrière, la porte vitrée et la nuit de décembre. Sur « sonne », les voyants des deux bornes passent au rouge signal et pulsent ; sur « payé », le ticket de caisse dépasse de la poche du client."
+      "voir": "Plan bas au ras du sol, entre les deux bornes du portique vues d'en bas, l'événement déjà en cours : un sac de courses plein, éclairé par la lumière du magasin, tenu à bout de bras, passe au premier plan sur 40 % de la largeur ; dans une fenêtre aux rayons X du sac, une boîte, et collée dessous l'étiquette pleine dont la lamelle frémit en vert veille sur son halo ; les deux bornes montent de part et d'autre du cadre, entre elles la porte vitrée et la nuit de décembre, et derrière, flou près de la porte, le vigile aux rayons X. La nuit derrière la porte reste sombre dans la zone haute, encadrée par les bornes : elle est au titre-choc, rien d'autre avant sa sortie ; le sac cadré dessous, éclairé sur plus d'un quart de sa bande. Sur « sonne », les voyants des deux bornes passent au rouge signal et pulsent ; sur « payé », le ticket de caisse dépasse de la poche du client."
     },
     {
       "id": "promesse",

@@ -86,6 +86,10 @@
     "Épinglé : les sirènes n'alertent qu'environ 35 % de la population (70 % par SMS) — étude Cyprès (Bouches-du-Rhône) citée par le rapport du Sénat n° 480 [S]",
     "Annonce du 062 : quand tu appelles le 112, ton téléphone cherche ta position (une vingtaine de secondes) et l'envoie seul aux secours — EENA [P], fait donné par la consigne du dossier 062"
   ],
+  "hookTitle": [
+    "Ta sirène :",
+    "*pas* un test"
+  ],
   "beats": [
     {
       "id": "accroche",
@@ -94,7 +98,7 @@
       "voAlt": [
         "[firm, matter-of-fact] Ta sirène hurle. Une usine brûle. Le feu a cinq heures d'avance."
       ],
-      "voir": "Contre-plongée depuis le pied du mât, sur un toit de Rouen à l'aube, l'événement déjà en cours : la sirène électromécanique sur 40 % de la largeur, vue de dessous et de trois quarts, ses pavillons qui vibrent, le rotor flou derrière la grille, des fronts de pression qui partent en cercles ; des pigeons s'arrachent du toit dès l'image 1. Derrière elle, à l'horizon, la colonne de fumée noire de l'usine en feu, lueur rouge à sa base (signal). Sur « avance », la caméra recule d'un rien : le panache s'étire déjà jusqu'au bord du cadre au-dessus de la ville, le jour se lève sous lui."
+      "voir": "Contre-plongée depuis le pied du mât, sur un toit de Rouen à l'aube, l'événement déjà en cours : la sirène électromécanique pleine, arêtes claires, sur son halo, le flanc éclairé par la lueur rouge de l'incendie, vue de dessous et de trois quarts sur 40 % de la largeur, ses pavillons qui vibrent, le rotor flou derrière la grille, des fronts de pression qui partent en cercles ; des pigeons s'arrachent du toit dès l'image 1. Derrière elle, à l'horizon, la colonne de fumée noire de l'usine en feu, lueur rouge à sa base (signal) : le panache noircit le ciel au-dessus et porte le titre-choc dans la zone haute, où rien d'autre n'entre avant sa sortie ; la sirène cadrée dessous, éclairée sur plus d'un quart de sa bande. Sur « avance », la caméra recule d'un rien : le panache s'étire déjà jusqu'au bord du cadre au-dessus de la ville, le jour se lève sous lui."
     },
     {
       "id": "promesse",

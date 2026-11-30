@@ -89,6 +89,13 @@
     "La scène est un scénario typique : une nuit sans neige naturelle, une piste encore en herbe, une station qui ouvre samedi, un brouillard qui fait passer l'air de +2 à −2 °C ; aucun cas daté n'a été trouvé — dossier de faits § 2",
     "L'image reconstitue : un enneigeur à ventilateur sur une tour de 3 m (capot, hélice, couronne de buses en trois rampes, buses de nucléation sur sa moitié basse, électrovannes, compresseur embarqué, sonde, armoire), d'après Wikipédia FR/EN et TechnoAlpin, sans modèle précis ; la goutte suivie, les billes « 1 g / 7 g » et les deux tas sont des maquettes agrandies, aucune taille affichée ; la nuit, la piste en herbe, le panneau et le banc de brouillard sont un scénario ; l'en-tête affiche les valeurs de la table (+2 °C à 30 % → −2,8 ; −2 °C à 100 % → −2,0 ; démarrage vers −2,5), au niveau de la mer"
   ],
+  "hookTitle": {
+    "lines": [
+      "À −2 °C,",
+      "ce canon *refuse*"
+    ],
+    "until": 2.7
+  },
   "beats": [
     {
       "id": "accroche",

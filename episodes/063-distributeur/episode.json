@@ -82,6 +82,10 @@
     "La scène (« ton distributeur », la nuit, la façade qui éclate) est un scénario reconstitué d'après le cas de Houssen ; l'attaque ne se montre que par son résultat (façade, fumée), jamais en séquence. L'intérieur de la cassette (coque, liasse, boîtier de contrôle, réservoir d'encre) est une reconstitution : aucune source ouverte ne le détaille, la voix ne dit que le principe. La couleur de l'encre n'est pas sourcée : la voix ne la nomme pas.",
     "Annonce du 064 : quand le moteur s'arrête, la roue libre débraie le rotor, qui continue de tourner : l'hélicoptère descend en autorotation — FAA [P] (dossier 064)"
   ],
+  "hookTitle": [
+    "Billets *tachés*",
+    "dans ta monnaie"
+  ],
   "beats": [
     {
       "id": "accroche",
@@ -90,7 +94,7 @@
       "voAlt": [
         "[firm, matter-of-fact] Ton distributeur explose. Et ses billets se tachent d'encre. Tout seuls."
       ],
-      "voir": "Contre-plongée depuis le trottoir, en pleine nuit, l'événement déjà en cours : la façade du distributeur, sur 40 % de la largeur, éclate vers la caméra (flash, tôle, verre, fumée) ; dans le mur, aux rayons X, la cassette pleine de billets, petite mais lisible, son boîtier liseré de vert ; sur « encre », la tranche de la liasse change de couleur d'un coup, du bord vers le centre ; aucun geste d'attaque, aucune silhouette."
+      "voir": "Contre-plongée depuis le trottoir d'une station-service, en pleine nuit, l'événement déjà en cours : la façade du distributeur, pleine et éclairée par le flash, de trois quarts sur 40 % de la largeur, éclate vers la caméra (tôle, verre, fumée) ; dans le mur, aux rayons X, la cassette pleine de billets, petite mais lisible, son boîtier liseré de vert ; sur « encre », la tranche de la liasse change de couleur d'un coup, du bord vers le centre ; aucun geste d'attaque, aucune silhouette. Au-dessus, le mur et la nuit restent sombres, la fumée y monte sans blanchir le cadre : la zone haute est au titre-choc, rien d'autre avant sa sortie, et le flash ne le délave jamais ; la façade cadrée dessous, éclairée sur plus d'un quart de sa bande."
     },
     {
       "id": "promesse",

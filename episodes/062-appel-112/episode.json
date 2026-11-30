@@ -82,6 +82,10 @@
     "Épinglé : sans carte SIM, en France, le 112 ne passe pas (désactivé depuis 2004) — Selectra [S] ; EENA FAQ 2018, « sans SIM : non » [P]",
     "Prochain dossier : certains distributeurs ont un dispositif antivol qui tache d'encre les billets arrachés, seul — fait validé par la consigne du lot ; sa source va au dossier de faits du 063"
   ],
+  "hookTitle": [
+    "Appel au 112 :",
+    "*mauvais* bouton"
+  ],
   "beats": [
     {
       "id": "accroche",
@@ -90,7 +94,7 @@
       "voAlt": [
         "[firm, matter-of-fact] Ta voiture est sur le toit. Ton téléphone parle à ta place."
       ],
-      "voir": "Plan bas dans l'herbe mouillée du fossé, de nuit, l'événement déjà en cours : la voiture sur le toit sur 40 % de la largeur, vue de dessous, une roue arrière qui tourne encore dans le vide, les phares allumés dans la brume qui passe ; au premier plan, petit mais lisible, le téléphone tombé dans l'herbe, vitre fissurée, dont l'écran s'allume sur « 112 » (liseré vert) ; derrière la voiture, le talus et la route vide. Sur « place », une onde verte part de l'écran vers le ciel."
+      "voir": "Plan bas dans l'herbe mouillée du fossé, de nuit, l'événement déjà en cours : la voiture sur le toit, pleine, sur 40 % de la largeur, vue de dessous et de trois quarts, éclairée en rasant par ses phares que la brume renvoie, une roue arrière qui tourne encore dans le vide ; au premier plan, petit mais lisible, le téléphone tombé dans l'herbe sous la main du conducteur qui pend par la vitre, vitre fissurée, dont l'écran s'allume sur « 112 » (liseré vert) ; derrière la voiture, le talus et la route vide dans la brume. Au-dessus, la nuit et la brume restent sombres : la zone haute est au titre-choc, rien d'autre avant sa sortie ; la voiture cadrée dessous, éclairée sur plus d'un quart de sa bande. Sur « place », une onde verte part de l'écran vers le ciel."
     },
     {
       "id": "promesse",
