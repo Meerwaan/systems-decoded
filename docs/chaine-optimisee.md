@@ -31,7 +31,7 @@ Avant : la conversation principale garde Merwan — sujet, `faits` (sonnet), `sc
 | 3 bis. Habillage | `decorateur` (session), pendant l'étape 3 ; rien si le lieu est réutilisé habillé | 1 | 15 min · ≈ 0,20 M | son message, sa planche avant / après |
 | 4. Actes | `acte` × 4 (session) | 4 | 20 min · ≈ 0,29 M chacun | leurs messages (12 lignes) |
 | 5. Relecture | le chef : 4 planches de 7–8 vignettes à 270 px, puis `check`, brouillon, `qa` | — | 15 min | 4 planches, la fin de `qa` |
-| 6. Retouches | `retoucheur` × 1–2 (session), UNE vague, tous les défauts d'un fichier dans une consigne ; le trivial (un son, un repère) par le chef | 1–2 | 15 min · ≈ 0,15 M chacun | leurs messages (8 lignes) |
+| 6. Retouches | `retoucheur` × 1 pour tout le film (depuis le 01/12 ; un long : un par groupe de trois fichiers), tous les défauts de chaque fichier dans une seule consigne ; le trivial (un son, un repère) par le chef | 1–2 | 15 min · ≈ 0,15 M chacun | leurs messages (8 lignes) |
 | 7. Fin | le chef : rendu, `qa`, couverture, copie téléphone, `posts.mjs`, `chrono` | — | 15 min | la fin de `qa` |
 
 **≈ 2 h 15, ≈ 3,1 M de jetons d'agents, ≈ 45 à 50 points de fenêtre (chef compris) : un court tient dans UNE fenêtre** s'il part sous ≈ 35 % (sinon : contrat + décors + habillage dans la première, le reste dans la suivante).
