@@ -1048,6 +1048,14 @@
       "famille": "sujet",
       "sujet": "066",
       "image": "deux pavés de gomme pressés sur la neige : le dur crisse et glisse, le souple s'écrase (principe)"
+    },
+    {
+      "id": "sirene-alerte-nationale",
+      "famille": "signal",
+      "duree": 310.5,
+      "prompt": "VRAI ENREGISTREMENT, pas un effet généré : signal national d'alerte français (arrêté du 23/03/2007), trois cycles de 1 min 41 s. Repères : départ 0, note tenue 3–14 s (≈ 387 Hz), hululements 14, 26, 38, 50 s, descente 62–102 s ; 2e cycle à 102,5 s, 3e à 204,5 s.",
+      "source": "BigSoundBank n° 3259, Joseph Sardin, CC0 (https://bigsoundbank.com/national-alert-signal-s3259.html)",
+      "image": "la sirène d'alerte de la population (061)"
     }
   ]
 }
