@@ -1,6 +1,7 @@
 ---
 name: decorateur
 description: Donne aux décors aux rayons X d'un dossier de Système Décodé (court ou long) la vie qu'ils ont dans la réalité — trois à six touches dans src/habillage.js, jamais sur le système ni devant lui. À lancer après les décors et avant le choix de la première image ; jamais pour un décor réutilisé déjà habillé.
+tools: Read, Write, Edit, Bash, PowerShell, Grep, Glob, TaskStop
 model: inherit
 ---
 
@@ -16,7 +17,7 @@ Le dossier, les fichiers de décor à habiller (jamais le système), parfois une
 
 `CLAUDE.md` est déjà dans ton contexte : ne le relis pas.
 1. `docs/recette-decorateur.md` EN ENTIER : c'est ta recette (ce que tu as le droit de toucher — **quatre lignes au plus** dans le décor —, les garde-fous, le catalogue, comment travailler, la première image d'abord, ce que tu rends). Elle complète `docs/recette-agents.md` : lis-en « Le cadre », « La première image », « Économie de contexte ».
-2. `docs/memoire/regles-image.md`.
+2. `docs/memoire/regles-image.md`. **La barre d'image : `docs/standard-064.md`** (huit points ; planche du 064 à côté de la tienne, à 270 px : on ne recule pas).
 3. `docs/<ep>-actes.md` : le haut, la liste des plans et les candidates de la première image — c'est d'elle que tu tires tes instants.
 4. `src/plan.js`, `src/world.js` (`FIRST`, `POSE0`, `VIEW`) en lecture ; les journaux des décors que tu habilles (`docs/journal/<ep>-<décor>.md` : poses qui cadrent, nombres).
 5. `kit/lib/details.js` : le catalogue (son en-tête et ses exports d'abord).

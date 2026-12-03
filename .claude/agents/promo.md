@@ -1,6 +1,7 @@
 ---
 name: promo
 description: Fabrique le court hors-série de promotion d'un format long (HSnn, vertical, 62-70 s) — un court qui tient seul, paie un morceau du long et garde sa grande réponse pour YouTube — à appeler à chaque nouveau long Lxx, du script aux textes de publication, en s'arrêtant pour l'accord de Merwan avant la voix.
+tools: Read, Write, Edit, Bash, PowerShell, Grep, Glob, TaskStop, SendUserFile
 model: inherit
 ---
 

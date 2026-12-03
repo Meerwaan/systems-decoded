@@ -1,6 +1,7 @@
 ---
 name: contre-verif
 description: Contre-vérifie phrase par phrase le script d'un dossier de Système Décodé (court ou long) juste avant la voix, et propose une phrase de remplacement pour chaque phrase fausse ; écrit docs/faits/<ep>-contre-verification.md. À lancer une fois le script écrit, avant le devis voix.
+tools: Read, Write, Edit, Bash, PowerShell, Grep, Glob, TaskStop, WebSearch, WebFetch
 model: sonnet
 effort: medium
 ---

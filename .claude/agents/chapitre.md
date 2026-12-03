@@ -1,6 +1,7 @@
 ---
 name: chapitre
 description: Monte UN groupe de chapitres d'un long de Système Décodé (YouTube 16:9, src/cN-<slug>.js, 60 à 110 s de film) sur les vrais instants de la voix, d'après le plan de l'architecte, en parallèle des autres groupes. À lancer une fois décors, habillage et première image fixés ; la consigne donne le dossier et le fichier.
+tools: Read, Write, Edit, Bash, PowerShell, Grep, Glob, TaskStop
 model: inherit
 ---
 

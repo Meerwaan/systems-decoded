@@ -1,6 +1,7 @@
 ---
 name: decor
 description: Modélise UN fichier de décor ou le système d'un dossier de Système Décodé (court ou long), contre le bouchon et l'API posés par l'architecte, en parallèle des autres décors. À lancer après l'architecte, un agent par fichier de src/ ; la consigne donne le dossier et le fichier.
+tools: Read, Write, Edit, Bash, PowerShell, Grep, Glob, TaskStop
 model: inherit
 ---
 
@@ -16,7 +17,7 @@ Le dossier (`031`, `L05`), ton fichier (`src/camion.js`), parfois deux ou trois 
 
 `CLAUDE.md` est déjà dans ton contexte (« Notre patte ») : ne le relis pas.
 1. `docs/recette-agents.md` EN ENTIER (cadre, règles qui ne se discutent pas, regarder, première image, options du plateau, économie de contexte, ce que tu rends).
-2. `docs/memoire/regles-image.md` (« Pour que ça ne fasse jamais amateur », « Net et fluide » : chaque règle vient d'une image ratée).
+2. `docs/memoire/regles-image.md` (« Pour que ça ne fasse jamais amateur », « Net et fluide » : chaque règle vient d'une image ratée). **La barre d'image : `docs/standard-064.md`** (huit points ; planche du 064 à côté de la tienne, à 270 px : on ne recule pas).
 3. `docs/<ep>-decors.md` : le haut, puis **TA section seulement** (ce qu'il faut construire, l'API, les nombres, la liste fermée des images à réussir, ce que tu réutilises).
 4. `docs/catalogue.md` à la ligne de ce que ta section dit de réutiliser ; puis ce fichier-là : son API et ses options (`grep -n "^export"`, commentaire de tête), et seulement les fonctions que tu reprends.
 5. Le contrat : `src/plan.js`, `src/world.js` (`FIRST`, `apply()` : comment ton fichier est appelé) ; ton bouchon (son API est le contrat : garde exports et signature).

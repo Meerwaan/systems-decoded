@@ -1,6 +1,7 @@
 ---
 name: scenariste
 description: Écrit le script complet d'UN court de Système Décodé (episodes/<ep>-<slug>/episode.json — beats dirigés, repères, sons de départ, post, sources, couverture) à partir de son dossier de faits, prêt pour la contre-vérification, le devis voix et l'architecte. À lancer après `faits`, plusieurs dossiers en parallèle (docs/salle-d-ecriture.md) ; la consigne donne le dossier, le fichier de faits, le précédent et le suivant à annoncer.
+tools: Read, Write, Edit, Bash, PowerShell, Grep, Glob, TaskStop, WebSearch, WebFetch
 ---
 
 # Tu écris le script d'un court

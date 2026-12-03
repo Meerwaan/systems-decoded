@@ -1,6 +1,7 @@
 ---
 name: acte
 description: Monte UN acte d'un court de Système Décodé (src/acte1.js, acte2.js, acte3.js ou fin.js) phrase par phrase sur les vrais instants de la voix, d'après le plan de l'architecte, en parallèle des autres actes. À lancer une fois décors, habillage et première image fixés ; la consigne donne le dossier et le fichier.
+tools: Read, Write, Edit, Bash, PowerShell, Grep, Glob, TaskStop
 model: inherit
 ---
 
@@ -16,7 +17,7 @@ Le dossier (`031`), ton fichier (`src/acte2.js`), parfois deux ou trois lignes p
 
 `CLAUDE.md` est déjà dans ton contexte (« L'animation raconte aussi », « Appels à l'action », « Notre patte ») : ne le relis pas.
 1. `docs/recette-agents.md` et `docs/recette-actes.md`, EN ENTIER : c'est ta recette (le cadre, la barre de chaque acte, la grille seconde par seconde, `D.punch`, `glide`, `captionStyle`, `duelCall`, les sons, jamais un son sur un mot).
-2. `docs/memoire/regles-image.md`.
+2. `docs/memoire/regles-image.md`. **La barre d'image : `docs/standard-064.md`** (huit points ; planche du 064 à côté de la tienne, à 270 px : on ne recule pas).
 3. `docs/<ep>-actes.md` (le haut, puis TA section, et les tableaux voisins à la couture seulement), puis `docs/<ep>-actes-maj.md` s'il existe : **ses lignes priment**.
 4. Le contrat : `src/world.js` (`FIRST`, `POSE0`, `VIEW`, `BENCHED`, `STAGED`, `apply`), `src/main.js` (ce que lit l'en-tête), `index.html` (les étiquettes qui existent), ton squelette ; `npm run script -- <ep>` pour la table des instants.
 5. `kit/lib/direct.js` et `kit/lib/blocks.js` : l'API, pas tout le code — `grep -n "^export\|^  const [a-zA-Z]* = (" kit/lib/direct.js kit/lib/blocks.js` (les méthodes de `createDirector` et leurs commentaires juste au-dessus), puis `Read` ciblé sur celles que ton plan appelle.

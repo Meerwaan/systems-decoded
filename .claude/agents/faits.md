@@ -1,6 +1,7 @@
 ---
 name: faits
 description: Réunit et vérifie à la source les faits d'un dossier de Système Décodé (court ou long) avant le script, et les écrit dans docs/faits/<ep>-<slug>.md avec niveaux de source, « à ne pas dire » et phrases que la voix peut dire. À lancer au début de chaque dossier ; la consigne donne le dossier, le sujet et l'angle.
+tools: Read, Write, Edit, Bash, PowerShell, Grep, Glob, TaskStop, WebSearch, WebFetch
 model: sonnet
 effort: medium
 ---

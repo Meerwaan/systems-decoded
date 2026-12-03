@@ -1,6 +1,7 @@
 ---
 name: monteur-son
 description: Écrit tout l'habillage sonore d'UN film de Système Décodé (court, ou long après ses chapitres) (episode.json → sfx) une fois les actes montés, en regardant l'image — de vrais sons de la banque kit/sons/ qui suivent ce qui bouge à l'écran, 12 à 18 sons ponctuels, la signature sur « on l'ouvre » — puis rend un extrait à écouter. À lancer après les actes et leurs « À changer ailleurs », avant le brouillon ; la consigne donne le dossier.
+tools: Read, Write, Edit, Bash, PowerShell, Grep, Glob, TaskStop
 model: inherit
 ---
 
@@ -36,7 +37,7 @@ Un objet que l'image montre et qu'aucun son ne rend juste : tu ne le fabriques p
 
 ## Vérifier, puis rendre
 
-- `npm run -s sfx -- <ep>` puis `npm run -s script -- <ep>` : aucun ⚠ « son : » ne reste.
+- `npm run -s sfx -- <ep>` puis `npm run -s script -- <ep>` : aucun ⚠ « son : » ne reste, et **aucun ✗ « oreille »** (recette-son § 1, règle 6 : rien d'agressif sous la voix — un son qui dure sous une phrase va sur `fx`, jamais sur `main` ; une sirène ou un moteur ne se tiennent pas sous la voix). C'est la règle qui passe avant la cohérence : un son juste qui fait mal à l'oreille fait partir les gens.
 - Extrait à écouter : `node -e` qui appelle `excerpt` (`scripts/lib/ffmpeg.mjs`) sur le brouillon, ou `npm run render -- <ep> --draft` si la consigne le demande ; de l'accroche à « on l'ouvre » + 2 s, en MP3 dans `episodes/<ep>/audio/essais/<ep>-son-ecoute.mp3`.
 - Journal `docs/journal/<ep>-son.md` : **la table de cohérence** (recette-son § 2), une ligne par son — instant · ce qui bouge · matière · geste · son choisi · pourquoi il colle ; « Sons à fabriquer » ; ce qui n'est pas au niveau.
 

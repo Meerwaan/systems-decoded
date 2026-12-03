@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "deny": [
+      "mcp__0a668818-f317-4768-8754-597414d941f6",
+      "mcp__168f52cc-aada-441a-adde-783e0d35a7a5",
+      "mcp__221d0766-f077-4f8f-95e5-99498a9852b0",
+      "mcp__4e871844-88df-4518-8326-3504e425a886",
+      "mcp__9060e0b0-e48b-40de-bd51-2ae437e58504",
+      "mcp__92a0dcd1-8706-47bb-8622-30e68633d4b5",
+      "mcp__cdcb5a01-db2d-4e98-8fbf-3aef1b3552c3",
+      "mcp__Roblox_Studio",
+      "mcp__comfy-mcp",
+      "mcp__plugin_small-business_shopify"
+    ]
+  }
+}
