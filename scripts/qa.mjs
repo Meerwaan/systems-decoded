@@ -12,6 +12,7 @@ import { printFlicker } from "./flicker.mjs";
 import { resolveMoment } from "../kit/lib/ref.mjs";
 import { breathAfter, threadCues } from "./sfx.mjs";
 import { verbose } from "./lib/log.mjs";
+import { oreille, printOreille } from "./lib/oreille.mjs";
 
 /* ───────────── THE RHYTHM OF THE OPENING (2026-10-21) ─────────────
    The TikTok curves of 015 (the best film of the account) and 012 lose people in two places: the first second, and
@@ -512,11 +513,15 @@ export async function qa(dir, file) {
   if (sched.duration < 240) printRhythm(rhythmOf);
   else printRhythmLong(rhythmOf);
   if (rhythmOf) console.log("");
+  // the ear (2026-12-04): what the bed does to the voice on a phone — a hiss over the hook, a siren held under it
+  const ear = sched.duration < 240 ? oreille(dir, ep) : null;
+  const earOk = printOreille(ear);
+  if (ear) console.log("");
   // a promo of a long (hors-série): what keeps a trailer watched to the end on a short-video platform
   const promo = ep.serie === "hors-serie" && sched.duration < 240 ? rhythmPromo(dir, mp4, ep, sched) : null;
   if (promo) {
     printRhythmPromo(promo);
     console.log("");
   }
-  return { ok, worst, loud, smooth, rhythm: rhythmOf, promo };
+  return { ok: ok && earOk, worst, loud, smooth, rhythm: rhythmOf, promo, ear };
 }

@@ -169,9 +169,10 @@ export function sfx(dir, { ep = loadEpisode(dir), sched = schedule(ep), force = 
   const list = ep.sfx ?? [];
   const duck = ep.duck ?? -4.5;
   const duckFx = ep.duckFx ?? -7;
+  const tame = ep.tame ?? -9; // the bed's highs under a phrase (dB), see "THE EAR" below
   // a recorded sound changed on disk re-renders the bed (only when the list has one: the other beds keep their stamp)
   const samples = list.filter((x) => x.type === "sample").map((x) => sampleStamp(x.file));
-  const stamp = hashOf(JSON.stringify([SOURCE, list, duck, duckFx, sched.duration, sched.cues, sched.beats.map((b) => b.words.map((w) => [w.s, w.e])), ...(samples.length ? [samples] : [])]));
+  const stamp = hashOf(JSON.stringify([SOURCE, list, duck, duckFx, tame, sched.duration, sched.cues, sched.beats.map((b) => b.words.map((w) => [w.s, w.e])), ...(samples.length ? [samples] : [])]));
   if (!list.length) return false;
   if (!force && fs.existsSync(out)) {
     try {
@@ -1369,6 +1370,40 @@ export function sfx(dir, { ep = loadEpisode(dir), sched = schedule(ep), force = 
     for (let i = 0; i < N; i++) {
       L[i] += late.L[i];
       R[i] += late.R[i];
+    }
+  }
+
+  // THE EAR (2026-12-04, Merwan after 061 and 062: « un grésillement ultra désagréable » under the hook of the 112, « la
+  // sirène beaucoup trop forte », the viewers left): while a phrase is spoken, the whole bed's band above ≈ 2.5 kHz
+  // steps back by `tame` dB — the consonants live there, and a hiss, a crackle, glass, a spray or a wheel's ticking
+  // on top of them masks the words and tires the ear. The body of a sound (the boom, the drone) stays where it is. In
+  // the silences the bed is untouched: x − (1 − g)·(x − LP(x)) is exactly x when g = 1. `npm run qa` → « oreille ».
+  if (tame < 0) {
+    const tLow = db(tame);
+    const tDown = 1 - Math.exp(-1 / (0.03 * SR));
+    const tUp = 1 - Math.exp(-1 / (0.18 * SR));
+    const w0 = (2 * Math.PI * 2500) / SR;
+    const cw = Math.cos(w0);
+    const al = Math.sin(w0) / (2 * Math.SQRT1_2);
+    const a0 = 1 + al;
+    const b0 = (1 - cw) / 2 / a0;
+    const b1 = (1 - cw) / a0;
+    const a1 = (-2 * cw) / a0;
+    const a2 = (1 - al) / a0;
+    for (const ch of [L, R]) {
+      let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+      let g = phrase[0] ? tLow : 1;
+      for (let i = 0; i < N; i++) {
+        const x = ch[i];
+        const lp = b0 * x + b1 * x1 + b0 * x2 - a1 * y1 - a2 * y2;
+        x2 = x1;
+        x1 = x;
+        y2 = y1;
+        y1 = lp;
+        const target = phrase[i] ? tLow : 1;
+        g += (target - g) * (target < g ? tDown : tUp);
+        ch[i] = x - (1 - g) * (x - lp);
+      }
     }
   }
 

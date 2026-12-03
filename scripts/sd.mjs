@@ -212,6 +212,10 @@ try {
       const dir = resolveEpisode(args[0]);
       sfx(dir, { force: true });
       await build(dir);
+      // l'oreille (2026-12-04) : ce que le décor fait à la voix, avant même le rendu
+      const { oreille, printOreille } = await import("./lib/oreille.mjs");
+      const { loadEpisode } = await import("./lib/episode.mjs");
+      printOreille(oreille(dir, loadEpisode(dir)));
       break;
     }
     case "script": {
