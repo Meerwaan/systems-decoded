@@ -91,6 +91,8 @@ L'habillage suit un nombre qui existe déjà : le `shell` du décor (quand le d�
 | `drip({ at, h, bags })` | un pied à perfusion : piètement à cinq branches, barre, poches (la plus entamée plus basse), tubulures enroulées (024) |
 | `boom({ from, at, w, h })` | un bras de plafond et son écran, un tracé de cœur fixe dessus — jamais un balayage (024) |
 | `washer({ at, w, h, d, rotY })` | un lave-linge à hublot posé au sol, façade vers +z : caisse, bandeau, bac, bouton, hublot (060) |
+| `pole({ at, h, arm })`, `wire({ from, to, sag })` | un poteau de ligne de route de campagne (fût, traverse, trois isolateurs) et ses fils en chaînette, en trait fin (062) |
+| `piece({ geometry, at, rot…, flat, lines })` | n'importe quelle petite chose que le catalogue n'a pas (un débris, une pièce arrachée), en verre et traits (062) |
 
 Les objets sont aux dimensions réelles en centimètres ; ceux qui ont une face (`socket`, `clock`, `window`) la tournent avec `rotY`. **Le catalogue grandit dossier après dossier** : une brique écrite pour un épisode et qui resservira entre dans `details.js`, avec sa ligne dans ce tableau. Pour les longs, les prochaines à écrire sont celles de l'usine : chemins de câbles et tuyauteries au plafond, marquages au sol en pointillé, palettes, rampes de lumière, poussière dans un faisceau, silhouettes de verre au loin.
 
