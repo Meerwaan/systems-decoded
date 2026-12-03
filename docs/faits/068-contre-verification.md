@@ -47,3 +47,10 @@ Requêtes web utilisées : 9 sur 12 (court). Sources lues en direct : fiche Cale
 - **Nombre de ravitaillements** du France-Californie : six, sept ou douze selon la source.
 - Page Eaton (freins de l'enrouleur) et Safran (valves simultanées) non lues ; confirmés dans le principe par des brevets seulement.
 - Image : le plan du « grossit » doit montrer le panier qui s'agrandit parce que le Rafale avance ; pas de panier qui fonce vers le nez. La jauge « 2 NŒUDS » ne doit pas faire croire que le Rafale vole à 2 nœuds : elle est une vitesse relative.
+
+## 07/12 — accroche en énigme (accroche, promesse, hookTitle)
+
+- **accroche** « Ta perche vise un panier. Et quand tu approches… il te fuit. » : **OK**. Le panier s'écarte à l'approche : onde de proue (brevet, « poussé par l'onde de proue des avions qui approchent ») et turbulences ; « perche » = sonde du chasseur, vocabulaire du ministère.
+- **promesse** « En plein vol, son tuyau te verse environ 600 kilos de carburant par minute. » : **OK avec réserve** : « environ » est obligatoire (moyenne d'exercice : ≈ 3 t en ≈ 5 min, colonel JC, Petit Journal Jakarta 24/09/2026 ; la nacelle peut 1 300 kg/min, Airbus). « te verse » = ce que prend un Rafale, pas le débit maximal du tuyau ; l'image ne doit pas afficher « 600 » comme débit de la nacelle. « Comment tu l'attrapes ? » : OK.
+- **hookTitle** « Ravitaillement / le panier fuit » : **OK**.
+- Aucune requête web nécessaire. Reste ouvert : aucun débit officiel Rafale.

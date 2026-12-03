@@ -40,3 +40,10 @@
 - Sensibilité des obus avec l'âge : non sourcée, ne pas la dire.
 - Date exacte du bélier hydraulique de Montgolfier : 1792 (Wikipédia FR) contre 1796 (autres sources) ; volontairement retirée.
 - Saturation du sujet : toujours non mesurée.
+
+## 07/12 — accroche en énigme (accroche, promesse, hookTitle)
+
+- **accroche** « Ton mur cogne. Personne n'y touche : c'est l'eau qui frappe. » : **OK avec réserve**. Le coup de bélier est bien l'eau arrêtée net qui devient surpression ; le bang vient de la tuyauterie qui vibre sous cette onde. Réserve (dossier, « à ne pas dire ») : un bruit dans un mur peut aussi venir d'air dans les tuyaux ou de tuyaux mal fixés ; la phrase le présente comme certain pour la machine du spectateur, c'est la prémisse du film (fin de remplissage), acceptable. Si on veut l'hedge sans changer les premiers mots : « Ton mur cogne. Personne n'y touche : c'est souvent l'eau qui frappe. » (+1 mot, boucle intacte).
+- **promesse** « Ta machine l'a coupée : une onde file à plus de 3 000 kilomètres-heure. » : **OK**. Le défaut d'hier (l'eau confondue avec l'onde) est réglé : « une onde file ». « l'a coupée » = l'eau (antécédent dans le beat précédent). 885 m/s (PER) = 3 186 km/h, 1 400 m/s (cuivre) = 5 040 km/h : « plus de » vrai dans les deux. « Qu'est-ce qui l'arrête » = l'onde, clair.
+- **hookTitle** « Coup de bélier / ton mur cogne » : **OK**.
+- Aucune requête web nécessaire. Reste ouvert : temps de fermeture réel d'une électrovanne de machine.

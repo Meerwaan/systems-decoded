@@ -59,3 +59,10 @@ J'ai extrait le PDF mis en page du JO (EUR-Lex 32019R2144, annexe II, p. L 325/2
 ## Sources relues cette fois
 
 EUR-Lex 32019R2144 (PDF EN du JO, annexe II et notes B et C, extraits en local) ; EUR-Lex 2024/2497 (R152 série 02, 5.2.2.2, 5.2.2.3, 5.4) ; service-public.gouv.fr A18954 ; Google Patents US 10 444 346 ; fiche technique A330 du ministère des Armées (defense.gouv.fr, PDF extrait en local).
+
+## 07/12 — accroche en énigme (accroche, promesse, hookTitle)
+
+- **accroche** « Ta voiture pile. Sans toi. Et elle ne sait pas que c'est un enfant. » : **OK**. Vrai et honnête au sens où le dossier le pose : la caméra classe « piéton » (brevet US 10 444 346, Bosch), aucune source ne dit qu'elle distingue l'âge. C'est une absence de source, pas une preuve que nul système ne le fait ; la phrase décrit le mécanisme du film (classe + temps avant choc), et la chute la reprend. Garde-fou : à l'image, ne jamais montrer un « ENFANT DÉTECTÉ » ; l'étiquette est « PIÉTON ». « Pile sans toi » : exact seulement si le conducteur ne réagit pas, entre 20 et 60 km/h (la scène et le repos le disent).
+- **promesse** « Depuis juillet, toute voiture neuve doit en être capable. » : **OK** (7 juillet 2026, GSR2 annexe II ligne B4, vrai au 07/12/2026 ; « toute » ignore les petites séries, « capable » est exact). « Comment sait-elle que c'est quelqu'un… pas un sac ? » : OK.
+- **hookTitle** « Freinage auto / pile sans toi » : **OK**.
+- Aucune requête web nécessaire. Reste ouvert : dérogation petites séries (non vérifiée).
