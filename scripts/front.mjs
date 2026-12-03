@@ -1091,34 +1091,27 @@ async function deskAlready(port) {
 
 /**
  * Start the desk. Resolves with the http.Server once it listens; the process then stays alive.
- * If another desk already runs on this PC (a Claude session started one: those stop by themselves
- * after two hours), this one says so, shows the address — the site is up — and waits: the moment
- * the other one stops, it takes over. Double-clicking publier.cmd therefore always ends well.
+ * If the port is taken (another desk, or any other program), it moves to the next free one
+ * (4173 → 4174 → …, 20 tries) and says so: double-clicking publier.cmd always opens a desk.
  */
 export function front({ port = 4173 } = {}) {
+  const MAX_TRIES = 20;
   return new Promise((resolve, reject) => {
     if (!Number.isInteger(port) || port < 1 || port > 65535) return reject(new Error(`Port invalide : ${port} (ex : --port 4173)`));
+    const wanted = port;
     const server = http.createServer(handle);
-    let waiting = false;
     server.on("error", async (err) => {
       if (err.code !== "EADDRINUSE") return reject(new Error(`Impossible d'ouvrir le port ${port} : ${err.message}`));
-      if (!waiting && !(await deskAlready(port))) {
-        return reject(new Error(`Le port ${port} est pris par un autre programme. Essaie : npm run front -- --port ${port + 1}`));
+      const who = (await deskAlready(port)) ? "un autre bureau" : "un autre programme";
+      console.log(`  Port ${port} déjà pris (${who}) : j'essaie le ${port + 1}.`);
+      if (port + 1 > 65535 || port + 1 - wanted >= MAX_TRIES) {
+        return reject(new Error(`Aucun port libre de ${wanted} à ${port}. Essaie : npm run front -- --port ${port + 100}`));
       }
-      if (!waiting) {
-        waiting = true;
-        banner(port);
-        console.log(`  Le bureau tourne déjà sur ce PC (lancé ailleurs) : le site est ouvert, tu peux t'en servir.`);
-        console.log(`  Laisse cette fenêtre ouverte : elle prendra le relais dès que l'autre s'arrêtera.\n`);
-      }
-      setTimeout(() => {
-        server.close();
-        server.listen(port, "0.0.0.0");
-      }, 3000);
+      port += 1;
+      server.listen(port, "0.0.0.0");
     });
     server.on("listening", () => {
-      if (waiting) note("l'autre bureau s'est arrêté : cette fenêtre a pris le relais");
-      else banner(port);
+      banner(port);
       resolve(server);
     });
     server.listen(port, "0.0.0.0");
