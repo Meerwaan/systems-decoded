@@ -395,6 +395,33 @@ export function makeDresser({ order = 26, tone = 1, seed = 11 } = {}) {
       line(m, L.faint, [-0.42 * w, -h * 0.22, 2.4], [0.42 * w, -h * 0.22, 2.4]);
       return api;
     },
+    /** Any small thing the catalogue lacks (debris, a part torn off): a geometry of build3d (`box`, `cyl`…), placed. `flat` the
+     *  dimmer glass, `lines` "strong" | "fine" | "faint" its outline (062: the mirror and the hubcap torn off in the crash). */
+    piece({ geometry, at = [0, 0, 0], rotX = 0, rotY = 0, rotZ = 0, flat = false, lines = "fine" }) {
+      part(matrix({ at, rotX, rotY, rotZ }), flat ? G.flat : G.round, geometry, { lines });
+      return api;
+    },
+    /** A utility pole of a country road (wood or concrete, ≈ 9 m): the post, its cross-arm across `rotY`, three insulators.
+     *  Its wires: `wire` from arm to arm (062, the night road). */
+    pole({ at, h = 880, arm = 150, r = 11, rotY = 0 }) {
+      const m = matrix({ at, rotY });
+      part(m, G.round, cyl(r, h, 0.4, 16, r * 0.8), { pos: [0, h / 2, 0] });
+      line(m, L.fine, [0, 0, 0], [0, h - 30, 0]); // a round post has no edge: its line says it is there
+      part(m, G.flat, box(arm, 10, 10, 1), { pos: [0, h - 30, 0], lines: "fine" });
+      for (const x of [-arm * 0.45, 0, arm * 0.45]) part(m, G.round, cyl(3, 12, 0.2, 10), { pos: [x, h - 19, 0] });
+      return api;
+    },
+    /** A hanging wire from `from` to `to`, sagging `sag` cm at its middle (a catenary, drawn as a fine line). */
+    wire({ from, to, sag = 40, n = 14, kind = "faint" }) {
+      let prev = null;
+      for (let i = 0; i <= n; i++) {
+        const u = i / n;
+        const p = V(from[0] + (to[0] - from[0]) * u, from[1] + (to[1] - from[1]) * u - sag * 4 * u * (1 - u), from[2] + (to[2] - from[2]) * u);
+        if (prev) seg(L[kind], prev, p);
+        prev = p;
+      }
+      return api;
+    },
     /** A light that has a place: a bright core, a long tail. `kind`: "lamp" follows `lamp` in update, "far" follows `amount`. */
     glow({ at, size = 6, k = 1, kind = "lamp" }) {
       const mat = glowMaterial(k);
