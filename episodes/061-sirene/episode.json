@@ -22,16 +22,21 @@
       "Sirène",
       "d'alerte"
     ],
+    "state": {
+      "explode": 1,
+      "litRotor": 1,
+      "litStator": 1
+    },
     "cam": {
       "tx": 0,
-      "ty": 8,
+      "ty": 50,
       "tz": 0,
-      "d": 120,
-      "az": -40,
-      "el": 14,
+      "d": 560,
+      "az": -30,
+      "el": 30,
+      "fov": 30,
       "shift": -430,
       "side": 0,
-      "fov": 28,
       "roll": 0
     }
   },
@@ -84,7 +89,8 @@
     "La scène : Rouen et l'incendie sont réels ; « tu », la rue, la silhouette restée dehors, le chrono du cycle et le décompte du silence sont reconstitués. Ce qu'ont joué exactement les sirènes de Rouen n'est pas documenté : l'acte 3 montre le signal national réglementaire (arrêté de 2007), pas un enregistrement de Rouen ; la voix ne dit jamais que la sirène a sauvé quelqu'un",
     "Image : une sirène électromécanique générique (aucun modèle de constructeur) et un panache reconstitué en 3D (aucune photo) ; l'en-tête ne donne pas l'heure exacte des sirènes de Rouen",
     "Épinglé : les sirènes n'alertent qu'environ 35 % de la population (70 % par SMS) — étude Cyprès (Bouches-du-Rhône) citée par le rapport du Sénat n° 480 [S]",
-    "Annonce du 062 : quand tu appelles le 112, ton téléphone cherche ta position (une vingtaine de secondes) et l'envoie seul aux secours — EENA [P], fait donné par la consigne du dossier 062"
+    "Annonce du 062 : quand tu appelles le 112, ton téléphone cherche ta position (une vingtaine de secondes) et l'envoie seul aux secours — EENA [P], fait donné par la consigne du dossier 062",
+    "Image : la rue, le toit, la sirène, l'armoire, la préfecture, l'usine et son panache sont une reconstitution en 3D (aucune photo) ; une sirène électromécanique type du réseau national, pas un modèle de constructeur, ni « la » sirène de Rouen ; l'usine et le panache en maquette, aucune distance affichée ; les fronts de pression dessinés et la frise du signal sont des schémas (arrêté du 23/03/2007 pour les durées) ; « mer. 2/12 » dans l'en-tête : le premier mercredi de décembre 2026 [calcul]"
   ],
   "hookTitle": [
     "Ta sirène :",
@@ -205,35 +211,105 @@
   ],
   "cues": {
     "choc": "accroche:brûle",
+    "hurle": "accroche:hurle",
+    "usine": "accroche:usine",
+    "avance": "accroche:d'avance",
+    "meme": "promesse:même",
+    "mercredi": "promesse:mercredi",
+    "tait": "promesse:tait",
+    "quoi": "promesse:quoi",
+    "panache": "scene:panache",
+    "rouen": "scene:Rouen",
+    "lance": "scene:lance",
+    "k141": "scene:une",
+    "test1": "scene:test",
+    "dehors": "scene:dehors",
+    "tache": "scene:tâche",
+    "compter": "scene:compter",
     "tobench": "ouvre:on-0.14",
     "explode": "ouvre:on",
+    "prefecture": "eclate:préfecture",
+    "armoire": "eclate:l'armoire",
+    "moteur": "eclate:moteur",
+    "rotor": "eclate:rotor",
+    "disque": "eclate:disque",
+    "face": "eclate:face",
+    "stator": "eclate:stator",
+    "fixe": "eclate:fixe",
+    "topair": "principe-0.12",
+    "pourquoi": "principe:hurle",
+    "croise": "principe:croise",
+    "bouffee": "principe:bouffée",
+    "huit": "principe:huit",
+    "k3000": "principe:près+0.32",
+    "k380": "principe:380",
+    "note": "principe:note",
+    "attend": "repos:attend",
+    "semaines": "repos:semaines",
+    "demain": "repos:Demain",
+    "mercredi2": "repos:mercredi",
+    "midi": "repos:midi",
+    "seul": "repos:seul",
+    "jour": "repos:jour",
+    "finit": "repos:finit",
     "tozero": "zero-0.12",
+    "tait2": "zero:tait",
+    "fini": "zero:fini",
+    "s1": "zero:Une",
+    "s2": "zero:Deux",
+    "s3": "zero:Trois",
+    "s4": "zero:Quatre",
+    "s5": "reponse:Cinq",
+    "relance": "reponse:relance",
     "trigger": "reponse:repart-0.05",
+    "test2": "reponse:test",
+    "trois": "reponse:trois",
+    "rentres": "reponse:rentres",
+    "abri": "reponse:l'abri",
+    "enfants": "reponse:enfants",
     "toverdict": "chute-0.12",
     "verdict": "chute:pas",
+    "bruit": "chute:bruit",
+    "silence": "chute:silence",
     "tocta": "comment-0.12",
+    "bon": "comment:bon",
+    "quoi2": "comment:quoi",
+    "abri2": "comment:l'abri",
+    "k30": "comment:30",
+    "continu": "comment:continu",
+    "commentaire": "comment:commentaire",
+    "entends": "comment:l'entends",
+    "rien": "comment:rien",
+    "ecole": "like:l'école",
+    "prochain": "abo:prochain",
+    "k112": "abo:112",
+    "telephone": "abo:téléphone",
+    "seul2": "abo:seul",
     "toloop": "boucle-0.12",
-    "rewind": "boucle:cherche"
+    "rewind": "boucle:cherche",
+    "bSilence": "zero:Zéro+0.32",
+    "bRelance": "reponse:Cinq+0.3",
+    "bVerdict": "chute:Mais-0.3",
+    "bContact": "eclate:Elle-0.32",
+    "bStator": "eclate:stator+0.52",
+    "bTrois": "reponse:Tu-0.34"
   },
   "bedVolume": 0.8,
   "sons": [
     {
       "id": "061-sirene-montee",
       "image": "la sirène se lance : le moteur prend ses tours, le rotor devient flou, le hurlement monte (accroche ; reponse « repart »)",
-      "duree": 5,
-      "prompt": "Large electromechanical civil defense siren on a rooftop starting from silence: three-phase motor whine spinning up, the rotor chopping the air, a rising mechanical wail that settles into a loud low steady howl, outdoors over a city at dawn, medium distance, isolated, no music"
+      "reprend": "sirene-alerte-nationale"
     },
     {
       "id": "061-sirene-descente",
       "image": "fin du cycle : le rotor ralentit, la note glisse vers le grave et s'éteint (zero)",
-      "duree": 5,
-      "prompt": "Large electromechanical air-raid siren winding down at the end of its cycle: the low howl sliding slowly down in pitch as the rotor loses speed, fading into silence with a faint mechanical whir, outdoors, medium distance, isolated, no music"
+      "reprend": "sirene-alerte-nationale"
     },
     {
       "id": "061-fin-alerte",
       "image": "la fin d'alerte : un son continu, sans hululer (comment)",
-      "duree": 5,
-      "prompt": "Electromechanical civil defense siren holding one long steady continuous low tone, no rise and fall, no warble, outdoors over rooftops, medium distance, isolated, no music"
+      "reprend": "sirene-alerte-nationale"
     },
     {
       "id": "061-pigeons",
@@ -269,31 +345,58 @@
       "file": "amb-tension.wav",
       "loop": true,
       "from": 0,
-      "gain": -16,
+      "to": 93,
+      "gain": -18,
+      "bus": "under",
+      "fade": 0.05,
       "curve": [
         [
           0,
-          0.8
+          0.75
+        ],
+        [
+          "scene",
+          0.9
+        ],
+        [
+          "tobench",
+          0.7
         ],
         [
           "explode",
-          0.5
+          0.3
+        ],
+        [
+          "topair",
+          0.35
+        ],
+        [
+          "repos",
+          0.45
         ],
         [
           "tozero",
           0.9
         ],
         [
-          "trigger",
+          "reponse",
           1
         ],
         [
+          "reponse:enfants$",
+          0.7
+        ],
+        [
           "toverdict",
-          0.45
+          0.35
         ],
         [
           "tocta",
-          0.4
+          0.25
+        ],
+        [
+          "toloop",
+          0.6
         ],
         [
           "rewind",
@@ -303,10 +406,143 @@
     },
     {
       "type": "sample",
+      "file": "amb-rue.wav",
+      "loop": true,
+      "from": 7.2,
+      "to": "ouvre-0.75",
+      "gain": -27,
+      "bus": "under",
+      "fade": 0.3
+    },
+    {
+      "type": "sample",
+      "file": "amb-rue.wav",
+      "loop": true,
+      "from": "attend-0.2",
+      "to": "tozero+1.2",
+      "gain": -27,
+      "bus": "under",
+      "fade": 0.3
+    },
+    {
+      "type": "sample",
+      "file": "amb-rue.wav",
+      "loop": true,
+      "from": "zero:fini$+0.02",
+      "to": "toverdict",
+      "gain": -27,
+      "bus": "under",
+      "fade": 0.3
+    },
+    {
+      "type": "sample",
+      "file": "amb-rue.wav",
+      "loop": true,
+      "from": "like-0.05",
+      "to": "abo-0.12",
+      "gain": -27,
+      "bus": "under",
+      "fade": 0.3
+    },
+    {
+      "type": "sample",
+      "file": "sirene-alerte-nationale.wav",
+      "bus": "under",
+      "at": 0,
+      "offset": 0.3,
+      "to": 18.6,
+      "gain": -21,
+      "fade": 0.5
+    },
+    {
+      "type": "sample",
+      "file": "sirene-alerte-nationale.wav",
+      "bus": "under",
+      "at": 36,
+      "offset": 1.4,
+      "to": 40.9,
+      "gain": -20,
+      "fade": 0.5
+    },
+    {
+      "type": "sample",
+      "file": "sirene-alerte-nationale.wav",
+      "bus": "under",
+      "at": 44.2,
+      "offset": 9.8,
+      "to": 48.6,
+      "gain": -20,
+      "fade": 0.3
+    },
+    {
+      "type": "sample",
+      "file": "sirene-alerte-nationale.wav",
+      "bus": "under",
+      "at": 48.6,
+      "offset": 61.6,
+      "to": 51.3,
+      "gain": -20,
+      "fade": 0.6
+    },
+    {
+      "type": "sample",
+      "file": "sirene-alerte-nationale.wav",
+      "bus": "under",
+      "at": 56,
+      "offset": 102.5,
+      "to": 69.3,
+      "gain": -19,
+      "fade": 0.5
+    },
+    {
+      "type": "sample",
+      "file": "sirene-alerte-nationale.wav",
+      "bus": "under",
+      "at": 74.4,
+      "offset": 5,
+      "to": 77.3,
+      "gain": -20,
+      "fade": 0.4
+    },
+    {
+      "type": "sample",
+      "file": "sirene-alerte-nationale.wav",
+      "bus": "under",
+      "at": "toloop",
+      "offset": 0,
+      "to": 93,
+      "gain": -20,
+      "fade": 0.3
+    },
+    {
+      "type": "sample",
+      "file": "amb-electrique.wav",
+      "loop": true,
+      "from": "eclate:moteur-0.05",
+      "to": "topair",
+      "gain": -30,
+      "bus": "under",
+      "fade": 0.5
+    },
+    {
+      "type": "sample",
+      "file": "061-pigeons.wav",
+      "at": 0.01,
+      "gain": -10,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
       "file": "sig-dossier.wav",
       "at": 0.02,
       "gain": -8,
       "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-lent.wav",
+      "at": 14.9,
+      "gain": -17
     },
     {
       "type": "sample",
@@ -342,38 +578,86 @@
     },
     {
       "type": "sample",
-      "file": "riser.wav",
-      "at": "tozero-2",
-      "to": "tozero",
-      "offset": 1.5,
-      "gain": -22
-    },
-    {
-      "type": "sample",
-      "file": "impact-lourd.wav",
-      "at": "tozero",
-      "gain": -17,
+      "file": "060-contacteur-ferme.wav",
+      "at": "bContact",
+      "dur": 1.3,
+      "fade": 0.5,
+      "gain": -5,
       "bus": "main"
     },
     {
       "type": "sample",
-      "file": "impact-lourd.wav",
-      "at": "trigger",
-      "gain": -15,
+      "file": "L08-rejet-souffle.wav",
+      "at": "principe:croise$+0.02",
+      "dur": 0.35,
+      "fade": 0.15,
+      "gain": -17
+    },
+    {
+      "type": "sample",
+      "file": "L08-rejet-souffle.wav",
+      "at": "principe:bouffée$+0.02",
+      "dur": 0.35,
+      "fade": 0.15,
+      "gain": -17
+    },
+    {
+      "type": "hush",
+      "from": 51.1,
+      "to": "zero:fini$",
+      "depth": -24
+    },
+    {
+      "type": "sample",
+      "file": "065-pas-vigile.wav",
+      "at": "zero:fini$+0.03",
+      "dur": 0.42,
+      "fade": 0.12,
+      "gain": -6,
+      "bus": "main"
+    },
+    {
+      "type": "hush",
+      "from": "zero:fini$+0.55",
+      "to": "s5-0.05",
+      "depth": -24
+    },
+    {
+      "type": "sample",
+      "file": "060-contacteur-ferme.wav",
+      "at": "bRelance",
+      "dur": 1,
+      "fade": 0.4,
+      "gain": -5,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "061-porte.wav",
+      "at": "reponse:l'abri$+0.02",
+      "gain": -11,
       "bus": "main"
     },
     {
       "type": "sample",
       "file": "impact-sec.wav",
-      "at": "verdict",
-      "gain": -15
+      "at": "bVerdict",
+      "gain": -12
+    },
+    {
+      "type": "sample",
+      "file": "061-pigeons.wav",
+      "at": 91.4,
+      "gain": -7,
+      "bus": "main"
     },
     {
       "type": "sample",
       "file": "sig-boucle.wav",
       "at": "rewind",
-      "gain": -8,
-      "offset": 0.6
+      "offset": 0.6,
+      "gain": -8
     }
-  ]
+  ],
+  "duck": -8
 }
