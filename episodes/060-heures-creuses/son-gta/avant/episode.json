@@ -1,0 +1,801 @@
+{
+  "id": "060",
+  "serie": "dossier",
+  "slug": "heures-creuses",
+  "title": "Heures creuses",
+  "fps": 30,
+  "lead": 0.2,
+  "tail": 0.45,
+  "voice": {
+    "name": "Eric",
+    "voiceId": "9osbeK6KzhDRV0yX4rTq",
+    "model": "eleven_v4_turbo",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "speed": 1,
+    "seed": 21,
+    "language": "fr"
+  },
+  "cover": {
+    "at": "eclate$",
+    "title": [
+      "Heures",
+      "creuses"
+    ],
+    "cam": {
+      "tx": 4,
+      "ty": 17,
+      "tz": 3,
+      "d": 165,
+      "az": -38,
+      "el": 30,
+      "shift": -400,
+      "side": 0,
+      "fov": 30,
+      "roll": 0
+    },
+    "state": {
+      "heart": 0,
+      "coil": 1,
+      "litCoil": 1,
+      "dry": 1,
+      "litContacts": 1
+    }
+  },
+  "post": {
+    "keyword": "Heures creuses",
+    "caption": "Heures creuses, le contacteur jour-nuit : ce clac dans ton tableau, ce n'est pas toi qui le déclenches. Dès décembre, Enedis déplace à distance les heures creuses de 9,3 millions de foyers, et ton chauffe-eau suit sans que tu touches à rien. On a ouvert le compteur, le contact sec et la bobine. Sur ton contacteur, la manette est sur auto… ou en marche forcée ?",
+    "hashtags": [
+      "#apprendresurtiktok",
+      "#commentcamarche",
+      "#heurescreuses",
+      "#electricien",
+      "#electricite"
+    ],
+    "pinned": "Les heures creuses sont nées dans les années 60, pour écouler la nuit le courant des premières centrales nucléaires. Toi : auto, ou marche forcée ?",
+    "instagram": {
+      "caption": "Ton tableau électrique fait clac. Personne n'y a touché.\n\nDossier 060 : les heures creuses ouvertes. Dans ton Linky, un contact sec ; dans ton tableau, un disjoncteur de deux ampères et le contacteur jour-nuit, sa bobine et son circuit de vingt ampères. Un petit courant en commande un gros. Et le calendrier, c'est Enedis qui l'écrit : dès décembre, il déplace les heures creuses de 9,3 millions de foyers.\n\nLa manette de ton contacteur : auto… ou marche forcée ?",
+      "hashtags": [
+        "#heurescreuses",
+        "#electricien",
+        "#electricite",
+        "#commentcamarche",
+        "#lesaviezvous"
+      ]
+    },
+    "youtube": {
+      "title": "Ton tableau électrique fait clac… personne n'y a touché : les heures creuses ouvertes",
+      "description": "Dossier 060 — les heures creuses ouvertes : ton compteur Linky suit un calendrier d'heures creuses fixé par Enedis, le gestionnaire du réseau. À l'heure dite, il ferme un relais interne, le contact sec, sans tension propre ; ce contact commande la bobine du contacteur jour-nuit, dans ton tableau, sur un circuit protégé par un disjoncteur de deux ampères ; la bobine ferme deux contacts de vingt ampères, et le courant part vers la résistance du chauffe-eau. Un petit courant en commande un gros : le contact du compteur ne voit jamais le courant du chauffe-eau. Huit heures creuses par jour, dont au moins cinq d'affilée la nuit. À partir du 1er décembre 2026, et progressivement jusqu'à fin octobre 2027, Enedis déplace à distance celles de 9,3 millions de foyers ; en hiver, elles se placent entre 11 h et 17 h et entre 21 h et 7 h, et le fournisseur prévient au moins un mois avant. Ce levier a déjà servi : de l'automne 2022 au printemps 2023, à la demande de RTE, Enedis a suspendu par Linky la chauffe des ballons de 4,3 millions de clients de midi à 14 h, jusqu'à 2,4 GW de moins à 12 h 30. Sur le contacteur, la manette : en auto, le ballon suit le compteur ; en marche forcée, il chauffe aussi en heures pleines. Une reconstitution : la scène (un ballon qui démarre à midi pile) est un scénario ; les faits viennent d'Enedis, de la CRE, de Choisir, Selectra et TotalEnergies.\n\nÉlectriciens : qu'est-ce qu'on a simplifié ? Et toi : la manette de ton contacteur, auto… ou marche forcée ?",
+      "hashtags": [
+        "#shorts",
+        "#heurescreuses",
+        "#electricien",
+        "#electricite",
+        "#science"
+      ]
+    }
+  },
+  "sources": [
+    "Le compteur Linky ferme un relais interne, le contact sec (sans tension propre), qui pilote la bobine du contacteur jour-nuit du chauffe-eau — Enedis, communiqué du 15/10/2025 [P] ; Selectra, Choisir, TotalEnergies [S]",
+    "Dès le 01/12/2026, et progressivement jusqu'à fin octobre 2027, Enedis modifie à distance les heures creuses de 9,3 millions de clients — Enedis, communiqué du 10/11/2026 [P]",
+    "Les appareils reliés au contact sec, chauffe-eau compris, suivent les nouvelles plages sans intervention — Enedis, communiqué du 15/10/2025 [P]",
+    "Plages d'hiver possibles 11 h–17 h et 21 h–7 h : un ballon peut chauffer à midi — Enedis, communiqué du 10/11/2026 [P]. La scène (ton ballon qui démarre à midi pile, ton tableau qui claque) est un scénario",
+    "Contacteur jour-nuit : bobine 230 V, deux contacts à fermeture de 20 A ; circuit de commande protégé par un disjoncteur 2 A, ligne du chauffe-eau en 20 A — Hager ETS221B (via hager.com), Choisir, Selectra, TotalEnergies [S]",
+    "Un petit courant en commande un gros : le contact du compteur ne commande que la bobine, le courant du chauffe-eau passe par les contacts du contacteur — Selectra, Choisir [S]",
+    "Huit heures creuses par jour, fixées par le gestionnaire du réseau et non par le client — CRE, FAQ du 06/02/2025 ; Enedis, 10/11/2026 [P]",
+    "Le calendrier du compteur se modifie à distance — Enedis, 10/11/2026 [P]",
+    "Hiver 2022-2023 : à la demande de RTE (arrêté du 22/09/2022), Enedis suspend par Linky, de 12 h à 14 h, la chauffe des ballons liée aux heures creuses de 4,3 millions de clients, levier pour éviter des coupures temporaires — Enedis, communiqué du 16/11/2022 [P] ; Connaissance des énergies (AFP) [S]",
+    "2,4 GW de moins à 12 h 30 (1 GW à 12 h) — Enedis, communiqué du 16/11/2022 [P]",
+    "Les heures creuses sont déterminées par le gestionnaire du réseau — CRE, FAQ du 06/02/2025 [P]",
+    "Sélecteur du contacteur à trois positions (arrêt, auto, marche forcée) ; en marche forcée, le ballon chauffe aussi en heures pleines — Choisir, TotalEnergies [S]",
+    "Épinglé : heures pleines / heures creuses lancées dans les années 60 avec les premières centrales nucléaires — CRE, FAQ du 06/02/2025 [P]",
+    "Prochain dossier (061) : le test du premier mercredi ne dure qu'un cycle (1 min 41 s), la vraie alerte en fait trois — arrêté du 23/03/2007 [P, donné par la consigne]",
+    "L'image reconstitue : l'intérieur du contacteur (bobine, armature, deux contacts : le principe est sourcé [S], le dessin est illustratif) ; le cadran de 24 h sur l'écran du Linky (le vrai Linky n'affiche pas ce cadran : une image du calendrier) ; la place du ballon derrière le mur ; les points des foyers sur la carte (aucun nombre de ballons n'est sourcé, aucun n'est affiché) ; la courbe du réseau (sa forme est illustrative : seuls 1 GW à 12 h et 2,4 GW à 12 h 30 sont sourcés) ; les rangées de tableaux. Aucune coupure à l'image : en 2022 la chauffe se déplace vers la nuit (Enedis, 16/11/2022)",
+    "L'en-tête : l'heure de l'histoire (scénario : midi pile, l'hiver ; en 2022, de 11 h 59 min 50 s à 12 h 30) et la plage où est le compteur, « heures creuses » ou « pleines » (scénario pour aujourd'hui ; en 2022, la chauffe liée aux heures creuses de 12 h à 14 h — Enedis, 16/11/2022 [P])"
+  ],
+  "hookTitle": [
+    "Heures creuses",
+    "ça *change*"
+  ],
+  "beats": [
+    {
+      "id": "accroche",
+      "text": "Ton tableau électrique fait *clac*. Personne n'y a *touché*.",
+      "vo": "[tense] Ton tableau électrique fait clac. Personne n'y a touché.",
+      "voAlt": [
+        "[firm, matter-of-fact] Ton tableau électrique fait clac. Personne n'y a touché."
+      ],
+      "voir": "Contre-plongée au ras du bas du tableau, dans le couloir sombre d'un appartement, porte du placard ouverte, l'événement déjà en cours : le contacteur jour-nuit plein, arêtes claires, éclairé sur son halo, de trois quarts sur 40 % de la largeur, capot de verre : sa bobine tire l'armature et ses deux contacts claquent fermés dès l'image 1 (un bref éclat au contact), sa manette immobile et sans texte ; autour, le reste du tableau aux rayons X ; derrière lui, dans le mur, la cuve du ballon aux rayons X où la résistance passe du gris à l'orange signal (code de chaleur, pas une incandescence). Aucune main dans le cadre. Le haut du placard reste noir : la zone haute est au titre-choc, rien d'autre (ni étiquette, ni chiffre, ni Linky) avant sa sortie ; le contacteur cadré dessous, éclairé sur plus d'un quart de sa bande."
+    },
+    {
+      "id": "promesse",
+      "hold": 0.3,
+      "text": "C'est +Enedis+. Dès décembre, [9,3|neuf virgule trois] millions de foyers changent peu à peu d'heures creuses. Ta manette a le dernier *mot*.",
+      "vo": "[firm, matter-of-fact] C'est Enedis. Dès décembre, neuf virgule trois millions de foyers changent peu à peu d'heures creuses. [short pause] Ta manette a le dernier mot.",
+      "voir": "On recule du contacteur : à côté, le Linky (écran, voyant) d'où part un fil fin vers le tableau ; on continue de reculer jusqu'à la carte de France aux rayons X où des millions de points de foyers basculent en vagues ; retour serré sur la manette du sélecteur du contacteur, ses trois positions sans texte, le curseur sur la position du milieu."
+    },
+    {
+      "id": "scene",
+      "hold": 0.3,
+      "text": "Midi pile. Ton ballon se met à *chauffer*. Et ce qu'Enedis allume… il peut l'éteindre. Trouve, dans ton tableau, la pièce qui vient d'+obéir+.",
+      "vo": "[tense] Midi pile. Ton ballon se met à chauffer. Et ce qu'Enedis allume... il peut l'éteindre. Trouve, dans ton tableau, la pièce qui vient d'obéir.",
+      "voir": "Le chrono du HUD sur 12:00:00 ; on suit le câble du tableau jusqu'à la cuve : la résistance chauffe, l'eau autour ondule de convection ; sur « l'éteindre », flash du geste inverse (la résistance repasse au gris) ; retour au tableau, les modules s'éclairent un à un jusqu'au contacteur jour-nuit qui reste allumé : la pièce qui a obéi."
+    },
+    {
+      "id": "ouvre",
+      "hold": 0.4,
+      "text": "Alors… on l'ouvre.",
+      "vo": "[calm] Alors... on l'ouvre.",
+      "voAlt": [
+        "[calm] Alors... [short pause] on l'ouvre."
+      ],
+      "voir": "Le contacteur jour-nuit seul sur son halo, le Linky au-dessus ; sur « on », les deux coques s'ouvrent en éclaté."
+    },
+    {
+      "id": "eclate",
+      "hold": 0.2,
+      "text": "Dans ton Linky, un relais : le contact sec. Un disjoncteur de [2|deux] ampères. Le contacteur jour-nuit, ses deux contacts… et au cœur, une +bobine+.",
+      "vo": "[conversational, curious] Dans ton Linky, un relais : le contact sec. Un disjoncteur de deux ampères. Le contacteur jour-nuit, ses deux contacts... et au cœur, une bobine.",
+      "voAlt": [
+        "[curious] Dans ton Linky, un relais : le contact sec. Un disjoncteur de deux ampères. Le contacteur jour-nuit, ses deux contacts... et au cœur, une bobine."
+      ],
+      "voir": "La chaîne éclatée de haut en bas, chaque pièce nommée : le Linky ouvert et son petit relais (contact sec) qui se ferme ; un fil fin vers le disjoncteur 2 A ; le contacteur jour-nuit éclaté, ses deux contacts de puissance ; au centre, la bobine qui s'isole et monte, pleine, sur halo veille."
+    },
+    {
+      "id": "principe",
+      "text": "Pourquoi ça marche ? Un petit courant en commande un gros. Le compteur ne commande que la bobine. Et la bobine ferme la ligne de [20|vingt] ampères : le +chauffe-eau+.",
+      "vo": "[curious] Pourquoi ça marche ? [short pause] Un petit courant en commande un gros. Le compteur ne commande que la bobine. Et la bobine ferme la ligne de vingt ampères : le chauffe-eau.",
+      "voir": "Sur les pièces mêmes : un filet de courant fin (veille) sort du contact sec et entre dans la bobine ; la bobine tire l'armature, les deux contacts se ferment ; un flux dix fois plus épais part vers la résistance du ballon sans jamais passer par le contact du compteur. Étiquettes « commande » et « 20 ampères »."
+    },
+    {
+      "id": "repos",
+      "text": "Ton compteur suit un calendrier : [8|huit] heures creuses par jour. +Enedis+ le fixe, pas toi. Et quand le réseau a besoin de toi… il le *réécrit*.",
+      "vo": "[warm, conversational] Ton compteur suit un calendrier : huit heures creuses par jour. Enedis le fixe, pas toi. Et quand le réseau a besoin de toi... il le réécrit.",
+      "voAlt": [
+        "[curious] Ton compteur suit un calendrier : huit heures creuses par jour. Enedis le fixe, pas toi. Et quand le réseau a besoin de toi... il le réécrit."
+      ],
+      "voir": "Le contacteur au repos, contacts ouverts, bobine éteinte ; au-dessus, l'écran du Linky déroule un cadran de 24 h avec huit cases d'heures creuses ; une onde descend du haut du cadre (le réseau) jusqu'au compteur ; sur « réécrit », les cases se recomposent d'un coup."
+    },
+    {
+      "id": "zero",
+      "hold": 0.2,
+      "text": "Hiver [2022|deux mille vingt-deux]. Le réseau craint des *coupures*. À midi, des millions de ballons chauffent en heures creuses.",
+      "vo": "[firm, matter-of-fact] Hiver deux mille vingt-deux. Le réseau craint des coupures. À midi, des millions de ballons chauffent en heures creuses.",
+      "voir": "HUD : HIVER 2022, chrono 11:59:50 qui file ; la carte de France aux rayons X couverte de points orange (des ballons qui chauffent) ; la courbe du réseau monte vers une ligne rouge."
+    },
+    {
+      "id": "reponse",
+      "hold": 0.3,
+      "text": "Midi pile. Les contacts secs ne se ferment plus. Les contacteurs restent au *repos*. Chez [4,3|quatre virgule trois] millions de foyers, la chauffe passe à la nuit. À midi et demi : [2,4|deux virgule quatre] gigawatts de +moins+.",
+      "vo": "[tense] Midi pile. Les contacts secs ne se ferment plus. Les contacteurs restent au repos. Chez quatre virgule trois millions de foyers, la chauffe passe à la nuit. À midi et demi : deux virgule quatre gigawatts de moins.",
+      "voir": "12:00:00 : une onde part sur la carte ; plan serré sur un contacteur : à l'heure où il devait coller, le contact sec reste ouvert, la bobine ne tire pas, les contacts restent écartés (aucune coupure, aucun ballon qui refroidit) ; on recule en grand à travers des rangées de tableaux tous au repos ; la carte : les points restent éteints à midi, puis une vague d'orange la nuit venue ; la courbe du réseau plonge, chiffre 2,4 GW sur 12 h 30."
+    },
+    {
+      "id": "chute",
+      "hold": 0.4,
+      "text": "Voilà son secret : heures creuses ne veut *plus* dire seulement la nuit. Ça veut dire : celles que le +réseau+ choisit pour toi.",
+      "vo": "[firm, matter-of-fact] Voilà son secret : heures creuses ne veut plus dire seulement la nuit. Ça veut dire : celles que le réseau choisit pour toi.",
+      "voir": "Retour au cadran de 24 h du Linky : une case d'heures creuses quitte la nuit et vient se poser sur midi ; le chrono sur 12:00 ; le nom du compte s'allume."
+    },
+    {
+      "id": "comment",
+      "hold": 0.3,
+      "text": "Et ce dernier mot ? Sur auto, ton ballon suit le compteur. En marche forcée, il chauffe aussi en heures pleines. En +commentaire+ : ta manette, auto… ou marche *forcée* ?",
+      "vo": "[conversational, curious] Et ce dernier mot ? [short pause] Sur auto, ton ballon suit le compteur. En marche forcée, il chauffe aussi en heures pleines. [short pause] En commentaire : ta manette, auto... ou marche forcée ?",
+      "voAlt": [
+        "[curious] Et ce dernier mot ? [short pause] Sur auto, ton ballon suit le compteur. En marche forcée, il chauffe aussi en heures pleines. [short pause] En commentaire : ta manette, auto... ou marche forcée ?"
+      ],
+      "voir": "Gros plan sur la manette du contacteur, étiquettes AUTO et MARCHE FORCÉE : sur auto, le filet fin du Linky commande la bobine ; en marche forcée, les contacts restent fermés et la résistance chauffe sous une case « heures pleines » en signal ; puis la manette s'arrête entre les deux."
+    },
+    {
+      "id": "like",
+      "text": "+Like+ : pour quelqu'un qui n'a jamais regardé son *tableau*.",
+      "vo": "[warm, conversational] Like : [short pause] pour quelqu'un qui n'a jamais regardé son tableau.",
+      "voAlt": [
+        "[firm, matter-of-fact] Like : [short pause] pour quelqu'un qui n'a jamais regardé son tableau."
+      ],
+      "voir": "Le tableau entier, porte ouverte, en contre-plongée, toute la rangée de modules nommés ; les chevrons vers la colonne de boutons."
+    },
+    {
+      "id": "abo",
+      "hold": 0.2,
+      "text": "+Abonne-toi+ : prochain dossier, la sirène du premier mercredi. Son test : un seul cycle. La vraie alerte en fait *trois*.",
+      "vo": "[serious] Abonne-toi : [short pause] prochain dossier, la sirène du premier mercredi. Son test : un seul cycle. La vraie alerte en fait trois.",
+      "voir": "Panneau « S'abonner pour l'ouvrir » ; une sirène sur un toit aux rayons X, une onde de son qui fait un cycle, puis trois."
+    },
+    {
+      "id": "boucle",
+      "text": "Et pendant qu'elle hurle…",
+      "vo": "[calm] Et pendant qu'elle hurle,",
+      "voir": "Retour à la contre-plongée sur le tableau : la bobine tire, les contacts claquent, la résistance passe à l'orange — image identique à la première."
+    }
+  ],
+  "cues": {
+    "choc": "accroche:clac",
+    "pile": "scene:pile",
+    "eteint": "scene:éteindre",
+    "obeir": "scene:obéir",
+    "tobench": "ouvre-0.12",
+    "explode": "ouvre:on",
+    "sec": "eclate:sec",
+    "ampere": "eclate:ampères",
+    "bobine": "eclate:bobine",
+    "toprincipe": "principe-0.12",
+    "k20": "principe:vingt",
+    "reecrit": "repos:réécrit",
+    "tozero": "zero-0.3",
+    "midi22": "zero:midi",
+    "ferment": "reponse:ferment",
+    "trigger": "reponse:repos",
+    "k43": "reponse:quatre",
+    "nuit": "reponse:nuit",
+    "k24": "reponse:deux",
+    "toverdict": "chute-0.12",
+    "verdict": "chute:plus",
+    "vrai": "chute:celles",
+    "tocta": "comment-0.12",
+    "auto2": "comment:auto#2",
+    "forcee2": "comment:forcée#2",
+    "k93": "promesse:neuf",
+    "cycle": "abo:cycle",
+    "trois": "abo:trois",
+    "toloop": "boucle-0.12",
+    "rewind": "boucle:hurle"
+  },
+  "bedVolume": 0.8,
+  "sons": [
+    {
+      "id": "060-maison",
+      "image": "la maison vide à midi, le tableau dans le couloir (accroche, scène)",
+      "reprend": "amb-interieur-nuit"
+    },
+    {
+      "id": "060-contacteur-ferme",
+      "image": "la bobine colle : le contacteur jour-nuit claque fermé dans le tableau (accroche, principe, boucle)",
+      "duree": 2,
+      "prompt": "Modular DIN-rail contactor in a home electrical panel switching on: one sharp dry plastic-and-metal clack as the armature pulls in, then a faint steady 50 Hz coil hum, close, indoors, isolated, no music"
+    },
+    {
+      "id": "060-resistance-chauffe",
+      "image": "dans la cuve du ballon, la résistance se met à chauffer l'eau (accroche, scène)",
+      "duree": 4,
+      "prompt": "Electric water heater starting to heat inside a closed steel tank: faint ticking of expanding metal, a soft rising hiss and tiny bubbles of water around the immersed heating element, close, muffled, isolated, no music"
+    },
+    {
+      "id": "060-contacteur-retombe",
+      "image": "le contact sec s'ouvre, la bobine lâche, le contacteur retombe (réponse)",
+      "duree": 1.5,
+      "prompt": "Modular DIN-rail contactor releasing in a home electrical panel: a lighter dry clack as the spring pushes the contacts open, the faint coil hum stops instantly, close, indoors, isolated, no music"
+    },
+    {
+      "id": "060-vague-contacteurs",
+      "image": "des millions de contacteurs qui retombent sur la carte de France, en vague (réponse)",
+      "duree": 3,
+      "prompt": "Thousands of small electrical contactors releasing one after another in a rolling cascade: a dense crackle of dry clicks sweeping from far to near, then fading out, isolated, no music"
+    },
+    {
+      "id": "060-reseau",
+      "image": "le réseau sous tension, la courbe qui monte vers la ligne rouge (zéro)",
+      "reprend": "amb-electrique"
+    },
+    {
+      "id": "060-contact-sec",
+      "image": "le petit relais du Linky, le contact sec, qui se ferme (éclaté)",
+      "duree": 1,
+      "reserve": true,
+      "prompt": "Tiny signal relay inside an electricity meter switching: one very small, soft, precise click in a plastic housing, very close, isolated, no music"
+    }
+  ],
+  "sfx": [
+    {
+      "type": "space",
+      "mix": 0.18
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "to": 92,
+      "gain": -19,
+      "bus": "under",
+      "fade": 0.05,
+      "curve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          "obeir",
+          0.9
+        ],
+        [
+          "tobench",
+          0.6
+        ],
+        [
+          "explode",
+          0.35
+        ],
+        [
+          "toprincipe",
+          0.4
+        ],
+        [
+          "reecrit",
+          0.6
+        ],
+        [
+          "tozero",
+          0.9
+        ],
+        [
+          "midi22",
+          1
+        ],
+        [
+          "trigger",
+          1
+        ],
+        [
+          "trigger+0.5",
+          0.45
+        ],
+        [
+          "toverdict",
+          0.4
+        ],
+        [
+          "tocta",
+          0.3
+        ],
+        [
+          "toloop",
+          0.6
+        ],
+        [
+          "rewind",
+          0.8
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "to": 92,
+      "gain": -19,
+      "bus": "under",
+      "fade": 0.05,
+      "curve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          "obeir",
+          0.9
+        ],
+        [
+          "tobench",
+          0.6
+        ],
+        [
+          "explode",
+          0.35
+        ],
+        [
+          "toprincipe",
+          0.4
+        ],
+        [
+          "reecrit",
+          0.6
+        ],
+        [
+          "tozero",
+          0.9
+        ],
+        [
+          "midi22",
+          1
+        ],
+        [
+          "trigger",
+          1
+        ],
+        [
+          "trigger+0.5",
+          0.45
+        ],
+        [
+          "toverdict",
+          0.4
+        ],
+        [
+          "tocta",
+          0.3
+        ],
+        [
+          "toloop",
+          0.6
+        ],
+        [
+          "rewind",
+          0.8
+        ]
+      ],
+      "offset": 5
+    },
+    {
+      "type": "sample",
+      "file": "amb-interieur-nuit.wav",
+      "loop": true,
+      "from": 0,
+      "to": "promesse:Dès-0.12",
+      "gain": -27,
+      "bus": "under",
+      "fade": 0.08
+    },
+    {
+      "type": "sample",
+      "file": "amb-interieur-nuit.wav",
+      "loop": true,
+      "from": "promesse:Ta-0.13",
+      "to": "tobench",
+      "gain": -27,
+      "bus": "under",
+      "fade": 0.08
+    },
+    {
+      "type": "sample",
+      "file": "amb-interieur-nuit.wav",
+      "loop": true,
+      "from": "toprincipe",
+      "to": "repos-0.12",
+      "gain": -27,
+      "bus": "under",
+      "fade": 0.08
+    },
+    {
+      "type": "sample",
+      "file": "amb-interieur-nuit.wav",
+      "loop": true,
+      "from": "reponse:Les-0.12",
+      "to": "nuit",
+      "gain": -27,
+      "bus": "under",
+      "fade": 0.08
+    },
+    {
+      "type": "sample",
+      "file": "amb-interieur-nuit.wav",
+      "loop": true,
+      "from": "tocta",
+      "to": "abo-0.24",
+      "gain": -27,
+      "bus": "under",
+      "fade": 0.08
+    },
+    {
+      "type": "sample",
+      "file": "amb-interieur-nuit.wav",
+      "loop": true,
+      "from": "toloop",
+      "to": 92,
+      "gain": -27,
+      "bus": "under",
+      "fade": 0.08
+    },
+    {
+      "type": "sample",
+      "file": "amb-electrique.wav",
+      "loop": true,
+      "from": "promesse:Dès-0.12",
+      "to": "promesse:Ta-0.13",
+      "gain": -28,
+      "bus": "under",
+      "fade": 0.08
+    },
+    {
+      "type": "sample",
+      "file": "amb-electrique.wav",
+      "loop": true,
+      "from": "bobine-0.05",
+      "to": "toprincipe",
+      "gain": -30,
+      "bus": "under",
+      "fade": 0.25
+    },
+    {
+      "type": "sample",
+      "file": "amb-electrique.wav",
+      "loop": true,
+      "from": "tozero",
+      "to": "reponse:Les-0.12",
+      "gain": -28,
+      "bus": "under",
+      "fade": 0.08,
+      "curve": [
+        [
+          "tozero",
+          0.7
+        ],
+        [
+          "zero:ballons",
+          1
+        ],
+        [
+          "reponse:pile",
+          1
+        ],
+        [
+          "reponse:pile$+0.25",
+          0.5
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "amb-electrique.wav",
+      "loop": true,
+      "from": "nuit",
+      "to": "toverdict",
+      "gain": -28,
+      "bus": "under",
+      "fade": 0.08,
+      "curve": [
+        [
+          "nuit",
+          0.8
+        ],
+        [
+          "k24",
+          0.8
+        ],
+        [
+          "reponse:moins",
+          0.35
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "060-resistance-chauffe.wav",
+      "loop": true,
+      "from": 0.2,
+      "to": 2.6,
+      "offset": 0.4,
+      "gain": -8,
+      "bus": "under",
+      "fade": 0.3,
+      "curve": [
+        [
+          0.2,
+          0.4
+        ],
+        [
+          1.6,
+          1
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "060-resistance-chauffe.wav",
+      "loop": true,
+      "from": "scene:chauffer",
+      "to": "eteint+0.02",
+      "offset": 0.4,
+      "gain": -8,
+      "bus": "under",
+      "fade": 0.04
+    },
+    {
+      "type": "sample",
+      "file": "060-resistance-chauffe.wav",
+      "loop": true,
+      "from": "eteint+0.45",
+      "to": "eteint+1.65",
+      "offset": 0.4,
+      "gain": -8,
+      "bus": "under",
+      "fade": 0.5
+    },
+    {
+      "type": "sample",
+      "file": "060-resistance-chauffe.wav",
+      "loop": true,
+      "from": "principe:chauffe",
+      "to": "repos-0.12",
+      "offset": 0.4,
+      "gain": -8,
+      "bus": "under",
+      "fade": 0.15
+    },
+    {
+      "type": "sample",
+      "file": "amb-vent.wav",
+      "loop": true,
+      "from": "abo-0.24",
+      "to": "toloop",
+      "gain": -30,
+      "bus": "under",
+      "fade": 0.08
+    },
+    {
+      "type": "sample",
+      "file": "061-sirene-montee.wav",
+      "loop": true,
+      "from": "abo:test",
+      "to": 89,
+      "gain": -29,
+      "bus": "under",
+      "fade": 0.3
+    },
+    {
+      "type": "sample",
+      "file": "061-sirene-descente.wav",
+      "loop": true,
+      "from": 88.85,
+      "to": 91.73,
+      "gain": -29,
+      "bus": "under",
+      "fade": 0.35
+    },
+    {
+      "type": "sample",
+      "file": "sig-dossier.wav",
+      "at": 0.02,
+      "gain": -8,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "060-contacteur-ferme.wav",
+      "at": 0.09,
+      "dur": 0.45,
+      "fade": 0.15,
+      "gain": -3,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "060-contacteur-ferme.wav",
+      "at": "scene:pile$-0.02",
+      "dur": 0.45,
+      "fade": 0.15,
+      "gain": -5,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "aspiration.wav",
+      "at": "ouvre-0.7",
+      "to": "ouvre-0.04",
+      "offset": 0.6,
+      "gain": -18
+    },
+    {
+      "type": "hush",
+      "from": "ouvre",
+      "to": "ouvre$+0.02",
+      "depth": -90
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.16",
+      "dur": 0.3,
+      "gain": -5,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.38",
+      "offset": 1.75,
+      "gain": -2,
+      "bus": "main",
+      "dur": 0.55,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "060-contact-sec.wav",
+      "at": "eclate:contact$+0.01",
+      "dur": 0.1,
+      "fade": 0.03,
+      "gain": -12,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "060-contacteur-retombe.wav",
+      "at": "eclate:contacts$+0.09",
+      "dur": 0.35,
+      "fade": 0.1,
+      "gain": -17,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "060-contact-sec.wav",
+      "at": "principe:Un$",
+      "dur": 0.1,
+      "fade": 0.03,
+      "gain": -12,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "060-contacteur-ferme.wav",
+      "at": "principe:ferme-0.04",
+      "dur": 0.45,
+      "fade": 0.15,
+      "gain": -6,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "060-contacteur-ferme.wav",
+      "at": "repos:heures-0.30",
+      "dur": 0.45,
+      "fade": 0.15,
+      "gain": -6,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "060-contacteur-retombe.wav",
+      "at": "repos:jour-0.07",
+      "dur": 0.35,
+      "fade": 0.1,
+      "gain": -14,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "tozero",
+      "gain": -19,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "060-vague-contacteurs.wav",
+      "at": "reponse:pile-0.04",
+      "dur": 0.75,
+      "fade": 0.3,
+      "gain": -1,
+      "bus": "main"
+    },
+    {
+      "type": "hush",
+      "from": "reponse:moins$",
+      "to": "toverdict-0.08",
+      "depth": -14
+    },
+    {
+      "type": "sample",
+      "file": "impact-sec.wav",
+      "at": "toverdict",
+      "gain": -11
+    },
+    {
+      "type": "sample",
+      "file": "disjoncteur.wav",
+      "at": "comment:forcée$+0.01",
+      "gain": -16,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "sig-boucle.wav",
+      "at": "rewind-0.22",
+      "offset": 0.6,
+      "gain": -8
+    }
+  ]
+}
