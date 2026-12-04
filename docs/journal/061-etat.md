@@ -1,0 +1,24 @@
+# 061 sirène — état du chef de production
+
+- 01/12 18:40 : chef lancé (de l'architecte au rendu). Voix, script, hookTitle, sons du sujet : faits, à ne pas toucher. Film actuel = modèle de démo : tout est à refaire.
+- Jauge au départ : fenêtre 20 % (remise 21:59 Paris), hebdo 70 %.
+- Vague 1 : architecte (en vol).
+- 19:00 architecte rendu (ad3d171f5838156a5, 320 k, 16 min) : contrat posé, check OK ; décors sirene.js, ville.js, panache.js ; actes acte1, acte2, acte2b, acte3, fin ; candidates image 0 dans docs/061-actes.md (A préférée, puis C). Ses « À changer ailleurs » touchent kit/ et le gabarit (--words, mot#2, .chip--live) : pour Merwan, pas pour le chef.
+- Jauge 28 % / 71 %. Vague 2 : decor × 3 (sirene, ville, panache).
+- 19:20 décors rendus (sirene a2b6f2cb1383b7a69 281 k ; ville a2e5503b45df6329f 286 k ; panache a341dafa6d8eb1cda 221 k). VIEW recollé dans world.js, check OK.
+- Image 0 : A, shift −120, 36 % éclairé (planche .cache/planches/061/image0.jpg). docs/061-actes-maj.md écrit.
+- Jauge 38 % / 72 %. Vague 3 : decorateur + acte1 + acte2 + acte2b. Restent : acte3, fin, puis monteur-son.
+- 19:55 vague 3 rendue : decorateur abd37500aeb166b1e (216 k), acte1 a82bfd169cffbf721 (201 k), acte2 aaabdef1ded3606fb (207 k), acte2b a6aa21a6a74fe16e7 (198 k). VIEW.mast recollé (acte1). Plans faibles signalés : acte1 9,5–11 (panache hors cadre), 19,55 tête dans l'en-tête ; acte2 19,66 chapeau / 22–24 armoire basse, panoramique ; acte2b 36–38 et 49,2 verre vers l'en-tête. Couverture proposée : acte2b, repère k380 +0,9 (pose dans son message / journal 061-acte2b.md).
+- Vague 4 : acte3 + fin.
+- 20:05 vague 4 rendue : acte3 ad464755dd7482ba0 (212 k), fin a79129c320536faaf (215 k). Aucun « À changer ailleurs ». À revoir : acte3 fini 52,2 (cadrage à l'aveugle), verre des pavillons sous l'en-tête à zero/relance ; fin : en-tête figé 1:33 pendant toute la fin, 90,5 école sous le panneau, 82–84 parent petit.
+- Vague 5 : monteur-son.
+- 20:15 relecture 1 (planches .cache/planches/061/rel1-4.jpg, 28 instants) : défauts relevés → acte1 10 s sirène petite, 15,5 plongée floue illisible, 19,0 tête dans l'en-tête ; acte2 22,3 armoire basse coupée, 24 flou ; acte2b 49,3 tambour de verre plein cadre / en-tête ; acte3 61 sirène minuscule sous la frise, 63,5 « tu ne pars pas » illisible ; fin 83 parent invisible, en-tête figé 1:33.
+- Vague 5 : monteur-son (en vol). Ensuite brouillon + qa, puis une vague de retoucheurs.
+- 20:25 monteur-son rendu (ae72030dedefdddb5, 170 k) : 16 sons ponctuels, duck −8, extrait audio/essais/061-son-ecoute.mp3. Brouillon en cours.
+- 20:50 brouillon renders/061-sirene-draft.mp4 + qa : voix calée, −14,08 LUFS, éclairé 34 % ; ✗ 12 images parasites 47,6–48,63 (acte2b) ; heurté 25,5 / 11,6 / 19,5 / 14,9 / 10,0 / 17,9.
+- Jauge 52 % / 74 %. Vague 6 (retoucheurs) : acte1, acte2, acte2b, acte3 ; fin ensuite (parent invisible 82–84, école sous le panneau 90,5).
+- 21:05 retoucheurs rendus : acte1 acde50fcd4a175854, acte2 a76bf64f96b80f2df, acte2b a4ae3bf634b541f55, acte3 a9c369af5a5f60263. Chef : tremblement sirene.js ramené sous 15 Hz (0,06). Vague 7 : retoucheur fin, puis brouillon 2.
+- 21:15 retoucheur fin rendu (a572b4b12726d37d4, 99 k) : parent jamais dessiné (clé 'parent' réservée GSAP) corrigé par un getter. Brouillon 2 en cours.
+- 21:35 brouillon 2 : qa ✗ 2 parasites 50,47–50,50 (rotor 1 tour en 0,85 s = effet roue de chariot) → chef : turns 0,25. Planches rel5/rel6 : retouches tenues. Rendu final en cours.
+- 21:55 FINI : renders/061-sirene.mp4 (qa : 0 parasite, voix calée, −14,08 LUFS, éclairé 34 %), couverture, copie iPhone, posts.mjs. Jetons d'agents ≈ 2,94 M (16 agents). Jauge finale 57 % / 75 %.
+- Reste (non bloquant) : heurtés 58,5 / 40,4 ; plage lente 16–18 s ; ⚠ contraste en-tête 25,75 / 87,55 ; renommer la clé d'état `parent` (réservée GSAP) dans world/ville/fin ; « À changer ailleurs » kit de l'architecte (--words, mot#2, .chip--live) pour Merwan ; écoute du hululement (jonction toutes les 5,7 s) dans la cabine.
