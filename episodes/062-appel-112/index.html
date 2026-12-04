@@ -13,12 +13,13 @@
       /* le second compteur de l'en-tête (.hud__count est signal par défaut) */
       #hud-count { color: var(--ink); }
       /* les étiquettes : couleur fixée par identifiant (.chip--live est signal par défaut) */
-      #chip-toi { color: var(--ink); }
-      #chip-coeur { color: var(--veille); }
+      #chip-satellites, #chip-wifi, #chip-processeur, #chip-message, #chip-telephone, #chip-systeme, #chip-fosse { color: var(--veille); }
+      #chip-toi, #chip-ou, #chip-antenne, #chip-secours, #chip-android, #chip-iphone { color: var(--ink); }
+      #chip-zone, #chip-loc, #chip-wifioff { color: var(--signal); }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="89.267" data-width="1080" data-height="1920">
+    <div id="root" data-labels="xl" data-composition-id="main" data-start="0" data-duration="89.267" data-width="1080" data-height="1920">
       <canvas id="stage" width="1080" height="1920"></canvas>
       <div id="vignette" class="layer"></div>
       <div id="hud-shade"></div>
@@ -28,8 +29,8 @@
       <header id="hud">
         <div class="hud__tag"><i class="hud__dot"></i><span>Dossier 062</span></div>
         <div class="hud__title" id="hud-title">Appel au 112</div>
-        <div class="hud__clock" id="hud-clock">T−3,0 s</div>
-        <div class="hud__count" id="hud-count"><span id="hud-count-l">Mesure</span><b id="hud-count-v">0</b></div>
+        <div class="hud__clock" id="hud-clock">0:20</div>
+        <div class="hud__count" id="hud-count"><span id="hud-count-l">Position</span><b id="hud-count-v">Inconnue</b></div>
         <div class="hud__rule"></div>
         <nav class="hud__acts">
           <span>01 Menace</span><span>02 Autopsie</span><span>03 Réponse</span>
@@ -37,22 +38,35 @@
         </nav>
       </header>
 
-      <!-- 01 · MENACE (acte1.js) -->
+      <!-- 01 · MENACE (acte1.js) : un ou deux mots par étiquette -->
       <div id="chip-toi" class="chip chip--live"><b>Toi</b></div>
+      <div id="chip-ou" class="chip chip--live"><span>Le 112</span><b>Où êtes-vous ?</b></div>
+      <div id="chip-antenne" class="chip chip--live"><span>Le réseau</span><b>Antenne</b></div>
+      <div id="chip-secours" class="chip chip--live"><span>Centre d'appels</span><b>Secours</b></div>
 
-      <!-- 02 · AUTOPSIE (acte2.js) -->
-      <div id="chip-coeur" class="chip chip--live"><span>Le cœur</span><b>En veille</b></div>
-
+      <!-- 02 · AUTOPSIE (acte2.js) : un nom par étiquette ; 14 et 6 passent en chiffres géants (keyFigure), jamais en étiquette -->
+      <div id="chip-satellites" class="chip chip--live"><span>Récepteur</span><b>Satellites</b></div>
+      <div id="chip-wifi" class="chip chip--live"><span>Récepteur</span><b>Wi-Fi</b></div>
+      <div id="chip-processeur" class="chip chip--live"><span>Il mélange</span><b>Processeur</b></div>
+      <div id="chip-message" class="chip chip--live"><span>Le cœur</span><b>Message</b></div>
+      <div id="chip-zone" class="chip chip--live"><span>L'antenne</span><b>Sa zone</b></div>
+      <div id="chip-telephone" class="chip chip--live"><span>Il sait</span><b>Ton téléphone</b></div>
+      <div id="chip-systeme" class="chip chip--live"><span>Pas une appli</span><b>Système</b></div>
+      <div id="chip-android" class="chip chip--live"><b>Android</b></div>
+      <div id="chip-iphone" class="chip chip--live"><b>iPhone</b></div>
 
       <!-- 03 · RÉPONSE (acte3.js) : un seul panneau à la fois dans la zone haute -->
+      <div id="chip-loc" class="chip chip--live"><span>Coupée</span><b>Localisation</b></div>
+      <div id="chip-wifioff" class="chip chip--live"><span>Coupé</span><b>Wi-Fi</b></div>
+      <div id="chip-fosse" class="chip chip--live"><span>Le cercle</span><b>Ton fossé</b></div>
 
       <!-- la chute (fin.js) : l'idée reçue, barrée, puis corrigée -->
       <div id="retitle">
-        <div class="kicker" id="retitle-k">Ce qui te sauve</div>
+        <div class="kicker" id="retitle-k">Qui te trouve</div>
         <div id="retitle-main">
           <span id="retitle-slot">
-            <span id="retitle-a">L'idée reçue<i id="retitle-strike"></i></span>
-            <span id="retitle-b" class="is-veille">La vérité</span>
+            <span id="retitle-a">L'antenne<i id="retitle-strike"></i></span>
+            <span id="retitle-b" class="is-veille">Ton téléphone</span>
           </span>
         </div>
       </div>
@@ -68,10 +82,10 @@
       </section>
 
       <section id="next">
-        <div class="panel__h"><span>Prochain dossier · 000</span><span>Classé</span></div>
+        <div class="panel__h"><span>Prochain dossier · 063</span><span>Classé</span></div>
         <div id="next-title"><span id="next-redact"></span></div>
         <!-- un seul fait comme appât ; aucun chiffre qui ne soit déjà sourcé -->
-        <div id="next-fact"><span>Un fait, un seul.</span></div>
+        <div id="next-fact"><span>Il tache d'encre l'argent arraché.</span></div>
         <div id="next-cta"><span>S'abonner pour l'ouvrir</span><span>+</span></div>
       </section>
 
@@ -86,16 +100,10 @@
       <!-- la question du commentaire posée en DEUX réponses (duelCall, fin.js) : chacune s'allume quand la voix la dit, le film ne
            répond jamais à la place du spectateur — prendre parti fait commenter. Une question fermée à deux issues seulement. -->
       <div id="duel">
-        <div class="kicker">La tienne ?</div>
-        <div id="duel-row"><span id="duel-a" class="duel__opt">Réponse A</span><span class="duel__or">ou</span><span id="duel-b" class="duel__opt">Réponse B</span></div>
+        <div class="kicker">Sous ton pouce ?</div>
+        <div id="duel-row"><span id="duel-a" class="duel__opt">Téléphone</span><span class="duel__or">ou</span><span id="duel-b" class="duel__opt">WhatsApp</span></div>
         <div id="duel-you"><span>À toi · en commentaire</span><i id="duel-caret"></i></div>
       </div>
-      <div id="cta-field">
-        <div class="kicker">La question de l'accroche ?</div>
-        <!-- la réponse est déjà là, à chasse fixe : elle se révèle par sa largeur (commentCall, chars = son nombre de lettres) -->
-        <div id="cta-field-v"><span id="cta-typed" class="is-veille">RÉPONSE</span><span id="cta-caret"></span></div>
-      </div>
-
       <div id="callouts" class="layer"></div>
       <div id="hook"></div>
       <div id="captions"></div>

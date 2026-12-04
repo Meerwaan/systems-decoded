@@ -24,14 +24,14 @@
     ],
     "cam": {
       "tx": 0,
-      "ty": 8,
+      "ty": 9,
       "tz": 0,
-      "d": 120,
-      "az": -40,
-      "el": 14,
+      "d": 110,
+      "az": -42,
+      "el": 30,
       "shift": -430,
       "side": 0,
-      "fov": 28,
+      "fov": 30,
       "roll": 0
     }
   },
@@ -80,6 +80,9 @@
     "Le déclenchement vient de l'application d'appel du téléphone (le numéroteur) ; un appel passé par WhatsApp ne déclenche rien — Android, Emergency Location Service : how it works [P]",
     "Chez les secours, la position s'affiche sur la carte du centre d'appels (en France, Géoloc 18-112, NexSIS 18-112) ; le cercle qui se resserre jusqu'au fossé est une image : la précision réelle est de cinquante mètres ou moins pour ≈ 85 % des appels (Royaume-Uni, 2018) — EENA FAQ 2018 [P] ; docs/faits § 4 [S]",
     "Épinglé : sans carte SIM, en France, le 112 ne passe pas (désactivé depuis 2004) — Selectra [S] ; EENA FAQ 2018, « sans SIM : non » [P]",
+    "En-tête : le compte à rebours est la fenêtre de recherche de l’AML, vingt secondes au plus (EENA, FAQ AML 2018 [P]) ; l’instant où il s’arrête quand le message part est illustratif (Google : 3 à 4 s en moyenne) — l’image reconstitue",
+    "La campagne est une maquette : l’antenne-relais à moins d’un kilomètre, sa zone, les satellites à quelques centaines de mètres, le centre d’appels dans une pièce à part ; aucune distance ni aucun rayon ne s’affiche, la voix donne les vrais (14 km, 6 m : Lituanie 2017, EENA [P]) — l’image reconstitue",
+    "Le téléphone n’a pas de marque ; ses deux récepteurs (satellites, Wi-Fi) sont montrés comme deux pièces, un seul module peut faire les deux et le système fusionne la position (contre-vérification) — l’image simplifie",
     "Prochain dossier : certains distributeurs ont un dispositif antivol qui tache d'encre les billets arrachés, seul — fait validé par la consigne du lot ; sa source va au dossier de faits du 063"
   ],
   "hookTitle": [
@@ -201,13 +204,64 @@
   ],
   "cues": {
     "choc": "accroche:toit",
-    "tobench": "ouvre:on-0.14",
+    "place": "accroche:place",
+    "k20": "promesse-0.12",
+    "secours": "promesse:secours",
+    "bouton": "promesse:bouton",
+    "sonne": "scene:sonné",
+    "bas": "scene:bas",
+    "vide": "scene:vide",
+    "tape112": "scene:112",
+    "demande": "scene:demande",
+    "rien": "scene:rien",
+    "cherche": "scene:cherche",
+    "tobench": "ouvre-0.12",
     "explode": "ouvre:on",
+    "recepteurs": "eclate:récepteurs",
+    "satellites": "eclate:satellites",
+    "bornes": "eclate:bornes",
+    "bout": "eclate:bout",
+    "message": "eclate:message",
+    "ecrit": "eclate:écrit",
+    "totop": "principe-0.12",
+    "zone": "principe:zone",
+    "ouIl": "principe:où",
+    "lituanie": "principe:Lituanie",
+    "k14": "principe:14-0.15",
+    "k6": "principe:6-0.15",
+    "metres": "principe:mètres",
+    "torepos": "repos-0.12",
+    "application": "repos:application",
+    "systeme": "repos:système",
+    "android": "repos:Android",
+    "iphone": "repos:iPhone",
+    "dort": "repos:dort",
+    "chiffres": "repos:chiffres",
+    "taper": "repos:taper",
     "tozero": "zero-0.12",
+    "passe": "zero:passe",
+    "coupee": "zero:coupée",
+    "aussi": "zero:aussi",
+    "rallume": "zero:rallume",
+    "seul": "zero:Seul",
+    "seek": "reponse:cherche",
+    "sats": "reponse:satellites",
+    "bornes2": "reponse:bornes",
     "trigger": "reponse:part-0.05",
+    "tosecours": "reponse:Chez-0.12",
+    "cercle": "reponse:cercle",
+    "fosse": "reponse:fossé",
+    "savent": "reponse:savent",
     "toverdict": "chute-0.12",
     "verdict": "chute:pas",
+    "leurdit": "chute:où",
     "tocta": "comment-0.12",
+    "whatsapp": "comment:WhatsApp",
+    "aucun": "comment:aucun",
+    "commentaire": "comment:commentaire",
+    "duelA": "comment:téléphone",
+    "duelB": "comment:WhatsApp#2",
+    "routes": "like:routes",
     "toloop": "boucle-0.12",
     "rewind": "boucle:nuit"
   },
@@ -253,18 +307,45 @@
       "file": "amb-tension.wav",
       "loop": true,
       "from": 0,
-      "gain": -16,
+      "to": 89.27,
+      "gain": -18,
+      "bus": "under",
+      "fade": 0.05,
       "curve": [
         [
           0,
-          0.8
+          0.75
+        ],
+        [
+          "scene",
+          0.9
+        ],
+        [
+          "cherche",
+          1
+        ],
+        [
+          "tobench",
+          0.6
         ],
         [
           "explode",
-          0.5
+          0.25
+        ],
+        [
+          "totop",
+          0.35
+        ],
+        [
+          "torepos",
+          0.3
         ],
         [
           "tozero",
+          0.8
+        ],
+        [
+          "seek",
           0.9
         ],
         [
@@ -272,24 +353,128 @@
           1
         ],
         [
+          "savent",
+          0.55
+        ],
+        [
           "toverdict",
-          0.45
+          0.3
         ],
         [
           "tocta",
-          0.4
+          0.25
+        ],
+        [
+          "toloop",
+          0.6
         ],
         [
           "rewind",
-          0.8
+          0.75
         ]
       ]
+    },
+    {
+      "type": "sample",
+      "file": "amb-vent.wav",
+      "loop": true,
+      "from": 0,
+      "to": "ouvre-0.75",
+      "gain": -24,
+      "bus": "under",
+      "fade": 0.3
+    },
+    {
+      "type": "sample",
+      "file": "amb-vent.wav",
+      "loop": true,
+      "from": "totop",
+      "to": "torepos",
+      "gain": -26,
+      "bus": "under",
+      "fade": 0.3
+    },
+    {
+      "type": "sample",
+      "file": "amb-vent.wav",
+      "loop": true,
+      "from": "seek-0.35",
+      "to": "tosecours",
+      "gain": -24,
+      "bus": "under",
+      "fade": 0.3
+    },
+    {
+      "type": "sample",
+      "file": "amb-vent.wav",
+      "loop": true,
+      "from": "savent-0.5",
+      "to": "tocta",
+      "gain": -25,
+      "bus": "under",
+      "fade": 0.3
+    },
+    {
+      "type": "sample",
+      "file": "amb-vent.wav",
+      "loop": true,
+      "from": "like-0.12",
+      "to": 89.27,
+      "gain": -25,
+      "bus": "under",
+      "fade": 0.3
+    },
+    {
+      "type": "sample",
+      "file": "amb-voiture.wav",
+      "loop": true,
+      "from": "like-0.12",
+      "to": "toloop",
+      "gain": -31,
+      "bus": "under",
+      "fade": 0.3
+    },
+    {
+      "type": "sample",
+      "file": "062-roue-tourne.wav",
+      "at": 0.02,
+      "gain": -10,
+      "bus": "main"
     },
     {
       "type": "sample",
       "file": "sig-dossier.wav",
       "at": 0.02,
       "gain": -8,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-lent.wav",
+      "at": "accroche$+0.02",
+      "gain": -17
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": 6.7,
+      "gain": -16
+    },
+    {
+      "type": "sample",
+      "file": "062-clavier-112.wav",
+      "at": 12.42,
+      "gain": -12,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "062-appel-passe.wav",
+      "at": 13,
+      "offset": 2.45,
+      "dur": 0.55,
+      "fade": 0.05,
+      "gain": -18,
       "bus": "main"
     },
     {
@@ -326,6 +511,18 @@
     },
     {
       "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": 27.5,
+      "gain": -16
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": 37.76,
+      "gain": -17
+    },
+    {
+      "type": "sample",
       "file": "riser.wav",
       "at": "tozero-2",
       "to": "tozero",
@@ -335,29 +532,47 @@
     {
       "type": "sample",
       "file": "impact-lourd.wav",
-      "at": "tozero",
-      "gain": -17,
-      "bus": "main"
-    },
-    {
-      "type": "sample",
-      "file": "impact-lourd.wav",
-      "at": "trigger",
+      "at": 55.46,
       "gain": -15,
       "bus": "main"
     },
     {
       "type": "sample",
+      "file": "bip.wav",
+      "at": 57,
+      "gain": -16
+    },
+    {
+      "type": "sample",
+      "file": "062-deux-tons.wav",
+      "at": 59.74,
+      "to": "toverdict+0.1",
+      "fade": 0.4,
+      "gain": -12,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
       "file": "impact-sec.wav",
-      "at": "verdict",
-      "gain": -15
+      "at": 63.92,
+      "gain": -12
     },
     {
       "type": "sample",
       "file": "sig-boucle.wav",
-      "at": "rewind",
-      "gain": -8,
-      "offset": 0.6
+      "at": "boucle:la-0.3",
+      "offset": 0.6,
+      "gain": -8
+    },
+    {
+      "type": "sample",
+      "file": "062-roue-tourne.wav",
+      "at": "rewind-0.4",
+      "to": 89.27,
+      "fade": 0.3,
+      "gain": -10,
+      "bus": "main"
     }
-  ]
+  ],
+  "duck": -8
 }
