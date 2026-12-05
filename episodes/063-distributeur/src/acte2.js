@@ -1,37 +1,77 @@
-// 02 · AUTOPSIE — "Alors… on l'ouvre." The same system on the bench, at the same place of the picture (benchCut):
-// only what stood around it changes on the cut. Then the exploded view — a short list, and the heart alone.
-// Each part has its shot on its word, with a gesture that shows what it is for. A mechanism is shown from
-// three quarters, never from the front; try four azimuths at once with `npm run look` before choosing a side.
+// 02 · AUTOPSIE — « Alors… on l'ouvre. » and the exploded cassette (tobench → toprincipe).
+//
+// Act 1 leaves the hero cassette drawn out of its slot (VIEW.slot, `pull` 1). On `tobench`, between « Alors… » and
+// « on », the same cassette stands on the bench at the same place of the picture (benchCut; the pose is moved by the
+// 26 cm of `pull`, so the box does not jump), on a pool of light that comes up under it. On « on » it comes apart: the
+// −x flank falls flat toward the lens, the lid lifts, the bundle fans out, the reservoir and the control box rise.
+// Then ONE move that never stops (D.path), a key per idea of the sentence:
+//   « La cassette : »                  pulled back to the whole exploded column, the shell glows faintly
+//   « des billets serrés en liasse. »  down along the fanned bundle's edge, the notes glow
+//   « Dans certains distributeurs… »   up the bundle toward the back (nothing new lights: « certains » has no image)
+//   « un boîtier veille… décide seul » the control box, its edge breathing; punch on « seul »
+//   « Et au cœur… un réservoir d'encre. » the rest goes glass (`core`), the camera closes on the reservoir; it glows
+//                                       on « encre ». The labels sit in the top slot, one at a time, gone before the cut.
+// The exploded view is dark (11 % lit, journal cassette): the pool is pushed up and the light tightened round the
+// column, and each named part carries its faint veille glow.
 import { setAct } from "@kit/overlay.js";
 import { benchCut } from "@kit/blocks.js";
-import { SET, HOME, VIEW, BENCHED } from "./world.js";
+import { SET, HOME, VIEW, BENCHED, SYSTEM } from "./world.js";
 
-export default function acte2({ D, world, co }) {
-  const { tl, st, shot, chip } = D;
-  const t = D.times({ ouvre: "ouvre", tobench: "tobench", explode: "explode", eclate: "eclate", coeur: "eclate:cœur", principe: "principe", repos: "repos", tozero: "tozero" });
+const PULL = 26; // cm: the hero cassette drawn out of its slot at the end of act 1 (world.js: slotMount.z = 26 · pull)
+const POOL = 0.55; // the bench's pool under the exploded view (BENCHED says 0.2: too dark for a column of dark steel)
+// the light round the column, then round the reservoir
+const L_COLUMN = { fx: 0, fy: 24, fz: -4, fs: 44 };
+const L_CORE = { fx: 0, fy: 50, fz: -14, fs: 30 };
+
+export default function acte2({ D }) {
+  const { tl, st, chip, punch } = D;
+  const t = D.times({
+    ouvre: "ouvre", tobench: "tobench", explode: "explode",
+    cassette: "eclate:cassette", billets: "eclate:billets", liasse: "eclate:liasse", liasseEnd: "eclate:liasse$",
+    certains: "eclate:certains", boitier: "eclate:boîtier", decide: "eclate:décide", seul: "eclate:seul#2",
+    coeur: "eclate:cœur", reservoir: "eclate:réservoir", encre: "eclate:encre", end: "eclate$", toprincipe: "toprincipe",
+  });
   setAct(tl, 2, t.ouvre);
 
-  // "alors…" — time stops; "…on l'ouvre": the bench, and from there the camera backs away as the system comes apart
-  st(t.ouvre - 0.05, t.tobench - t.ouvre + 0.05, { shell: 0, threat: 0, mood: 0 }, "sine.inOut");
-  const pose = benchCut(D, { at: t.tobench, set: SET.BENCH, view: VIEW.system, origin: HOME, state: BENCHED });
-  st(t.explode, 1.2, { explode: 1 }, "none");
-  shot(t.tobench + 0.02, t.eclate - t.tobench, VIEW.exploded, "sine.inOut", pose.d);
+  /* ── « …on l'ouvre. » — the same cassette, the same place of the picture, now on the bench ── */
+  const view = { ...VIEW.slot, tz: VIEW.slot.tz - PULL };
+  const bench = benchCut(D, { at: t.tobench, set: SET.BENCH, view, origin: HOME, state: { ...BENCHED, ...L_COLUMN, fs: SYSTEM.size }, pool: POOL, grid: 0.2 });
+  st(t.explode, 1.2, { explode: 1 }, "power2.out");
+  st(t.explode, 1.4, L_COLUMN, "sine.inOut");
 
-  // "…et au centre… le cœur."
-  shot(t.coeur - 0.4, 1.2, { tx: 0, ty: 6.5, tz: 0, d: 56, az: -52, el: 12 }, "sine.inOut");
-  st(t.coeur - 0.1, 0.4, { heart: 2.4 }, "power2.out");
-  chip("chip-coeur", world.hero.A.heart, 60, -150, t.coeur, t.repos - 0.15);
-  const cTop = co.add({ title: "Couvercle", x: 330, y: 620, align: "end", tone: "system", anchor: world.hero.A.top });
-  cTop.show(tl, t.eclate + 0.1);
-  cTop.hide(tl, t.coeur - 0.4);
+  /* ── the camera: one move, a key per idea ── */
+  D.path(
+    [
+      [t.tobench + 0.02, bench],
+      [t.explode + 0.3, { tx: 0, ty: 18, tz: -10, d: 150, az: -36, el: 13, shift: 60 }],
+      [t.cassette + 0.1, { tx: 0, ty: 30, tz: -6, d: 300, az: -30, el: 14, shift: 30 }],
+      [t.liasse - 0.1, { ...VIEW.bundle, d: 95, az: -52 }],
+      [t.certains + 0.5, { tx: 0, ty: 20, tz: -6, d: 175, az: -44, el: 20, shift: 40 }],
+      [t.decide - 0.2, { ...VIEW.ctrl, d: 110, az: -32 }],
+      [t.coeur + 0.3, { tx: 0, ty: 50, tz: -18, d: 100, az: -40, el: 12, shift: 90 }],
+      [t.encre, { ...VIEW.core, d: 80, az: -44 }],
+      [t.toprincipe, { ...VIEW.core, d: 72, az: -36, el: 12 }],
+    ],
+    { from: "rest", to: "go" },
+  );
 
-  // "pourquoi ça marche ?" — the principle: the heart again, close, and the law shown on the part itself
-  // (a force, a flow, a heat), never a diagram pasted beside it. Its number goes in a chip if the image can't show it.
-  st(t.principe, 0.6, { heart: 1.6 }, "sine.inOut");
-  shot(t.principe - 0.1, t.repos - t.principe + 0.1, { d: 48, az: -46, el: 14 }, "sine.inOut");
+  /* ── « La cassette : » ── */
+  st(t.cassette - 0.1, 0.4, { litCase: 1 }, "sine.out");
+  chip("chip-cassette", null, 96, 470, t.cassette - 0.05, t.billets - 0.15);
 
-  // "il attend." — how it waits: a slow breath, never a flicker; the last sentence tightens, and we leave for act 3.
-  // (Since 03/11 there is no subscribe call here any more: it is asked once, at the end, with the next file.)
-  st(t.repos, 1.2, { heart: 0.8 }, "sine.inOut");
-  shot(t.repos, t.tozero - t.repos, { d: 60, az: -40 }, "sine.inOut");
+  /* ── « des billets serrés en liasse. » ── */
+  st(t.billets, 0.4, { litBills: 1 }, "sine.out");
+  st(t.billets, 0.6, { litCase: 0.35 }, "sine.inOut");
+  chip("chip-liasse", null, 96, 470, t.billets + 0.05, t.certains - 0.3);
+
+  /* ── « un boîtier veille avec eux, et décide seul. » ── */
+  st(t.boitier - 0.1, 0.4, { litCtrl: 1 }, "sine.out");
+  st(t.boitier, 0.6, { litBills: 0.35 }, "sine.inOut");
+  chip("chip-boitier", null, 96, 470, t.decide - 0.1, t.coeur - 0.2);
+  punch(t.seul, 0.06);
+
+  /* ── « Et au cœur… un réservoir d'encre. » ── */
+  st(t.coeur - 0.05, 0.8, { core: 1, litCase: 0, litBills: 0, litCtrl: 0, ...L_CORE }, "sine.inOut");
+  st(t.encre - 0.1, 0.4, { litInk: 1 }, "sine.out");
+  chip("chip-encre", null, 96, 470, t.encre - 0.1, t.toprincipe - 0.2);
 }
