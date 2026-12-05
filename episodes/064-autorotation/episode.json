@@ -23,15 +23,15 @@
       "sans moteur"
     ],
     "cam": {
-      "tx": 0,
-      "ty": 8,
+      "tx": 10,
+      "ty": 175,
       "tz": 0,
-      "d": 120,
-      "az": -40,
-      "el": 14,
+      "d": 1250,
+      "az": -38,
+      "el": 30,
       "shift": -430,
       "side": 0,
-      "fov": 28,
+      "fov": 32,
       "roll": 0
     }
   },
@@ -82,7 +82,9 @@
     "À l'atterrissage, la seule énergie disponible pour freiner la descente est l'énergie cinétique stockée dans les pales (« l'élan de tes pales ») — FAA HFH ch. 11 [P]",
     "Épinglé : 13,5 g de latérite, poussière rouge de Madagascar où le moteur avait volé, accumulés dans l'arbre creux du moteur — BEA2019-0585 [P]",
     "Annonce du dossier suivant (065, portique antivol) : dans certaines étiquettes acousto-magnétiques, une lamelle résonne à 58 kHz — brevet [P], dossier de faits du 065 ; « certaines », jamais « toutes »",
-    "Image : l'hélicoptère (silhouette d'AS350), le col, la cabine, la chaîne levier-pales-transmission, la roue libre, les flèches d'air et l'indicateur à double aiguille sont reconstitués ; aucune image réelle du col ; le disque qui touche la poutre de queue à l'arrondi (BEA § 3) n'est ni montré ni dit ; la voix ne juge pas le pilote (le BEA ne recherche aucune faute)"
+    "Image : l'hélicoptère (silhouette d'AS350), le col, la cabine, la chaîne levier-pales-transmission, la roue libre, les flèches d'air et l'indicateur à double aiguille sont reconstitués ; aucune image réelle du col ; le disque qui touche la poutre de queue à l'arrondi (BEA § 3) n'est ni montré ni dit ; la voix ne juge pas le pilote (le BEA ne recherche aucune faute)",
+    "En-tête : le chrono compte, au ralenti, les secondes de l'histoire depuis l'arrêt du moteur, comme la voix les dit (« une à deux secondes ») ; la vitesse de descente affichée (« Descente ») reste dans la plage sourcée de 7 à 10 m/s en autorotation, ≈ 1 m/s au toucher (BEA : « faible vitesse verticale ») — valeurs intermédiaires illustratives",
+    "Image : la chaîne levier, plateau cyclique, tête rotor, boîte de transmission, roue libre et moteur est une maquette à l'échelle du sujet (places à peu près justes, tailles choisies pour se lire, pales raccourcies sur l'établi) ; aucune grandeur n'est affichée ; hauteurs de vol et longueur de la glissade non sourcées, illustratives"
   ],
   "hookTitle": [
     "Autorotation :",
@@ -203,12 +205,18 @@
   ],
   "cues": {
     "choc": "accroche:lâche",
+    "tosystem": "scene$+0.1",
     "tobench": "ouvre:on-0.14",
     "explode": "ouvre:on",
+    "toprincipe": "principe-0.12",
+    "torepos": "repos-0.12",
     "tozero": "zero-0.12",
+    "detonation": "zero:détonation",
     "trigger": "reponse:tourne-0.05",
+    "spinHit": "reponse:il-0.15",
     "toverdict": "chute-0.12",
     "verdict": "chute:cale",
+    "verdictHit": "chute:sans-0.4",
     "tocta": "comment-0.12",
     "toloop": "boucle-0.12",
     "rewind": "boucle:part"
@@ -249,6 +257,13 @@
       "image": "les patins touchent le col et glissent dans l'herbe et les cailloux (réponse)",
       "duree": 3,
       "prompt": "Helicopter landing skids touching down and sliding a few meters on mountain grass and gravel: a heavy thud, scraping and crunching, then stopping, close, isolated, no music"
+    },
+    {
+      "id": "064-porte-claque",
+      "reserve": true,
+      "image": "la porte avant gauche de la cabine se referme et claque après « jamais » (comment, ≈ 77,45)",
+      "duree": 1.5,
+      "prompt": "Light helicopter cabin door swung shut and latching outdoors: a hollow composite-and-metal slam with a short latch click, medium-close, isolated, no music"
     }
   ],
   "sfx": [
@@ -258,18 +273,260 @@
     },
     {
       "type": "sample",
-      "file": "amb-tension.wav",
+      "file": "amb-vent.wav",
       "loop": true,
       "from": 0,
-      "gain": -16,
+      "fade": 0.08,
+      "gain": -21,
+      "bus": "fx",
       "curve": [
         [
           0,
           0.8
         ],
         [
-          "explode",
+          "scene-0.12",
+          0.8
+        ],
+        [
+          "scene-0.07",
+          0.25
+        ],
+        [
+          "scene:sous-0.25",
+          0.25
+        ],
+        [
+          "scene:sous-0.05",
+          0.9
+        ],
+        [
+          "tosystem",
+          0.9
+        ],
+        [
+          "tosystem+0.35",
+          0
+        ],
+        [
+          "toprincipe-0.05",
+          0
+        ],
+        [
+          "toprincipe",
+          0.8
+        ],
+        [
+          "torepos-0.05",
+          0.8
+        ],
+        [
+          "torepos",
+          0
+        ],
+        [
+          "repos:et-0.17",
+          0
+        ],
+        [
+          "repos:et-0.12",
+          0.6
+        ],
+        [
+          "tozero",
+          0.6
+        ],
+        [
+          "zero:la-0.14",
+          0.6
+        ],
+        [
+          "zero:la-0.09",
+          0.2
+        ],
+        [
+          "reponse:tu#1-0.17",
+          0.2
+        ],
+        [
+          "reponse:tu#1-0.12",
+          1
+        ],
+        [
+          "reponse:glisses+0.3",
+          0.9
+        ],
+        [
+          "toverdict",
           0.5
+        ],
+        [
+          "tocta",
+          0.4
+        ],
+        [
+          "like",
+          0.3
+        ],
+        [
+          "toloop-0.05",
+          0.3
+        ],
+        [
+          "toloop",
+          0.8
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "064-rotor-descente.wav",
+      "loop": true,
+      "from": 0,
+      "fade": 0.08,
+      "gain": -23,
+      "bus": "fx",
+      "curve": [
+        [
+          0,
+          1
+        ],
+        [
+          "scene-0.12",
+          1
+        ],
+        [
+          "scene-0.07",
+          0.55
+        ],
+        [
+          "scene:sous-0.25",
+          0.55
+        ],
+        [
+          "scene:sous-0.05",
+          1
+        ],
+        [
+          "tosystem",
+          1
+        ],
+        [
+          "tosystem+0.35",
+          0
+        ],
+        [
+          "toprincipe-0.05",
+          0
+        ],
+        [
+          "toprincipe",
+          1
+        ],
+        [
+          "principe:tourner",
+          1
+        ],
+        [
+          "principe:tourner+0.6",
+          1.25
+        ],
+        [
+          "torepos-0.05",
+          1.25
+        ],
+        [
+          "torepos",
+          0
+        ],
+        [
+          "repos:et-0.17",
+          0
+        ],
+        [
+          "repos:et-0.12",
+          0.9
+        ],
+        [
+          "tozero",
+          1
+        ],
+        [
+          "zero:la-0.14",
+          1
+        ],
+        [
+          "zero:la-0.09",
+          0.6
+        ],
+        [
+          "reponse:tu#1-0.17",
+          0.6
+        ],
+        [
+          "reponse:tu#1-0.12",
+          1.1
+        ],
+        [
+          "reponse:sol",
+          1.1
+        ],
+        [
+          "reponse:tires",
+          1.3
+        ],
+        [
+          "reponse:glisses+0.3",
+          1.1
+        ],
+        [
+          "toverdict-0.05",
+          0.55
+        ],
+        [
+          "tocta",
+          0.45
+        ],
+        [
+          "like",
+          0.25
+        ],
+        [
+          "toloop-0.05",
+          0.22
+        ],
+        [
+          "toloop",
+          1
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -24,
+      "curve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          "tobench",
+          0.3
+        ],
+        [
+          "toprincipe",
+          0.5
+        ],
+        [
+          "torepos",
+          0.35
+        ],
+        [
+          "repos:et-0.12",
+          0.6
         ],
         [
           "tozero",
@@ -280,15 +537,27 @@
           1
         ],
         [
+          "reponse:glisses+0.3",
+          0.5
+        ],
+        [
           "toverdict",
           0.45
         ],
         [
-          "tocta",
-          0.4
+          "chute:cale",
+          0.6
         ],
         [
-          "rewind",
+          "tocta",
+          0.3
+        ],
+        [
+          "like",
+          0.2
+        ],
+        [
+          "toloop",
           0.8
         ]
       ]
@@ -297,16 +566,33 @@
       "type": "sample",
       "file": "sig-dossier.wav",
       "at": 0.02,
-      "gain": -8,
+      "dur": 1.4,
+      "fade": 0.8,
+      "gain": -10,
       "bus": "main"
     },
     {
       "type": "sample",
+      "file": "064-turbine-detonation.wav",
+      "at": "accroche:lâche$+0.02",
+      "dur": 0.2,
+      "fade": 0.1,
+      "gain": -20,
+      "bus": "main"
+    },
+    {
+      "type": "hush",
+      "from": "promesse$+0.02",
+      "to": "scene-0.12",
+      "depth": -22
+    },
+    {
+      "type": "sample",
       "file": "aspiration.wav",
-      "at": "ouvre-0.7",
+      "at": "scene$+0.02",
       "to": "ouvre-0.04",
-      "offset": 0.6,
-      "gain": -18
+      "offset": 0.86,
+      "gain": -22
     },
     {
       "type": "hush",
@@ -327,45 +613,119 @@
       "file": "sig-ouverture.wav",
       "at": "ouvre$+0.38",
       "offset": 1.75,
-      "gain": -2,
-      "bus": "main",
       "dur": 0.55,
-      "fade": 0.2
+      "fade": 0.2,
+      "gain": -2,
+      "bus": "main"
     },
     {
       "type": "sample",
-      "file": "riser.wav",
-      "at": "tozero-2",
-      "to": "tozero",
-      "offset": 1.5,
-      "gain": -22
+      "file": "064-levier.wav",
+      "at": "eclate:coup-0.15",
+      "dur": 0.95,
+      "fade": 0.2,
+      "gain": -16
     },
     {
       "type": "sample",
-      "file": "impact-lourd.wav",
+      "file": "064-levier.wav",
+      "at": "principe:baissé-0.12",
+      "dur": 0.95,
+      "fade": 0.2,
+      "gain": -16
+    },
+    {
+      "type": "sample",
+      "file": "verrou.wav",
+      "at": "repos:embraye$+0.02",
+      "gain": -16
+    },
+    {
+      "type": "sample",
+      "file": "064-roue-libre.wav",
+      "at": "repos:plus",
+      "dur": 1,
+      "fade": 0.2,
+      "gain": -6
+    },
+    {
+      "type": "drop",
       "at": "tozero",
-      "gain": -17,
+      "pre": 0.35
+    },
+    {
+      "type": "sample",
+      "file": "064-turbine-detonation.wav",
+      "at": "tozero-0.1",
+      "dur": 0.22,
+      "fade": 0.1,
+      "gain": -2,
       "bus": "main"
     },
     {
       "type": "sample",
-      "file": "impact-lourd.wav",
-      "at": "trigger",
-      "gain": -15,
-      "bus": "main"
+      "file": "064-turbine-detonation.wav",
+      "at": "zero:détonation$+0.03",
+      "offset": 1.4,
+      "dur": 1.8,
+      "fade": 0.7,
+      "gain": -12
+    },
+    {
+      "type": "sample",
+      "file": "064-roue-libre.wav",
+      "at": "zero:débraie",
+      "dur": 1.1,
+      "fade": 0.25,
+      "gain": -6
+    },
+    {
+      "type": "sample",
+      "file": "064-levier.wav",
+      "at": "reponse:baisse",
+      "dur": 0.95,
+      "fade": 0.2,
+      "gain": -16
+    },
+    {
+      "type": "sample",
+      "file": "064-rotor-descente.wav",
+      "at": "reponse:tires$+0.02",
+      "offset": 1.2,
+      "dur": 0.6,
+      "fade": 0.2,
+      "gain": -5
+    },
+    {
+      "type": "sample",
+      "file": "064-patins-glissent.wav",
+      "at": "reponse:glisses-0.37",
+      "dur": 1.55,
+      "fade": 0.45,
+      "gain": -7
+    },
+    {
+      "type": "drop",
+      "at": "chute:rotor$+0.03",
+      "pre": 0.5
     },
     {
       "type": "sample",
       "file": "impact-sec.wav",
-      "at": "verdict",
-      "gain": -15
+      "at": "chute:rotor$+0.03",
+      "dur": 0.36,
+      "fade": 0.16,
+      "gain": -13,
+      "bus": "main"
     },
     {
       "type": "sample",
       "file": "sig-boucle.wav",
-      "at": "rewind",
-      "gain": -8,
-      "offset": 0.6
+      "at": "boucle$-0.97",
+      "dur": 1.86,
+      "fade": 0.06,
+      "gain": -9,
+      "bus": "main"
     }
   ]
 }
