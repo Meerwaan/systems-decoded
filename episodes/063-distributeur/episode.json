@@ -17,22 +17,31 @@
     "language": "fr"
   },
   "cover": {
-    "at": "eclate$",
+    "at": "eclate:liasse",
     "title": [
       "Distributeur",
       "de billets"
     ],
     "cam": {
       "tx": 0,
-      "ty": 8,
+      "ty": 26,
       "tz": 0,
-      "d": 120,
-      "az": -40,
-      "el": 14,
-      "shift": -430,
+      "d": 300,
+      "az": -42,
+      "el": 36,
+      "fov": 30,
+      "shift": -420,
       "side": 0,
-      "fov": 28,
       "roll": 0
+    },
+    "state": {
+      "explode": 1,
+      "core": 0,
+      "litCase": 0.6,
+      "litBills": 1,
+      "litCtrl": 1,
+      "litInk": 1,
+      "pool": 0.6
     }
   },
   "post": {
@@ -80,7 +89,8 @@
     "Un billet taché par un dispositif antivol n'est remplacé qu'à la demande de son premier détenteur, victime du crime, donc pas de celui qui l'a reçu en monnaie ; il pourrait servir de preuve — BCE, billets endommagés [P]",
     "Épinglé : système rendu obligatoire pour le transport de fonds en Suède et en Belgique en 2007, pas en France — Wikipédia FR [S]",
     "La scène (« ton distributeur », la nuit, la façade qui éclate) est un scénario reconstitué d'après le cas de Houssen ; l'attaque ne se montre que par son résultat (façade, fumée), jamais en séquence. L'intérieur de la cassette (coque, liasse, boîtier de contrôle, réservoir d'encre) est une reconstitution : aucune source ouverte ne le détaille, la voix ne dit que le principe. La couleur de l'encre n'est pas sourcée : la voix ne la nomme pas.",
-    "Annonce du 064 : quand le moteur s'arrête, la roue libre débraie le rotor, qui continue de tourner : l'hélicoptère descend en autorotation — FAA [P] (dossier 064)"
+    "Annonce du 064 : quand le moteur s'arrête, la roue libre débraie le rotor, qui continue de tourner : l'hélicoptère descend en autorotation — FAA [P] (dossier 064)",
+    "L'image reconstitue : une station-service type la nuit (aucune enseigne, aucune banque, aucun nom), la façade d'un distributeur qui éclate (le résultat, jamais le geste ni le matériel), son coffre et ses quatre cassettes ; l'intérieur de la cassette (liasse, boîtier, réservoir) n'est pas un modèle de fabricant. La couleur de l'encre n'est pas sourcée : elle est dessinée dans la couleur du système (vert) et la voix ne la nomme pas. La coupe du billet (les fibres et l'encre prise entre elles) est une maquette agrandie : aucune épaisseur affichée. Aucune durée de marquage n'est affichée (« avant que la fumée retombe » est une image)."
   ],
   "hookTitle": [
     "Billets *tachés*",
@@ -201,15 +211,28 @@
   ],
   "cues": {
     "choc": "accroche:explose",
+    "bBurst": "accroche:explose+0.58",
+    "kEncre": "accroche:tachent+0.23",
+    "bMonnaie": "promesse:monnaie+0.26",
+    "toscene": "scene-0.75",
+    "k100k": "scene:euros-0.36",
     "tobench": "ouvre:on-0.14",
     "explode": "ouvre:on",
+    "bClick": "eclate:liasse+0.42",
+    "toprincipe": "principe-0.12",
+    "k20": "principe:20",
     "tozero": "zero-0.12",
+    "houssen": "zero:Houssen",
+    "bFacade": "zero:façade-0.54",
     "trigger": "reponse:jaillit-0.05",
+    "bJet": "reponse:Elle-0.26",
     "toverdict": "chute-0.12",
     "verdict": "chute:pas",
+    "bVerdict": "chute:abîmé+0.34",
     "tocta": "comment-0.12",
     "toloop": "boucle-0.12",
-    "rewind": "boucle:tourne"
+    "rewind": "boucle:tourne",
+    "bLoop": "boucle$+0.02"
   },
   "bedVolume": 0.8,
   "sons": [
@@ -246,6 +269,13 @@
       "image": "la monnaie rendue au comptoir, le billet taché glissé dans la main (promesse, commentaire, like)",
       "duree": 2.5,
       "prompt": "Shop checkout counter: a few paper banknotes counted out and handed over, crisp paper rustle and soft flicks, then a cash drawer sliding shut, close, indoors, isolated, no music"
+    },
+    {
+      "id": "063-pieces-paume",
+      "image": "la main du caissier glisse la monnaie, les pièces tombent dans ta paume (like, 83,6 → 84,0)",
+      "duree": 1.2,
+      "prompt": "A few metal euro coins dropped from a hand into an open palm: two or three light metallic clinks against each other, soft skin landing, close, indoors, isolated, no music",
+      "reserve": true
     }
   ],
   "sfx": [
@@ -258,15 +288,38 @@
       "file": "amb-tension.wav",
       "loop": true,
       "from": 0,
-      "gain": -16,
+      "to": 93.9,
+      "gain": -18,
+      "bus": "under",
+      "fade": 0.05,
       "curve": [
         [
           0,
           0.8
         ],
         [
-          "explode",
+          "toscene",
+          1
+        ],
+        [
+          "tobench",
           0.5
+        ],
+        [
+          "explode",
+          0.2
+        ],
+        [
+          "toprincipe",
+          0.3
+        ],
+        [
+          41.04,
+          0.45
+        ],
+        [
+          46,
+          0.8
         ],
         [
           "tozero",
@@ -278,11 +331,15 @@
         ],
         [
           "toverdict",
-          0.45
+          0.35
         ],
         [
           "tocta",
-          0.4
+          0.25
+        ],
+        [
+          "toloop",
+          0.7
         ],
         [
           "rewind",
@@ -292,10 +349,128 @@
     },
     {
       "type": "sample",
+      "file": "amb-rue.wav",
+      "loop": true,
+      "from": 0,
+      "to": "ouvre-0.5",
+      "gain": -24,
+      "bus": "under",
+      "fade": 0.3,
+      "curve": [
+        [
+          0,
+          1
+        ],
+        [
+          4.6,
+          0.45
+        ],
+        [
+          "toscene",
+          1
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "amb-rue.wav",
+      "loop": true,
+      "from": "toprincipe",
+      "to": 34.32,
+      "gain": -27,
+      "bus": "under",
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "amb-rue.wav",
+      "loop": true,
+      "from": 41.04,
+      "to": "toverdict",
+      "gain": -25,
+      "bus": "under",
+      "fade": 0.3
+    },
+    {
+      "type": "sample",
+      "file": "amb-interieur-nuit.wav",
+      "loop": true,
+      "from": "toverdict",
+      "to": 81.81,
+      "gain": -29,
+      "bus": "under",
+      "fade": 0.3
+    },
+    {
+      "type": "sample",
+      "file": "amb-rue.wav",
+      "loop": true,
+      "from": "toloop",
+      "to": 93.9,
+      "gain": -24,
+      "bus": "under",
+      "fade": 0.15
+    },
+    {
+      "type": "sample",
       "file": "sig-dossier.wav",
       "at": 0.02,
       "gain": -8,
       "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "063-facade-eclate.wav",
+      "at": 0.03,
+      "dur": 0.34,
+      "fade": 0.14,
+      "gain": -11,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "063-facade-eclate.wav",
+      "at": 0.25,
+      "offset": 0.22,
+      "dur": 0.75,
+      "fade": 0.45,
+      "gain": -17,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "063-encre-jaillit.wav",
+      "at": 3.46,
+      "offset": 0.2,
+      "dur": 0.32,
+      "fade": 0.1,
+      "gain": -14
+    },
+    {
+      "type": "sample",
+      "file": "063-monnaie.wav",
+      "at": "bMonnaie",
+      "offset": 0.3,
+      "dur": 0.42,
+      "fade": 0.12,
+      "gain": -13
+    },
+    {
+      "type": "sample",
+      "file": "063-facade-eclate.wav",
+      "at": "toscene",
+      "dur": 1.6,
+      "fade": 0.6,
+      "gain": -12,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "063-cassette.wav",
+      "at": 16.8,
+      "dur": 1.2,
+      "fade": 0.08,
+      "gain": -13
     },
     {
       "type": "sample",
@@ -324,45 +499,75 @@
       "file": "sig-ouverture.wav",
       "at": "ouvre$+0.38",
       "offset": 1.75,
-      "gain": -2,
-      "bus": "main",
       "dur": 0.55,
-      "fade": 0.2
-    },
-    {
-      "type": "sample",
-      "file": "riser.wav",
-      "at": "tozero-2",
-      "to": "tozero",
-      "offset": 1.5,
-      "gain": -22
-    },
-    {
-      "type": "sample",
-      "file": "impact-lourd.wav",
-      "at": "tozero",
-      "gain": -17,
+      "fade": 0.2,
+      "gain": -2,
       "bus": "main"
     },
     {
       "type": "sample",
-      "file": "impact-lourd.wav",
-      "at": "trigger",
-      "gain": -15,
-      "bus": "main"
-    },
-    {
-      "type": "sample",
-      "file": "impact-sec.wav",
-      "at": "verdict",
+      "file": "063-monnaie.wav",
+      "at": 22.74,
+      "offset": 0.3,
+      "dur": 0.55,
+      "fade": 0.15,
       "gain": -15
     },
     {
       "type": "sample",
+      "file": "riser.wav",
+      "at": 46,
+      "to": 48.28,
+      "offset": 1.2,
+      "gain": -22
+    },
+    {
+      "type": "sample",
+      "file": "063-facade-eclate.wav",
+      "at": 48.3,
+      "offset": 0.05,
+      "dur": 0.24,
+      "fade": 0.08,
+      "gain": -14,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "063-facade-eclate.wav",
+      "at": "bFacade",
+      "dur": 1.2,
+      "fade": 0.8,
+      "gain": -11,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "relais.wav",
+      "at": 54.74,
+      "gain": -14
+    },
+    {
+      "type": "sample",
+      "file": "063-encre-jaillit.wav",
+      "at": "bJet",
+      "dur": 1.5,
+      "fade": 0.5,
+      "gain": -12,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "impact-sec.wav",
+      "at": "bVerdict",
+      "gain": -14
+    },
+    {
+      "type": "sample",
       "file": "sig-boucle.wav",
-      "at": "rewind",
-      "gain": -8,
-      "offset": 0.6
+      "at": "bLoop",
+      "offset": 0.6,
+      "gain": -8
     }
-  ]
+  ],
+  "duck": -8
 }

@@ -9,16 +9,20 @@
     <style>
       /* Les dispositifs récurrents (en-tête, étiquettes, titre barré, les trois appels à l'action) sont stylés dans
          kit/brand.css. Ici : ce qui n'existe que dans cet épisode. */
-
-      /* le second compteur de l'en-tête (.hud__count est signal par défaut) */
+      /* une étiquette n'existe qu'une fois montrée par un acte (D.chip : fromTo) — aucune n'attend, visible, en haut à gauche */
+      .chip--live { opacity: 0; }
+      /* l'horloge est une jauge, « FUMÉE ■■■■■■ » (main.js) : plus petite que les secondes d'un chrono */
+      #hud-clock { font-size: 38px; letter-spacing: 0; }
+      /* le second compteur de l'en-tête (.hud__count est signal par défaut ; main.js le passe en veille dès 1 %) */
       #hud-count { color: var(--ink); }
       /* les étiquettes : couleur fixée par identifiant (.chip--live est signal par défaut) */
-      #chip-toi { color: var(--ink); }
-      #chip-coeur { color: var(--veille); }
+      #chip-coffre, #chip-cassette, #chip-liasse, #chip-houssen, #chip-butin { color: var(--ink); }
+      #chip-boitier, #chip-encre, #chip-indelebile, #chip-victime, #chip-preuve { color: var(--veille); }
+      #chip-accident, #chip-toi { color: var(--signal); }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="93.9" data-width="1080" data-height="1920">
+    <div id="root" data-labels="xl" data-composition-id="main" data-start="0" data-duration="93.9" data-width="1080" data-height="1920">
       <canvas id="stage" width="1080" height="1920"></canvas>
       <div id="vignette" class="layer"></div>
       <div id="hud-shade"></div>
@@ -28,8 +32,8 @@
       <header id="hud">
         <div class="hud__tag"><i class="hud__dot"></i><span>Dossier 063</span></div>
         <div class="hud__title" id="hud-title">Distributeur de billets</div>
-        <div class="hud__clock" id="hud-clock">T−3,0 s</div>
-        <div class="hud__count" id="hud-count"><span id="hud-count-l">Mesure</span><b id="hud-count-v">0</b></div>
+        <div class="hud__clock" id="hud-clock">FUMÉE ■■■■■■</div>
+        <div class="hud__count" id="hud-count"><span id="hud-count-l">Marqués</span><b id="hud-count-v">0 %</b></div>
         <div class="hud__rule"></div>
         <nav class="hud__acts">
           <span>01 Menace</span><span>02 Autopsie</span><span>03 Réponse</span>
@@ -38,21 +42,28 @@
       </header>
 
       <!-- 01 · MENACE (acte1.js) -->
-      <div id="chip-toi" class="chip chip--live"><b>Toi</b></div>
-
-      <!-- 02 · AUTOPSIE (acte2.js) -->
-      <div id="chip-coeur" class="chip chip--live"><span>Le cœur</span><b>En veille</b></div>
-
-
+      <div id="chip-coffre" class="chip chip--live"><span>Derrière</span><b>Coffre</b></div>
+      <!-- 02 · AUTOPSIE (acte2.js, acte2b.js) -->
+      <div id="chip-cassette" class="chip chip--live"><b>Cassette</b></div>
+      <div id="chip-liasse" class="chip chip--live"><span>Serrés</span><b>Billets</b></div>
+      <div id="chip-boitier" class="chip chip--live"><span>Décide seul</span><b>Boîtier</b></div>
+      <div id="chip-encre" class="chip chip--live"><span>Le cœur</span><b>Encre</b></div>
+      <div id="chip-butin" class="chip chip--live"><span>Le butin</span><b>Inutilisable</b></div>
+      <div id="chip-indelebile" class="chip chip--live"><span>L'encre</span><b>Indélébile</b></div>
+      <div id="chip-accident" class="chip chip--live"><span>Déclenché</span><b>Par accident</b></div>
       <!-- 03 · RÉPONSE (acte3.js) : un seul panneau à la fois dans la zone haute -->
-
+      <div id="chip-houssen" class="chip chip--live"><span>Nuit du 13 au 14/11/2025</span><b>Houssen</b></div>
+      <!-- la fin (fin.js) -->
+      <div id="chip-preuve" class="chip chip--live"><span>Scellé</span><b>Preuve</b></div>
+      <div id="chip-toi" class="chip chip--live"><span>Pour toi</span><b>Rien</b></div>
+      <div id="chip-victime" class="chip chip--live"><span>Remboursement</span><b>La victime</b></div>
       <!-- la chute (fin.js) : l'idée reçue, barrée, puis corrigée -->
       <div id="retitle">
-        <div class="kicker" id="retitle-k">Ce qui te sauve</div>
+        <div class="kicker" id="retitle-k">Ce billet taché</div>
         <div id="retitle-main">
           <span id="retitle-slot">
-            <span id="retitle-a">L'idée reçue<i id="retitle-strike"></i></span>
-            <span id="retitle-b" class="is-veille">La vérité</span>
+            <span id="retitle-a">Abîmé<i id="retitle-strike"></i></span>
+            <span id="retitle-b" class="is-veille">Présumé volé</span>
           </span>
         </div>
       </div>
@@ -66,34 +77,20 @@
         <div class="panel__h"><span>Ça remonte chez</span><span id="net-n">1 personne</span></div>
         <div id="net-grid"><i id="net-wave"></i></div>
       </section>
-
       <section id="next">
-        <div class="panel__h"><span>Prochain dossier · 000</span><span>Classé</span></div>
+        <div class="panel__h"><span>Prochain dossier · 064</span><span>Classé</span></div>
         <div id="next-title"><span id="next-redact"></span></div>
         <!-- un seul fait comme appât ; aucun chiffre qui ne soit déjà sourcé -->
-        <div id="next-fact"><span>Un fait, un seul.</span></div>
+        <div id="next-fact"><span>Moteur coupé : son rotor tourne.</span></div>
         <div id="next-cta"><span>S'abonner pour l'ouvrir</span><span>+</span></div>
-      </section>
-
-      <!-- hors-série (filmCall) : le long vers lequel la promo envoie — le mot YouTube, jamais son logo -->
-      <section id="film">
-        <div class="panel__h"><span>Film complet</span><span id="film-length">0 min 00</span></div>
-        <div id="film-title">Le titre</div>
-        <div id="film-bar"><i></i></div>
-        <div id="film-where"><span>Sur YouTube</span><span>Système Décodé</span></div>
       </section>
 
       <!-- la question du commentaire posée en DEUX réponses (duelCall, fin.js) : chacune s'allume quand la voix la dit, le film ne
            répond jamais à la place du spectateur — prendre parti fait commenter. Une question fermée à deux issues seulement. -->
       <div id="duel">
-        <div class="kicker">La tienne ?</div>
-        <div id="duel-row"><span id="duel-a" class="duel__opt">Réponse A</span><span class="duel__or">ou</span><span id="duel-b" class="duel__opt">Réponse B</span></div>
+        <div class="kicker">Ta monnaie ?</div>
+        <div id="duel-row"><span id="duel-a" class="duel__opt">Je vérifie</span><span class="duel__or">ou</span><span id="duel-b" class="duel__opt">Jamais</span></div>
         <div id="duel-you"><span>À toi · en commentaire</span><i id="duel-caret"></i></div>
-      </div>
-      <div id="cta-field">
-        <div class="kicker">La question de l'accroche ?</div>
-        <!-- la réponse est déjà là, à chasse fixe : elle se révèle par sa largeur (commentCall, chars = son nombre de lettres) -->
-        <div id="cta-field-v"><span id="cta-typed" class="is-veille">RÉPONSE</span><span id="cta-caret"></span></div>
       </div>
 
       <div id="callouts" class="layer"></div>
