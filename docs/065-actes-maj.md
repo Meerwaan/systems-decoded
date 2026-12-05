@@ -1,0 +1,11 @@
+# 065 — ce que les décors ont changé (à lire avant d'écrire un acte)
+
+1. **Première image fixée** : `POSE0 = { tx: -6, ty: 52, tz: 110, d: 115, az: -8, el: -16, fov: 62, shift: 0 }`, sac au premier plan en contre-plongée entre les deux bornes rouges, étiquette verte visible dessous (éclairé 53 %). La boucle de `fin.js` y retombe.
+2. **`FIRST.alarm: 1`** (consigne de Merwan « le buzz » : portique au rouge dès l'image 1). `STAGED` remet `alarm` à 0 : chaque `D.cut` du magasin dans l'acte 1 redonne `alarm: 1` tant que le portique sonne. Le `st(t.choc, …, { alarm: 1 })` est sans effet : garder le `D.punch` et le son. L'horloge est rouge dès l'image 0.
+3. **Le vigile entre par la GAUCHE de l'image** dans `faceIn` (depuis la porte, +x tombe à gauche), pas par la droite.
+4. **VIEW refaites** : `faceIn` (téléobjectif depuis la rue, d 1900), `bagDive`, `tagBag` (étiquette éclairée par dessous, vérifiée), `till`, `tillTag` (d 46 : plus près, la boîte de verre voile le cadre), nouvelle `pocket` (l'étiquette de l'autre magasin, fin) ; `emitClose`, `recvClose`, `benchTag`, `exploded`, `core`, `principe` recalées par le portique. Pas encore revues à l'image : `till` (comptoir), `emitClose` (sombre, 10 %) — à vérifier sur ta planche.
+5. **`walk`** : ta distance à la ligne du portique, en cm (pieds joints à −8) ; le sac pend là où on demande ta main.
+6. **Le voyant vert de la borne droite** (147 cm) passe dans la zone du titre à 0,7 s si la caméra suit le sac : le garder sous y ≈ 790 ou ne pas l'allumer tant que le titre-choc est là.
+7. **Consigne « le buzz »** : dans la menace (0–25 s), une coupe ou un changement de plan toutes les 2 à 3 s ; un `D.punch` par phrase au plus, jamais sur une coupe ; `npm run camera` : image quasi fixe sous 10 %. Seuls chiffres dits : 58 000 (le `keyFigure` du principe) et 50 (abo) — aucun chiffre géant inventé.
+8. **Gros plans du sac** : la lampe d'alarme lave le sac en rose dans les gros plans à `walk` −8 (la fin met `alarm: 0` sur ces plans) ; `bagDive` avec `peek` 1 donne une masse beige illisible : `peek` ≤ 0,8 ou une autre pose sur « sac ». `till` refaite par la fin (trois quarts, d 150).
+9. **Habillage** : guirlandes et boules au-dessus des caisses, visibles surtout dans `faceIn` ; pas d'étiquette XL dans la zone haute de `faceIn` sans vérifier qu'elle ne passe pas sur les guirlandes.
