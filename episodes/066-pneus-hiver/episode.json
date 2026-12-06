@@ -17,27 +17,27 @@
     "language": "fr"
   },
   "cover": {
-    "at": "eclate$",
+    "at": "eclate:roulement",
     "title": [
       "Pneus",
       "hiver"
     ],
     "cam": {
-      "tx": 0,
-      "ty": 8,
+      "tx": 10,
+      "ty": 40,
       "tz": 0,
-      "d": 120,
-      "az": -40,
-      "el": 14,
-      "shift": -430,
+      "d": 440,
+      "az": -160,
+      "el": 28,
+      "shift": -520,
       "side": 0,
-      "fov": 28,
+      "fov": 32,
       "roll": 0
     }
   },
   "post": {
     "keyword": "Pneus hiver",
-    "caption": "Pneus hiver, les « pneus neige » : à cinquante sur la neige, la même voiture s'arrête en trente mètres… ou en près de cinquante en pneus été. On a ouvert la bande de roulement : ses pavés, ses lamelles, sa gomme. Sur tes pneus : le flocon dans la montagne… ou rien ?",
+    "caption": "Pneus hiver ou pneus été : sur la neige, à cinquante, la voiture en pneus hiver est déjà arrêtée… et la tienne roule encore à environ trente kilomètres-heure. Trente mètres contre près de cinquante. On a ouvert la bande de roulement : pavés, lamelles, gomme. Sur tes pneus : le flocon dans la montagne… ou rien ?",
     "hashtags": [
       "#apprendresurtiktok",
       "#commentcamarche",
@@ -82,8 +82,16 @@
     "Loi Montagne : obligation du 01/11/2026 au 31/03/2027 dans les communes (fixées par le préfet) de 34 départements de massifs — Service-Public A14389 [P] (dans les textes de publication, pas dans le film) ; aucune amende n'est évoquée : le décret de sanction n'est jamais paru [S]",
     "Épinglé : depuis le 01/11/2024, un pneu marqué seulement M+S ne vaut plus pour la loi Montagne — Service-Public ; Continental [P]",
     "La scène est un scénario : matin gelé sur une petite route de montagne, 50 km/h, neige tassée devant un passage piéton, quelqu'un qui traverse ; aucun cas réel. Les distances sont celles de l'essai Autobild ; la place du passage piéton, le piéton et le « on rejoue » sont reconstitués",
-    "Image : pneus, sculpture, lamelles et pictogramme 3PMSF génériques, reconstitués (aucune marque de pneu) ; les deux voitures sont un modèle générique, pas l'Audi de l'essai"
+    "Image : pneus, sculpture, lamelles et pictogramme 3PMSF génériques, reconstitués (aucune marque de pneu) ; les deux voitures sont un modèle générique, pas l'Audi de l'essai",
+    "Image : les deux voitures côte à côte sont l'image de l'essai (même voiture, mêmes freins, seuls les pneus changent), pas une scène de route ; sur la route, le film est ralenti et les positions suivent la voix. L'ouverture des lamelles est dessinée ≈ dix fois plus large qu'en vrai (quelques dixièmes de millimètre), les bosses de la neige et le thermomètre sont une maquette : aucune grandeur ne s'affiche sur eux. Le thermomètre montre le repère des fabricants (sept degrés), pas une loi physique"
   ],
+  "hookTitle": {
+    "lines": [
+      "Pneus *été*",
+      "sur la neige"
+    ],
+    "until": 5.1
+  },
   "beats": [
     {
       "id": "accroche",
@@ -92,7 +100,7 @@
       "voAlt": [
         "[firm, matter-of-fact] Tu freines à cinquante : ta voiture continue. Pneus été, sur la neige. En pneus hiver ? Arrêtée."
       ],
-      "voir": "Plan bas au ras de la neige tassée, au bord des bandes blanches d'un passage piéton, l'événement déjà en cours : deux voitures identiques freinent de front vers la caméra ; la tienne (pneus été, liseré rouge) prend 40 % de la largeur, sa roue avant racle et projette une gerbe de neige, elle continue vers nous ; à côté, l'autre (aux rayons X, ses pneus pleins liserés de vert, petits mais lisibles) pique du nez ; sur « Arrêtée », elle s'immobilise net au bord des bandes."
+      "voir": "Caméra posée au ras de la neige, sur les bandes blanches du passage piéton, l'événement déjà en cours dès l'image 1 : ta voiture, pleine, phares allumés, carrosserie claire sur la neige, fonce de trois quarts face vers l'objectif, roues bloquées, sur 40 % de la largeur et plus d'un quart de la bande 440-1160 éclairé ; ses pneus été liserés de rouge, sa roue avant racle et projette une gerbe de neige vers nous : elle glisse, c'est elle qui bouge, pas la caméra ; derrière elle, la route de montagne gelée et sa trace de glissade ; à côté, plus petite, l'autre voiture aux rayons X, ses quatre pneus pleins liserés de vert, pique du nez ; zone haute : le titre-choc seul (« PNEUS ÉTÉ / SUR LA NEIGE »), aucun chiffre géant avant sa sortie ; sur « Arrêtée », l'autre s'immobilise net au bord des bandes, la tienne continue."
     },
     {
       "id": "promesse",
@@ -199,10 +207,15 @@
   ],
   "cues": {
     "choc": "accroche:continue",
-    "tobench": "ouvre:on-0.14",
+    "arret": "accroche:arrêtée",
+    "pieton": "scene:traverse",
+    "tobench": "ouvre-0.12",
     "explode": "ouvre:on",
     "tozero": "zero-0.12",
+    "tocoupe": "reponse:pneu-0.24",
     "trigger": "reponse:lamelles-0.05",
+    "toroad": "reponse:30-0.12",
+    "halt": "reponse:t'arrêtes",
     "toverdict": "chute-0.12",
     "verdict": "chute:pas",
     "tocta": "comment-0.12",
@@ -255,52 +268,253 @@
     },
     {
       "type": "sample",
-      "file": "amb-tension.wav",
+      "file": "amb-vent.wav",
       "loop": true,
       "from": 0,
-      "gain": -16,
+      "to": "ouvre-0.75",
+      "gain": -24,
+      "bus": "under",
+      "fade": 0.4,
       "curve": [
         [
           0,
-          0.8
+          1
         ],
         [
-          "explode",
-          0.5
+          16.9,
+          1
         ],
+        [
+          17.2,
+          0.45
+        ],
+        [
+          "tobench",
+          0.3
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "amb-vent.wav",
+      "loop": true,
+      "from": "tozero",
+      "to": "tocoupe",
+      "gain": -24,
+      "bus": "under",
+      "fade": 0.3
+    },
+    {
+      "type": "sample",
+      "file": "amb-vent.wav",
+      "loop": true,
+      "from": "toroad",
+      "to": "tocta",
+      "gain": -24,
+      "bus": "under",
+      "fade": 0.4,
+      "curve": [
+        [
+          "toroad",
+          1
+        ],
+        [
+          "toverdict",
+          0.7
+        ],
+        [
+          "verdict-0.5",
+          0.35
+        ],
+        [
+          "verdict+1",
+          0.6
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "amb-vent.wav",
+      "loop": true,
+      "from": "like-0.12",
+      "gain": -24,
+      "bus": "under",
+      "fade": 0.5,
+      "curve": [
+        [
+          "like",
+          0.6
+        ],
+        [
+          "toloop",
+          1
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "to": "ouvre-0.75",
+      "gain": -21,
+      "bus": "under",
+      "curve": [
+        [
+          0,
+          0.7
+        ],
+        [
+          12.4,
+          1
+        ],
+        [
+          16.9,
+          1
+        ],
+        [
+          "tobench",
+          0.6
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": "tozero",
+      "to": "toverdict",
+      "fade": 0.4,
+      "gain": -22,
+      "bus": "under",
+      "curve": [
         [
           "tozero",
-          0.9
+          0.6
         ],
         [
           "trigger",
           1
         ],
         [
-          "toverdict",
-          0.45
-        ],
-        [
-          "tocta",
-          0.4
-        ],
-        [
-          "rewind",
-          0.8
+          "halt",
+          0.6
         ]
       ]
     },
     {
       "type": "sample",
+      "file": "066-roule-neige.wav",
+      "loop": true,
+      "from": "repos-0.14",
+      "to": "repos$-0.08",
+      "offset": 0.3,
+      "fade": 0.25,
+      "gain": -18,
+      "bus": "fx",
+      "curve": [
+        [
+          "repos",
+          1
+        ],
+        [
+          "repos:freines",
+          1
+        ],
+        [
+          "repos$-0.1",
+          0.3
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "066-roule-neige.wav",
+      "loop": true,
+      "from": "tozero+0.6",
+      "to": "reponse+0.4",
+      "offset": 0.3,
+      "fade": 0.3,
+      "gain": -20,
+      "pan": -0.2,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "066-roule-neige.wav",
+      "loop": true,
+      "from": "tocoupe",
+      "to": "toroad-0.05",
+      "offset": 0.3,
+      "fade": 0.25,
+      "gain": -23,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "066-roule-neige.wav",
+      "loop": true,
+      "from": "like-0.12",
+      "to": "abo+3",
+      "offset": 0.3,
+      "fade": 1,
+      "gain": -26,
+      "pan": -0.2,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
       "file": "sig-dossier.wav",
       "at": 0.02,
-      "gain": -8,
+      "gain": -9,
       "bus": "main"
     },
     {
       "type": "sample",
+      "file": "066-glisse-neige.wav",
+      "at": 0.04,
+      "offset": 0.3,
+      "dur": 1.1,
+      "fade": 0.6,
+      "gain": -22,
+      "pan": -0.3,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "066-pneu-mord.wav",
+      "at": "accroche:hiver$+0.04",
+      "dur": 0.55,
+      "fade": 0.25,
+      "gain": -14,
+      "pan": 0.25,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "066-glisse-neige.wav",
+      "at": "scene:glisses-0.08",
+      "offset": 0.3,
+      "dur": 1,
+      "fade": 0.5,
+      "gain": -19,
+      "pan": -0.3,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "066-pas-neige.wav",
+      "at": "pieton-0.1",
+      "dur": 0.9,
+      "fade": 0.3,
+      "gain": -11,
+      "pan": 0.2,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
       "file": "aspiration.wav",
-      "at": "ouvre-0.7",
+      "at": "ouvre-0.75",
       "to": "ouvre-0.04",
       "offset": 0.6,
       "gain": -18
@@ -316,7 +530,7 @@
       "file": "sig-ouverture.wav",
       "at": "ouvre$+0.16",
       "dur": 0.3,
-      "gain": -5,
+      "gain": -6,
       "bus": "main"
     },
     {
@@ -324,45 +538,103 @@
       "file": "sig-ouverture.wav",
       "at": "ouvre$+0.38",
       "offset": 1.75,
-      "gain": -2,
-      "bus": "main",
       "dur": 0.55,
-      "fade": 0.2
+      "fade": 0.2,
+      "gain": -4,
+      "bus": "main"
     },
     {
       "type": "sample",
-      "file": "riser.wav",
-      "at": "tozero-2",
-      "to": "tozero",
-      "offset": 1.5,
-      "gain": -22
+      "file": "pieces-glissent.wav",
+      "at": "eclate:pavés-0.06",
+      "dur": 0.7,
+      "fade": 0.3,
+      "gain": -2,
+      "bus": "fx"
     },
     {
       "type": "sample",
-      "file": "impact-lourd.wav",
+      "file": "066-gomme-neige.wav",
+      "at": "principe:épouser",
+      "dur": 0.5,
+      "fade": 0.2,
+      "gain": -10,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "066-gomme-neige.wav",
+      "at": "principe:fabricants$-0.4",
+      "offset": 0.8,
+      "dur": 0.9,
+      "fade": 0.3,
+      "gain": -11,
+      "pan": 0.2,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "reverse-swell.wav",
       "at": "tozero",
-      "gain": -17,
-      "bus": "main"
+      "offset": 1.86,
+      "dur": 0.62,
+      "fade": 0.05,
+      "gain": -20,
+      "bus": "fx"
     },
     {
       "type": "sample",
-      "file": "impact-lourd.wav",
-      "at": "trigger",
-      "gain": -15,
-      "bus": "main"
+      "file": "066-pneu-mord.wav",
+      "at": "reponse:freines$+0.02",
+      "dur": 0.5,
+      "fade": 0.2,
+      "gain": -12,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "066-pneu-mord.wav",
+      "at": "reponse:ouvrent$+0.02",
+      "dur": 0.3,
+      "fade": 0.12,
+      "gain": -13,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "066-pneu-mord.wav",
+      "at": "toroad",
+      "dur": 1.3,
+      "fade": 0.6,
+      "gain": -8,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "066-pas-neige.wav",
+      "at": "reponse$+0.02",
+      "dur": 0.8,
+      "fade": 0.3,
+      "gain": -11,
+      "pan": 0.3,
+      "bus": "fx"
     },
     {
       "type": "sample",
       "file": "impact-sec.wav",
-      "at": "verdict",
-      "gain": -15
+      "at": "verdict+0.04",
+      "dur": 0.3,
+      "fade": 0.08,
+      "gain": -16,
+      "bus": "main"
     },
     {
       "type": "sample",
       "file": "sig-boucle.wav",
-      "at": "rewind",
-      "gain": -8,
-      "offset": 0.6
+      "at": "rewind-0.02",
+      "offset": 0.6,
+      "gain": -10,
+      "bus": "fx"
     }
   ]
 }
