@@ -22,16 +22,27 @@
       "Portique",
       "antivol"
     ],
+    "state": {
+      "set": 0,
+      "explode": 1,
+      "litShell": 1,
+      "litBias": 1,
+      "litStrip": 1,
+      "vib": 0.6,
+      "bias": 1,
+      "core": 0,
+      "shell": 1
+    },
     "cam": {
       "tx": 0,
-      "ty": 8,
+      "ty": 1.7,
       "tz": 0,
-      "d": 120,
-      "az": -40,
-      "el": 14,
+      "d": 24,
+      "az": -62,
+      "el": 32,
       "shift": -430,
       "side": 0,
-      "fov": 28,
+      "fov": 30,
       "roll": 0
     }
   },
@@ -82,7 +93,11 @@
     "La scène est un scénario : un client qui a payé, l'alarme à la sortie, les clients qui se retournent, un vigile qui s'avance, l'étiquette sous une boîte ; aucun cas réel, aucune règle de droit dite (la fouille n'est pas évoquée)",
     "Image : la place des antennes dans les bornes, l'ordre des couches de l'étiquette (≈ 45 × 10 mm, Hellopro [S] ; lamelle ≈ 38 mm, brevet Herzer vu en extrait [S]) et l'amplitude de la vibration sont reconstitués ; la vibration est agrandie, elle est invisible à l'œil et inaudible",
     "Annonce : à 50 km/h sur la neige, ≈ 49 m pour s'arrêter en pneu été contre ≈ 30 m en pneu hiver (« une vingtaine de mètres plus loin ») — essai Autobild 2025 via testpneus.fr [S]",
-    "Épinglé : l'étiquette RF, circuit accordé sur 8,2 MHz, rendue inutilisable à la caisse par un champ fort qui claque son condensateur — en.wikipedia EAS [S, article signalé peu sourcé]"
+    "Épinglé : l'étiquette RF, circuit accordé sur 8,2 MHz, rendue inutilisable à la caisse par un champ fort qui claque son condensateur — en.wikipedia EAS [S, article signalé peu sourcé]",
+    "Image : le magasin, la file des caisses, le vigile, le client, son sac et la boîte sont une reconstitution (aucun cas réel) ; la largeur du passage (1,20 m) et la place des bornes sont illustratives ; l'étiquette est à sa taille réelle (45 × 10 mm, Hellopro), sa lamelle (38 × 6 mm) et sa bande de réglage (32 × 7 mm) aux cotes du brevet US7626502, leur épaisseur grossie pour se voir.",
+    "Image : la vibration de la lamelle (58 000 par seconde, invisible à l'œil) est montrée lente et exagérée, son allongement aussi ; les anneaux d'onde (l'appel de la borne, l'écho de la lamelle) et les lignes de champ sont des images du champ, pas des mesures ; le diapason est l'analogie du film.",
+    "Image : l'horloge de l'en-tête est le temps de l'histoire reconstituée (le passage et l'alarme), pas une mesure du portique ; le second compteur « 58 000 /s » est la résonance nominale de l'étiquette AM — brevet US7626502 [P].",
+    "Image : à la caisse, le plateau de désactivation démagnétise la bande de réglage (US7626502) ; aucune distance ni aucun geste de caisse n'est montré comme un mode d'emploi."
   ],
   "hookTitle": [
     "Tu as payé,",
@@ -203,13 +218,69 @@
   ],
   "cues": {
     "choc": "accroche:sonne",
-    "tobench": "ouvre:on-0.14",
+    "pay": "accroche:payé",
+    "call": "promesse:appelé",
+    "answer": "promesse:répondu",
+    "why": "promesse:pourquoi",
+    "toscene": "scene-0.12",
+    "turn": "scene:retourne",
+    "guardAt": "scene:vigile",
+    "bagword": "scene:sac",
+    "find": "scene:Trouve",
+    "boxword": "scene:boîte",
+    "tagword": "scene:étiquette",
+    "tobench": "ouvre-0.12",
     "explode": "ouvre:on",
+    "coque": "eclate:coque",
+    "bande": "eclate:bande",
+    "reglage": "eclate:réglage",
+    "cavite": "eclate:cavité",
+    "coeur": "eclate:cœur",
+    "lamelle": "eclate:lamelle",
+    "toprincipe": "principe-0.12",
+    "aimante": "principe:Aimanté",
+    "longueur": "principe:longueur",
+    "magneto": "principe:magnétostriction",
+    "diapason": "principe:diapason",
+    "k58": "principe:58",
+    "joue": "principe:Joue",
+    "chante": "principe:chante",
+    "torepos": "repos-0.12",
+    "pile": "repos:pile",
+    "attend": "repos:attend",
+    "antenne": "repos:antenne",
+    "ecoute": "repos:écoute",
+    "entre": "repos:entre",
     "tozero": "zero-0.12",
+    "passes": "zero:passes",
+    "appelle": "zero:appelle",
+    "salveword": "zero:salve",
+    "vibre": "zero:vibre",
+    "toreponse": "reponse-0.12",
+    "tait": "reponse:tait",
+    "encore": "reponse:encore",
+    "entend": "reponse:entend",
+    "echoword": "reponse:écho",
+    "bonne": "reponse:Bonne",
+    "rythme": "reponse:rythme",
     "trigger": "reponse:sonne-0.05",
     "toverdict": "chute-0.12",
+    "caisse": "chute:caisse",
     "verdict": "chute:pas",
+    "champ": "chute:champ",
+    "desaccorde": "chute:désaccorde",
+    "reste": "chute:reste",
+    "sourde": "chute:sourde",
     "tocta": "comment-0.12",
+    "souvent": "comment:souvent",
+    "parfois": "comment:Parfois",
+    "autre": "comment:autre",
+    "commentaire": "comment:commentaire",
+    "arretes": "comment:t'arrêtes",
+    "continues": "comment:continues",
+    "tolike": "like-0.12",
+    "toabo": "abo-0.12",
+    "prochain": "abo:prochain",
     "toloop": "boucle-0.12",
     "rewind": "boucle:sortant"
   },
@@ -263,35 +334,139 @@
       "file": "amb-tension.wav",
       "loop": true,
       "from": 0,
-      "gain": -16,
+      "to": "ouvre",
+      "gain": -21,
+      "bus": "under",
       "curve": [
         [
           0,
+          0.75
+        ],
+        [
+          "toscene",
+          1
+        ],
+        [
+          "tagword",
           0.8
         ],
         [
-          "explode",
+          "tobench",
+          0.5
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": "tozero",
+      "to": "toverdict",
+      "fade": 0.4,
+      "gain": -22,
+      "bus": "under",
+      "curve": [
+        [
+          "tozero",
+          0.7
+        ],
+        [
+          "tait",
           0.5
         ],
         [
-          "tozero",
-          0.9
+          "encore",
+          0.8
         ],
         [
           "trigger",
           1
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "065-amb-magasin.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -26,
+      "bus": "fx",
+      "curve": [
+        [
+          0,
+          0.9
         ],
         [
-          "toverdict",
-          0.45
+          "turn",
+          1
         ],
         [
-          "tocta",
+          "tagword",
+          0.6
+        ],
+        [
+          "tobench-0.3",
+          0.25
+        ],
+        [
+          "tobench",
+          0
+        ],
+        [
+          "torepos-0.05",
+          0
+        ],
+        [
+          "torepos",
+          0.6
+        ],
+        [
+          "tozero",
+          0.5
+        ],
+        [
+          "tait-0.2",
           0.4
         ],
         [
-          "rewind",
+          "tait",
+          0.15
+        ],
+        [
+          "toreponse+3.3",
+          0.15
+        ],
+        [
+          "trigger-1",
+          0.6
+        ],
+        [
+          "toverdict-0.05",
+          0.6
+        ],
+        [
+          "toverdict",
+          0.4
+        ],
+        [
+          "tocta",
+          0.5
+        ],
+        [
+          "tolike",
+          0.35
+        ],
+        [
+          "toabo",
+          0.25
+        ],
+        [
+          "toloop",
           0.8
+        ],
+        [
+          94.93,
+          0.9
         ]
       ]
     },
@@ -299,13 +474,68 @@
       "type": "sample",
       "file": "sig-dossier.wav",
       "at": 0.02,
-      "gain": -8,
+      "gain": -9,
       "bus": "main"
     },
     {
       "type": "sample",
+      "file": "065-sac-courses.wav",
+      "at": 0.04,
+      "dur": 0.62,
+      "fade": 0.25,
+      "gain": -17,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "065-portique-alarme.wav",
+      "at": "choc+0.34",
+      "dur": 0.34,
+      "fade": 0.06,
+      "gain": -16,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "065-portique-alarme.wav",
+      "at": "accroche$+0.02",
+      "dur": 0.4,
+      "fade": 0.1,
+      "gain": -18,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "065-diapason.wav",
+      "at": "answer+0.42",
+      "dur": 0.55,
+      "fade": 0.22,
+      "gain": -20,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "065-pas-vigile.wav",
+      "at": "guardAt+0.08",
+      "dur": 1,
+      "fade": 0.2,
+      "gain": -13,
+      "pan": 0.35,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": "boxword+0.32",
+      "dur": 0.36,
+      "fade": 0.1,
+      "gain": -21,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
       "file": "aspiration.wav",
-      "at": "ouvre-0.7",
+      "at": "ouvre-0.75",
       "to": "ouvre-0.04",
       "offset": 0.6,
       "gain": -18
@@ -321,7 +551,7 @@
       "file": "sig-ouverture.wav",
       "at": "ouvre$+0.16",
       "dur": 0.3,
-      "gain": -5,
+      "gain": -6,
       "bus": "main"
     },
     {
@@ -329,45 +559,80 @@
       "file": "sig-ouverture.wav",
       "at": "ouvre$+0.38",
       "offset": 1.75,
-      "gain": -2,
-      "bus": "main",
       "dur": 0.55,
-      "fade": 0.2
-    },
-    {
-      "type": "sample",
-      "file": "riser.wav",
-      "at": "tozero-2",
-      "to": "tozero",
-      "offset": 1.5,
-      "gain": -22
-    },
-    {
-      "type": "sample",
-      "file": "impact-lourd.wav",
-      "at": "tozero",
-      "gain": -17,
+      "fade": 0.2,
+      "gain": -4,
       "bus": "main"
     },
     {
       "type": "sample",
-      "file": "impact-lourd.wav",
-      "at": "trigger",
+      "file": "clic-mecanisme.wav",
+      "at": "coeur+0.42",
+      "dur": 0.3,
       "gain": -15,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "065-diapason.wav",
+      "at": "chante+0.34",
+      "dur": 0.33,
+      "fade": 0.12,
+      "gain": -17,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "065-sac-courses.wav",
+      "at": "tozero-0.26",
+      "dur": 0.26,
+      "fade": 0.1,
+      "gain": -17,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "065-diapason.wav",
+      "at": "tait+0.22",
+      "dur": 2.6,
+      "fade": 1.4,
+      "gain": -21,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "065-portique-alarme.wav",
+      "at": "reponse$+0.03",
+      "dur": 0.5,
+      "fade": 0.1,
+      "gain": -14,
       "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "065-caisse.wav",
+      "at": "caisse",
+      "dur": 0.95,
+      "fade": 0.25,
+      "gain": -18,
+      "bus": "fx"
     },
     {
       "type": "sample",
       "file": "impact-sec.wav",
-      "at": "verdict",
-      "gain": -15
+      "at": "verdict+0.12",
+      "dur": 0.34,
+      "fade": 0.08,
+      "gain": -16,
+      "bus": "main"
     },
     {
       "type": "sample",
       "file": "sig-boucle.wav",
-      "at": "rewind",
-      "gain": -8,
-      "offset": 0.6
+      "at": "boucle$-0.55",
+      "offset": 0.6,
+      "gain": -10,
+      "bus": "fx"
     }
   ]
 }
