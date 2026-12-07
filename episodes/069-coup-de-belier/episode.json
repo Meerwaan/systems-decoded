@@ -90,18 +90,18 @@
     {
       "id": "accroche",
       "voAlt": [
-        "[firm, matter-of-fact] Ton mur cogne. Personne n'y touche : ta machine coupe l'eau."
+        "[firm, matter-of-fact] Ton mur cogne. Personne n'y touche : c'est l'eau qui frappe."
       ],
-      "text": "Ton mur *cogne*. Personne n'y touche : ta machine coupe l'+eau+.",
-      "vo": "[tense] Ton mur cogne. Personne n'y touche : ta machine coupe l'eau.",
-      "voir": "Plan bas au ras du carrelage de la buanderie (030), personne dans la pièce : le mur aux rayons X, dedans le tube d'arrivée plein ; sur « cogne », le tube saute dans ses colliers et le plâtre tremble ; à droite le lave-linge, son électrovanne visible en transparence vient de claquer et un front rouge part d'elle vers le mur ; au pied du mur, le robinet, encore nu."
+      "text": "Ton mur *cogne*. Personne n'y touche : c'est l'+eau+ qui frappe.",
+      "vo": "[tense] Ton mur cogne. Personne n'y touche : c'est l'eau qui frappe.",
+      "voir": "Plan bas au ras du carrelage de la buanderie (030), personne dans la pièce : le mur aux rayons X, dedans le tube d'arrivée plein et éclairé sur 40 % de la largeur ; dès l'image 1, le tube saute dans ses colliers et le plâtre tremble ; sur « personne », la pièce vide, aucune main ; sur « l'eau qui frappe », on voit le front rouge courir dans l'eau du tube et cogner le coude ; à droite le lave-linge, son électrovanne en transparence ; au pied du mur, le robinet, encore nu."
     },
     {
       "id": "promesse",
       "hold": 0.3,
-      "text": "C'est l'eau elle-même : une onde qui file dans tes tuyaux à plus de [3 000|trois mille] *kilomètres-heure*. Qu'est-ce qui l'arrête… avant ton raccord ?",
-      "vo": "[firm, matter-of-fact] C'est l'eau elle-même : une onde qui file dans tes tuyaux à plus de trois mille kilomètres-heure. [short pause] Qu'est-ce qui l'arrête... avant ton raccord ?",
-      "voir": "On plonge dans le tube aux rayons X : l'eau en filets clairs, le front de pression rouge file de la machine vers le mur, un compteur s'emballe au-delà de 3 000 km/h ; sur « raccord », la caméra rattrape le front sur le raccord coudé caché dans le mur, qui blanchit sous le choc."
+      "text": "Ta machine l'a coupée : une onde file à plus de [3 000|trois mille] *kilomètres-heure*. Qu'est-ce qui l'arrête… avant ton raccord ?",
+      "vo": "[firm, matter-of-fact] Ta machine l'a coupée : une onde file à plus de trois mille kilomètres-heure. [short pause] Qu'est-ce qui l'arrête... avant ton raccord ?",
+      "voir": "Sur « ta machine », l'électrovanne du lave-linge claque en transparence ; on plonge dans le tube aux rayons X : l'eau en filets clairs, le front de pression rouge file de la machine vers le mur, un compteur s'emballe au-delà de 3 000 km/h ; sur « raccord », la caméra rattrape le front sur le raccord coudé caché dans le mur, qui blanchit sous le choc."
     },
     {
       "id": "scene",
@@ -198,6 +198,10 @@
       "vo": "[calm] En attendant, chez toi,",
       "voir": "On revient dans la buanderie, plan bas au ras du carrelage, le mur aux rayons X et le tube encore immobile : la dernière image raccorde sur la première."
     }
+  ],
+  "hookTitle": [
+    "Coup de bélier",
+    "ton mur *cogne*"
   ],
   "cues": {
     "choc": "accroche:cogne",
