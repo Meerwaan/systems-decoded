@@ -17,21 +17,21 @@
     "language": "fr"
   },
   "cover": {
-    "at": "eclate$",
+    "at": "eclate:calculateur",
     "title": [
       "Freinage",
       "d'urgence"
     ],
     "cam": {
       "tx": 0,
-      "ty": 8,
-      "tz": 0,
-      "d": 120,
-      "az": -40,
-      "el": 14,
+      "ty": 105,
+      "tz": 440,
+      "d": 900,
+      "az": -140,
+      "el": 30,
       "shift": -430,
       "side": 0,
-      "fov": 28,
+      "fov": 34,
       "roll": 0
     }
   },
@@ -82,6 +82,7 @@
     "« Sa caméra compare cette forme à celles qu'elle a apprises : piéton » : algorithmes classiques de traitement d'image combinés à des méthodes d'intelligence artificielle — Bosch Mobility [P fabricant] ; classification vidéo par comparaison à une base et apprentissage — brevet US 10 444 346 [S, lu via résumé]",
     "« L'aide au freinage d'urgence… activée, ou coupée ? », « ton ami qui la coupe à chaque démarrage » : coupure possible par une commande, avec deux gestes volontaires, jamais au-dessus de 10 km/h, signal lumineux constant (R152), réactivation automatique à chaque nouveau cycle d'allumage — règlement ONU n° 152, 5.4 [P] ; un constructeur peut prévoir des exceptions (stop/start) : le manuel fait foi",
     "La scène est un scénario : celui de l'essai Euro NCAP « CPNCO », un enfant qui court de derrière deux véhicules garés devant la voiture, essayé de 10 à 60 km/h, de jour et de nuit — protocole Crash Avoidance Frontal Collisions v1.1, oct. 2025, p. 52-54 [P] ; la pluie n'est pas dans ce protocole, et le règlement ONU n° 152 dit que ses performances ne sont pas atteintes dans toutes les conditions (météo, adhérence) [P] : le film ne dit jamais qu'elle évite l'accident ; aucun cas réel",
+    "Image : la rue (après la pluie, soleil bas au bout), les voitures garées, la silhouette en ciré à capuche (sans visage : l'étiquette dit « PIÉTON », jamais « enfant »), le ballon et le sac sont une reconstitution du scénario Euro NCAP CPNCO ; l'en-tête « T− » est le temps avant le choc du scénario, distance ÷ vitesse (18,5 m à 50 km/h ≈ 1,3 s, notre calcul [O]), gelé au déclenchement ; la voiture s'arrête à ≈ 3 m sans qu'aucune distance d'arrêt réelle ne soit affichée",
     "Image : la place exacte des capteurs, les flux de données, la planche des formes apprises, la bande des dix-neuf mètres et le bloc hydraulique sont reconstitués ; aucun délai en millisecondes n'est dit ni montré (aucun n'est publié)",
     "Annonce : au bout de l'aile d'un avion ravitailleur (un avion de ligne), un tuyau de 27 mètres attend le Rafale — fiche du ministère des Armées [P, donné par la consigne du 068 ; à recopier de son dossier de faits]",
     "Épinglé : deux gestes, jamais au-dessus de 10 km/h, signal lumineux constant — règlement ONU n° 152, 5.4 [P]"
@@ -89,12 +90,12 @@
   "beats": [
     {
       "id": "accroche",
-      "text": "Ta voiture *pile*. Ton pied n'a pas bougé. Elle a freiné +sans toi+.",
-      "vo": "[tense] Ta voiture pile. Ton pied n'a pas bougé. Elle a freiné sans toi.",
+      "text": "Ta voiture *pile*. +Sans toi+. Et elle ne sait *pas* que c'est un enfant.",
+      "vo": "[tense] Ta voiture pile. Sans toi. Et elle ne sait pas que c'est un enfant.",
       "voAlt": [
-        "[firm, matter-of-fact] Ta voiture pile. Ton pied n'a pas bougé. Elle a freiné sans toi."
+        "[firm, matter-of-fact] Ta voiture pile. Sans toi. Et elle ne sait pas que c'est un enfant."
       ],
-      "voir": "Plan bas au ras de l'asphalte mouillé, à hauteur d'enfant, entre deux voitures garées : la face avant d'une voiture déjà en plein freinage sur 40 % de la largeur, le nez qui plonge vers nous, l'eau qui gicle sous les pneus avant ; au premier plan, un ballon qui roule ; dans la calandre, le radar en vert veille, en haut du pare-brise la caméra ; dans l'habitacle aux rayons X, le pied du conducteur immobile, loin de la pédale de frein. Sur « pile », le nez plonge ; sur « bougé », gros plan aux rayons X sur le pied qui n'a pas bougé ; sur « sans toi », les étriers serrent les disques et les feux stop s'allument."
+      "voir": "Plan bas au ras de l'asphalte mouillé, à hauteur d'enfant, entre deux voitures garées : la face avant de ta voiture, pleine et éclairée, déjà en plein freinage sur 40 % de la largeur, le nez qui plonge vers nous, l'eau qui gicle sous les pneus avant ; au premier plan, le ballon qui roule et, de dos au bord du cadre, la silhouette de l'enfant en rouge signal ; dans la calandre, le radar en vert veille, en haut du pare-brise la caméra. Sur « pile », le nez plonge ; sur « sans toi », l'habitacle passe aux rayons X : le pied du conducteur immobile, loin de la pédale, pendant que les étriers serrent et que les feux stop s'allument ; sur « enfant », on entre dans l'œil de la caméra : l'enfant n'y est qu'une forme sans visage, cerclée de vert, sans nom (on ne dit pas encore « piéton »)."
     },
     {
       "id": "promesse",
@@ -199,12 +200,19 @@
       "voir": "On redescend du ciel vers le plan d'ouverture : la pluie, la rue mouillée vue au ras de l'asphalte, entre les deux voitures garées, la voiture qui arrive."
     }
   ],
+  "hookTitle": [
+    "Freinage auto",
+    "pile *sans toi*"
+  ],
   "cues": {
     "choc": "accroche:pile",
-    "tobench": "ouvre:on-0.14",
+    "trouve": "scene:Trouve",
     "explode": "ouvre:on",
     "tozero": "zero-0.12",
+    "dehors": "zero:sort",
+    "alert": "reponse:alerte",
     "trigger": "reponse:serrent-0.05",
+    "halt": "reponse:pile",
     "toverdict": "chute-0.12",
     "verdict": "chute:pas",
     "tocta": "comment-0.12",
@@ -254,38 +262,155 @@
     },
     {
       "type": "sample",
-      "file": "amb-tension.wav",
+      "file": "amb-pluie.wav",
       "loop": true,
       "from": 0,
-      "gain": -16,
+      "to": "ouvre-0.75",
+      "gain": -27,
+      "bus": "under",
+      "fade": 0.4,
       "curve": [
         [
           0,
+          1
+        ],
+        [
+          "scene:Toi-0.12",
+          0.45
+        ],
+        [
+          "trouve-0.12",
           0.8
         ],
         [
-          "explode",
-          0.5
+          "ouvre-0.75",
+          0.6
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "amb-pluie.wav",
+      "loop": true,
+      "from": "principe-0.12",
+      "gain": -27,
+      "bus": "under",
+      "fade": 0.5,
+      "curve": [
+        [
+          "principe-0.12",
+          0.6
+        ],
+        [
+          41.36,
+          0.9
+        ],
+        [
+          43.65,
+          0.45
         ],
         [
           "tozero",
+          1
+        ],
+        [
+          "toverdict",
+          0.75
+        ],
+        [
+          "tocta",
+          0.45
+        ],
+        [
+          "like",
+          0.4
+        ],
+        [
+          "toloop",
           0.9
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "amb-voiture.wav",
+      "loop": true,
+      "from": "scene:Toi-0.12",
+      "to": "trouve-0.12",
+      "gain": -26,
+      "bus": "under",
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "amb-voiture.wav",
+      "loop": true,
+      "from": 43.65,
+      "to": "tozero",
+      "gain": -26,
+      "bus": "under",
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "to": "ouvre-0.75",
+      "gain": -22,
+      "bus": "under",
+      "curve": [
+        [
+          0,
+          0.7
+        ],
+        [
+          "scene",
+          0.8
+        ],
+        [
+          "scene:Derrière",
+          1
+        ],
+        [
+          "trouve",
+          0.8
+        ],
+        [
+          "ouvre-0.75",
+          0.5
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": "repos:pied",
+      "to": "toverdict",
+      "gain": -22,
+      "bus": "under",
+      "fade": 0.4,
+      "curve": [
+        [
+          "repos:pied",
+          0.3
+        ],
+        [
+          "tozero",
+          0.8
         ],
         [
           "trigger",
           1
         ],
         [
+          "halt",
+          0.6
+        ],
+        [
           "toverdict",
-          0.45
-        ],
-        [
-          "tocta",
-          0.4
-        ],
-        [
-          "rewind",
-          0.8
+          0.3
         ]
       ]
     },
@@ -293,13 +418,44 @@
       "type": "sample",
       "file": "sig-dossier.wav",
       "at": 0.02,
-      "gain": -8,
+      "gain": -9,
       "bus": "main"
     },
     {
       "type": "sample",
+      "file": "067-freinage-mouille.wav",
+      "at": 0.02,
+      "offset": 0.1,
+      "dur": 1.1,
+      "fade": 0.45,
+      "gain": -22,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "067-ballon.wav",
+      "at": "scene:roule-0.04",
+      "dur": 1.4,
+      "fade": 0.4,
+      "gain": -13,
+      "pan": 0.2,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "067-pas-enfant.wav",
+      "at": "scene:Derrière",
+      "offset": 0.1,
+      "dur": 1.5,
+      "fade": 0.4,
+      "gain": -14,
+      "pan": 0.25,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
       "file": "aspiration.wav",
-      "at": "ouvre-0.7",
+      "at": "ouvre-0.75",
       "to": "ouvre-0.04",
       "offset": 0.6,
       "gain": -18
@@ -315,7 +471,7 @@
       "file": "sig-ouverture.wav",
       "at": "ouvre$+0.16",
       "dur": 0.3,
-      "gain": -5,
+      "gain": -6,
       "bus": "main"
     },
     {
@@ -323,45 +479,103 @@
       "file": "sig-ouverture.wav",
       "at": "ouvre$+0.38",
       "offset": 1.75,
-      "gain": -2,
-      "bus": "main",
       "dur": 0.55,
-      "fade": 0.2
+      "fade": 0.2,
+      "gain": -4,
+      "bus": "main"
     },
     {
       "type": "sample",
-      "file": "riser.wav",
-      "at": "tozero-2",
-      "to": "tozero",
-      "offset": 1.5,
-      "gain": -22
+      "file": "relais.wav",
+      "at": "eclate:cœur$+0.04",
+      "dur": 0.5,
+      "fade": 0.2,
+      "gain": -12,
+      "bus": "fx"
     },
     {
       "type": "sample",
-      "file": "impact-lourd.wav",
+      "file": "067-ballon.wav",
       "at": "tozero",
-      "gain": -17,
-      "bus": "main"
+      "dur": 1.3,
+      "fade": 0.4,
+      "gain": -12,
+      "pan": -0.2,
+      "bus": "fx"
     },
     {
       "type": "sample",
-      "file": "impact-lourd.wav",
-      "at": "trigger",
+      "file": "067-pas-enfant.wav",
+      "at": "dehors-0.05",
+      "offset": 0.1,
+      "dur": 1.7,
+      "fade": 0.4,
+      "gain": -13,
+      "pan": 0.2,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "067-alerte-collision.wav",
+      "at": "reponse:alerte$+0.02",
+      "gain": -16,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "067-freinage-mouille.wav",
+      "at": "reponse:serrent$+0.02",
+      "offset": 0.12,
+      "dur": 0.45,
+      "fade": 0.2,
       "gain": -15,
-      "bus": "main"
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "067-freinage-mouille.wav",
+      "at": "halt-0.52",
+      "offset": 1.2,
+      "dur": 1,
+      "fade": 0.35,
+      "gain": -12,
+      "bus": "fx"
     },
     {
       "type": "sample",
       "file": "impact-sec.wav",
-      "at": "verdict",
-      "gain": -15
+      "at": "verdict+0.04",
+      "dur": 0.3,
+      "fade": 0.08,
+      "gain": -16,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "bip.wav",
+      "at": "like:coupe$+0.02",
+      "dur": 0.25,
+      "fade": 0.08,
+      "gain": -24,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "067-freinage-mouille.wav",
+      "at": "rewind",
+      "offset": 0.05,
+      "dur": 0.6,
+      "fade": 0.4,
+      "gain": -28,
+      "bus": "fx"
     },
     {
       "type": "sample",
       "file": "sig-boucle.wav",
-      "at": "rewind",
-      "gain": -8,
-      "offset": 0.6
+      "at": "rewind-0.02",
+      "offset": 0.6,
+      "gain": -10,
+      "bus": "fx"
     }
   ]
 }
