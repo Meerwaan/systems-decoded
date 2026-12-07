@@ -17,21 +17,30 @@
     "language": "fr"
   },
   "cover": {
-    "at": "eclate$",
+    "at": "eclate:panier+0.3",
     "title": [
       "Ravitaillement",
       "en vol"
     ],
+    "state": {
+      "cowl": 0,
+      "turb": 0,
+      "litBasket": 1,
+      "ring": 1,
+      "alarm": 0,
+      "shell": 1,
+      "skin": 1
+    },
     "cam": {
-      "tx": 0,
-      "ty": 8,
+      "tx": 30,
+      "ty": 0,
       "tz": 0,
-      "d": 120,
-      "az": -40,
-      "el": 14,
+      "d": 300,
+      "az": 62,
+      "el": 28,
       "shift": -430,
       "side": 0,
-      "fov": 28,
+      "fov": 30,
       "roll": 0
     }
   },
@@ -87,24 +96,27 @@
     "Chute « tu ne fonces pas sur le panier, tu l'approches au pas » : à environ 500 km/h, le rapprochement se fait à ≈ 2 nœuds — brevets [S] (dossier de faits § 6, idée reçue n° 1)",
     "Épinglé : Polynésie, juin 2021, des Rafale ravitaillés toutes les ≈ 2 h, 12 h sans se poser — Outremers 360 [S]",
     "La scène est un scénario typique (exercice reconstitué), pas un incident daté ; aucun incident américain n'est présenté comme français ; le film ne dit ni altitude, ni distance entre les avions, ni « perche rétractable »",
-    "Annonce du 069 : une onde (coup de bélier) file à plus de 3 000 km/h (885 m/s dans un tuyau PER, 1 400 m/s dans le cuivre) quand la machine coupe l'eau — fiche Caleffi, fait unique donné par la consigne du 069 (à porter dans ses sources)"
+    "Annonce du dossier suivant (07/12 : une vidéo produit TikTok Shop, le démarreur de batterie portatif, n° 1 de docs/boutique/selection-2026-12-04.md) : un booster de poche relance le moteur d'une voiture dont la batterie est à plat — principe général des boosters, vrai pour tous les modèles ; les chiffres du modèle lié restent hors de l'annonce et se vérifient dans le dossier produit",
+    "L'image reconstitue : la nacelle (Cobham/Eaton 905E, sa turbine à air dynamique, sa pompe, son enrouleur et son frein), le panier et son raccord, la perche fixe du Rafale (à droite du nez, devant le pare-brise) sont modélisés d'après photos, proportions approchées ; le Phénix et le Rafale sont à leur taille vraie (A330-200 : 58,8 m × 60,3 m ; Rafale : 15,3 m × 10,9 m), aucune cocarde, aucune immatriculation ; l'onde de proue (traits d'air) et la silhouette de parachute sont des figures, pas des mesures",
+    "En-tête : le chrono part du contact (« Contact » = T 0 ; « cinq minutes » = T+5 min 00) ; avant le contact, son compte à rebours est illustratif. Le second compteur « Rapproche » est la vitesse de rapprochement RELATIVE au panier (≈ 2 nœuds pour un contact solide, brevets [S] ; « trop doux » < 1, « trop fort » > 3,5 : illustratif), jamais la vitesse du Rafale ; après le contact, « Reçu » compte les tonnes prises (≈ 3 t en ≈ 5 min, colonel JC, Le Petit Journal Jakarta [S])",
+    "L'étiquette « Dans ton Rafale · ≈ 600 kg/min » reste accrochée au tuyau qui verse dans la perche : c'est ce que prend un Rafale (moyenne d'exercice), jamais le débit de la nacelle (jusqu'à 1 300 kg/min, Airbus [P])"
   ],
   "beats": [
     {
       "id": "accroche",
-      "text": "Ta perche vise un *panier*. En plein vol, derrière un avion de ligne.",
-      "vo": "[tense] Ta perche vise un panier. En plein vol, derrière un avion de ligne.",
+      "text": "Ta perche vise un *panier*. Et quand tu approches… il te *fuit*.",
+      "vo": "[tense] Ta perche vise un panier. Et quand tu approches... il te fuit.",
       "voAlt": [
-        "[firm, matter-of-fact] Ta perche vise un panier. En plein vol, derrière un avion de ligne."
+        "[firm, matter-of-fact] Ta perche vise un panier. Et quand tu approches... il te fuit."
       ],
-      "voir": "Vue basse, sous et derrière le nez du Rafale M (décor du 015) : sa perche pointée vers l'avant occupe 40 % du cadre ; juste devant elle, le panier au bout de son tuyau tremble et danse dans le vent (il bouge dès l'image 1) ; au-dessus, immense, le ventre et l'aile de l'A330 (décor du 023), la nacelle en bout d'aile petite mais lisible ; sur « en plein vol », la caméra recule d'un cran : les nuages filent dessous, les deux avions au-dessus du vide."
+      "voir": "Vue basse, sous et derrière le nez du Rafale M (décor du 015) : sa perche pointée vers l'avant occupe 40 % du cadre ; juste devant elle, le panier au bout de son tuyau tremble et danse dans le vent (il bouge dès l'image 1) ; au-dessus, immense, le ventre et l'aile de l'A330 (décor du 023), la nacelle en bout d'aile petite mais lisible. Sur « approches », la perche avance d'un cran ; sur « fuit », le panier glisse de côté et la perche passe dans le vide."
     },
     {
       "id": "promesse",
       "hold": 0.3,
-      "text": "Son tuyau te verse environ [600|six cents] kilos de carburant par minute. Ce panier te *fuit*. Comment tu l'attrapes ?",
-      "vo": "[firm, matter-of-fact] Son tuyau te verse environ six cents kilos de carburant par minute. [short pause] Ce panier te fuit. Comment tu l'attrapes ?",
-      "voir": "On suit le tuyau de la nacelle jusqu'au panier : un flux de carburant (veille) le parcourt, panneau « ≈ 600 KG / MIN » en zone haute ; sur « te fuit », la perche avance et le panier glisse de côté, la perche passe dans le vide."
+      "text": "En plein vol, son tuyau te verse environ [600|six cents] kilos de carburant par minute. Comment tu l'*attrapes* ?",
+      "vo": "[firm, matter-of-fact] En plein vol, son tuyau te verse environ six cents kilos de carburant par minute. [short pause] Comment tu l'attrapes ?",
+      "voir": "Sur « en plein vol », la caméra recule d'un cran : les nuages filent dessous, les deux avions au-dessus du vide ; on suit le tuyau de la nacelle jusqu'au panier : un flux de carburant (veille) le parcourt, panneau « ≈ 600 KG / MIN » en zone haute ; sur « attrapes », retour sous le nez : le panier danse devant la perche, à portée et hors d'atteinte."
     },
     {
       "id": "scene",
@@ -191,9 +203,9 @@
     {
       "id": "abo",
       "hold": 0.2,
-      "text": "+Abonne-toi+ : prochain dossier, ta machine coupe l'eau : une onde file dans tes tuyaux à plus de [3 000|trois mille] *kilomètres-heure*.",
-      "vo": "[serious] Abonne-toi : [short pause] prochain dossier, ta machine coupe l'eau : une onde file dans tes tuyaux à plus de trois mille kilomètres-heure.",
-      "voir": "Le tuyau du ciel se fond en un tuyau de plomberie dans un mur aux rayons X (raccord de forme) ; une onde (signal) y file d'un bout à l'autre ; panneau « S'abonner pour l'ouvrir » et ses chevrons."
+      "text": "+Abonne-toi+ : prochain dossier, ta batterie est *morte*. Et une boîte qui tient dans ta main redémarre ta voiture.",
+      "vo": "[serious] Abonne-toi : [short pause] prochain dossier, ta batterie est morte. Et une boîte qui tient dans ta main redémarre ta voiture.",
+      "voir": "Le tuyau du ciel se fond en un câble rouge (raccord de forme) ; au bout, une pince mord la borne d'une batterie de voiture aux rayons X, éteinte (signal) ; un boîtier de poche (booster) au bout du câble ; panneau « S'abonner pour l'ouvrir » et ses chevrons. Rien du produit lié n'est montré tel quel : un booster générique."
     },
     {
       "id": "boucle",
@@ -202,15 +214,67 @@
       "voir": "On remonte le long du tuyau vers le ciel jusqu'à la première image : sous le nez du Rafale, la perche face au panier qui danse."
     }
   ],
+  "hookTitle": [
+    "Ravitaillement",
+    "le panier *fuit*"
+  ],
   "cues": {
     "choc": "accroche:panier",
-    "tobench": "ouvre:on-0.14",
+    "approche": "accroche:approches",
+    "fuit": "accroche:fuit",
+    "vol": "promesse:plein",
+    "debit": "promesse:600-0.15",
+    "attrapes": "promesse:attrapes",
+    "toscene": "scene-0.12",
+    "kmh": "scene:500-0.15",
+    "secouent": "scene:secouent",
+    "doucement": "scene:doucement",
+    "fort": "scene:fort",
+    "fouet": "scene:fouet",
+    "toouvre": "ouvre-0.12",
     "explode": "ouvre:on",
+    "phenix": "eclate:phénix",
+    "nacelle": "eclate:nacelle",
+    "enrouleur": "eclate:enrouleur",
+    "metres": "eclate:27-0.15",
+    "coeur": "eclate:cœur",
+    "panier": "eclate:panier",
+    "toprincipe": "principe-0.12",
+    "personne": "principe:personne",
+    "parachute": "principe:parachute",
+    "tend": "principe:tend",
+    "noeuds": "principe:2-0.15",
+    "pieton": "principe:piéton",
+    "torepos": "repos-0.12",
+    "valve": "repos:valve",
+    "freine": "repos:freiné",
+    "derriere": "repos:derrière",
     "tozero": "zero-0.12",
+    "danse": "zero:danse",
+    "nez": "zero:nez",
+    "ecarte": "zero:écarte",
+    "toreponse": "reponse-0.12",
+    "axe": "reponse:axe",
+    "grossit": "reponse:grossit",
     "trigger": "reponse:contact-0.05",
+    "mou": "reponse:mou",
+    "valves": "reponse:valves",
+    "coule": "reponse:coule",
+    "minutes": "reponse:5-0.15",
+    "tonnes": "reponse:3-0.15",
     "toverdict": "chute-0.12",
-    "verdict": "chute:pas",
+    "fonces": "chute:fonces",
+    "verdict": "chute:pas#2",
     "tocta": "comment-0.12",
+    "onde": "comment:onde",
+    "repousse": "comment:repousse",
+    "rates": "comment:rates",
+    "insistes": "comment:insistes",
+    "recules": "comment:recules",
+    "tolike": "like-0.12",
+    "toabo": "abo-0.12",
+    "morte": "abo:morte",
+    "boite": "abo:boîte",
     "toloop": "boucle-0.12",
     "rewind": "boucle:temps"
   },
@@ -352,20 +416,20 @@
     {
       "type": "sample",
       "file": "impact-lourd.wav",
-      "at": "trigger",
+      "at": "reponse:contact$+0.03",
       "gain": -15,
       "bus": "main"
     },
     {
       "type": "sample",
       "file": "impact-sec.wav",
-      "at": "verdict",
+      "at": "chute$+0.05",
       "gain": -15
     },
     {
       "type": "sample",
       "file": "sig-boucle.wav",
-      "at": "rewind",
+      "at": "boucle$+0.02",
       "gain": -8,
       "offset": 0.6
     }
