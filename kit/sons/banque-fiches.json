@@ -1110,5 +1110,173 @@
     "annonce": 22,
     "fait": "2026-11-26T17:45",
     "prompt": "A hard rubber block pressed and dragged on icy packed snow with a dry squeak, then a soft rubber block pressed into snow with a muffled compressing crunch, close, isolated, no music"
+  },
+  "070-soc-obus": {
+    "duree": 1.28,
+    "lufs": -7.76,
+    "crete": -1,
+    "annonce": 22,
+    "fait": "2026-12-08T19:09",
+    "prompt": "Steel plough share striking a rusted iron artillery shell buried in heavy wet soil: one dull metallic clank with gritty scrape of earth and stones, clods falling, close-mic at ground level outdoors, isolated, no music"
+  },
+  "070-tracteur-ralenti": {
+    "duree": 5,
+    "lufs": -12.38,
+    "crete": -1,
+    "annonce": 55,
+    "fait": "2026-12-08T19:09",
+    "prompt": "Farm tractor diesel engine idling in an open field, steady low rumble with a slight rattle, then the key turned and the engine shuts off with a last shudder and silence, medium-close outdoors, isolated, no music"
+  },
+  "070-canon-75": {
+    "duree": 2.58,
+    "lufs": -10.71,
+    "crete": -1,
+    "annonce": 33,
+    "fait": "2026-12-08T19:09",
+    "prompt": "World War One field gun firing a single shot: sharp heavy cannon blast with a short rolling echo across open countryside, medium distance, isolated, no music"
+  },
+  "070-petardement": {
+    "duree": 3.02,
+    "lufs": -16.64,
+    "crete": -1,
+    "annonce": 44,
+    "fait": "2026-12-08T19:09",
+    "prompt": "Controlled demolition of an old buried artillery shell heard from far away: one deep muffled boom with a thump of earth thrown up and a long fading rumble over empty fields, distant, isolated, no music"
+  },
+  "069-goutte": {
+    "duree": 0.32,
+    "lufs": null,
+    "crete": -1,
+    "annonce": 7,
+    "fait": "2026-12-08T20:46",
+    "prompt": "A single small water drop falling from a leaking copper pipe fitting inside a wall cavity and landing on a hard plaster ledge: one soft, clear wet tick, very close-mic, dry, isolated, no reverb, no music"
+  },
+  "069-vissage": {
+    "duree": 1.2,
+    "lufs": -11.38,
+    "crete": -1,
+    "annonce": 14,
+    "fait": "2026-12-08T20:46",
+    "prompt": "A small brass water hammer arrestor screwed by hand onto a brass washing machine tap: two quick metallic thread turns with a light gritty scrape, ending on one firm tightening click, close-mic, isolated, no music"
+  },
+  "072-voiture-arrive": {
+    "duree": 3.99,
+    "lufs": -13.63,
+    "crete": -0.99,
+    "annonce": 44,
+    "fait": "2026-12-09T00:12",
+    "prompt": "A single car approaching slowly on an empty city street at night, engine at low revs, tyres rolling on dry asphalt, easing off then accelerating gently away, passing close to the microphone at ground level, isolated, no music"
+  },
+  "072-velo-roue-libre": {
+    "duree": 3,
+    "lufs": -14.97,
+    "crete": -1,
+    "annonce": 33,
+    "fait": "2026-12-09T00:12",
+    "prompt": "A city bicycle coasting with its rear freewheel ticking, then a short soft brake squeal and the bike stopping on asphalt, a foot touching the ground, close-mic, quiet night, isolated, no music"
+  },
+  "072-carrefour-nuit": {
+    "duree": 4.83,
+    "lufs": -13.23,
+    "crete": -1,
+    "annonce": 55,
+    "fait": "2026-12-09T00:12",
+    "prompt": "Empty urban crossroads at one in the morning: near silence, very distant traffic hum, a faint electrical hum from a traffic light pole and its grey roadside cabinet, light breeze, no voices, isolated, no music"
+  },
+  "072-armoire-porte": {
+    "duree": 0.87,
+    "lufs": -21.1,
+    "crete": -1,
+    "annonce": 17,
+    "fait": "2026-12-09T00:12",
+    "prompt": "A grey sheet-metal roadside electrical cabinet door unlatched and swung open: a dry metallic latch click and a thin hinge creak, close-mic, outdoors at night, isolated, no music"
+  },
+  "071-ebullition": {
+    "duree": 3.89,
+    "lufs": -20.38,
+    "crete": -1,
+    "annonce": 44,
+    "fait": "2026-12-09T00:14",
+    "prompt": "Electric kettle coming to a rolling boil: low rumble rising into vigorous bubbling of water inside a stainless steel kettle, close-mic on a kitchen counter, isolated, no music"
+  },
+  "071-clac": {
+    "duree": 0.7,
+    "lufs": -27.53,
+    "crete": -1,
+    "annonce": 11,
+    "fait": "2026-12-09T00:14",
+    "prompt": "Electric kettle switching itself off at the boil: one sharp plastic rocker switch clack with a tiny spring snap, close-mic, isolated, no music"
+  },
+  "071-disque": {
+    "duree": 0.36,
+    "lufs": null,
+    "crete": -1,
+    "annonce": 11,
+    "fait": "2026-12-09T00:14",
+    "prompt": "Small bimetal snap disc flipping over: one tiny crisp metallic pop, like a jar lid button popping, very close-mic, dry, isolated, no music"
+  },
+  "071-vapeur-couvercle": {
+    "duree": 2.75,
+    "lufs": -8.83,
+    "crete": -1,
+    "annonce": 33,
+    "fait": "2026-12-09T00:14",
+    "prompt": "Soft steady hiss of steam escaping through a slightly open plastic kettle lid while water boils inside, gentle, close-mic in a quiet kitchen, isolated, no music"
+  },
+  "071-a-sec": {
+    "duree": 1.48,
+    "lufs": -10.53,
+    "crete": -1,
+    "annonce": 17,
+    "fait": "2026-12-09T00:14",
+    "prompt": "A few last drops of water hissing briefly on the hot dry stainless steel bottom of an empty kettle, short soft sizzle that dies out, close-mic, isolated, no music"
+  },
+  "071-loquet": {
+    "duree": 0.69,
+    "lufs": -18.95,
+    "crete": -1,
+    "annonce": 11,
+    "fait": "2026-12-09T00:14",
+    "prompt": "Plastic kettle lid pressed shut by hand: one firm small latch click, close-mic, isolated, no music"
+  },
+  "B01-demarreur-faible": {
+    "duree": 2.8,
+    "lufs": -17.69,
+    "crete": -1,
+    "annonce": 33,
+    "fait": "2026-12-09T19:44",
+    "prompt": "Car starter motor cranking weakly on a freezing morning with a dying battery: three slow labored turns getting slower, then a single dry click of the starter solenoid and silence, heard from the driver's seat, isolated, no music"
+  },
+  "B01-moteur-prend": {
+    "duree": 4,
+    "lufs": -12.14,
+    "crete": -1,
+    "annonce": 44,
+    "fait": "2026-12-09T19:44",
+    "prompt": "Petrol car engine cranking strongly for two seconds, then catching and settling into a steady cold idle, heard from just outside the open hood on a quiet frosty morning, isolated, no music"
+  },
+  "B01-pince-borne": {
+    "duree": 0.65,
+    "lufs": -26.18,
+    "crete": -1,
+    "annonce": 11,
+    "fait": "2026-12-09T19:44",
+    "prompt": "Heavy spring-loaded copper battery clamp snapping shut onto a lead car battery terminal: one sharp metallic bite with a short spring rattle, close-mic, isolated, no music"
+  },
+  "B01-alarme-pince": {
+    "duree": 0.76,
+    "lufs": -19.75,
+    "crete": -1,
+    "annonce": 17,
+    "fait": "2026-12-09T19:44",
+    "prompt": "Small portable car jump starter clamp module warning: fast repeating high-pitched electronic beeps for one second from a little plastic box at arm's length, isolated, no music"
+  },
+  "B01-cle-contact": {
+    "duree": 0.84,
+    "lufs": -22.25,
+    "crete": -1,
+    "annonce": 14,
+    "fait": "2026-12-09T19:44",
+    "prompt": "Car key turned in a cold ignition lock: a metallic key click and two short dashboard warning chimes, close-mic inside a quiet car cabin, isolated, no music"
   }
 }

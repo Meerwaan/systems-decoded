@@ -1056,6 +1056,174 @@
       "prompt": "VRAI ENREGISTREMENT, pas un effet généré : signal national d'alerte français (arrêté du 23/03/2007), trois cycles de 1 min 41 s. Repères : départ 0, note tenue 3–14 s (≈ 387 Hz), hululements 14, 26, 38, 50 s, descente 62–102 s ; 2e cycle à 102,5 s, 3e à 204,5 s.",
       "source": "BigSoundBank n° 3259, Joseph Sardin, CC0 (https://bigsoundbank.com/national-alert-signal-s3259.html)",
       "image": "la sirène d'alerte de la population (061)"
+    },
+    {
+      "id": "070-soc-obus",
+      "duree": 2,
+      "prompt": "Steel plough share striking a rusted iron artillery shell buried in heavy wet soil: one dull metallic clank with gritty scrape of earth and stones, clods falling, close-mic at ground level outdoors, isolated, no music",
+      "famille": "sujet",
+      "sujet": "070",
+      "image": "le soc de la charrue percute l'ogive rouillée de l'obus dans la terre (accroche « heurte », scène, boucle)"
+    },
+    {
+      "id": "070-tracteur-ralenti",
+      "duree": 5,
+      "prompt": "Farm tractor diesel engine idling in an open field, steady low rumble with a slight rattle, then the key turned and the engine shuts off with a last shudder and silence, medium-close outdoors, isolated, no music",
+      "famille": "sujet",
+      "sujet": "070",
+      "image": "le tracteur au ralenti dans le champ, puis la clé qui coupe le moteur (scène « tourne encore », zéro, réponse « tu coupes le moteur »)"
+    },
+    {
+      "id": "070-canon-75",
+      "duree": 3,
+      "prompt": "World War One field gun firing a single shot: sharp heavy cannon blast with a short rolling echo across open countryside, medium distance, isolated, no music",
+      "famille": "sujet",
+      "sujet": "070",
+      "image": "les canons de 1916 qui tirent, l'obus jaillit du tube (principe « le tir », repos « tirés »)"
+    },
+    {
+      "id": "070-petardement",
+      "duree": 4,
+      "prompt": "Controlled demolition of an old buried artillery shell heard from far away: one deep muffled boom with a thump of earth thrown up and a long fading rumble over empty fields, distant, isolated, no music",
+      "famille": "sujet",
+      "sujet": "070",
+      "image": "la destruction de l'obus par les démineurs, loin de tout : la colonne de terre et de feu au loin (réponse « il part »)"
+    },
+    {
+      "id": "069-goutte",
+      "duree": 0.6,
+      "prompt": "A single small water drop falling from a leaking copper pipe fitting inside a wall cavity and landing on a hard plaster ledge: one soft, clear wet tick, very close-mic, dry, isolated, no reverb, no music",
+      "famille": "sujet",
+      "sujet": "069",
+      "image": "la goutte perle au raccord C1 et tombe dans le mur (scène « fuir »)"
+    },
+    {
+      "id": "069-vissage",
+      "duree": 1.2,
+      "prompt": "A small brass water hammer arrestor screwed by hand onto a brass washing machine tap: two quick metallic thread turns with a light gritty scrape, ending on one firm tightening click, close-mic, isolated, no music",
+      "famille": "sujet",
+      "sujet": "069",
+      "image": "l'anti-bélier se visse sur le robinet de la machine (scène « robinet »)"
+    },
+    {
+      "id": "072-voiture-arrive",
+      "duree": 4,
+      "prompt": "A single car approaching slowly on an empty city street at night, engine at low revs, tyres rolling on dry asphalt, easing off then accelerating gently away, passing close to the microphone at ground level, isolated, no music",
+      "famille": "sujet",
+      "sujet": "072",
+      "image": "la voiture qui arrive seule au carrefour de nuit, ralentit sur la boucle puis repart sans s'arrêter (accroche, scène, repos, réponse « une voiture arrive »)"
+    },
+    {
+      "id": "072-velo-roue-libre",
+      "duree": 3,
+      "prompt": "A city bicycle coasting with its rear freewheel ticking, then a short soft brake squeal and the bike stopping on asphalt, a foot touching the ground, close-mic, quiet night, isolated, no music",
+      "famille": "sujet",
+      "sujet": "072",
+      "image": "le cycliste arrive en roue libre et s'arrête à la ligne (zéro, réponse, like)"
+    },
+    {
+      "id": "072-carrefour-nuit",
+      "duree": 5,
+      "prompt": "Empty urban crossroads at one in the morning: near silence, very distant traffic hum, a faint electrical hum from a traffic light pole and its grey roadside cabinet, light breeze, no voices, isolated, no music",
+      "famille": "sujet",
+      "sujet": "072",
+      "image": "le carrefour vide en pleine nuit, tout au rouge pour personne (scène, zéro, like)"
+    },
+    {
+      "id": "072-armoire-porte",
+      "duree": 1.5,
+      "prompt": "A grey sheet-metal roadside electrical cabinet door unlatched and swung open: a dry metallic latch click and a thin hinge creak, close-mic, outdoors at night, isolated, no music",
+      "famille": "sujet",
+      "sujet": "072",
+      "image": "la porte métallique de l'armoire grise du carrefour qui s'ouvre (éclaté « armoire »)"
+    },
+    {
+      "id": "071-ebullition",
+      "duree": 4,
+      "prompt": "Electric kettle coming to a rolling boil: low rumble rising into vigorous bubbling of water inside a stainless steel kettle, close-mic on a kitchen counter, isolated, no music",
+      "famille": "sujet",
+      "sujet": "071",
+      "image": "l'eau qui monte à gros bouillons dans la cuve (accroche « bout », scène, repos « l'eau bout », boucle)"
+    },
+    {
+      "id": "071-clac",
+      "duree": 1,
+      "prompt": "Electric kettle switching itself off at the boil: one sharp plastic rocker switch clack with a tiny spring snap, close-mic, isolated, no music",
+      "famille": "sujet",
+      "sujet": "071",
+      "image": "le bouton à bascule de la bouilloire saute quand le disque claque (accroche « Clac », chute « clac »)"
+    },
+    {
+      "id": "071-disque",
+      "duree": 1,
+      "prompt": "Small bimetal snap disc flipping over: one tiny crisp metallic pop, like a jar lid button popping, very close-mic, dry, isolated, no music",
+      "famille": "sujet",
+      "sujet": "071",
+      "image": "le disque bilame qui se retourne d'un coup, en gros plan (principe « d'un coup », réponse « lâche »)"
+    },
+    {
+      "id": "071-vapeur-couvercle",
+      "duree": 3,
+      "prompt": "Soft steady hiss of steam escaping through a slightly open plastic kettle lid while water boils inside, gentle, close-mic in a quiet kitchen, isolated, no music",
+      "famille": "sujet",
+      "sujet": "071",
+      "image": "la vapeur qui fuit par le couvercle entrouvert (scène « fuit », repos « couvercle »)"
+    },
+    {
+      "id": "071-a-sec",
+      "duree": 1.5,
+      "prompt": "A few last drops of water hissing briefly on the hot dry stainless steel bottom of an empty kettle, short soft sizzle that dies out, close-mic, isolated, no music",
+      "famille": "sujet",
+      "sujet": "071",
+      "image": "la dernière goutte qui grésille et s'évapore sur le fond brûlant (zéro « s'évapore »)"
+    },
+    {
+      "id": "071-loquet",
+      "duree": 1,
+      "prompt": "Plastic kettle lid pressed shut by hand: one firm small latch click, close-mic, isolated, no music",
+      "famille": "sujet",
+      "sujet": "071",
+      "image": "le loquet du couvercle qui se ferme d'un clic (comment « clic »)"
+    },
+    {
+      "id": "B01-demarreur-faible",
+      "duree": 3,
+      "prompt": "Car starter motor cranking weakly on a freezing morning with a dying battery: three slow labored turns getting slower, then a single dry click of the starter solenoid and silence, heard from the driver's seat, isolated, no music",
+      "famille": "sujet",
+      "sujet": "B01",
+      "image": "le démarreur traîne dans le froid, de plus en plus lent, puis un seul clic et plus rien (scène « traîne », « clic » ; zéro « ne suit pas »)"
+    },
+    {
+      "id": "B01-moteur-prend",
+      "duree": 4,
+      "prompt": "Petrol car engine cranking strongly for two seconds, then catching and settling into a steady cold idle, heard from just outside the open hood on a quiet frosty morning, isolated, no music",
+      "famille": "sujet",
+      "sujet": "B01",
+      "image": "le démarreur tourne franc, puis le moteur prend et se pose au ralenti (réponse « tourne », « prend »)"
+    },
+    {
+      "id": "B01-pince-borne",
+      "duree": 1,
+      "prompt": "Heavy spring-loaded copper battery clamp snapping shut onto a lead car battery terminal: one sharp metallic bite with a short spring rattle, close-mic, isolated, no music",
+      "famille": "sujet",
+      "sujet": "B01",
+      "image": "la pince rouge en cuivre mord la borne + de la batterie ; la noire sur la masse (scène « plus », repos « masse »)"
+    },
+    {
+      "id": "B01-alarme-pince",
+      "duree": 1.5,
+      "prompt": "Small portable car jump starter clamp module warning: fast repeating high-pitched electronic beeps for one second from a little plastic box at arm's length, isolated, no music",
+      "famille": "sujet",
+      "sujet": "B01",
+      "image": "le boîtier de pince bipe, LED rouge, quand les pinces sont à l'envers (repos « à l'envers »)"
+    },
+    {
+      "id": "B01-cle-contact",
+      "duree": 1.2,
+      "prompt": "Car key turned in a cold ignition lock: a metallic key click and two short dashboard warning chimes, close-mic inside a quiet car cabin, isolated, no music",
+      "famille": "sujet",
+      "sujet": "B01",
+      "image": "la clé qui tourne dans le contact, le carillon du tableau (scène « clé », zéro « Tu tournes la clé »)"
     }
   ]
 }
