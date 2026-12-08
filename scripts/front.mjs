@@ -350,7 +350,7 @@ function dossiers() {
 }
 
 /** Everything the desk's page draws, read from the disk at this instant. */
-const desk = () => ({ profile: profile(), dossiers: withViews(dossiers()), accounts: true });
+const desk = () => ({ profile: profile(), dossiers: withViews(dossiers()), accounts: true, essais: essais() });
 
 function profile() {
   const p = readJson(path.join(BRAND, "profil.json")) ?? {};
@@ -416,6 +416,74 @@ async function calendarPost(req, res, dir) {
     throw refuse(500, "Le PC n'a pas pu écrire metrics/calendrier.json");
   }
   note(`calendrier : ${dir} → ${date ?? "date retirée"} (${who(req)})`);
+  return json(req, res, desk());
+}
+
+/* ---------------------------------------------------------------- the Instagram trial reels */
+
+// metrics/reels-essai.json: one trial reel an evening (shown to non-followers only, off the grid),
+// { bio, reels: [{ day, hour, id, title, dir, file, why, caption, hashtags, posted }] }. The page shows
+// tonight's in Publier and every one of them in the calendar; its tick comes back here (POST /api/essai/<day>).
+const ESSAIS = path.join(ROOT, "metrics", "reels-essai.json");
+
+function essais() {
+  const file = readJson(ESSAIS);
+  if (!isMap(file) || !Array.isArray(file.reels)) return null;
+  let names = [];
+  try {
+    names = fs.readdirSync(RENDERS);
+  } catch {
+    // no render folder yet
+  }
+  const reels = file.reels
+    .filter((r) => isMap(r) && typeof r.day === "string" && /^\d{4}-\d\d-\d\d$/.test(r.day))
+    .map((r) => {
+      const name = typeof r.file === "string" && names.includes(r.file) ? r.file : null;
+      let size = 0;
+      if (name) {
+        try {
+          size = fs.statSync(path.join(RENDERS, name)).size;
+        } catch {
+          // gone between the listing and now
+        }
+      }
+      return {
+        day: r.day,
+        hour: Number.isInteger(r.hour) ? r.hour : 21,
+        id: String(r.id ?? ""),
+        title: String(r.title ?? ""),
+        dir: String(r.dir ?? ""),
+        file: name ? { name, url: `/media/${encodeURIComponent(name)}`, size } : null,
+        why: String(r.why ?? ""),
+        caption: String(r.caption ?? ""),
+        hashtags: String(r.hashtags ?? ""),
+        posted: typeof r.posted === "string" && r.posted !== "" ? r.posted : false,
+      };
+    })
+    .sort((a, b) => a.day.localeCompare(b.day));
+  return { bio: String(file.bio ?? ""), reels };
+}
+
+/** POST /api/essai/<day>: { posted: "now" | false } — the trial reel of that evening is up (or not), then the desk as it now stands. */
+async function essaiPost(req, res, day) {
+  const file = readJson(ESSAIS);
+  const reel = isMap(file) && Array.isArray(file.reels) && typeof day === "string" ? file.reels.find((r) => isMap(r) && r.day === day) : null;
+  const asked = await postedJson(req, reel ? day : null, "Origine refusée : seule la page du bureau peut cocher un réel d'essai");
+  const on = isMap(asked) ? asked.posted : undefined;
+  if (on !== "now" && on !== false) throw refuse(400, 'Corps attendu : { posted: "now" } ou { posted: false }');
+  const already = typeof reel.posted === "string" && reel.posted !== "";
+  if (already !== (on === "now")) {
+    reel.posted = on === "now" ? stamp() : false;
+    try {
+      const draft = `${ESSAIS}.${process.pid}.tmp`;
+      fs.writeFileSync(draft, `${JSON.stringify(file, null, 2)}\n`);
+      fs.renameSync(draft, ESSAIS);
+    } catch (err) {
+      console.error(`  ✗ réel d'essai ${day}: ${err.stack ?? err.message}`);
+      throw refuse(500, "Le PC n'a pas pu écrire metrics/reels-essai.json");
+    }
+    note(`réel d'essai ${day} (${reel.id}) : ${on === "now" ? "posté" : "décoché"} (${who(req)})`);
+  }
   return json(req, res, desk());
 }
 
@@ -989,7 +1057,7 @@ function route(req, res) {
   // The desk reads. Two addresses take a POST: the booth of a dossier, for the ear's choices, and
   // its publication, for a tick when it goes online.
   const booth = pathname !== null && /^\/api\/voix\/[^/]+$/.test(pathname);
-  const ticks = pathname !== null && /^\/api\/(publication|calendrier)\/[^/]+$/.test(pathname);
+  const ticks = pathname !== null && /^\/api\/(publication|calendrier|essai)\/[^/]+$/.test(pathname);
   if (ticks ? req.method !== "POST" : req.method !== "GET" && req.method !== "HEAD" && !(booth && req.method === "POST")) {
     return text(res, 405, "Méthode refusée", { Allow: ticks ? "POST" : booth ? "GET, HEAD, POST" : "GET, HEAD" });
   }
@@ -1013,6 +1081,7 @@ function route(req, res) {
   // The booth: "/api/voix/<dossier>" and "/voix-audio/<dossier>/…". The dossier is a real folder of
   // episodes/ or nothing — like every name here, looked up in the listing, never joined to a path as it came.
   const dossier = (name) => (episodeDirs().includes(name) ? name : null);
+  if (ticks && parts[1] === "essai") return essaiPost(req, res, parts[2]);
   if (ticks) return (parts[1] === "calendrier" ? calendarPost : publicationPost)(req, res, dossier(parts[2]));
   if (parts[0] === "vignette" && parts.length === 2) {
     return vignette(dossier(parts[1]) ?? "").then((file) => (file ? sendFile(req, res, file) : text(res, 404, "Introuvable")));

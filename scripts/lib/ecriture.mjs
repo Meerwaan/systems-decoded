@@ -18,7 +18,7 @@ export function ecriture(ep, sched) {
   if (/^L\d{2}$/.test(String(ep.id))) return ecritureLong(ep, sched);
   if (/^HS\d{2}$/.test(String(ep.id))) return ecritureHorsSerie(ep, sched);
   if (/^CR\d{2}$/.test(String(ep.id))) return ecritureCompteARebours(ep, sched);
-  if (!/^(\d{3}|X\d{2})$/.test(String(ep.id))) return null; // X30… : a trial script of the writers' room, read as a short
+  if (!/^(\d{3}|X\d{2}|B\d{2})$/.test(String(ep.id))) return null; // B01… : a TikTok Shop product film, read as a short; X30… : a trial script of the writers' room, read as a short
   const out = [];
   const warn = (msg) => out.push(msg);
   const ids = ep.beats.map((b) => b.id);
@@ -155,7 +155,7 @@ export function ecriture(ep, sched) {
 
   // 11. the sound (docs/recette-son.md, 12/11: « des ting, boum, bah »): from the 043 on, recorded sounds that follow the
   // picture, 12 to 18 one-shots — the films already online keep theirs
-  if (Number(ep.id) >= 43 && (ep.sfx ?? []).length) {
+  if ((/^B\d/.test(ep.id) || Number(ep.id) >= 43) && (ep.sfx ?? []).length) {
     const OLD = ["click", "hit", "swish", "blip", "impact", "whoosh"];
     const shots = ep.sfx.filter((x) => x.at != null && !["hush", "drop", "space"].includes(x.type));
     if (shots.length > 18) warn(`son : ${shots.length} sons ponctuels — 18 au plus, sur les coupes et les cinq moments (recette-son § 1)`);
@@ -165,7 +165,7 @@ export function ecriture(ep, sched) {
     if (!ep.sfx.some((x) => x.type === "hush" && x.from === "ouvre" && (x.depth ?? 0) <= -60 && /^ouvre\$/.test(String(x.to)))) warn("son : « Alors… on l'ouvre » n'est pas dans un blanc total (hush de ouvre à ouvre$+0.02, depth -90)");
     if (!ep.sfx.some((x) => x.type === "sample" && /^sig-ouverture/.test(x.file ?? ""))) warn("son : pas de signature sur « on l'ouvre » (sig-ouverture.wav)");
   }
-  if (Number(ep.id) >= 43) for (const m of sonsDuSujet(ep)) warn(m);
+  if ((/^B\d/.test(ep.id) || Number(ep.id) >= 43)) for (const m of sonsDuSujet(ep)) warn(m);
   return out;
 }
 
