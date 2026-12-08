@@ -275,10 +275,22 @@
     cal: null,
     synced: null, // la dernière lecture réussie du PC
     offline: false,
+    essaiPick: null, // le réel d'essai ouvert depuis le calendrier (son jour)
   };
 
   const all = () => (state.data ? state.data.dossiers : []);
-  const find = (dir) => all().find((d) => d.dir === dir) || null;
+
+  // Les réels d'essai Instagram (metrics/reels-essai.json, docs/reels-essai-2026-12.md) : un par soir à 21 h,
+  // montrés aux seuls non-abonnés, hors de la grille. Ils ne sont pas des dossiers : ni file, ni cases par plateforme.
+  const essais = () => (state.data && state.data.essais && Array.isArray(state.data.essais.reels) ? state.data.essais.reels : []);
+  const essaisOn = (day) => essais().filter((r) => r.day === day);
+  /** Celui qu'on montre dans Publier : celui qu'on a choisi, sinon le premier pas encore posté (dans l'ordre de la liste). */
+  function essaiNow() {
+    const list = essais();
+    const picked = state.essaiPick && list.find((r) => r.day === state.essaiPick);
+    return picked || list.find((r) => !r.posted) || null;
+  }
+  const find =(dir) => all().find((d) => d.dir === dir) || null;
   const platformsOf = (d) => PLATFORMS.filter((p) => (d.platforms || ["tiktok", "instagram", "youtube"]).includes(p.id));
   const postedOn = (d) => d.posted || {};
   const isOn = (d, p) => Boolean(postedOn(d)[p]);
@@ -1037,6 +1049,95 @@
     return ["À publier", null];
   }
 
+  /** Cocher le réel d'essai d'un soir : gardé par le PC (metrics/reels-essai.json). */
+  async function setEssai(r, on) {
+    if (on) state.essaiPick = null; // posté : la carte passe au suivant
+    try {
+      await post(`/api/essai/${encodeURIComponent(r.day)}`, { posted: on ? "now" : false });
+      if (on) say(`Réel d'essai ${r.id} posté`, { action: "Annuler", run: () => setEssai(r, false) });
+      else say(`Réel d'essai ${r.id} décoché`);
+    } catch (err) {
+      say(`Pas enregistré : ${err.message}`, { ok: false });
+    }
+  }
+
+  /** La carte du réel d'essai du soir : la vidéo, la légende à copier, la case. */
+  function essaiCard() {
+    const r = essaiNow();
+    if (!r) return null;
+    const t = today();
+    const done = Boolean(r.posted);
+    const k = `essai:${r.day}`;
+    const open = state.open.has(k);
+    const whenTxt = r.day === t ? `Ce soir · ${r.hour}${SP}h` : r.day < t ? `En retard · ${relDay(r.day)}` : `${cap(relDay(r.day))} · ${r.hour}${SP}h`;
+    const card = h("section", { class: `plat essai${done ? " is-done" : ""}${open ? " is-open" : ""}`, "aria-label": "Réel d'essai Instagram" });
+    const kids = [
+      h("span", { class: "plat__check" }, icon("check")),
+      h("span", { class: "essai__name" }, h("h3", { class: "plat__name", text: "Réel d'essai" }), h("small", { text: `Instagram · ${r.id} ${r.title}` })),
+      h("span", { class: "plat__state", text: done ? `Posté le ${stamp(r.posted)}` : whenTxt }),
+      done ? h("span", { class: "plat__chev" }, icon("down")) : null,
+    ];
+    let head;
+    if (done) {
+      head = h("button", { type: "button", class: "plat__head", "aria-expanded": String(open) }, kids);
+      head.addEventListener("click", () => {
+        if (state.open.has(k)) state.open.delete(k);
+        else state.open.add(k);
+        head.setAttribute("aria-expanded", String(card.classList.toggle("is-open")));
+      });
+    } else head = h("div", { class: "plat__head" }, kids);
+    const bio = state.data.essais.bio;
+    const firstOne = !essais().some((x) => x.posted);
+    const bioFold = bio ? h("details", { class: "fold essai__bio", open: firstOne ? true : null }, h("summary", {}, firstOne ? "D'abord, la nouvelle bio du profil (une fois)" : "La bio du profil", icon("down")), field("Bio Instagram", bio)) : null;
+    // choisir un autre réel d'essai : toute la liste, le posté coché, l'ouvert en surbrillance
+    const picker = h(
+      "div",
+      { class: "essai__pick", role: "group", "aria-label": "Choisir un réel d'essai" },
+      essais().map((x) =>
+        h(
+          "button",
+          {
+            type: "button",
+            class: `chip${x.day === r.day ? " is-on" : ""}${x.posted ? " is-done" : ""}`,
+            title: `${x.id} · ${x.title}${x.posted ? " · posté" : ` · prévu ${relDay(x.day)}`}`,
+            "aria-pressed": String(x.day === r.day),
+            onclick: () => {
+              state.essaiPick = x.day;
+              if (x.posted) state.open.add(`essai:${x.day}`);
+              drawPublier();
+            },
+          },
+          x.posted ? icon("check") : null,
+          x.id,
+        ),
+      ),
+    );
+    const body = h(
+      "div",
+      { class: "plat__body" },
+      r.why ? h("p", { class: "hint" }, h("b", { text: "Pourquoi lui : " }), r.why) : null,
+      r.file
+        ? h(
+            "div",
+            { class: "group" },
+            h("a", { class: "row", href: `${r.file.url}?dl=1`, download: r.file.name }, h("span", { class: "row__ico row__ico--go" }, icon("download")), h("span", { class: "row__t" }, "Télécharger la vidéo", h("small", { text: r.file.name })), h("span", { class: "row__v" }, h("b", { text: size(r.file.size) }))),
+          )
+        : h("p", { class: "hint" }, h("span", { class: "warn", text: "Vidéo introuvable" }), " dans renders/."),
+      field("Légende", r.caption, { tags: r.hashtags }),
+      h("p", { class: "hint" }, "Dans l'appli : nouveau réel › ", h("b", { text: "Réel d'essai" }), ". Ne coche pas le partage automatique aux abonnés : la grille ne bouge pas."),
+      bioFold,
+      h(
+        "div",
+        { class: "plat__foot" },
+        done
+          ? h("button", { type: "button", class: "btn btn--quiet", onclick: () => setEssai(r, false) }, "Pas encore posté : décocher")
+          : h("button", { type: "button", class: "btn btn--go btn--full", onclick: () => setEssai(r, true) }, icon("check"), "Posté en réel d'essai"),
+      ),
+    );
+    card.append(head, body, picker);
+    return card;
+  }
+
   function drawPublier() {
     const root = $("#publier");
     const q = queue();
@@ -1045,6 +1146,7 @@
       const next = state.cal.events.filter((e) => e.day >= today() && e.status === "wip").sort((a, b) => a.day.localeCompare(b.day))[0];
       root.replaceChildren(
         vhead("Publier", "Tout ce qui est prêt est en ligne.", [], "publier"),
+        essaiCard(),
         h("div", { class: "empty" }, h("b", { text: "Rien à publier" }), next ? `Le prochain, ${next.d.id} ${next.d.title}, est prévu ${relDay(next.day)} : ${wipWhy(next.d)}.` : "Aucun film en attente."),
         wipBlock(),
       );
@@ -1062,7 +1164,7 @@
         : h("p", { class: "hint", style: "padding:0 4px" }, "Le film suivant n'est pas encore rendu. ", h("a", { href: "#calendrier", style: "text-decoration:underline", onclick: (e) => (e.preventDefault(), go("calendrier")) }, "Voir le calendrier")),
       wipBlock(),
     );
-    root.replaceChildren(vhead(title, sub, [], "publier"), h("div", { class: "pub" }, h("div", {}, filmView(d)), aside));
+    root.replaceChildren(vhead(title, sub, [], "publier"), h("div", { class: "pub" }, h("div", {}, essaiCard(), filmView(d)), aside));
   }
 
   /** Sur le PC : la file à gauche (à publier, puis en fabrication), le film choisi en grand à droite. */
@@ -1085,7 +1187,7 @@
       h("div", { class: "list" }, q.map((x) => item(x, [x.id, when(x)], dots(x), { onclick: pick(x), current: x.dir === d.dir }))),
       wip.length ? wipFold(wip.map((x) => item(x, [x.id, when(x)], h("span", { class: "pill pill--warn", text: x.voiced ? "rendu" : "voix" }), { onclick: pick(x), current: x.dir === d.dir })), !d.ready) : null,
     );
-    root.replaceChildren(deskHead(d), h("div", { class: "pubdesk" }, list, h("div", { class: "pubdesk__main" }, filmView(d))));
+    root.replaceChildren(deskHead(d), h("div", { class: "pubdesk" }, list, h("div", { class: "pubdesk__main" }, essaiCard(), filmView(d))));
   }
 
   /** Sur le PC, le titre est celui de l’onglet ; l’état du film choisi passe dessous. */
@@ -1155,6 +1257,27 @@
     return b;
   }
 
+  /** Un réel d'essai dans le calendrier : le toucher l'ouvre dans Publier. */
+  function essaiChip(r) {
+    const d = find(r.dir);
+    return h(
+      "button",
+      {
+        type: "button",
+        class: `ev ev--essai${r.posted ? " ev--done" : ""}`,
+        title: `Réel d'essai Instagram · ${r.id} · ${r.title}`,
+        onclick: () => {
+          state.essaiPick = r.day;
+          drawPublier();
+          go("publier");
+        },
+      },
+      d ? thumb(d) : h("span", { class: "thumb", text: r.id }),
+      h("span", { class: "ev__body" }, h("span", { class: "ev__t", text: `${r.id} · ${r.title}` }), h("span", { class: "ev__m", text: r.posted ? "Réel d'essai IG · posté" : `Réel d'essai IG · ${r.hour}${SP}h` })),
+      h("i", { class: "k k-essai" }),
+    );
+  }
+
   function legend() {
     return h(
       "div",
@@ -1163,6 +1286,7 @@
       h("span", {}, h("i", { class: "k k-ready" }), "Prêt, date fixée"),
       h("span", {}, h("i", { class: "k k-prop" }), "Prêt, date proposée"),
       h("span", {}, h("i", { class: "k k-wip" }), "Pas encore prêt"),
+      essais().length ? h("span", {}, h("i", { class: "k k-essai" }), "Réel d'essai IG") : null,
       h("span", {}, h("i", { class: "k k-none" }), "Aucun court"),
     );
   }
@@ -1246,9 +1370,10 @@
             "div",
             { class: "day__evs" },
             list.map((e) => evButton(e)),
+            essaisOn(day).map(essaiChip),
             !hasShort && day >= t && day <= addDays(t, 13) ? h("div", { class: "day__none" }, icon("alert"), "Aucun court prévu ce jour-là") : null,
-            !list.length && day < t ? h("p", { class: "day__quiet", text: "Rien de sorti" }) : null,
-            !list.length && day > addDays(t, 13) ? h("p", { class: "day__quiet", text: "Rien de prévu" }) : null,
+            !list.length && !essaisOn(day).length && day < t ? h("p", { class: "day__quiet", text: "Rien de sorti" }) : null,
+            !list.length && !essaisOn(day).length && day > addDays(t, 13) ? h("p", { class: "day__quiet", text: "Rien de prévu" }) : null,
           ),
         ),
       );
@@ -1277,6 +1402,7 @@
         { class: `cell7${dd.getMonth() !== m - 1 ? " is-out" : ""}${day === t ? " is-today" : ""}${gap ? " is-gap" : ""}` },
         h("div", { class: "cell7__n" }, h("span", { text: String(dd.getDate()) }), gap ? h("small", { text: "Aucun court" }) : null),
         list.map((e) => evButton(e, { drag: true })),
+        essaisOn(day).map(essaiChip),
       );
       if (day >= t) {
         cell.addEventListener("dragover", (ev) => {
