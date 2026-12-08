@@ -15,10 +15,33 @@
       "url": "https://www.youtube.com/@Syst%C3%A8mesD%C3%A9cod%C3%A9"
     }
   },
-  "bio": "Ils veillent pendant que tu dors.\nOn les décode, un système à la fois.",
+  "bio": "Les machines autour de toi, ouvertes en 3D.\nUn dossier chaque soir, 20 h.\nTu demandes en commentaire, on l'ouvre.",
+  "enLigne_2026_12_09": {
+    "note": "relevé sur les captures de Merwan du 09/12 à 17 h 57 ; le nom affiché en ligne est « Systèmes Décodés ⚙️ » (pluriel), pas BRAND.name",
+    "tiktok": "Les machines autour de toi, ouvertes en 3D.\nUn dossier chaque soir, 20 h.\nTu demandes en commentaire, on l'ouvre.\nAbonne toi ⚙️\n📩 systemesdecodes@gmail.com",
+    "instagram": "Les machines autour de toi, ouvertes en 3D.\nUn dossier chaque soir.\nTu demandes en commentaire, on l'ouvre.\nAbonne-toi 🔒… (la suite est coupée par « plus »)",
+    "epinglesTiktok": ["059", "064", "015"],
+    "epinglesInstagram": []
+  },
   "bios": {
-    "instagram": "Ils veillent pendant que tu dors.\nOn les décode, un système à la fois.\nUn dossier en 3D, 80 secondes.\n#commentcamarche #ingenierie #securite",
-    "youtube": "Les systèmes de sécurité qui te gardent en vie, ouverts et expliqués en 3D : airbag, détecteur de fumée, ascenseur, disjoncteur différentiel, défibrillateur, siège éjectable… Et les vrais jours où un plan de sécurité a été mis à l'épreuve, reconstitués seconde par seconde : l'amerrissage de l'Hudson, l'évacuation d'un avion en feu.\n\nChaque jour, un court de 90 secondes. Et des documentaires de 10 à 14 minutes : comment c'est fabriqué (le pare-brise), les lieux où tu n'entres jamais (un poste haute tension, le porte-avions Charles de Gaulle), ce qui se passe à la seconde près. Chaque fait est vérifié et sourcé : rapports d'enquête, normes, brevets.\n\nIls veillent pendant que tu dors. On les décode, un système à la fois."
+    "tiktok": "Tu t'en sers tous les jours.\nTu ne l'as jamais vu ouvert.\nAlors… on l'ouvre.\n▸ En 3D, chaque soir à 20 h\n▸ Demande ton sujet en commentaire",
+    "tiktokAlternative": "Airbag, bouilloire, porte-avions.\nAlors… on l'ouvre.\n▸ En 3D, chaque soir à 20 h\n▸ Demande ton sujet en commentaire",
+    "instagram": "Les machines autour de toi, ouvertes en 3D.\n▸ Un dossier chaque soir, 20 h\n▸ Tu demandes en commentaire, on l'ouvre\n↓ Les films de 12 min",
+    "youtube": "Comment ça marche, vraiment ? Ici, on ouvre les systèmes qui t'entourent et on les explique en 3D : airbag, disjoncteur, bouilloire, ascenseur, hélicoptère, porte-avions.\n\n▸ CHAQUE SOIR, 20 H : un dossier d'une minute trente.\n▸ LES FILMS : des documentaires de 10 à 14 minutes. Comment c'est fabriqué, les lieux où tu n'entres jamais, les vrais jours où un plan de sécurité a été mis à l'épreuve, reconstitués seconde par seconde.\n▸ TU DEMANDES, ON L'OUVRE : un sujet réclamé en commentaire peut devenir un dossier.\n\nChaque fait est vérifié et sourcé : rapports d'enquête, normes, brevets. On simplifie, on n'invente pas.\n\nAbonne-toi : le prochain dossier s'ouvre ce soir.",
+    "facebook": "Airbag, bouilloire, porte-avions : on ouvre tout, en 3D. Un dossier chaque soir à 20 h.",
+    "facebookAPropos": "On ouvre les systèmes qui t'entourent et on les explique en 3D, de la bouilloire au porte-avions. Un dossier chaque soir à 20 h. Chaque fait est vérifié et sourcé. Tu demandes un sujet en commentaire : on l'ouvre."
+  },
+  "nomAffiche": {
+    "propose": "Système Décodé · Ingénierie 3D",
+    "note": "complément cherchable pour TikTok et Instagram (30 caractères), en attente du oui de Merwan ; YouTube et Facebook gardent le nom seul ; BRAND.name ne change pas"
+  },
+  "refonte": "docs/profil/2026-12-09-refonte.md",
+  "avant_2026_12_09": {
+    "bio": "Ils veillent pendant que tu dors.\nOn les décode, un système à la fois.",
+    "bios": {
+      "instagram": "Ils veillent pendant que tu dors.\nOn les décode, un système à la fois.\nUn dossier en 3D, 80 secondes.\n#commentcamarche #ingenierie #securite",
+      "youtube": "Les systèmes de sécurité qui te gardent en vie, ouverts et expliqués en 3D : airbag, détecteur de fumée, ascenseur, disjoncteur différentiel, défibrillateur, siège éjectable… Et les vrais jours où un plan de sécurité a été mis à l'épreuve, reconstitués seconde par seconde : l'amerrissage de l'Hudson, l'évacuation d'un avion en feu.\n\nChaque jour, un court de 90 secondes. Et des documentaires de 10 à 14 minutes : comment c'est fabriqué (le pare-brise), les lieux où tu n'entres jamais (un poste haute tension, le porte-avions Charles de Gaulle), ce qui se passe à la seconde près. Chaque fait est vérifié et sourcé : rapports d'enquête, normes, brevets.\n\nIls veillent pendant que tu dors. On les décode, un système à la fois."
+    }
   },
   "keywordsYoutube": [
     "sécurité",

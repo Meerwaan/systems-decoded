@@ -1,5 +1,5 @@
 {
-  "_": "Les séries du compte : l'étiquette de l'en-tête et de la couverture, et les trois actes. Un épisode la déclare dans episode.json → \"serie\" (absent : \"dossier\"). npm run new la choisit d'après l'identifiant (HSnn → hors-serie). Une série de plus = une ligne ici.",
+  "_": "Les séries du compte : l'étiquette de l'en-tête et de la couverture, et les trois actes. Un épisode la déclare dans episode.json → \"serie\" (absent : \"dossier\"). npm run new la choisit d'après l'identifiant (HSnn → hors-serie, Bnn → boutique). Une série de plus = une ligne ici.",
   "dossier": {
     "tag": "Dossier",
     "acts": [
@@ -22,6 +22,15 @@
       "01 L'heure",
       "02 Le défaut",
       "03 Depuis"
+    ]
+  },
+  "boutique": {
+    "//": "Les films produits TikTok Shop (B01, B02…, depuis le 09/12) : hors de la grille, TikTok seulement. Même structure et mêmes actes qu un dossier ; le film décode le système en général, le produit n est que dans le lien et la légende.",
+    "tag": "Dossier",
+    "acts": [
+      "01 Menace",
+      "02 Autopsie",
+      "03 Réponse"
     ]
   }
 }
