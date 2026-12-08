@@ -14,9 +14,10 @@ export function newEpisode(id, slug, title, { affaire = false } = {}) {
   const from = path.join(ROOT, "kit", /^L\d/.test(id) ? "template-long" : "template");
   // HS01, HS02…: a hors-série short (a promo now, sponsored films later): same template, its own tag and acts
   // CR01, CR02…: a "Compte à rebours" short (docs/recette-compte-a-rebours.md): same template, its own tag and acts
-  const serie = /^HS\d/.test(id) ? "hors-serie" : /^CR\d/.test(id) ? "compte-a-rebours" : "dossier";
+  // B01, B02…: a TikTok Shop product film (kit/series.json → boutique): a dossier off the grid, its number keeps its B
+  const serie = /^HS\d/.test(id) ? "hors-serie" : /^CR\d/.test(id) ? "compte-a-rebours" : /^B\d/.test(id) ? "boutique" : "dossier";
   const { tag, acts } = SERIES[serie];
-  const fill = (text) => text.replaceAll("__SERIE__", serie).replaceAll("__TAG__", tag).replaceAll("__ACT1__", acts[0]).replaceAll("__ACT2__", acts[1]).replaceAll("__ACT3__", acts[2]).replaceAll("__NUM__", serie === "dossier" ? id : id.replace(/^[A-Z]+/, "")).replaceAll("__ID__", id).replaceAll("__SLUG__", slug).replaceAll("__TITLE__", title || slug);
+  const fill = (text) => text.replaceAll("__SERIE__", serie).replaceAll("__TAG__", tag).replaceAll("__ACT1__", acts[0]).replaceAll("__ACT2__", acts[1]).replaceAll("__ACT3__", acts[2]).replaceAll("__NUM__", serie === "dossier" || serie === "boutique" ? id : id.replace(/^[A-Z]+/, "")).replaceAll("__ID__", id).replaceAll("__SLUG__", slug).replaceAll("__TITLE__", title || slug);
   const copy = (src, dst) => {
     fs.mkdirSync(dst, { recursive: true });
     for (const entry of fs.readdirSync(src, { withFileTypes: true })) {

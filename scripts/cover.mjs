@@ -144,7 +144,7 @@ async function openFilm(dir, F, gpu) {
 async function shoot(page, { ep, sched, F, cfg, out }) {
   const at = resolveMoment(sched.beats, sched.cues, cfg.at ?? sched.duration * 0.3);
   const lines = cfg.title ?? [ep.title];
-  const tag = cfg.tag ?? `${SERIES[ep.serie ?? "dossier"]?.tag ?? "Dossier"} ${ep.serie && ep.serie !== "dossier" ? ep.id.replace(/^[A-Z]+/, "") : ep.id}`;
+  const tag = cfg.tag ?? `${SERIES[ep.serie ?? "dossier"]?.tag ?? "Dossier"} ${ep.serie && ep.serie !== "dossier" && ep.serie !== "boutique" ? ep.id.replace(/^[A-Z]+/, "") : ep.id}`;
   fs.mkdirSync(path.dirname(out), { recursive: true });
   const found = await page.evaluate(
     ({ at, cam, lines, style, state, tone, tag, grade, kit, ring, badge, foot }) => {
