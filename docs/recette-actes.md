@@ -30,6 +30,17 @@ Ce que reçoit tout agent qui monte un acte (`acte1.js`, `acte2.js`, `acte3.js`,
 - Fin : chute → ce qui est dû et le commentaire → like → prochain dossier → boucle. Plus rien du sujet ne revient après l'annonce ; « Abonne-toi : prochain dossier… » est la seule demande d'abonnement du film, le panneau la montre. Rien d'un plan ne déborde sur le suivant : un titre a fini de sortir avant la coupe. **La dernière image est la première** : tire les deux côte à côte ; `D.commit` prévient dans la console si un nombre n'est pas revenu — `look` ne l'affiche pas, relis `D.first`.
 - Mouvements longs en `sine.inOut` ; une plongée ou un long recul par rapport (`shot(at, durée, pose, ease, fromD)`) ; un quart de tour en une seconde est une coupe ; ce que la caméra frôle est invisible, pas seulement éteint.
 
+## L'ouverture : notre gimmick, au top à chaque film (Merwan, 08/12)
+
+« Alors… on l'ouvre » est la marque du compte (Merwan : « c'est notre gimmick, donc elle doit être au top du top à chaque fois »). Son animation est **le plan le plus soigné du film**, sur chaque film. Un éclaté seulement « correct » se refait.
+
+1. **Le calme, puis le mot.** Sur « Alors… », le sujet entier, plein, éclairé, de trois quarts, presque immobile. La première pièce décolle **sur « ouvre »** (repère `ouvre:ouvre`), ni avant ni 0,3 s après.
+2. **En cascade, sur l'axe de montage.** Les pièces se séparent l'une après l'autre (0,06 à 0,12 s d'écart), de l'extérieur vers le cœur, le long de l'axe où elles sont réellement montées. Jamais toutes ensemble, jamais en explosion au hasard, sans rebond (`power3.out` ou `expo.out`).
+3. **La caméra accompagne.** Un recul ou un quart de tour lent (`sine.inOut`) garde toutes les pièces dans le cadre 440–1160. Aucune pièce ne sort du cadre, n'en cache une autre au moment où on la nomme, ni ne frôle la caméra.
+4. **Lisible à 270 px.** Du vide entre les pièces, des arêtes claires, le halo dessous. Le cœur, la pièce qu'on isole ensuite, est la plus éclairée du cadre.
+5. **Fluide.** Aucune image parasite ni aucune saccade de `ouvre` à +2,5 s (`qa` → fluidité). Le blanc sonore de la phrase et la signature juste après restent ceux de `docs/recette-son.md`, règle 4.
+6. **Le contrôle.** L'acte 2 tire une planche `look` de 8 instants, de `ouvre` −0,3 s à +2,5 s, dédiée à l'ouverture. Le chef de production la compare à l'ouverture du 064 et à la meilleure des films précédents. Si elle recule, elle se refait avant le brouillon.
+
 ## Ce qui s'affiche : le chiffre géant et les étiquettes XL (depuis le 26/11)
 
 Merwan, 25/11 : « des vidéos avec du dynamisme, des trucs qui sont affichés ». Sur Facebook, une partie du fil défile sans le son. Or une étiquette mono de 42 px fait ≈ 10 px sur un téléphone (vignette de 270 px), et les chiffres de la voix étaient des étiquettes de cette taille : sans le son, on ne les voyait pas. Preuve sur une copie du 056 : `docs/scale/1M-30j/upgrade-diagnostic.md`.

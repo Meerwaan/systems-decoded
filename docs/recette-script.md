@@ -72,6 +72,7 @@ Merwan, sur le 035 (passage à niveau) : « la vidéo est très bien, mais on pa
 - **Fermée, à deux camps, une réponse d'un mot** : une lecture à faire chez soi dont l'une des deux réponses fait peur (« tu lis 30 mA… ou rien ? », « d'avant… ou d'après ? »), ou un camp à choisir (« pour ou contre ? », « tu remontes… ou plus jamais ? »).
 - **Jamais** « tu le tentes ? », « tu y vas ? », « il a déjà… ? », « tu as déjà… ? », « tu le savais ? » ; jamais une question à laquelle le film répond.
 - Elle termine la légende, et l'épinglé la reprend (§ 9).
+- **Depuis le 09/12 (`docs/plan-commentaires.md`)** : jamais « … ou pas ? » ni « … ou jamais ? » — le deuxième camp doit avoir quelque chose à écrire (« ou rien ? » qui inquiète, « ou ouvert ? », « ou juste avant ? »). Une habitude à avouer ou une lecture à faire ce soir, pas un souvenir (« quand ça finit de remplir, ça cogne ? » ne fait rien). **Si la scène a donné une chose à vérifier** (« cherche-le sur ton robinet », « regarde le rectangle »), la question l'encaisse. Les 45 questions des 025 à 069 avaient toutes la même forme « Toi… X ou Y ? » ; 031 (« tu obéis, ou tu hésites ? », 69 commentaires) et 004 (« 30 mA… ou rien ? ») restent les modèles.
 
 ## 6. Le budget de mots
 
@@ -120,7 +121,7 @@ Avant la voix, pour chaque phrase :
 ## 9. La légende TikTok
 
 - **Première ligne : le mot que les gens cherchent**, avec son synonyme courant (« ESP, le contrôle de trajectoire : », « Soyouz : »), puis l'accroche prolongée sans la répéter et sans la chute.
-- Elle finit par la question du commentaire. Cinq hashtags au plus, sans accents (`#fusee`), dont `#apprendresurtiktok` et `#commentcamarche`.
+- Elle finit par la question du commentaire. Cinq hashtags au plus, sans accents (`#fusee`), **tous de niche** : l'objet, son métier, ses passionnés (`#rafale`, `#plombier`, `#1418`). Plus jamais `#apprendresurtiktok` ni `#commentcamarche` (Merwan, 09/12 : « des dead trucs, pas nichés »), ni aucun hashtag fourre-tout.
 - **La vidéo associée du Short** (`post.youtube.related` : "L04", et `post.youtube.relatedWhy` : une phrase) : seulement si un long prolonge vraiment le sujet — la raison se vérifie dans le script du long, et dit ce que le spectateur y trouvera de plus. Sinon, rien : jamais un lien « pour rien » (Merwan, 05/11). Le bureau l'affiche sur la carte YouTube ; les courts déjà faits sont dans `front/bureau.js` → `RELATED`.
 - **L'épinglé** (150 caractères au plus) : **un fait vrai du dossier que le film ne dit pas** (dans `sources`), puis la question à deux camps, tutoyée. C'est la récompense de celui qui ouvre les commentaires, et ce qui lance le débat. Jamais « Réponds juste : … » (Merwan, 05/11 : sec, « il faut changer »), jamais la réponse du film, jamais un fait que la voix a déjà dit. 038 : « Son commandant a été relevé après l'enquête. Le sous-marin, lui, navigue depuis avec la proue d'un autre. Toi : la carte, ou ceux qui la lisent ? »
 
