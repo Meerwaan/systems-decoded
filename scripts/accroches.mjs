@@ -175,7 +175,7 @@ export function accroches(args = [], { top } = {}) {
     say(`Le lot : ${args.join(" ")}`);
     const lot = [];
     for (const arg of args) {
-      const id = String(arg).match(/^(\d{3}|CR\d{2}|HS\d{2}|L\d{2})/)?.[1] ?? arg;
+      const id = String(arg).match(/^(\d{3}|CR\d{2}|HS\d{2}|L\d{2}|B\d{2})/)?.[1] ?? arg;
       const h = hookOf(id);
       if (!h) {
         say(`  ${arg} : dossier introuvable ou episode.json illisible`);

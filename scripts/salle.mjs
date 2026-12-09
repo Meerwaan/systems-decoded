@@ -113,7 +113,7 @@ export async function salle(args) {
   ];
   const full = [...head, ...rows.flatMap((r) => [...lines(r, true), ""]), ...tail];
   // .cache/logs/salle-031-032-033.log — an argument may be a path: only its number goes in the name
-  const tag = (a) => /^(\d{3}|L\d{2}|HS\d{2}|X\d{2})/.exec(a.split(/[\\/]/).filter(Boolean).pop() ?? "")?.[0] ?? "x";
+  const tag = (a) => /^(\d{3}|L\d{2}|HS\d{2}|X\d{2}|B\d{2})/.exec(a.split(/[\\/]/).filter(Boolean).pop() ?? "")?.[0] ?? "x";
   const log = logFile("salle", args.map(tag).join("-").slice(0, 80));
   fs.writeFileSync(log, full.join("\n") + "\n");
   if (verbose()) console.log(full.join("\n"));
