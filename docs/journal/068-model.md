@@ -38,3 +38,9 @@
 - `world.js`, `VIEW.principle` : `principle: { ...P, tx: 45, ty: 0, tz: 0, d: 440, az: 15, el: 4, fov: 32, shift: 40 },`
 - `VIEW.chase` (tx 600, az 6) laisse le panier hors champ à gauche : l'acte 1 doit le recadrer pour le fouet (non essayé ici).
 - Pour info : `A.exit` est à la lèvre du tunnel, dans l'axe de la nacelle (POD.at + 182, 770), pas à `HOSE.exit` (750) ; rien à changer.
+
+## Retouche du 07/12 (retoucheur unique, `.cache/planches/068/retouche/r1.jpg`, `r2.jpg`)
+- Filets `air` en rubans (33 s) → tubes Ø 0,64 cm, base 0,035 / tête 0,6, fondus près de l'objectif (`vNear` 180 → 420 cm) et finis plus tôt derrière la corolle (x 150 → 230). Vérifié à 33 (r1) : traits fins, plus de rubans.
+- Tuyau sec 2 px en plan large → caoutchouc 0x5a6168, liseré chaud 0,36 / 0,31 / 0,24, et **rayon plancher de 5 px à l'écran** (`HOSE_MIN_PX`, dans le vertex shader via `uFocal` = `px`) : de près il garde Ø 9 cm. Vérifié à 1,0 · 18,3 · 26,1 (r1, r2).
+- Raccord vert brûlé (58,8) : l'anneau veille passe de 1,3 à 0,8 (le signal garde 1,3). **Pas suffisant** : le disque vert plein au fond de la gorge est la tête de la perche (`rafale.js`). Vérifié à 58,8 et 59,9 (r1, r4).
+- À changer ailleurs : `rafale.js`, `HEAD.emissive.copy(VEILLE).multiplyScalar(0.9 * v * clamp01(P.contact));` → `0.3 * v * …`.
