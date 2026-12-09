@@ -17,48 +17,40 @@
     "language": "fr"
   },
   "cover": {
-    "at": "eclate$",
+    "at": 43,
     "title": [
       "Coup de",
       "bélier"
     ],
     "cam": {
-      "tx": 0,
-      "ty": 8,
-      "tz": 0,
-      "d": 120,
-      "az": -40,
-      "el": 14,
-      "shift": -430,
-      "side": 0,
-      "fov": 28,
-      "roll": 0
-    }
+      "shift": -430
+    },
+    "note": "10/12 : comme le 068, le sujet dans son vrai lieu et sa vraie lumière (plan du film), plus l'éclaté sur la grille"
   },
   "post": {
     "keyword": "Coup de bélier",
-    "caption": "Coup de bélier, le bang dans les tuyaux : ton mur cogne juste quand la machine coupe l'eau, et personne n'y touche. Ce qui frappe, c'est l'eau elle-même. Chez toi, quand la machine finit de remplir : ça cogne… ou pas ?",
+    "caption": "Coup de bélier : ton mur cogne quand la machine coupe l'eau. Derrière ta machine, sur le robinet, un petit cylindre de laiton… ou rien ?",
     "hashtags": [
-      "#apprendresurtiktok",
-      "#commentcamarche",
       "#plomberie",
       "#maison",
-      "#bricolage"
+      "#bricolage",
+      "#plombier",
+      "#lavelinge"
     ],
-    "pinned": "Fin XVIIIe siècle, Montgolfier en a fait une pompe sans moteur : le bélier hydraulique. Toi : quand ta machine finit de remplir, ça cogne, ou pas ?",
+    "pinned": "PER : 18 bars de coup, contre 28,5 en cuivre (exemple d'un fabricant). Derrière ta machine, sur le robinet, un petit cylindre de laiton… ou rien ?",
     "instagram": {
-      "caption": "Ton mur cogne. Personne n'y touche : ta machine coupe l'eau.\n\nDossier 069 : le coup de bélier ouvert. En fin de remplissage, l'électrovanne de ta machine arrête net l'eau qui roulait dans le tuyau. L'eau ne se comprime presque pas : sa vitesse devient pression, et une onde remonte tes tuyaux à plus de trois mille kilomètres-heure. Sur le robinet, un petit cylindre de laiton l'attend.\n\nChez toi, quand la machine finit de remplir : ça cogne… ou pas ?",
+      "caption": "Ton mur cogne. Personne n'y touche : c'est l'eau qui frappe.\n\nDossier 069 : le coup de bélier ouvert. En fin de remplissage, l'électrovanne de ta machine arrête net l'eau qui roulait dans le tuyau. L'eau ne se comprime presque pas : sa vitesse devient pression, et une onde remonte tes tuyaux à plus de trois mille kilomètres-heure. Sur le robinet, un petit cylindre de laiton l'attend.\n\nDerrière ta machine, sur le robinet, un petit cylindre de laiton… ou rien ?",
       "hashtags": [
         "#plomberie",
         "#maison",
         "#bricolage",
-        "#commentcamarche",
-        "#lesaviezvous"
+        "#plombier",
+        "#lavelinge"
       ]
     },
     "youtube": {
       "title": "Ton mur cogne… et personne n'y touche : le coup de bélier ouvert",
-      "description": "Dossier 069 — le coup de bélier ouvert : pourquoi ton mur cogne quand le lave-linge ou le lave-vaisselle finit de remplir. En fin de remplissage, l'électrovanne de la machine se ferme en une fraction de seconde et arrête net l'eau qui roulait dans le tuyau. L'eau ne se comprime presque pas : sa vitesse devient pression (la relation de Joukowsky, 1898), environ dix bars de plus pour chaque mètre par seconde d'eau arrêtée net, une valeur idéalisée. Cette surpression part de la vanne et remonte la tuyauterie à la vitesse d'une onde : environ 885 mètres par seconde dans du PER, environ 1 400 dans du cuivre, soit plus de 3 000 km/h. La fermeture est dite brusque quand elle dure moins que l'aller-retour de l'onde (environ 14 millièmes de seconde pour 10 m de cuivre, dans l'exemple du fabricant) : le coup part alors en entier. L'anti-bélier se visse sur l'arrivée d'eau de la machine : un corps en laiton, un piston à deux joints toriques, d'un côté l'eau du réseau, de l'autre une chambre fermée avec de l'air et un ressort. Quand l'onde arrive, le piston recule et comprime l'air : plus de 60 % du coup absorbé, selon l'essai KIWA cité par le fabricant. Une reconstitution : la scène est un scénario ; le mécanisme suit les fiches Caleffi (série 525), Wikipédia (Coup de bélier, Water hammer), lmnoeng.com et ISTA.\n\nPlombiers, chauffagistes : qu'est-ce qu'on a simplifié ? Et toi : chez toi, quand la machine finit de remplir, ça cogne… ou pas ?",
+      "description": "Dossier 069 — le coup de bélier ouvert : pourquoi ton mur cogne quand le lave-linge ou le lave-vaisselle finit de remplir. En fin de remplissage, l'électrovanne de la machine se ferme en une fraction de seconde et arrête net l'eau qui roulait dans le tuyau. L'eau ne se comprime presque pas : sa vitesse devient pression (la relation de Joukowsky, 1898), environ dix bars de plus pour chaque mètre par seconde d'eau arrêtée net, une valeur idéalisée. Cette surpression part de la vanne et remonte la tuyauterie à la vitesse d'une onde : environ 885 mètres par seconde dans du PER, environ 1 400 dans du cuivre, soit plus de 3 000 km/h. La fermeture est dite brusque quand elle dure moins que l'aller-retour de l'onde (environ 14 millièmes de seconde pour 10 m de cuivre, dans l'exemple du fabricant) : le coup part alors en entier. L'anti-bélier se visse sur l'arrivée d'eau de la machine : un corps en laiton, un piston à deux joints toriques, d'un côté l'eau du réseau, de l'autre une chambre fermée avec de l'air et un ressort. Quand l'onde arrive, le piston recule et comprime l'air : plus de 60 % du coup absorbé, selon l'essai KIWA cité par le fabricant. Une reconstitution : la scène est un scénario ; le mécanisme suit les fiches Caleffi (série 525), Wikipédia (Coup de bélier, Water hammer), lmnoeng.com et ISTA.\n\nPlombiers, chauffagistes : qu'est-ce qu'on a simplifié ? Et toi : derrière ta machine, sur le robinet, un petit cylindre de laiton… ou rien ?",
       "hashtags": [
         "#shorts",
         "#plomberie",
@@ -66,7 +58,9 @@
         "#bricolage",
         "#science"
       ]
-    }
+    },
+    "captionAvant": "Coup de bélier, le bang dans les tuyaux : ton mur cogne juste quand la machine coupe l'eau, et personne n'y touche. Ce qui frappe, c'est l'eau elle-même. Chez toi, quand la machine finit de remplir : ça cogne… ou pas ?",
+    "pinnedAvant": "Fin XVIIIe siècle, Montgolfier en a fait une pompe sans moteur : le bélier hydraulique. Toi : quand ta machine finit de remplir, ça cogne, ou pas ?"
   },
   "sources": [
     "La scène est un scénario : un lave-linge qui finit de remplir, le raccord qui saute dans ses colliers, la fuite possible et le voisin sont reconstitués à l'image ; aucun cas daté en maison",
@@ -84,7 +78,11 @@
     "Le piston recule, comprime l'air et le ressort ; plus de 60 % d'absorption (essai KIWA, BRL K632/02) — Caleffi 01020 FR [P, revendication du fabricant]",
     "Un tube plus rigide propage une onde plus rapide et un coup plus fort (cuivre 28,5 bar contre PE-X 18 bar dans le même exemple) : on n'arrête pas le coup avec du dur — Caleffi 01020 FR [P]",
     "Prochain dossier (070) : un obus de 14-18 déterré cent ans plus tard peut encore partir, l'explosif devenant avec l'âge plus sensible aux chocs — préfecture du Haut-Rhin (fait validé du 070)",
-    "Épinglé : Montgolfier invente le bélier hydraulique à la fin du XVIIIe siècle (1792 selon Wikipédia FR, 1796 selon d'autres sources : date non dite), qui se sert du coup de bélier — Wikipédia FR [S]"
+    "Épinglé : Montgolfier invente le bélier hydraulique à la fin du XVIIIe siècle (1792 selon Wikipédia FR, 1796 selon d'autres sources : date non dite), qui se sert du coup de bélier — Wikipédia FR [S]",
+    "L'image reconstitue la buanderie, le tube de cuivre 12/14 dans le doublage, ses colliers, le coude et sa fuite, le flexible et l'électrovanne de la machine ; l'anti-bélier est montré en té entre le robinet et le flexible, son corps debout (chambre en cul-de-sac) — dessin d'après Caleffi 525 (raccord 3/4\" F écrou tournant × 3/4\" M, 84,5 × Ø 46 mm) [P], disposition reconstituée",
+    "Le « bang » est montré comme le tube qui saute dans ses colliers, jamais comme un son sorti de l'eau : la surpression est dans l'eau, le bruit vient de la tuyauterie qui vibre — dossier 069 § 6, contre-vérification",
+    "En-tête : le chrono est celui du récit (un remplissage figé au coup, puis le décompte du suivant, puis le coup au ralenti) ; « Coup au raccord » en % du coup entier : 100 sans anti-bélier, moins de 40 avec (plus de 60 % absorbés) — Caleffi 01020 FR / KIWA [P] ; valeurs d'image, aucune mesure",
+    "La jauge du principe gagne environ 10 bars par mètre par seconde d'eau arrêtée (1 puis 2 m/s) : ΔP = ρ·c·Δv avec c ≈ 1 000 m/s, idéalisé — lmnoeng.com, Wikipédia EN [P] ; calcul [O]"
   ],
   "beats": [
     {
@@ -170,11 +168,11 @@
       "id": "comment",
       "hold": 0.3,
       "voAlt": [
-        "[curious] Qu'est-ce qui l'arrête avant ton raccord ? [short pause] Un piston... et un peu d'air. [short pause] En commentaire : chez toi, quand la machine finit de remplir, ça cogne... ou pas ?"
+        "[curious] Qu'est-ce qui l'arrête avant ton raccord ? [short pause] Un piston... et un peu d'air. [short pause] En commentaire : derrière ta machine, sur le robinet, un petit cylindre de laiton... ou rien ?"
       ],
-      "text": "Qu'est-ce qui l'arrête avant ton raccord ? Un piston… et un peu d'+air+. En +commentaire+ : chez toi, quand la machine finit de remplir, ça cogne… ou *pas* ?",
-      "vo": "[conversational, curious] Qu'est-ce qui l'arrête avant ton raccord ? [short pause] Un piston... et un peu d'air. [short pause] En commentaire : chez toi, quand la machine finit de remplir, ça cogne... ou pas ?",
-      "voir": "Retour au robinet derrière la machine : le cylindre de laiton, piston et air visibles en transparence ; puis la buanderie entière, la machine qui finit de remplir ; panneau de la question à deux camps, « ça cogne » contre « pas »."
+      "text": "Qu'est-ce qui l'arrête avant ton raccord ? Un piston… et un peu d'+air+. En +commentaire+ : derrière ta machine, sur le robinet, un petit cylindre de laiton… ou *rien* ?",
+      "vo": "[conversational, curious] Qu'est-ce qui l'arrête avant ton raccord ? [short pause] Un piston... et un peu d'air. [short pause] En commentaire : derrière ta machine, sur le robinet, un petit cylindre de laiton... ou rien ?",
+      "voir": "Retour au robinet derrière la machine : le cylindre de laiton, piston et air visibles en transparence ; puis la buanderie entière, la machine et son robinet ; panneau de la question à deux camps, « laiton » contre « rien »."
     },
     {
       "id": "like",
@@ -205,12 +203,19 @@
   ],
   "cues": {
     "choc": "accroche:cogne",
-    "tobench": "ouvre:on-0.14",
-    "explode": "ouvre:on",
+    "onde": "promesse:onde",
+    "saute": "scene:saute",
+    "refill": "scene:chaque-0.16",
+    "fitted": "scene:robinet-0.3",
+    "tobench": "ouvre-0.12",
+    "explode": "ouvre:ouvre",
+    "coeur": "eclate:cœur",
     "tozero": "zero-0.12",
+    "claque": "zero:claque",
+    "part": "reponse:part",
     "trigger": "reponse:recule-0.05",
     "toverdict": "chute-0.12",
-    "verdict": "chute:pas",
+    "verdict": "chute:air",
     "tocta": "comment-0.12",
     "toloop": "boucle-0.12",
     "rewind": "boucle:chez"
@@ -245,6 +250,20 @@
       "id": "069-piston-air",
       "image": "le piston de l'anti-bélier recule et comprime son air (réponse « recule », chute « air »)",
       "reprend": "hydraulique"
+    },
+    {
+      "id": "069-goutte",
+      "reserve": true,
+      "image": "la goutte perle au raccord C1 et tombe dans le mur (scène « fuir »)",
+      "duree": 0.6,
+      "prompt": "A single small water drop falling from a leaking copper pipe fitting inside a wall cavity and landing on a hard plaster ledge: one soft, clear wet tick, very close-mic, dry, isolated, no reverb, no music"
+    },
+    {
+      "id": "069-vissage",
+      "reserve": true,
+      "image": "l'anti-bélier se visse sur le robinet de la machine (scène « robinet »)",
+      "duree": 1.2,
+      "prompt": "A small brass water hammer arrestor screwed by hand onto a brass washing machine tap: two quick metallic thread turns with a light gritty scrape, ending on one firm tightening click, close-mic, isolated, no music"
     }
   ],
   "sfx": [
@@ -254,18 +273,79 @@
     },
     {
       "type": "sample",
+      "file": "amb-interieur-nuit.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -30,
+      "curve": [
+        [
+          0,
+          1
+        ],
+        [
+          "tobench",
+          1
+        ],
+        [
+          "tobench+0.05",
+          0
+        ],
+        [
+          "repos:mais-0.15",
+          0
+        ],
+        [
+          "repos:mais-0.1",
+          0.8
+        ],
+        [
+          "tozero",
+          0.8
+        ],
+        [
+          "toverdict-0.05",
+          0.8
+        ],
+        [
+          "toverdict",
+          0
+        ],
+        [
+          "comment:en-0.2",
+          0
+        ],
+        [
+          "comment:en-0.15",
+          1
+        ],
+        [
+          "toloop",
+          1
+        ]
+      ]
+    },
+    {
+      "type": "sample",
       "file": "amb-tension.wav",
       "loop": true,
       "from": 0,
-      "gain": -16,
+      "gain": -24,
       "curve": [
         [
           0,
           0.8
         ],
         [
+          "tobench",
+          0.8
+        ],
+        [
           "explode",
-          0.5
+          0.35
+        ],
+        [
+          "repos:mais-0.12",
+          0.6
         ],
         [
           "tozero",
@@ -276,33 +356,199 @@
           1
         ],
         [
+          "reponse:tient",
+          0.5
+        ],
+        [
           "toverdict",
           0.45
         ],
         [
           "tocta",
-          0.4
+          0.3
         ],
         [
-          "rewind",
+          "like",
+          0.2
+        ],
+        [
+          "abo",
+          0.15
+        ],
+        [
+          "toloop",
           0.8
         ]
       ]
     },
     {
       "type": "sample",
+      "file": "069-remplissage.wav",
+      "loop": true,
+      "from": "refill",
+      "to": "scene:en",
+      "fade": 0.4,
+      "gain": -24,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "069-remplissage.wav",
+      "loop": true,
+      "from": "repos:mais-0.12",
+      "to": "repos:vite-0.1",
+      "fade": 0.12,
+      "gain": -22,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "069-remplissage.wav",
+      "loop": true,
+      "from": "tozero",
+      "to": "zero:remplir+0.25",
+      "fade": 0.25,
+      "gain": -21,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "069-remplissage.wav",
+      "loop": true,
+      "from": "comment:en-0.15",
+      "to": "comment:robinet+0.1",
+      "fade": 0.2,
+      "gain": -24,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
       "file": "sig-dossier.wav",
       "at": 0.02,
+      "dur": 1.4,
+      "fade": 0.8,
+      "gain": -10,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "069-belier-mur.wav",
+      "at": 0.02,
+      "offset": 0.15,
+      "dur": 0.5,
+      "fade": 0.3,
+      "gain": -12
+    },
+    {
+      "type": "sample",
+      "file": "069-belier-mur.wav",
+      "at": "accroche:cogne-0.06",
+      "dur": 0.3,
+      "fade": 0.14,
       "gain": -8,
       "bus": "main"
     },
     {
       "type": "sample",
+      "file": "069-belier-mur.wav",
+      "at": "accroche:frappe-0.06",
+      "dur": 0.3,
+      "fade": 0.14,
+      "gain": -9,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "069-raccord-colliers.wav",
+      "at": "accroche:touche+0.22",
+      "dur": 0.32,
+      "fade": 0.12,
+      "gain": -11,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "069-electrovanne.wav",
+      "at": "promesse:coupée-0.05",
+      "dur": 0.25,
+      "fade": 0.1,
+      "gain": -4,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-rapide.wav",
+      "at": "promesse:une-0.17",
+      "dur": 1,
+      "fade": 0.4,
+      "gain": -22,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-lent.wav",
+      "at": "promesse:trois-0.23",
+      "dur": 1.6,
+      "fade": 0.6,
+      "gain": -24,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "riser.wav",
+      "at": "promesse:avant-0.6",
+      "to": "scene-0.5",
+      "fade": 0.3,
+      "gain": -27,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "069-raccord-colliers.wav",
+      "at": "scene-0.4",
+      "dur": 0.4,
+      "fade": 0.2,
+      "gain": -15
+    },
+    {
+      "type": "sample",
+      "file": "069-belier-mur.wav",
+      "at": "scene-0.48",
+      "dur": 0.34,
+      "fade": 0.16,
+      "gain": -8,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "069-raccord-colliers.wav",
+      "at": "scene:saute-0.05",
+      "dur": 0.45,
+      "fade": 0.2,
+      "gain": -9
+    },
+    {
+      "type": "sample",
+      "file": "069-belier-mur.wav",
+      "at": "refill+1.14",
+      "dur": 0.3,
+      "fade": 0.14,
+      "gain": -11,
+      "bus": "main"
+    },
+    {
+      "type": "hush",
+      "from": "scene:silence",
+      "to": "scene:ce-0.1",
+      "depth": -14
+    },
+    {
+      "type": "sample",
       "file": "aspiration.wav",
-      "at": "ouvre-0.7",
+      "at": "scene$+0.3",
       "to": "ouvre-0.04",
-      "offset": 0.6,
-      "gain": -18
+      "offset": 0.8,
+      "gain": -22
     },
     {
       "type": "hush",
@@ -323,45 +569,95 @@
       "file": "sig-ouverture.wav",
       "at": "ouvre$+0.38",
       "offset": 1.75,
-      "gain": -2,
-      "bus": "main",
       "dur": 0.55,
-      "fade": 0.2
-    },
-    {
-      "type": "sample",
-      "file": "riser.wav",
-      "at": "tozero-2",
-      "to": "tozero",
-      "offset": 1.5,
-      "gain": -22
-    },
-    {
-      "type": "sample",
-      "file": "impact-lourd.wav",
-      "at": "tozero",
-      "gain": -17,
+      "fade": 0.2,
+      "gain": -2,
       "bus": "main"
     },
     {
       "type": "sample",
-      "file": "impact-lourd.wav",
-      "at": "trigger",
-      "gain": -15,
+      "file": "pieces-glissent.wav",
+      "at": "eclate:l'eau-0.1",
+      "dur": 1.1,
+      "fade": 0.4,
+      "gain": -12
+    },
+    {
+      "type": "sample",
+      "file": "069-electrovanne.wav",
+      "at": "principe:net-0.05",
+      "dur": 0.25,
+      "fade": 0.1,
+      "gain": -9,
       "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "069-electrovanne.wav",
+      "at": "zero:claque-0.04",
+      "dur": 0.3,
+      "fade": 0.1,
+      "gain": -3,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "hydraulique.wav",
+      "at": "trigger-0.05",
+      "dur": 1.4,
+      "fade": 0.5,
+      "gain": -10
+    },
+    {
+      "type": "hush",
+      "from": "chute:l'eau$",
+      "to": "chute$",
+      "depth": -12
     },
     {
       "type": "sample",
       "file": "impact-sec.wav",
-      "at": "verdict",
-      "gain": -15
+      "at": "chute$+0.03",
+      "dur": 0.36,
+      "fade": 0.16,
+      "gain": -14,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "069-raccord-colliers.wav",
+      "at": "like:cogne-0.06",
+      "dur": 0.4,
+      "fade": 0.2,
+      "gain": -16
     },
     {
       "type": "sample",
       "file": "sig-boucle.wav",
-      "at": "rewind",
-      "gain": -8,
-      "offset": 0.6
+      "at": "boucle$-0.97",
+      "dur": 1.86,
+      "fade": 0.06,
+      "gain": -9,
+      "bus": "main"
     }
-  ]
+  ],
+  "coverAvant": {
+    "at": "eclate:laiton",
+    "title": [
+      "Coup de",
+      "bélier"
+    ],
+    "cam": {
+      "tx": 0,
+      "ty": 9,
+      "tz": 0,
+      "d": 64,
+      "az": -40,
+      "el": 14,
+      "shift": -520,
+      "side": 0,
+      "fov": 30,
+      "roll": 0
+    }
+  }
 }

@@ -13,13 +13,22 @@
       /* le second compteur de l'en-tête (.hud__count est signal par défaut) */
       #hud-count { color: var(--ink); }
       /* les étiquettes : couleur fixée par identifiant (.chip--live est signal par défaut) */
-      #chip-toi { color: var(--ink); }
+      #chip-raccord { color: var(--signal); }
+      #chip-vanne { color: var(--ink); }
+      #chip-fuite { color: var(--signal); }
+      #chip-robinet { color: var(--ink); }
       #chip-coeur { color: var(--veille); }
+      #chip-clapet { color: var(--signal); }
+      #chip-attend { color: var(--veille); }
+      #chip-recule { color: var(--veille); }
+      #chip-tient { color: var(--veille); }
+      #chip-dur { color: var(--signal); }
+      #chip-voisin { color: var(--ink); }
     </style>
   </head>
   <body>
     <!-- data-labels="xl" : les étiquettes XL (depuis le 25/11, docs/recette-actes.md → « Ce qui s'affiche ») -->
-    <div id="root" data-labels="xl" data-composition-id="main" data-start="0" data-duration="92" data-width="1080" data-height="1920">
+    <div id="root" data-labels="xl" data-composition-id="main" data-start="0" data-duration="93.433" data-width="1080" data-height="1920">
       <canvas id="stage" width="1080" height="1920"></canvas>
       <div id="vignette" class="layer"></div>
       <div id="hud-shade"></div>
@@ -29,8 +38,8 @@
       <header id="hud">
         <div class="hud__tag"><i class="hud__dot"></i><span>Dossier 069</span></div>
         <div class="hud__title" id="hud-title">Coup de bélier</div>
-        <div class="hud__clock" id="hud-clock">T−3,0 s</div>
-        <div class="hud__count" id="hud-count"><span id="hud-count-l">Mesure</span><b id="hud-count-v">0</b></div>
+        <div class="hud__clock" id="hud-clock">T+0,01 s</div>
+        <div class="hud__count" id="hud-count"><span id="hud-count-l">Coup au raccord</span><b id="hud-count-v">100 %</b></div>
         <div class="hud__rule"></div>
         <nav class="hud__acts">
           <span>01 Menace</span><span>02 Autopsie</span><span>03 Réponse</span>
@@ -39,21 +48,31 @@
       </header>
 
       <!-- 01 · MENACE (acte1.js) -->
-      <div id="chip-toi" class="chip chip--live"><b>Toi</b></div>
+      <div id="chip-raccord" class="chip chip--live"><span>Dans le mur</span><b>Raccord</b></div>
+      <div id="chip-vanne" class="chip chip--live"><span>Ta machine</span><b>Électrovanne</b></div>
+      <div id="chip-fuite" class="chip chip--live"><span>En silence</span><b>Fuite</b></div>
+      <div id="chip-robinet" class="chip chip--live"><span>Derrière la machine</span><b>Ton robinet</b></div>
 
       <!-- 02 · AUTOPSIE (acte2.js) -->
-      <div id="chip-coeur" class="chip chip--live"><span>Le cœur</span><b>En veille</b></div>
+      <div id="chip-coeur" class="chip chip--live"><span>Le cœur</span><b>Air + ressort</b></div>
+      <div id="chip-clapet" class="chip chip--live"><span>Électrovanne</span><b>Fermée</b></div>
+      <div id="chip-attend" class="chip chip--live"><span>L'air</span><b>Attend</b></div>
 
 
       <!-- 03 · RÉPONSE (acte3.js) : un seul panneau à la fois dans la zone haute -->
+      <div id="chip-recule" class="chip chip--live"><span>Le piston</span><b>Recule</b></div>
+      <div id="chip-tient" class="chip chip--live"><span>Ton raccord</span><b>Tient</b></div>
+      <!-- la chute et le like (fin.js) -->
+      <div id="chip-dur" class="chip chip--live"><span>Tube rigide</span><b>Rebondit</b></div>
+      <div id="chip-voisin" class="chip chip--live"><span>Chez ton voisin</span><b>Rien</b></div>
 
       <!-- la chute (fin.js) : l'idée reçue, barrée, puis corrigée -->
       <div id="retitle">
-        <div class="kicker" id="retitle-k">Ce qui te sauve</div>
+        <div class="kicker" id="retitle-k">Un coup de bélier</div>
         <div id="retitle-main">
           <span id="retitle-slot">
-            <span id="retitle-a">L'idée reçue<i id="retitle-strike"></i></span>
-            <span id="retitle-b" class="is-veille">La vérité</span>
+            <span id="retitle-a">Du dur<i id="retitle-strike"></i></span>
+            <span id="retitle-b" class="is-veille">De l'air</span>
           </span>
         </div>
       </div>
@@ -69,10 +88,10 @@
       </section>
 
       <section id="next">
-        <div class="panel__h"><span>Prochain dossier · 000</span><span>Classé</span></div>
-        <div id="next-title"><span id="next-redact"></span></div>
+        <div class="panel__h"><span>Prochain dossier</span><span>Classé</span></div>
+        <div id="next-title">L'obus<br>de 14-18<span id="next-redact" style="display:none"></span></div>
         <!-- un seul fait comme appât ; aucun chiffre qui ne soit déjà sourcé -->
-        <div id="next-fact"><span>Un fait, un seul.</span></div>
+        <div id="next-fact"><span>Cent ans sous un champ, il peut encore partir.</span></div>
         <div id="next-cta"><span>S'abonner pour l'ouvrir</span><span>+</span></div>
       </section>
 
@@ -87,14 +106,9 @@
       <!-- la question du commentaire posée en DEUX réponses (duelCall, fin.js) : chacune s'allume quand la voix la dit, le film ne
            répond jamais à la place du spectateur — prendre parti fait commenter. Une question fermée à deux issues seulement. -->
       <div id="duel">
-        <div class="kicker">La tienne ?</div>
-        <div id="duel-row"><span id="duel-a" class="duel__opt">Réponse A</span><span class="duel__or">ou</span><span id="duel-b" class="duel__opt">Réponse B</span></div>
+        <div class="kicker">Derrière ta machine, sur le robinet</div>
+        <div id="duel-row"><span id="duel-a" class="duel__opt">Laiton</span><span class="duel__or">ou</span><span id="duel-b" class="duel__opt">Rien</span></div>
         <div id="duel-you"><span>À toi · en commentaire</span><i id="duel-caret"></i></div>
-      </div>
-      <div id="cta-field">
-        <div class="kicker">La question de l'accroche ?</div>
-        <!-- la réponse est déjà là, à chasse fixe : elle se révèle par sa largeur (commentCall, chars = son nombre de lettres) -->
-        <div id="cta-field-v"><span id="cta-typed" class="is-veille">RÉPONSE</span><span id="cta-caret"></span></div>
       </div>
 
       <div id="callouts" class="layer"></div>
