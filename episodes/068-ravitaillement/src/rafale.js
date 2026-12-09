@@ -558,7 +558,7 @@ export function buildRafale() {
       // the nozzle: the poppet backs in with the valve; locked and open, it glows faintly veille
       const v = clamp01(P.valve);
       poppet.position.y = POPPET_Y - 2.6 * v;
-      HEAD.emissive.copy(VEILLE).multiplyScalar(0.9 * v * clamp01(P.contact));
+      HEAD.emissive.copy(VEILLE).multiplyScalar(0.3 * v * clamp01(P.contact));
 
       // the bow wave: arcs born at the radome, one after the other, spreading ahead and aside
       const b = clamp01(P.bow);

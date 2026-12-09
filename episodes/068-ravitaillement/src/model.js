@@ -45,7 +45,7 @@ const G = {
   steel: 0x858d94, //  pipes, brackets, the hub collar
   mach: 0xb9bfc4, //   machined: the drum's flanges, the coupling's latches
   drum: 0x9aa2a8, //   the drum's core
-  rubber: 0x3c4248, // the hose: black rubber, but never a hole (the low sun draws its sheen)
+  rubber: 0x5a6168, // the hose: dark rubber, lifted a little (0x3c4248 vanished on the clouds: retouche 07/12)
   coupling: 0xc4c9cd, // the coupling's body
   rib: 0x7f878e, //    the ribs (darker than the crown: they draw the corolla on the light)
   crown: 0xe2e0d9, //  the fabric crown: the lightest thing of the film's system
@@ -87,6 +87,7 @@ const BRAKE_AT = 140 * DEG; // the caliper's place on the left flange (front, up
 const HOSE_N = 120; //         rings along the hose
 const HOSE_S = 12; //          sides
 const HOSE_R = 4.5;
+const HOSE_MIN_PX = 5; //       the hose's least radius on screen (px of the 1920 frame): never a hair in a wide shot
 
 export function buildSystem() {
   const root = new THREE.Group();
@@ -366,16 +367,21 @@ export function buildSystem() {
     depthWrite: false,
     blending: THREE.AdditiveBlending,
     vertexShader: /* glsl */ `
-      varying vec3 vP;
-      void main() { vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      varying vec3 vP; varying float vNear;
+      void main() {
+        vP = position;
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        vNear = smoothstep(180.0, 420.0, -mv.z); // close to the lens a filet is a white ribbon: it melts away
+        gl_Position = projectionMatrix * mv;
+      }`,
     fragmentShader: /* glsl */ `
-      uniform float uT, uAmount; uniform vec3 uColor; varying vec3 vP;
+      uniform float uT, uAmount; uniform vec3 uColor; varying vec3 vP; varying float vNear;
       void main() {
         if (uAmount < 0.003) discard;
         float q = fract((uT - vP.x + length(vP.yz) * 1.7) / 110.0);
         float head = pow(clamp(1.0 - q, 0.0, 1.0), 2.5) * smoothstep(0.0, 0.025, q);
-        float ends = smoothstep(-120.0, -70.0, vP.x) * (1.0 - smoothstep(190.0, 250.0, vP.x));
-        gl_FragColor = vec4(uColor * (0.06 + 0.75 * head) * ends * uAmount, 1.0);
+        float ends = smoothstep(-120.0, -70.0, vP.x) * (1.0 - smoothstep(150.0, 230.0, vP.x));
+        gl_FragColor = vec4(uColor * (0.035 + 0.6 * head) * ends * vNear * uAmount, 1.0);
       }`,
   });
   air.userData.part.mats.add(mAir);
@@ -389,7 +395,7 @@ export function buildSystem() {
         const r = r0 + lift * bump(x, -30, 150) - 3 * bump(x, 140, 260);
         pts.push([x, r * Math.cos(a), r * Math.sin(a)]);
       }
-      airGeos.push(tube(pts, 0.65, 64));
+      airGeos.push(tube(pts, 0.32, 64)); // fine filets (Ø 1.3 cm made ribbons in the close-ups: retouche 07/12)
     }
   }
   const airMesh = new THREE.Mesh(mergeGeometries(airGeos), mAir);
@@ -449,10 +455,20 @@ export function buildSystem() {
   hoseGeo.setIndex(idx);
   const mHose = solid(G.rubber, { rough: 0.36, metal: 0 });
   mHose.userData.finish = false;
-  const hoseU = { uFlow: { value: 0 }, uFlowAt: { value: 0 }, uWhipAt: { value: 0 }, uWhipK: { value: 0 }, uLit: { value: 0 }, uVei: { value: VEI }, uSig: { value: SIG } };
+  // uFocal: the camera's focal in pixels — far off, the hose never draws thinner than HOSE_MIN_PX of radius (a wide shot
+  // read it as a 2 px hair at 270 px: retouche 07/12); close up it keeps its true Ø 9 cm
+  const hoseU = { uFlow: { value: 0 }, uFlowAt: { value: 0 }, uWhipAt: { value: 0 }, uWhipK: { value: 0 }, uLit: { value: 0 }, uFocal: { value: 2600 }, uVei: { value: VEI }, uSig: { value: SIG } };
   mHose.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, hoseU);
-    sh.vertexShader = "attribute float aS;\nvarying float vS;\n" + sh.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n  vS = aS;");
+    sh.vertexShader =
+      "attribute float aS;\nvarying float vS;\nuniform float uFocal;\n" +
+      sh.vertexShader.replace(
+        "#include <begin_vertex>",
+        `#include <begin_vertex>
+  vS = aS;
+  float sdDepth = max(-(modelViewMatrix * vec4(transformed, 1.0)).z, 1.0);
+  transformed += objectNormal * max(0.0, ${HOSE_MIN_PX.toFixed(1)} * sdDepth / uFocal - ${HOSE_R.toFixed(1)});`,
+      );
     sh.fragmentShader =
       "uniform float uFlow, uFlowAt, uWhipAt, uWhipK, uLit;\nuniform vec3 uVei, uSig;\nvarying float vS;\n" +
       sh.fragmentShader
@@ -471,10 +487,10 @@ export function buildSystem() {
           float sdE = clamp(sdW / 90.0, 0.004, 0.2) * 2.0;
           float sdDash = smoothstep(0.0, 0.05 + sdE, sdF) * (1.0 - smoothstep(0.47 - sdE, 0.52, sdF));
           sdDash = mix(sdDash, 0.5, smoothstep(4.0, 12.0, sdW));
-          float sdQ = (vS - uWhipAt) / 170.0;
+          float sdQ = (vS - uWhipAt) / 90.0;
           float sdRim = pow(clamp(1.0 - abs(dot(normal, normalize(vViewPosition))), 0.0, 1.0), 3.0);
-          totalEmissiveRadiance += vec3(0.16, 0.15, 0.13) * sdRim;
-          totalEmissiveRadiance += uVei * (uFlow * (0.22 + 1.45 * sdDash) + 0.12 * uLit) + uSig * (uWhipK * 2.3 * exp(-sdQ * sdQ));`,
+          totalEmissiveRadiance += vec3(0.36, 0.31, 0.24) * sdRim; // the low sun's warm edge: the hose reads as a line on the clouds
+          totalEmissiveRadiance += uVei * (uFlow * (0.22 + 1.45 * sdDash) + 0.12 * uLit) + uSig * (uWhipK * 1.2 * exp(-sdQ * sdQ));`,
         );
   };
   mHose.customProgramCacheKey = () => "sd068-hose";
@@ -545,7 +561,6 @@ export function buildSystem() {
   return {
     root, A, parts,
     update(P, time, px) {
-      void px;
       /* ── the pod ── */
       const cw = clamp01(P.cowl);
       pivL.rotation.x = -OPEN * settle(clamp01(cw / 0.85));
@@ -600,7 +615,7 @@ export function buildSystem() {
       const swell = 1 + 0.07 * clamp01(P.air);
       crownG.scale.set(1, swell, swell);
       poppet.position.x = -5.8 * clamp01(P.valve);
-      setGlow(mRing, 1.3, P.alarm > 0.5 ? SIG : VEI);
+      setGlow(mRing, P.alarm > 0.5 ? 1.3 : 0.8, P.alarm > 0.5 ? SIG : VEI); // veille dosed: plugged, it burnt out the coupling
       mRing.opacity = clamp01(P.ring);
       ringMesh.visible = P.ring > 0.004;
       mCrown.emissive.copy(VEI).multiplyScalar(0.03 * P.litBasket);
@@ -709,6 +724,7 @@ export function buildSystem() {
       hoseU.uWhipAt.value = total - CUM[wRing];
       hoseU.uWhipK.value = env;
       hoseU.uLit.value = clamp01(P.litHose);
+      hoseU.uFocal.value = px;
       void exit; void lit; void P.mood;
     },
   };

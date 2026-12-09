@@ -45,13 +45,11 @@ export const reelTurns = (metres) => metres / 2;
 export const LOOK = { dof: 8, air: 0, finish: 1, ...(typeof window !== "undefined" ? window.__SD_KIT : null) }; // SD_KIT='{"dof":0,"air":0,"finish":0}' npm run look: the film without them
 const CLOSE = { dof: LOOK.dof };
 
-// The first frame is the hook, « Ta perche vise un panier » : over the Rafale's right shoulder, just above and behind the
-// probe (camera ≈ (640, −40, −20): 4 m behind the tip, clear of the canopy and the canard), looking forward and up —
-// the probe big in the lower frame (≈ 40 % of the width) pointing at the basket that dances 2.5 m ahead, the hose
-// climbing to the pod, the Phénix's left wing and winglet across the top (behind the hook title), the low sun's halo
-// up-left of the basket. PROVISIONAL (candidate A, set on stubs, 89 % « éclairé » on grey volumes): the planche of four
-// candidates (docs/068-actes.md) chooses it, and it is pasted here before the acts are staged.
-export const POSE0 = { tx: 600, ty: -20, tz: 0, d: 2900, az: 100, el: 4, fov: 40, shift: -100, side: 0, roll: 0, drift: 0, dof: 0 };
+// The first frame is the hook, « Ta perche vise un panier » (rebuilt 08/12, docs/journal/068-hook.md; planche of four
+// .cache/planches/068/hook/c1.jpg, candidate A, 67 % « éclairé »): low, behind and right of the probe, the basket big on
+// the sky (≈ 1/3 of the width, y ≈ 950, under the hook title), the probe running at it from the left, the Rafale's nose
+// low left, the sun's halo up right. The basket is already bucking (turb 1.6) and the Rafale 1.6 m out.
+export const POSE0 = { tx: 90, ty: -10, tz: 0, d: 560, az: 108, el: 2, fov: 40, shift: -130, side: 60, roll: 0, drift: 0, dof: 0 }; // shift −40 put the basket against the title (p1 0.04)
 
 export const FIRST = {
   set: SET.SKY,
@@ -59,13 +57,13 @@ export const FIRST = {
   flown: 0, //      metres flown (the cloud deck slides +x under us; the drogue's dance and the wisps read their phase off it).
   //                Grows with flownOver, ease "none"; held still = time stopped (« Alors… on l'ouvre »)
   streak: 0.6, //   the speed in the air: wisps and streaks passing close, fast (0–1)
-  turb: 0.7, //     the turbulence (0–1; the scene pushes it to 1 on « secouent »): the drogue and the hose dance (model.js), the wisps shake (ciel.js)
+  turb: 1.6, //     the turbulence (1.6 on the first frame: the basket bucks from frame 1, hook 08/12) (0–1; the scene pushes it to 1 on « secouent »): the drogue and the hose dance (model.js), the wisps shake (ciel.js)
   /* ── the Phénix (phenix.js) ── */
   skin: 1, //       1 SOLID and PAINTED (light grey, matt, lit by the low sun) → 0 X-ray (glass + fine lines: the feed line inside)
   shell: 1, //      how much of the Phénix shows (0: gone — the close-ups of the drogue, the Rafale alone)
   feed: 0, //       the fuel line from the wing's tanks to the left pod, lit veille (0–1), seen when skin < 1
   /* ── the Rafale (rafale.js) ── */
-  gap: 2.5, //      metres from the probe tip back to the coupling's rest point (+: behind; 0 contact; −1.6 pushed in)
+  gap: 1.6, //      (1.6 on the first frame, hook 08/12) metres from the probe tip back to the coupling's rest point (+: behind; 0 contact; −1.6 pushed in)
   below: 25, //     cm the probe tip stands under the coupling's rest height (the approach from behind and below)
   abeam: 0, //      cm the Rafale stands to the left (+z) of the drogue's axis (the near miss of « tu le rates »: −)
   jetSkin: 1, //    1 SOLID and PAINTED (blue-grey) → 0 X-ray (glass: the tanks and the fuel inside)
