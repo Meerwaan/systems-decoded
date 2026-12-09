@@ -1,0 +1,126 @@
+{
+  "//": "Les réels d’essai Instagram (montrés aux non-abonnés, hors grille), un par soir à 21 h : lus par le bureau (Publier, Calendrier). posted = l’heure où la case a été cochée. Liste et raisons : docs/reels-essai-2026-12.md.",
+  "bio": "Les machines autour de toi, ouvertes en 3D.\nUn dossier chaque soir, 20 h.\nTu demandes en commentaire, on l'ouvre.",
+  "reels": [
+    {
+      "day": "2026-12-08",
+      "hour": 21,
+      "id": "CR04",
+      "title": "Lac-Mégantic",
+      "dir": "CR04-lac-megantic",
+      "file": "CR04-lac-megantic-iphone.mp4",
+      "why": "5,4 abonnés / 1 000 vues, le meilleur taux du compte, et seulement 39 k vues",
+      "caption": "Lac-Mégantic, 6 juillet 2013, 0 h 58 : un train de 72 wagons de pétrole, garé en haut d'une pente, démarre tout seul. Ses freins à main sont serrés.\n\nCinquante-neuf minutes plus tôt, on avait coupé sa locomotive. Alors qui le tenait vraiment : l'air… ou les freins à main ? La nuit minute par minute, d'après l'enquête du BST. Tout est vrai, reconstitué en 3D.\n\nUn dossier ouvert chaque soir à 20 h : @systemesdecodes\n\nToi : ta locomotive fume, garée en pente… tu la laisses tourner, ou tu la coupes ?",
+      "hashtags": "#lacmegantic #train #histoirevraie #ingenierie #comptearebours",
+      "posted": "2026-12-09T00:50"
+    },
+    {
+      "day": "2026-12-09",
+      "hour": 21,
+      "id": "064",
+      "title": "Autorotation",
+      "dir": "064-autorotation",
+      "file": "064-autorotation-tiktok.mp4",
+      "why": "la barre ; 12 k vues, sorti à 1 h 53",
+      "caption": "Autorotation : le moteur de ton hélico lâche en plein vol. Et tu ne tombes pas comme une pierre.\n\nTu as une à deux secondes pour faire le geste que personne ne ferait. Mais sans moteur… le sol, tu le freines avec quoi ?\n\nUn dossier ouvert chaque soir à 20 h : @systemesdecodes\n\nToi, après ça : tu remontes en hélico… ou plus jamais ?",
+      "hashtags": "#helicoptere #aviation #pilote #commentcamarche #lesaviezvous",
+      "posted": "2026-12-09T17:05"
+    },
+    {
+      "day": "2026-12-10",
+      "hour": 21,
+      "id": "CR05",
+      "title": "Air Transat",
+      "dir": "CR05-air-transat",
+      "file": "CR05-air-transat-iphone.mp4",
+      "why": "3,2 / 1 000 dès le premier jour, puis plus relevé",
+      "caption": "Air Transat 236, 24 août 2001, 6 h 26 : au-dessus de l'Atlantique, le deuxième moteur de l'Airbus s'éteint. Il n'a rien. L'avion n'a plus de carburant.\n\nDix-neuf minutes de plané. Vidé par une fuite… ou par la procédure ? La nuit minute par minute, d'après le rapport d'enquête. Tout est vrai, reconstitué en 3D.\n\nUn dossier ouvert chaque soir à 20 h : @systemesdecodes\n\nToi : un seul message, déséquilibre… tu ouvres le crossfeed, ou tu cherches une fuite ?",
+      "hashtags": "#airtransat #aviation #pilote #histoirevraie #comptearebours",
+      "posted": "2026-12-10T17:41"
+    },
+    {
+      "day": "2026-12-11",
+      "hour": 21,
+      "id": "059",
+      "title": "Canon à neige",
+      "dir": "059-canon-a-neige",
+      "file": "059-canon-a-neige-tiktok.mp4",
+      "why": "102 abonnés, l'énigme, en pleine saison de ski",
+      "caption": "Canon à neige : à plus deux degrés, il neige. À moins deux, parfois, ta piste reste verte.\n\nIl n'est pas en panne : il refuse. Alors pourquoi plus deux, oui… et moins deux, non ?\n\nUn dossier ouvert chaque soir à 20 h : @systemesdecodes\n\nToi : tu préfères la neige du canon… ou celle du ciel ?",
+      "hashtags": "#canonaneige #ski #montagne #commentcamarche #lesaviezvous",
+      "posted": false
+    },
+    {
+      "day": "2026-12-12",
+      "hour": 21,
+      "id": "037",
+      "title": "Parachute de secours",
+      "dir": "037-parachute",
+      "file": "037-parachute-iphone.mp4",
+      "why": "4,0 / 1 000, 538 partages",
+      "caption": "Parachute de secours : tu tombes à deux cents à l'heure, inconscient. Personne ne tirera ta poignée.\n\nDans ton sac, un boîtier d'environ 200 grammes va agir à ta place, à quatre secondes du sol. Sauf si, ce matin, tu as oublié de l'allumer.\n\nUn dossier ouvert chaque soir à 20 h : @systemesdecodes\n\nToi : tu fais confiance au boîtier… ou à ta main ?",
+      "hashtags": "#parachutisme #skydiving #parachute #commentcamarche #lesaviezvous",
+      "posted": false
+    },
+    {
+      "day": "2026-12-13",
+      "hour": 21,
+      "id": "CR01",
+      "title": "Tchernobyl",
+      "dir": "CR01-tchernobyl",
+      "file": "CR01-tchernobyl-iphone.mp4",
+      "why": "448 abonnés, 3,6 / 1 000",
+      "caption": "Tchernobyl, 26 avril 1986, 1 h 23 : on appuie sur l'arrêt d'urgence… et le réacteur accélère.\n\nLe bouton qui devait tout arrêter a fait l'inverse. Pourquoi ? La nuit à la seconde près. Tout est vrai, reconstitué en 3D.\n\nUn dossier ouvert chaque soir à 20 h : @systemesdecodes\n\nPour toi, la faute : les hommes… ou la machine ?",
+      "hashtags": "#tchernobyl #chernobyl #nucleaire #histoirevraie #comptearebours",
+      "posted": false
+    },
+    {
+      "day": "2026-12-14",
+      "hour": 21,
+      "id": "047",
+      "title": "Lave-vaisselle",
+      "dir": "047-lave-vaisselle",
+      "file": "047-lave-vaisselle-iphone.mp4",
+      "why": "736 partages, le plus partagé de novembre",
+      "caption": "Lave-vaisselle : ton gratin a cramé, et il n'a qu'une dizaine de litres d'eau pour le décoller. Ni éponge, ni brosse, cinquante degrés au plus.\n\nEn moyenne, il use moitié moins d'eau que toi à la main. Mais ton rinçage, avant… il sert à quoi ?\n\nUn dossier ouvert chaque soir à 20 h : @systemesdecodes\n\nToi : tu rinces encore tes assiettes… ou plus jamais ?",
+      "hashtags": "#lavevaisselle #maison #astuce #commentcamarche #lesaviezvous",
+      "posted": false
+    },
+    {
+      "day": "2026-12-15",
+      "hour": 21,
+      "id": "006",
+      "title": "Défibrillateur",
+      "dir": "006-defibrillateur",
+      "file": "006-defibrillateur-iphone.mp4",
+      "why": "732 abonnés, 3,3 / 1 000",
+      "caption": "Défibrillateur : quelqu'un s'effondre devant toi, son cœur ne pompe plus. Au mur, une boîte verte peut le sauver.\n\nTu ne peux pas te tromper : c'est elle qui décide. Encore faut-il savoir où elle est. Envoie-le à quelqu'un qui ne le sait pas.\n\nUn dossier ouvert chaque soir à 20 h : @systemesdecodes\n\nToi : la plus proche de chez toi, tu sais où elle est… ou pas du tout ?",
+      "hashtags": "#defibrillateur #premierssecours #sante #commentcamarche #lesaviezvous",
+      "posted": false
+    },
+    {
+      "day": "2026-12-16",
+      "hour": 21,
+      "id": "003",
+      "title": "Ascenseur",
+      "dir": "003-ascenseur",
+      "file": "003-ascenseur-iphone.mp4",
+      "why": "1 980 abonnés, 4,8 / 1 000",
+      "caption": "Ascenseur : douzième étage, le câble vient de casser. Tu ne tomberas pas.\n\nEt ce n'est pas un câble qui va te retenir. Alors quoi ?\n\nUn dossier ouvert chaque soir à 20 h : @systemesdecodes\n\nToi : si ça tombait vraiment, tu sauterais au dernier moment… ou pas ?",
+      "hashtags": "#ascenseur #ingenierie #securite #commentcamarche #lesaviezvous",
+      "posted": false
+    },
+    {
+      "day": "2026-12-17",
+      "hour": 21,
+      "id": "004",
+      "title": "Différentiel",
+      "dir": "004-differentiel",
+      "file": "004-differentiel-iphone.mp4",
+      "why": "4 026 abonnés, 4,9 / 1 000 ; le plus gros film du compte",
+      "caption": "Différentiel : 230 volts, tu touches le fil, et ta main se referme dessus. Impossible de lâcher.\n\nQuelque chose va lâcher à ta place. Et ce n'est pas ton disjoncteur. Envoie-le à quelqu'un qui bricole.\n\nUn dossier ouvert chaque soir à 20 h : @systemesdecodes\n\nToi : sur ton tableau électrique, tu lis 30 mA… ou rien ?",
+      "hashtags": "#electricite #differentiel #bricolage #securite #commentcamarche",
+      "posted": false
+    }
+  ]
+}
