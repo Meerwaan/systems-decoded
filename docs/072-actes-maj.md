@@ -1,0 +1,9 @@
+# 072 · ce que les décors ont changé (à lire avant `docs/072-actes.md`)
+
+1. **Première image : candidate d `tyre`** (32 % éclairé à 0,04 s, 37 % à 0,5 s ; planche `.cache/planches/072/image0c.jpg`). `POSE0` = la pose `tyre` ; `VIEW.hook` la suit. La tête rouge se lit à droite du titre-choc ; garder le pneu énorme, le sujet qui roule dès l'image 1.
+2. **Poses remplacées dans `VIEW`** (essayées par les décors) : `junction` (l'ancienne était dans l'immeuble), `plug`, `exploded` (toute la cascade dans 440–1160), `section`, `card` ; **nouvelle `sectionSide`** (le fil en coupe, un côté, ses anneaux plein cadre : la meilleure pour le principe).
+3. **`EXPLODE`** (plan.js) : mastic 125 en haut, puis le fil sorti de sa saignée (85), puis la couche de roulement (42), le câble (30) ; rien ne bouge avant 20,32 (« l'ouvre »).
+4. **Lumière** : la tête héros éclaire 3 × moins (elle peignait la voiture blanche en saumon / vert) ; dans le vrai lieu (`place` 1), le contour du plateau et le fond chaud de `mood` sont neutralisés. `place` → 0 éteint le lieu, mais **ni le mât héros ni l'armoire** : à l'ouverture, les sortir du cadre.
+5. **Poses en plus, prêtes à coller** : vélo (`bikeBack` près, vélo qui roule, vélo aux rayons X) dans `docs/journal/072-vehicules.md` → « Poses » ; `waiting` serrée dans `docs/journal/072-carrefour.md` → « Poses qui cadrent ».
+6. **Pièges** : `section` vue de face à 4 m, le bord du capot fait une bande verte vive en haut → cadrer plus bas ou plus loin ; `under` à `dig` 1 fait une plage laiteuse (courte) ; le cycliste fait mannequin en gros plan serré (rester ≥ plan moyen).
+7. **États des véhicules** : `xray` (carrosseries en verre, phares éteints), `metal` (le métal s'allume en veille : plancher de tôle des voitures, jantes / moyeux / plateau / chaîne du vélo), `ghost` (conducteurs et cycliste en verre), `foot` (pied à terre, vélo incliné), `ride` (roue libre au dernier mètre).
