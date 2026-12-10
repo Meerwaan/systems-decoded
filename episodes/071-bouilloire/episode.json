@@ -1,0 +1,717 @@
+{
+  "id": "071",
+  "serie": "dossier",
+  "slug": "bouilloire",
+  "title": "Bouilloire",
+  "hookTitle": [
+    "Ta bouilloire",
+    "sans *thermomètre*"
+  ],
+  "fps": 30,
+  "lead": 0.2,
+  "tail": 0.45,
+  "voice": {
+    "name": "Eric",
+    "voiceId": "9osbeK6KzhDRV0yX4rTq",
+    "model": "eleven_v4_turbo",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "speed": 1,
+    "seed": 21,
+    "language": "fr"
+  },
+  "cover": {
+    "at": 0.6,
+    "title": [
+      "La",
+      "bouilloire"
+    ],
+    "cam": {
+      "shift": -430
+    },
+    "note": "10/12 : comme le 068, le sujet dans son vrai lieu et sa vraie lumière (la première image : contre-jour, vapeur, bouillons), plus l'éclaté sur la grille"
+  },
+  "post": {
+    "keyword": "Bouilloire électrique",
+    "caption": "Bouilloire électrique : elle s'éteint pile quand l'eau bout, sans thermomètre. Elle écoute la vapeur. Toi, tu la lances couvercle fermé… ou ouvert ?",
+    "hashtags": [
+      "#bouilloire",
+      "#maison",
+      "#science",
+      "#cuisine",
+      "#electromenager"
+    ],
+    "pinned": "Elle coupe un peu sous 100 °C exprès : en montagne, l'eau bout plus bas, et elle doit s'éteindre aussi. Tu la lances couvercle fermé, ou ouvert ?",
+    "instagram": {
+      "caption": "Ton eau bout. Clac : ta bouilloire s'éteint. Mais elle n'a aucun thermomètre.\n\nDossier 071 : la bouilloire ouverte. Elle ne mesure pas l'eau : elle attend la vapeur. Avant l'ébullition, il s'en forme très peu ; dès que l'eau bout, un jet file dans un petit conduit jusqu'à un disque bilame, deux métaux collés qui se dilatent différemment. Un peu sous cent degrés, il se retourne d'un coup, pousse un levier et ouvre les contacts : c'est le clac. Mais si le couvercle ferme mal, la vapeur n'y arrive plus… et l'eau continue de bouillir.\n\nEt toi : ta bouilloire, tu la lances couvercle fermé… ou ouvert ?",
+      "hashtags": [
+        "#bouilloire",
+        "#maison",
+        "#cuisine",
+        "#electromenager",
+        "#science"
+      ]
+    },
+    "youtube": {
+      "title": "Ta bouilloire s'éteint quand l'eau bout… sans aucun thermomètre : la bouilloire ouverte",
+      "description": "Dossier 071 — la bouilloire électrique ouverte : comment elle s'éteint toute seule quand l'eau bout, alors qu'aucun thermomètre ne trempe dans l'eau. Elle ne mesure pas l'eau, elle détecte la vapeur. Avant l'ébullition, il s'en forme très peu ; dès que l'eau bout, un jet de vapeur est canalisé par un passage étroit, souvent dans la poignée, jusqu'au contrôleur. Là attend un disque bilame à claquement : deux métaux collés qui se dilatent différemment, si bien que le disque se tord à une température précise, réglée sous 100 °C pour fonctionner aussi en altitude. Il se retourne d'un coup, pousse un levier et ouvre une paire de contacts en série avec la résistance : c'est le clac. En refroidissant, il se réarme. Si le couvercle ferme mal, la vapeur s'échappe par le haut et n'atteint plus le disque : l'eau peut bouillir jusqu'à sec. C'est alors une deuxième pièce, séparée, au contact du fond ou de la résistance, qui coupe : un bilame réglé bien plus haut, ou un fusible thermique selon les modèles. Une reconstitution : la scène est un scénario. Sources : Wikipédia (Electric kettle), Morphy Richards (How does a kettle work), brevets US6914514 et US4645910, Strix.\n\nÉlectriciens, réparateurs : qu'est-ce qu'on a simplifié ? Et toi : ta bouilloire, tu la lances couvercle fermé… ou ouvert ?",
+      "hashtags": [
+        "#shorts",
+        "#bouilloire",
+        "#maison",
+        "#cuisine",
+        "#science"
+      ]
+    },
+    "captionAvant": "Bouilloire électrique, l'arrêt automatique : ton eau bout, clac, elle s'éteint toute seule. Pourtant, aucun thermomètre ne trempe dans l'eau. Et le jour où le couvercle ferme mal, c'est une autre pièce qui doit la couper. Chez toi, ton couvercle se ferme d'un clic… ou pas ?",
+    "pinnedAvant": "Le fabricant Strix dit que ses contrôles gèrent environ un milliard d'ébullitions par jour. Toi : ton couvercle se ferme d'un clic, ou pas ?"
+  },
+  "sources": [
+    "Une bouilloire électrique n'a pas de thermomètre dans l'eau : elle détecte la vapeur, canalisée par un passage étroit (souvent dans la poignée) jusqu'au thermostat — Morphy Richards, « How does a kettle work » ; Wikipedia « Electric kettle » [S]",
+    "Le « clac » : un disque bilame à claquement qui bascule d'un coup, pousse un levier et ouvre une paire de contacts en série avec la résistance — brevet US6914514 (lu) [P] ; Morphy Richards [S]",
+    "Le disque est dans le contrôleur, au bout du conduit de vapeur, hors de l'eau ; la vapeur le traverse puis ressort par un évent — brevet US6914514 [P] ; Morphy Richards [S]",
+    "Bilame : deux métaux collés qui se dilatent différemment, donc la lame se tord à une température précise — Morphy Richards [S]",
+    "Thermostat à vapeur réglé un peu sous 100 °C (« bien en dessous », pour marcher en altitude) — Wikipedia « Electric kettle » [P lu] ; blog, vendeur ≈ 95-100 °C [O]",
+    "Avant l'ébullition il se forme très peu de vapeur, puis un jet — Wikipedia « Electric kettle » (« little steam forms before boiling ») [P lu]",
+    "Le couvercle ferme le circuit de vapeur ; couvercle ouvert, la vapeur n'arrive plus au disque et la bouilloire ne s'arrête pas — guide Philips, résumé de recherche, non lu à la source [S] ; « Ce que la voix peut dire » n° 10",
+    "Deuxième sécurité contre la marche à sec, séparée du thermostat de vapeur, au contact de l'élément ou du fond : bilame réglé bien plus haut (ordre de grandeur 120 à 165 °C, sources en désaccord : aucun chiffre dit) ou fusible thermique — brevet US4645910 (thermostat de sécurité séparé) [P] ; blog et vendeurs [S/O]",
+    "Le courant est coupé quand le bilame ou le fusible de sécurité lâche — brevets US6914514, US4829280 [P]",
+    "La scène (couvercle mal fermé, quelqu'un qui quitte la cuisine, l'eau qui s'évapore jusqu'à sec) est un scénario typique reconstitué, sans durée ni incident réel",
+    "Prochain dossier (072) : un feu qui passe au vert à l'approche d'une voiture, détectée par une boucle de fil sous la chaussée — fait général, dossier de faits 072 à venir",
+    "Épinglé : environ un milliard d'ébullitions par jour avec un contrôle Strix — strix.com/company.html [P entreprise]",
+    "L'image reconstitue l'intérieur sur le schéma des brevets, simplifié : le conduit de vapeur dans la colonne de la poignée, le disque dans le contrôleur au pied de la poignée, l'élément brasé sous la plaque du fond, la sécurité contre la marche à sec plaquée sous cette plaque, à l'écart du disque ; le bec reste ouvert (la vapeur en sort aussi) — brevets US6914514, US4645910 ; Morphy Richards [P/S]",
+    "En-tête : « 100 °C » tant qu'il reste de l'eau (l'eau bout à 100 °C au niveau de la mer) ; « > 100 °C » une fois à sec, sans chiffre (sources en désaccord) ; « Eau » est le décompte du récit (100 % → 0 % sur « Zéro »), aucune durée affichée : la scène est un scénario",
+    "Le disque en coupe du principe est une maquette agrandie huit fois (un vrai disque bilame fait quelques dixièmes de millimètre) : les deux couches et leur courbure sont exagérées pour se lire"
+  ],
+  "beats": [
+    {
+      "id": "accroche",
+      "text": "Ta bouilloire s'éteint sans aucun *thermomètre*. Elle écoute la +vapeur+.",
+      "vo": "[tense] Ta bouilloire s'éteint sans aucun thermomètre. Elle écoute la vapeur.",
+      "voAlt": [
+        "[firm, matter-of-fact] Ta bouilloire s'éteint sans aucun thermomètre. Elle écoute la vapeur."
+      ],
+      "voir": "Plan bas au ras du plan de travail, contre-jour de fenêtre : la bouilloire pleine et peinte sur 40 % de la largeur, éclairée, l'eau à gros bouillons dans sa cuve aux rayons X et le panache de vapeur qui jaillit derrière elle dès l'image 1 ; sur « s'éteint », le bouton à bascule saute et le voyant s'éteint ; sur « thermomètre », la caméra plonge dans la cuve : aucune sonde dans l'eau ; sur « vapeur », un filet de vapeur file dans le conduit de la poignée jusqu'au petit disque, déjà lisible en vert à son pied."
+    },
+    {
+      "id": "promesse",
+      "hold": 0.3,
+      "text": "Clac : un +disque+ de métal qui ne touche même pas l'eau. Et si ton couvercle ferme mal, qui la *coupe* ?",
+      "vo": "[firm, matter-of-fact] Clac : un disque de métal qui ne touche même pas l'eau. [short pause] Et si ton couvercle ferme mal, qui la coupe ?",
+      "voir": "Sur « Clac », gros plan au bout du conduit : le disque bascule d'un coup, sec, à l'écart de l'eau qui bout plus bas ; puis on remonte au couvercle qui se soulève d'un cran et reste entrouvert, liseré signal."
+    },
+    {
+      "id": "scene",
+      "hold": 0.3,
+      "text": "Tu as quitté la cuisine. L'eau bout, la vapeur fuit par le couvercle… mais aucun *clac*. Donc l'eau baisse, et la résistance va chauffer à +sec+.",
+      "vo": "[tense] Tu as quitté la cuisine. L'eau bout, la vapeur fuit par le couvercle... mais aucun clac. Donc l'eau baisse, et la résistance va chauffer à sec.",
+      "voir": "Même cuisine, plan large : la silhouette sort du cadre, téléphone à l'oreille ; le panache de vapeur s'échappe par le couvercle entrouvert, le conduit reste vide et le disque immobile ; le niveau de l'eau descend dans la cuve, la résistance se découvre au fond, en rouge. Le chrono tourne."
+    },
+    {
+      "id": "ouvre",
+      "hold": 0.4,
+      "text": "Alors… on l'ouvre.",
+      "vo": "[calm] Alors... on l'ouvre.",
+      "voAlt": [
+        "[calm] Alors... [short pause] on l'ouvre."
+      ],
+      "voir": "Sur « on », la bouilloire s'éclate en cascade sur son axe vertical : couvercle vers le haut, cuve et poignée au centre, résistance, contrôleur et socle vers le bas."
+    },
+    {
+      "id": "eclate",
+      "hold": 0.2,
+      "text": "Sous la cuve, la résistance. Le couvercle ferme tout, sauf un petit conduit, qui descend jusqu'en bas. Et au bout… le cœur : un +disque+ de métal.",
+      "vo": "[conversational, curious] Sous la cuve, la résistance. Le couvercle ferme tout, sauf un petit conduit, qui descend jusqu'en bas. Et au bout... le cœur : un disque de métal.",
+      "voAlt": [
+        "[curious] Sous la cuve, la résistance. Le couvercle ferme tout, sauf un petit conduit, qui descend jusqu'en bas. Et au bout... le cœur : un disque de métal."
+      ],
+      "voir": "L'éclaté, de trois quarts, suit le chemin de la vapeur : la résistance sous la cuve (étiquette), le couvercle qui se referme sur la cuve, le conduit qui descend le long de la poignée vers le socle, et au bout le disque bilame isolé en gros plan sur son halo."
+    },
+    {
+      "id": "principe",
+      "text": "Pourquoi il claque ? C'est un *bilame* : deux métaux collés, qui gonflent différemment à la chaleur. Alors, sous [100|cent] degrés, il se retourne d'un coup.",
+      "vo": "[curious] Pourquoi il claque ? [short pause] C'est un bilame : deux métaux collés, qui gonflent différemment à la chaleur. Alors, sous cent degrés, il se retourne d'un coup.",
+      "voir": "Le disque en coupe, très grand : deux couches de métal de deux teintes ; la chaleur monte, une couche s'allonge plus que l'autre, le disque se bombe, puis se retourne d'un coup et pousse la tige du levier ; chiffre géant « cent » dans la zone haute."
+    },
+    {
+      "id": "repos",
+      "text": "Avant l'ébullition, très peu de vapeur : le disque ne chauffe pas. Puis l'eau bout, et un jet file vers lui. Sauf qu'aujourd'hui, ce jet sort par ton *couvercle*.",
+      "vo": "[warm, conversational] Avant l'ébullition, très peu de vapeur : le disque ne chauffe pas. Puis l'eau bout, et un jet file vers lui. Sauf qu'aujourd'hui, ce jet sort par ton couvercle.",
+      "voAlt": [
+        "[curious] Avant l'ébullition, très peu de vapeur : le disque ne chauffe pas. Puis l'eau bout, et un jet file vers lui. Sauf qu'aujourd'hui, ce jet sort par ton couvercle."
+      ],
+      "voir": "Bouilloire remontée, couvercle fermé : l'eau chauffe, à peine quelques volutes, disque froid ; l'eau bout, un jet vert file dans le conduit vers le disque ; retour au présent : le couvercle entrouvert, le jet repart par le haut, en rouge, et le conduit se vide."
+    },
+    {
+      "id": "zero",
+      "hold": 0.2,
+      "text": "*Zéro*. La dernière goutte s'évapore. Plus rien ne refroidit la résistance, donc le fond surchauffe.",
+      "vo": "[firm, matter-of-fact] Zéro. La dernière goutte s'évapore. Plus rien ne refroidit la résistance, donc le fond surchauffe.",
+      "voir": "Chrono à zéro ; contre-plongée dans la cuve vide : la dernière goutte s'évapore sur le fond, la résistance à nu passe à l'orange, le fond rougeoie de signal, le disque du conduit ne bouge pas."
+    },
+    {
+      "id": "reponse",
+      "hold": 0.3,
+      "text": "Mais contre le fond, une deuxième pièce attend, réglée bien plus haut : un bilame, ou un fusible. Il chauffe. Il +lâche+. Le courant est coupé. Elle se tait.",
+      "vo": "[tense] Mais contre le fond, une deuxième pièce attend, réglée bien plus haut : un bilame, ou un fusible. Il chauffe. Il lâche. Le courant est coupé. Elle se tait.",
+      "voir": "Climax, le mécanisme en grand : sous le fond, la pièce de sécurité plaquée contre la résistance chauffe, se tord et lâche d'un coup, ses deux contacts s'écartent en gros plan ; le courant (filet vert dans le fil) s'arrête, la résistance repasse au sombre, le voyant s'éteint, la vapeur retombe."
+    },
+    {
+      "id": "chute",
+      "hold": 0.4,
+      "text": "Voilà son secret : ce clac n'est *pas* sa sécurité. C'est son travail. La vraie attend le jour où tout +rate+.",
+      "vo": "[firm, matter-of-fact] Voilà son secret : ce clac n'est pas sa sécurité. C'est son travail. La vraie attend le jour où tout rate.",
+      "voir": "Le disque du conduit (vert) claque une dernière fois en petit, puis la caméra glisse sous le fond jusqu'à la pièce de sécurité, tapie contre la résistance, qui s'allume en vert ; le nom du compte s'allume."
+    },
+    {
+      "id": "comment",
+      "hold": 0.3,
+      "text": "Ton couvercle ferme mal : qui la coupe ? Pas le disque : la pièce cachée contre le fond. En +commentaire+ : ta bouilloire, tu la lances couvercle +fermé+… ou *ouvert* ?",
+      "vo": "[conversational, curious] Ton couvercle ferme mal : qui la coupe ? [short pause] Pas le disque : la pièce cachée contre le fond. [short pause] En commentaire : ta bouilloire, tu la lances couvercle fermé... ou ouvert ?",
+      "voAlt": [
+        "[curious] Ton couvercle ferme mal : qui la coupe ? [short pause] Pas le disque : la pièce cachée contre le fond. [short pause] En commentaire : ta bouilloire, tu la lances couvercle fermé... ou ouvert ?"
+      ],
+      "voir": "Le couvercle entrouvert, puis la pièce de sécurité désignée sous le fond ; enfin, gros plan du couvercle qui se ferme sur « fermé » et se rouvre sur « ouvert », et les chevrons du rail."
+    },
+    {
+      "id": "like",
+      "text": "+Like+ : pour celui qui laisse toujours le *couvercle* ouvert.",
+      "vo": "[warm, conversational] Like : [short pause] pour celui qui laisse toujours le couvercle ouvert.",
+      "voAlt": [
+        "[firm, matter-of-fact] Like : [short pause] pour celui qui laisse toujours le couvercle ouvert."
+      ],
+      "voir": "La bouilloire entière sur le plan de travail, couvercle grand ouvert, une main qui la repose sans le fermer ; chevrons vers le bouton like."
+    },
+    {
+      "id": "abo",
+      "hold": 0.2,
+      "text": "+Abonne-toi+ : prochain dossier, un *feu rouge* qui passe au vert quand tu arrives. Sous la route, un fil t'a +senti+.",
+      "vo": "[serious] Abonne-toi : [short pause] prochain dossier, un feu rouge qui passe au vert quand tu arrives. Sous la route, un fil t'a senti.",
+      "voir": "Panneau du prochain dossier : un feu tricolore de carrefour, de nuit, qui passe du rouge au vert ; sous l'asphalte, aux rayons X, une boucle de fil qui s'allume quand la voiture passe dessus ; chevrons « S'abonner pour l'ouvrir »."
+    },
+    {
+      "id": "boucle",
+      "text": "Et pendant que tu attends…",
+      "vo": "[calm] Et pendant que tu attends,",
+      "voir": "Retour au plan bas de la cuisine, la bouilloire en coupe, l'eau qui reprend ses bouillons : la dernière image est la première."
+    }
+  ],
+  "cues": {
+    "choc": "accroche:thermomètre",
+    "off": "accroche:s'éteint",
+    "vapeur": "accroche:vapeur",
+    "clac": "promesse:clac",
+    "couvercle": "promesse:couvercle",
+    "quitte": "scene:quitté",
+    "bout": "scene:bout",
+    "fuit": "scene:fuit",
+    "noclac": "scene:clac",
+    "sec": "scene:sec",
+    "tobench": "ouvre-0.12",
+    "explode": "ouvre:ouvre",
+    "coeur": "eclate:cœur",
+    "deux": "principe:deux",
+    "cent": "principe:cent",
+    "flip": "principe:coup",
+    "jet": "repos:jet",
+    "sort": "repos:sort",
+    "tozero": "zero-0.12",
+    "goutte": "zero:goutte",
+    "surchauffe": "zero:surchauffe",
+    "chauffe": "reponse:chauffe",
+    "trigger": "reponse:lâche-0.05",
+    "courant": "reponse:courant",
+    "tait": "reponse:tait",
+    "toverdict": "chute-0.12",
+    "verdict": "chute:pas",
+    "tocta": "comment-0.12",
+    "cachee": "comment:cachée",
+    "qferme": "comment:fermé",
+    "qouvert": "comment:ouvert",
+    "toloop": "boucle-0.12",
+    "rewind": "boucle:attends"
+  },
+  "bedVolume": 0.8,
+  "sons": [
+    {
+      "id": "071-ebullition",
+      "image": "l'eau qui monte à gros bouillons dans la cuve (accroche « bout », scène, repos « l'eau bout », boucle)",
+      "duree": 4,
+      "prompt": "Electric kettle coming to a rolling boil: low rumble rising into vigorous bubbling of water inside a stainless steel kettle, close-mic on a kitchen counter, isolated, no music"
+    },
+    {
+      "id": "071-clac",
+      "image": "le bouton à bascule de la bouilloire saute quand le disque claque (accroche « Clac », chute « clac »)",
+      "duree": 1,
+      "prompt": "Electric kettle switching itself off at the boil: one sharp plastic rocker switch clack with a tiny spring snap, close-mic, isolated, no music"
+    },
+    {
+      "id": "071-disque",
+      "image": "le disque bilame qui se retourne d'un coup, en gros plan (principe « d'un coup », réponse « lâche »)",
+      "duree": 1,
+      "prompt": "Small bimetal snap disc flipping over: one tiny crisp metallic pop, like a jar lid button popping, very close-mic, dry, isolated, no music"
+    },
+    {
+      "id": "071-vapeur-couvercle",
+      "image": "la vapeur qui fuit par le couvercle entrouvert (scène « fuit », repos « couvercle »)",
+      "duree": 3,
+      "prompt": "Soft steady hiss of steam escaping through a slightly open plastic kettle lid while water boils inside, gentle, close-mic in a quiet kitchen, isolated, no music"
+    },
+    {
+      "id": "071-a-sec",
+      "image": "la dernière goutte qui grésille et s'évapore sur le fond brûlant (zéro « s'évapore »)",
+      "duree": 1.5,
+      "prompt": "A few last drops of water hissing briefly on the hot dry stainless steel bottom of an empty kettle, short soft sizzle that dies out, close-mic, isolated, no music"
+    },
+    {
+      "id": "071-loquet",
+      "reserve": true,
+      "image": "le loquet du couvercle qui se ferme d'un clic (comment « fermé »)",
+      "duree": 1,
+      "prompt": "Plastic kettle lid pressed shut by hand: one firm small latch click, close-mic, isolated, no music"
+    }
+  ],
+  "sfx": [
+    {
+      "type": "space",
+      "mix": 0.18
+    },
+    {
+      "type": "sample",
+      "file": "amb-interieur-nuit.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -32,
+      "curve": [
+        [
+          0,
+          1
+        ],
+        [
+          "tobench",
+          1
+        ],
+        [
+          "explode",
+          0.35
+        ],
+        [
+          "repos-0.12",
+          0.35
+        ],
+        [
+          "repos",
+          1
+        ],
+        [
+          "tozero",
+          1
+        ],
+        [
+          "trigger",
+          1
+        ],
+        [
+          "trigger+0.1",
+          0.5
+        ],
+        [
+          "tocta",
+          0.8
+        ],
+        [
+          "toloop",
+          1
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -24,
+      "curve": [
+        [
+          0,
+          0.7
+        ],
+        [
+          "tobench",
+          0.9
+        ],
+        [
+          "explode",
+          0.35
+        ],
+        [
+          "repos:puis",
+          0.5
+        ],
+        [
+          "tozero",
+          0.9
+        ],
+        [
+          "trigger",
+          1
+        ],
+        [
+          "trigger+0.1",
+          0.12
+        ],
+        [
+          "toverdict",
+          0.15
+        ],
+        [
+          "tocta",
+          0.2
+        ],
+        [
+          "abo",
+          0.12
+        ],
+        [
+          "toloop",
+          0.7
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "071-ebullition.wav",
+      "loop": true,
+      "from": 0,
+      "to": "promesse-0.08",
+      "offset": 1.2,
+      "fade": 0.25,
+      "gain": -22,
+      "curve": [
+        [
+          0,
+          1
+        ],
+        [
+          "off",
+          1
+        ],
+        [
+          "off+1.5",
+          0.35
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "071-ebullition.wav",
+      "loop": true,
+      "from": "scene-0.12",
+      "to": "tobench",
+      "offset": 1.2,
+      "fade": 0.1,
+      "gain": -22,
+      "curve": [
+        [
+          9.82,
+          0.6
+        ],
+        [
+          "bout",
+          1
+        ],
+        [
+          "scene:donc",
+          0.9
+        ],
+        [
+          "sec",
+          0.9
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "071-ebullition.wav",
+      "loop": true,
+      "from": "repos-0.12",
+      "to": "tozero",
+      "offset": 1.2,
+      "fade": 0.05,
+      "gain": -22,
+      "curve": [
+        [
+          37.38,
+          0.25
+        ],
+        [
+          "repos:bout-0.3",
+          0.25
+        ],
+        [
+          "repos:bout+0.1",
+          1
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "071-ebullition.wav",
+      "loop": true,
+      "from": "toloop",
+      "offset": 1.2,
+      "fade": 0.2,
+      "gain": -22
+    },
+    {
+      "type": "sample",
+      "file": "071-vapeur-couvercle.wav",
+      "loop": true,
+      "from": "couvercle",
+      "to": "scene:mais-0.04",
+      "fade": 0.3,
+      "gain": -26,
+      "bus": "fx",
+      "curve": [
+        [
+          "couvercle",
+          0.5
+        ],
+        [
+          "promesse$",
+          0.5
+        ],
+        [
+          "promesse$+0.1",
+          1
+        ],
+        [
+          "scene-0.15",
+          1
+        ],
+        [
+          "scene-0.1",
+          0.3
+        ],
+        [
+          "fuit-0.3",
+          0.4
+        ],
+        [
+          "fuit",
+          0.7
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "071-vapeur-couvercle.wav",
+      "loop": true,
+      "from": "jet-0.25",
+      "to": "tozero",
+      "fade": 0.05,
+      "gain": -22,
+      "bus": "fx",
+      "curve": [
+        [
+          "jet-0.25",
+          0.22
+        ],
+        [
+          44,
+          0.13
+        ],
+        [
+          "sort",
+          0.32
+        ],
+        [
+          "repos$",
+          0.32
+        ],
+        [
+          "repos$+0.08",
+          1
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "071-vapeur-couvercle.wav",
+      "loop": true,
+      "from": "tocta",
+      "to": "comment:pas-0.12",
+      "fade": 0.3,
+      "gain": -35,
+      "bus": "fx"
+    },
+    {
+      "type": "hush",
+      "from": "scene:mais-0.04",
+      "to": "scene:donc-0.07",
+      "depth": -10
+    },
+    {
+      "type": "sample",
+      "file": "sig-dossier.wav",
+      "at": 0.02,
+      "dur": 1.2,
+      "fade": 0.7,
+      "gain": -12,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "071-clac.wav",
+      "at": "off-0.03",
+      "dur": 0.25,
+      "fade": 0.1,
+      "gain": -8,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "071-disque.wav",
+      "at": "clac-0.07",
+      "dur": 0.3,
+      "fade": 0.1,
+      "gain": -6,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "065-pas-vigile.wav",
+      "at": "scene-0.04",
+      "dur": 1.5,
+      "fade": 0.6,
+      "gain": -14,
+      "pan": 0.45
+    },
+    {
+      "type": "sample",
+      "file": "060-resistance-chauffe.wav",
+      "at": "scene:résistance",
+      "dur": 1.95,
+      "fade": 0.6,
+      "gain": -4
+    },
+    {
+      "type": "sample",
+      "file": "aspiration.wav",
+      "at": "ouvre-0.7",
+      "to": "ouvre-0.04",
+      "offset": 0.6,
+      "gain": -18
+    },
+    {
+      "type": "hush",
+      "from": "ouvre",
+      "to": "ouvre$+0.02",
+      "depth": -90
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.16",
+      "dur": 0.3,
+      "gain": -5,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.38",
+      "offset": 1.75,
+      "dur": 0.55,
+      "fade": 0.2,
+      "gain": -2,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "071-loquet.wav",
+      "at": "eclate:ferme+0.21",
+      "dur": 0.3,
+      "fade": 0.1,
+      "gain": -4,
+      "offset": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "071-disque.wav",
+      "at": "flip-0.14",
+      "dur": 0.3,
+      "fade": 0.1,
+      "gain": -2
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "tozero",
+      "dur": 0.35,
+      "fade": 0.2,
+      "gain": -16,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "071-a-sec.wav",
+      "at": "zero:s'évapore$",
+      "dur": 0.45,
+      "fade": 0.22,
+      "gain": -6
+    },
+    {
+      "type": "sample",
+      "file": "071-disque.wav",
+      "at": "trigger-0.02",
+      "dur": 0.3,
+      "fade": 0.1,
+      "gain": -3,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "071-clac.wav",
+      "at": "tait-0.12",
+      "dur": 0.25,
+      "fade": 0.1,
+      "gain": -10
+    },
+    {
+      "type": "sample",
+      "file": "071-clac.wav",
+      "at": "chute:clac-0.05",
+      "dur": 0.3,
+      "fade": 0.1,
+      "gain": -6,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "071-loquet.wav",
+      "at": "qferme+0.04",
+      "dur": 0.3,
+      "fade": 0.1,
+      "gain": -5,
+      "offset": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "071-loquet.wav",
+      "at": "qouvert+0.05",
+      "dur": 0.25,
+      "fade": 0.1,
+      "gain": -12,
+      "offset": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "sig-boucle.wav",
+      "at": "boucle$+0.02",
+      "offset": 0.6,
+      "gain": -8,
+      "bus": "main"
+    }
+  ]
+}
