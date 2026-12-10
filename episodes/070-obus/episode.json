@@ -2,7 +2,7 @@
   "id": "070",
   "serie": "dossier",
   "slug": "obus",
-  "title": "L'obus",
+  "title": "L'obus de 14-18",
   "fps": 30,
   "lead": 0.2,
   "tail": 0.45,
@@ -17,55 +17,100 @@
     "language": "fr"
   },
   "cover": {
-    "at": "eclate$",
+    "at": 1,
     "title": [
-      "L'obus"
+      "L'obus",
+      "de 14-18"
     ],
     "cam": {
-      "tx": 0,
-      "ty": 8,
-      "tz": 0,
-      "d": 120,
-      "az": -40,
-      "el": 14,
-      "shift": -430,
-      "side": 0,
-      "fov": 28,
-      "roll": 0
-    }
+      "shift": -430
+    },
+    "note": "10/12 : comme le 068, le sujet dans son vrai lieu et sa vraie lumière (plan du film), plus l'éclaté sur la grille"
   },
   "post": {
-    "caption": "Le mot que les gens cherchent, et son synonyme courant : (« ESP, le contrôle de trajectoire : »). Puis l'accroche prolongée, sans la répéter ni dire la chute. Puis la question du commentaire : ceci… ou cela ?",
+    "keyword": "Obus de 14-18",
+    "caption": "Obus de 14-18 : il peut encore partir, cent ans après. L'obus sur la cheminée de ton grand-père, tu le gardes… ou tu appelles les démineurs ?",
     "hashtags": [
-      "#apprendresurtiktok",
-      "#commentcamarche",
-      "#sujet1",
-      "#sujet2",
-      "#communaute"
+      "#histoire",
+      "#premiereguerremondiale",
+      "#agriculture",
+      "#1418",
+      "#deminage"
     ],
-    "pinned": "150 caractères au plus : un fait vrai du dossier que le film ne dit pas, puis la question à deux camps. « Toi : ceci, ou cela ? »"
+    "pinned": "La moitié des accidents mortels : des engins de moins d'1 kg. L'obus sur la cheminée de ton grand-père, tu le gardes… ou tu appelles les démineurs ?",
+    "instagram": {
+      "caption": "Ta charrue heurte un obus. Cent ans sans exploser : c'est pour ça qu'il peut encore partir.\n\nDossier 070 : l'obus de 14-18 ouvert. Dans son nez, la fusée : un percuteur, un détonateur, un relais, et des verrous qui ne s'ouvrent qu'au tir, sous l'accélération puis la rotation. Près d'un milliard d'obus tirés pendant la Grande Guerre, jusqu'à un sur quatre restés sans exploser : la France en retire encore environ cinq cents tonnes par an. Si tu en trouves un : tu n'y touches pas, tu coupes le moteur, tu préviens la mairie ou la gendarmerie.\n\nL'obus sur la cheminée de ton grand-père : tu le gardes… ou tu appelles les démineurs ?",
+      "hashtags": [
+        "#histoire",
+        "#premiereguerremondiale",
+        "#agriculture",
+        "#1418",
+        "#deminage"
+      ]
+    },
+    "youtube": {
+      "title": "Ta charrue heurte un obus de 14-18… et il peut encore partir : la fusée décodée",
+      "description": "Dossier 070 — l'obus de 14-18 ouvert : pourquoi un obus de la Grande Guerre resté sans exploser peut encore partir, plus de cent ans après. Pendant la guerre, près d'un milliard d'obus sont tirés ; selon les sources, de 10 % à un sur quatre n'ont pas explosé. Chaque année, la France en retire encore environ 500 tonnes, surtout lors de travaux agricoles ou forestiers près des anciennes zones de combat. Dans le nez de l'obus, la fusée : un percuteur, une amorce (le détonateur), un relais qui transmet la flamme à la charge. Elle n'a pas d'interrupteur : ce sont les conditions du tir qui l'arment. À l'accélération, des masselottes restent en arrière par inertie ; la rotation donnée par les rayures du canon écarte les dernières sécurités (sur une fusée Schneider de 1916 pour le canon de 75, plus de 12 000 tours par minute, selon un site de collectionneurs). Avant le tir, des verrous la bloquent : au transport, elle reste inerte. Un obus tiré a pu s'armer sans exploser, d'autres n'ont jamais été tirés : à l'œil, rien ne dit dans quel état est sa fusée. Et en vieillissant, l'explosif peut devenir plus sensible au choc, à la friction ou à la chaleur. Quatre accidents sur cinq viennent d'une manipulation imprudente. La consigne des préfectures : ne pas toucher ni déplacer, ne pas jeter d'eau, éviter les vibrations, prévenir la mairie, la gendarmerie ou la police ; les démineurs de la Sécurité civile s'en chargent et le détruisent, sur place ou sur un site dédié. La scène est un scénario reconstitué. Sources : DDRM Haut-Rhin 2023, rapport d'information du Sénat n° 429 (2000-2001), réponse ministérielle à la question écrite AN n° 19354, Revue Conflits, Wikipédia (Artillery fuze), Passion Compassion 1418.\n\nDémineurs, agriculteurs, historiens : qu'est-ce qu'on a simplifié ? Et toi : l'obus sur la cheminée de ton grand-père, tu le gardes… ou tu appelles les démineurs ?",
+      "hashtags": [
+        "#shorts",
+        "#histoire",
+        "#premiereguerremondiale",
+        "#agriculture",
+        "#science"
+      ]
+    },
+    "captionAvant": "Obus de 14-18, les munitions non explosées de la Grande Guerre : chaque année, la France en retire encore environ cinq cents tonnes. Celui-là a dormi plus de cent ans sous un champ, sans jamais exploser. Et il peut encore partir. Dans ta région, on en déterre encore… ou jamais ?",
+    "pinnedAvant": "Plus de 600 démineurs sont morts en service en France depuis 1945. Toi : dans ta région, on en déterre encore, ou jamais ?"
   },
-  "sources": [],
+  "sources": [
+    "Les découvertes les plus fréquentes ont lieu lors de travaux agricoles ou forestiers près des anciennes zones de combat — DDRM Haut-Rhin 2023 [P] ; la scène (tracteur, charrue, obus sous le soc) est un scénario, aucun cas réel n'est raconté",
+    "Le choc du soc sur l'obus est reconstitué à l'image ; aucune source ne décrit la fusée au contact d'une charrue : la voix ne dit rien de ce geste",
+    "« Cent ans » sous terre : ordre de grandeur (1914-1918 → 2026, plus de cent ans) [O]",
+    "Cinq cents tonnes d'engins retirées et détruites chaque année en France (« environ 500 t », 455 à 603 t selon les années) — réponse ministérielle à la QE n° 19354 (AN, 14e lég.) ; DDRM Haut-Rhin 2023 [P] ; dit en chiffre rond [O]",
+    "Dans le nez, la fusée : percuteur, amorce-détonateur, relais vers la charge — Passion Compassion 1418 (fusées françaises), Wikipédia « Artillery fuze » [S]",
+    "Des sécurités tiennent les pièces jusqu'au tir ; armement par inertie (masselottes en arrière à l'accélération) et par force centrifuge (rotation des rayures) — Passion Compassion 1418, Wikipédia « Artillery fuze » [S]",
+    "Plus de 12 000 tours par minute pour l'armement centrifuge — fusée Schneider 1916 du canon de 75, Passion Compassion 1418 [S, un site de collection ; vaut pour cette fusée — la voix dit « des milliers » après contre-vérification]",
+    "Avant le tir, la fusée est désalignée : un départ accidentel du détonateur n'a aucun effet sur la charge — Revue Conflits, « Comment fonctionne un obus ? » [S] — décrit une fusée moderne : retiré de la voix après contre-vérification",
+    "Près d'un milliard d'obus tirés en 14-18 par tous les belligérants — DDRM Haut-Rhin 2023 [P]",
+    "Jusqu'à un sur quatre n'a pas explosé — Sénat, rapport n° 429 (2000-2001) « il semblerait qu'un sur quatre » [P] ; 10 à 20 % selon DDRM Haut-Rhin 2023 [P] ; d'où « jusqu'à » [O]",
+    "« Le tien a pu s'armer » : un obus tiré a pu s'armer sans exploser, d'autres ont été abandonnés sans être tirés — préfecture du Haut-Rhin [P], dossier de faits § 1 ; la voix ne dit jamais qu'il a été tiré ni pourquoi il n'a pas explosé",
+    "Quatre accidents sur cinq : une manipulation imprudente (80 %) — DDRM Haut-Rhin 2023 [P]",
+    "Consignes : ne pas toucher ni déplacer, pas de vibrations à proximité, aviser la mairie, la gendarmerie ou la police — DDRM Haut-Rhin 2023 [P] (le 17 et le 112 ne sont pas dits)",
+    "Les démineurs de la Sécurité civile collectent les munitions, qui sont détruites sur des sites dédiés (fourneaux de pétardement) — décret 76-225 [P] ; réponses ministérielles, préfecture de l'Aisne [S] ; la voix ne nomme ni lieu ni procédé (« loin de tout »)",
+    "En vieillissant, l'explosif peut devenir plus sensible au choc, à la friction ou à la chaleur — DDRM Haut-Rhin 2023 [P]",
+    "Un raté garde sa charge et sa fusée, armée ou non selon le cas ; on ne le voit pas de l'extérieur — dossier de faits § 1 et § 6 [S]",
+    "Épinglé : 617 démineurs morts en service de 1945 à 2001, « plus de 600 » — Sénat, rapport n° 429 [P]",
+    "L'obus à l'image est une maquette d'un obus explosif de 75 de la Grande Guerre (calibre 75 mm ; longueurs et intérieur de la fusée approchés d'après les descriptions de Passion Compassion 1418 et de Wikipédia « Artillery fuze ») : aucune cote affichée ; l'ordre percuteur → verrous → détonateur → relais → charge suit les sources, la forme des pièces est reconstituée",
+    "La destruction « loin de tout » est reconstituée : l'obus dans une fosse, une charge des démineurs posée contre lui (le pétardement : décret 76-225, préfecture de l'Aisne [S]) ; la fusée ne se déclenche pas d'elle-même à l'image ; aucun lieu n'est nommé ni reconnaissable",
+    "Le tracteur, la charrue portée et la scène du labour sont reconstitués (scénario) ; le soc ne déclenche rien : aucune pièce de la fusée ne bouge au choc"
+  ],
+  "hookTitle": [
+    "*Obus* de 100 ans",
+    "sous ta charrue"
+  ],
   "beats": [
     {
       "id": "accroche",
-      "text": "Ta main *glisse*. Le mot-choc tombe avant trois secondes.",
-      "vo": "[tense] Ta main glisse. Le mot-choc tombe avant trois secondes.",
+      "text": "Ta charrue heurte un *obus*. Cent ans sans exploser… c'est pour ça qu'il peut encore +partir+.",
+      "vo": "[tense] Ta charrue heurte un obus. Cent ans sans exploser... c'est pour ça qu'il peut encore partir.",
       "voAlt": [
-        "[firm, matter-of-fact] Ta main glisse. Le mot-choc tombe avant trois secondes."
-      ]
+        "[firm, matter-of-fact] Ta charrue heurte un obus. Cent ans sans exploser... c'est pour ça qu'il peut encore partir."
+      ],
+      "voir": "Première image (test du spectacle ; titre-choc seul dans la zone haute, l'obus cadré dessous, plein et éclairé par le soleil bas sur plus d'un quart de la bande 440–1160, jamais rouille sombre sur terre sombre) : contre-plongée au ras du sillon, soleil bas en contre-jour, l'événement déjà en cours — le soc d'acier de la charrue percute l'ogive d'un obus rouillé à moitié sorti de la terre, dans une gerbe de mottes et d'étincelles ; l'obus plein, de trois quarts, sur 40 % de la largeur, sa pointe vers nous, la fusée liserée de rouge ; derrière, la roue du tracteur et son échappement qui fume ; sur « explosé », l'obus passe aux rayons X : dedans, la charge et la fusée intactes ; sur « partir », la fusée pulse en signal."
     },
     {
       "id": "promesse",
       "hold": 0.3,
-      "text": "Un fait qu'on a du mal à croire : pas un +soulagement+. Et la question… qu'on ne paie qu'à la *fin*.",
-      "vo": "[firm, matter-of-fact] Un fait qu'on a du mal à croire : pas un soulagement. [short pause] Et la question... qu'on ne paie qu'à la fin."
+      "text": "La France en retire environ [500|cinq cents] tonnes par an. Pourquoi le tien ne s'éteint *pas* ?",
+      "vo": "[firm, matter-of-fact] La France en retire environ cinq cents tonnes par an. [short pause] Pourquoi le tien ne s'éteint pas ?",
+      "voir": "On recule d'un coup au-dessus du champ, vue haute : d'autres obus rouillés affleurent dans les sillons alentour, un tas de munitions ramassées au bout du champ grossit jusqu'au chiffre géant 500 T / AN ; sur « le tien », on redescend sur l'obus sous le soc, la rouille qui s'écaille, la fusée qui veille encore en signal."
     },
     {
       "id": "scene",
       "hold": 0.3,
-      "text": "Même seconde, même lieu. Une image par phrase, l'enjeu monte. Ta tâche, avant qu'il soit *trop* tard.",
-      "vo": "[tense] Même seconde, même lieu. Une image par phrase, l'enjeu monte. Ta tâche, avant qu'il soit trop tard."
+      "text": "Ton moteur tourne, ton soc touche l'*acier*.",
+      "vo": "[tense] Ton moteur tourne, ton soc touche l'acier.",
+      "voir": "Même seconde, au ras du sol : le tracteur au ralenti, l'échappement qui tressaute, la terre qui vibre en petites ondes autour de l'obus ; le chrono démarre dans le HUD ; la caméra glisse le long du soc jusqu'à la pointe de l'obus, la fusée sous la lame, seule en lumière : c'est elle qu'on ouvre."
     },
     {
       "id": "ouvre",
@@ -74,91 +119,199 @@
       "vo": "[calm] Alors... on l'ouvre.",
       "voAlt": [
         "[calm] Alors... [short pause] on l'ouvre."
-      ]
+      ],
+      "voir": "L'obus sorti de terre, plein, de trois quarts sur son halo ; sur « on l'ouvre », il s'éclate sur son axe : corps d'acier, charge, et la fusée qui se dévisse du nez et s'ouvre à son tour."
     },
     {
       "id": "eclate",
       "hold": 0.2,
-      "text": "On suit la pièce qui agit, d'un bout à l'autre. Et au bout… +le cœur+.",
-      "vo": "[conversational, curious] On suit la pièce qui agit, d'un bout à l'autre. Et au bout... le cœur.",
+      "text": "Un corps d'acier, plein d'explosif. Vissée dans son nez, la +fusée+, son allumage : un percuteur, un détonateur, un relais qui passe le feu à la charge. Et entre eux… le cœur : des verrous qui ne s'ouvrent qu'au *tir*.",
+      "vo": "[conversational, curious] Un corps d'acier, plein d'explosif. Vissée dans son nez, la fusée, son allumage : un percuteur, un détonateur, un relais qui passe le feu à la charge. Et entre eux... le cœur : des verrous qui ne s'ouvrent qu'au tir.",
       "voAlt": [
-        "[curious] On suit la pièce qui agit, d'un bout à l'autre. Et au bout... le cœur."
-      ]
+        "[curious] Un corps d'acier, plein d'explosif. Vissée dans son nez, la fusée, son allumage : un percuteur, un détonateur, un relais qui passe le feu à la charge. Et entre eux... le cœur : des verrous qui ne s'ouvrent qu'au tir."
+      ],
+      "voir": "Éclaté nommé, on suit le chemin du feu de l'arrière vers la pointe : le corps d'acier (étiquette), la charge dedans ; la fusée se détache du nez, ses pièces s'alignent : le percuteur en tête, le détonateur, le relais tourné vers la charge, chacun étiqueté ; la caméra entre entre eux : masselottes et goupilles, les verrous, s'allument en vert, « le cœur »."
     },
     {
       "id": "principe",
-      "text": "Pourquoi ça marche ? La loi physique, en mots simples. Et un +chiffre+ qu'on retient.",
-      "vo": "[curious] Pourquoi ça marche ? [short pause] La loi physique, en mots simples. Et un chiffre qu'on retient."
+      "text": "Pourquoi il dort jusque-là ? Pas d'interrupteur : seul le tir réveille sa fusée. L'accélération fait reculer un verrou. La rotation écarte les autres : des milliers de *tours par minute*.",
+      "vo": "[curious] Pourquoi il dort jusque-là ? [short pause] Pas d'interrupteur : seul le tir réveille sa fusée. L'accélération fait reculer un verrou. La rotation écarte les autres : des milliers de tours par minute.",
+      "voir": "La fusée en coupe, en grand, dans un tube de canon aux rayons X : sur « le tir », éclair de départ, l'obus jaillit ; une flèche d'accélération, la masselotte glisse vers l'arrière et libère son ergot ; l'obus tourne sur lui-même dans les rayures, les verrous s'écartent vers l'extérieur comme les bras d'un manège ; un compteur de tours qui s'emballe, sans chiffre précis à l'écran (12 000 tr/min ne vaut que pour une fusée du 75)."
     },
     {
       "id": "repos",
-      "text": "Comment il attend, sans bruit. Et sa dernière phrase *retend*.",
-      "vo": "[warm, conversational] Comment il attend, sans bruit. Et sa dernière phrase retend.",
+      "text": "Avant le tir, ses verrous la bloquent : en route, elle dort. En [14-18|quatorze-dix-huit], près d'un milliard d'obus sont tirés. Jusqu'à un sur quatre ne part *pas*. Le tien a pu s'armer… puis attendre, sous ton +champ+.",
+      "vo": "[warm, conversational] Avant le tir, ses verrous la bloquent : en route, elle dort. En quatorze-dix-huit, près d'un milliard d'obus sont tirés. Jusqu'à un sur quatre ne part pas. Le tien a pu s'armer... puis attendre, sous ton champ.",
       "voAlt": [
-        "[curious] Comment il attend, sans bruit. Et sa dernière phrase retend."
-      ]
+        "[curious] Avant le tir, ses verrous la bloquent : en route, elle dort. En quatorze-dix-huit, près d'un milliard d'obus sont tirés. Jusqu'à un sur quatre ne part pas. Le tien a pu s'armer... puis attendre, sous ton champ."
+      ],
+      "voir": "La fusée au repos, en coupe : les verrous engagés, le percuteur bloqué ; une caisse d'obus cahote sur une charrette, la fusée ne bouge pas, la charge reste noire ; puis un front de batteries de canons qui tirent en rafale, chiffre géant « 1 MILLIARD » ; un obus sur quatre retombe dans la boue, rouge, sans éclater ; on suit le tien qui s'enfonce, et la terre se referme, les saisons passent, le soc arrive au-dessus."
     },
     {
       "id": "zero",
       "hold": 0.2,
-      "text": "*Zéro*. Le danger arrive. Des points. Pas de virgules.",
-      "vo": "[firm, matter-of-fact] Zéro. Le danger arrive. Des points. Pas de virgules."
+      "text": "*Zéro*. Ton premier réflexe : le sortir de là. Quatre accidents sur cinq, c'est quelqu'un qui l'a +touché+.",
+      "vo": "[firm, matter-of-fact] Zéro. Ton premier réflexe : le sortir de là. Quatre accidents sur cinq, c'est quelqu'un qui l'a touché.",
+      "voir": "Chrono à zéro : retour au champ, plan bas ; tu descends du tracteur, moteur toujours en marche, ta main se tend vers l'obus rouillé ; aux rayons X dedans, la fusée, le percuteur à un souffle de l'amorce, l'explosif vieilli en grains rouges ; chiffre géant « 4 SUR 5 » ; la main à quelques centimètres."
     },
     {
       "id": "reponse",
       "hold": 0.3,
-      "text": "Le système agit. Mot par mot. Et pour la première fois… il +réagit+.",
-      "vo": "[tense] Le système agit. Mot par mot. Et pour la première fois... il réagit."
+      "text": "Ta main s'arrête. Tu coupes le moteur. Tu ne le déplaces pas. Tu préviens la mairie ou la gendarmerie. Les démineurs s'en chargent. Et loin de tout… il +part+.",
+      "vo": "[tense] Ta main s'arrête. Tu coupes le moteur. Tu ne le déplaces pas. Tu préviens la mairie ou la gendarmerie. Les démineurs s'en chargent. Et loin de tout... il part.",
+      "voir": "La main se fige ; la clé tourne, l'échappement s'éteint, la terre cesse de vibrer ; un piquet de signalisation planté près de l'obus, le téléphone à l'oreille ; le fourgon des démineurs, l'obus soulevé à deux mains gantées dans sa caisse ; puis le climax en grand, sur un terrain vide loin de tout : l'obus dans sa fosse, vu en coupe aux rayons X, toute la chaîne de la fusée part enfin au ralenti — percuteur, détonateur, relais, charge — et une colonne de terre et de feu monte, petite au loin."
     },
     {
       "id": "chute",
       "hold": 0.4,
-      "text": "Voilà son secret : ce n'est *pas* ce que tu croyais. C'est +l'inverse+.",
-      "vo": "[firm, matter-of-fact] Voilà son secret : ce n'est pas ce que tu croyais. C'est l'inverse."
+      "text": "Voilà le piège : un obus raté n'est *pas* un obus mort. En vieillissant, son explosif peut devenir plus +sensible+ au choc.",
+      "vo": "[firm, matter-of-fact] Voilà le piège : un obus raté n'est pas un obus mort. En vieillissant, son explosif peut devenir plus sensible au choc.",
+      "voir": "Côte à côte : à gauche l'obus de 1916 neuf, son explosif d'un seul bloc ; à droite le même, rouillé, son explosif en grains qui virent au rouge ; sur « choc », un petit coup de soc fait frissonner tous les grains de droite ; le nom du compte s'allume."
     },
     {
       "id": "comment",
       "hold": 0.3,
-      "text": "Et la question du début ? Sa réponse, en une phrase. En +commentaire+ : toi, tu savais lire ça… ou *pas* ?",
-      "vo": "[conversational, curious] Et la question du début ? [short pause] Sa réponse, en une phrase. [short pause] En commentaire : toi, tu savais lire ça... ou pas ?",
+      "text": "Pourquoi le tien ne s'éteint pas ? Parce qu'un raté garde tout : sa charge… et sa fusée, peut-être armée. En +commentaire+ : l'obus sur la cheminée de ton grand-père, tu le *gardes*… ou tu appelles les +démineurs+ ?",
+      "vo": "[conversational, curious] Pourquoi le tien ne s'éteint pas ? [short pause] Parce qu'un raté garde tout : sa charge... et sa fusée, peut-être armée. [short pause] En commentaire : l'obus sur la cheminée de ton grand-père, tu le gardes... ou tu appelles les démineurs ?",
       "voAlt": [
-        "[curious] Et la question du début ? [short pause] Sa réponse, en une phrase. [short pause] En commentaire : toi, tu savais lire ça... ou pas ?"
-      ]
+        "[curious] Pourquoi le tien ne s'éteint pas ? [short pause] Parce qu'un raté garde tout : sa charge... et sa fusée, peut-être armée. [short pause] En commentaire : l'obus sur la cheminée de ton grand-père, tu le gardes... ou tu appelles les démineurs ?"
+      ],
+      "voir": "Retour à l'obus sous le soc, aux rayons X : la charge intacte s'allume, puis la fusée, ses verrous ouverts ou fermés en alternance, un point d'interrogation sur l'état ; puis l'obus sur la cheminée d'un salon, et les deux cases « Je le garde » contre « Démineurs »."
     },
     {
       "id": "like",
-      "text": "+Like+ : une raison tirée de l'histoire, pour quelqu'un d'autre.",
-      "vo": "[warm, conversational] Like : [short pause] une raison tirée de l'histoire, pour quelqu'un d'autre.",
+      "text": "+Like+ : pour ton ami qui garde un vieil obus sur sa *cheminée*.",
+      "vo": "[warm, conversational] Like : [short pause] pour ton ami qui garde un vieil obus sur sa cheminée.",
       "voAlt": [
-        "[firm, matter-of-fact] Like : [short pause] une raison tirée de l'histoire, pour quelqu'un d'autre."
-      ]
+        "[firm, matter-of-fact] Like : [short pause] pour ton ami qui garde un vieil obus sur sa cheminée."
+      ],
+      "voir": "Un salon le soir, aux rayons X : sur la cheminée, une douille et un obus rouillé en décoration, la fusée encore vissée ; chevrons vers le bouton like."
     },
     {
       "id": "abo",
       "hold": 0.2,
-      "text": "+Abonne-toi+ : prochain dossier, un seul fait, et il *menace*.",
-      "vo": "[serious] Abonne-toi : [short pause] prochain dossier, un seul fait, et il menace."
+      "text": "+Abonne-toi+ : prochain dossier, ta *bouilloire*. Elle s'éteint quand l'eau bout… sans aucun +thermomètre+.",
+      "vo": "[serious] Abonne-toi : [short pause] prochain dossier, ta bouilloire. Elle s'éteint quand l'eau bout... sans aucun thermomètre.",
+      "voir": "Panneau du prochain dossier : une bouilloire aux rayons X, la vapeur qui monte dans son conduit vers un petit disque, « S'abonner pour l'ouvrir », ses chevrons."
     },
     {
       "id": "boucle",
-      "text": "Ici, tout commence toujours par…",
-      "vo": "[calm] Ici, tout commence toujours par,"
+      "text": "Et demain, dans un champ…",
+      "vo": "[calm] Et demain, dans un champ,",
+      "voir": "On redescend au ras du sillon au soleil bas, la charrue qui avance vers l'obus encore enfoui : la dernière image raccorde sur la première."
     }
   ],
   "cues": {
-    "choc": "accroche:glisse",
-    "tobench": "ouvre:on-0.14",
-    "explode": "ouvre:on",
+    "choc": "accroche:obus",
+    "explose": "accroche:exploser",
+    "partir": "accroche:partir",
+    "fig500": "promesse:500",
+    "tien": "promesse:tien",
+    "moteur": "scene:moteur",
+    "soc": "scene:soc",
+    "acier": "scene:l'acier",
+    "tobench": "ouvre-0.12",
+    "explode": "ouvre:l'ouvre",
+    "corps": "eclate:corps",
+    "explosif": "eclate:d'explosif",
+    "fusee": "eclate:fusée",
+    "percuteur": "eclate:percuteur",
+    "detonateur": "eclate:détonateur",
+    "relais": "eclate:relais",
+    "charge": "eclate:charge",
+    "coeur": "eclate:cœur",
+    "verrous": "eclate:verrous",
+    "tir": "eclate:tir",
+    "tosection": "principe-0.12",
+    "interrupteur": "principe:d'interrupteur",
+    "reveille": "principe:réveille",
+    "acceleration": "principe:l'accélération",
+    "recule": "principe:reculer",
+    "rotation": "principe:rotation",
+    "ecarte": "principe:écarte",
+    "milliers": "principe:milliers",
+    "torepos": "repos-0.12",
+    "bloquent": "repos:bloquent",
+    "route": "repos:route",
+    "dort": "repos:dort",
+    "guerre": "repos:quatorze",
+    "milliard": "repos:milliard",
+    "unsur4": "repos:quatre",
+    "tien2": "repos:tien",
+    "armer": "repos:s'armer",
+    "champ": "repos:champ",
     "tozero": "zero-0.12",
-    "trigger": "reponse:réagit-0.05",
+    "reflexe": "zero:réflexe",
+    "sortir": "zero:sortir",
+    "fig4sur5": "zero:quatre",
+    "touche": "zero:touché",
+    "toreponse": "reponse-0.12",
+    "stops": "reponse:s'arrête",
+    "coupes": "reponse:coupes",
+    "deplaces": "reponse:déplaces",
+    "previens": "reponse:préviens",
+    "demineurs": "reponse:démineurs",
+    "loin": "reponse:loin",
+    "trigger": "reponse:part-0.05",
     "toverdict": "chute-0.12",
     "verdict": "chute:pas",
+    "tochute": "chute:un-0.12",
+    "mort": "chute:mort",
+    "vieillissant": "chute:vieillissant",
+    "sensible": "chute:sensible",
+    "coup": "chute:choc",
     "tocta": "comment-0.12",
+    "garde": "comment:garde",
+    "armee": "comment:armée",
+    "commentaire": "comment:commentaire",
+    "qobus": "comment:obus",
+    "gardes": "comment:gardes",
+    "demineursQ": "comment:démineurs",
+    "cheminee": "like:cheminée",
+    "prochain": "abo:prochain",
+    "bouilloire": "abo:bouilloire",
     "toloop": "boucle-0.12",
-    "rewind": "boucle:toujours"
+    "rewind": "boucle:dans"
   },
   "bedVolume": 0.8,
-  "sons": [],
+  "sons": [
+    {
+      "id": "070-soc-obus",
+      "image": "le soc de la charrue percute l'ogive rouillée de l'obus dans la terre (accroche « heurte », scène, boucle)",
+      "duree": 2,
+      "prompt": "Steel plough share striking a rusted iron artillery shell buried in heavy wet soil: one dull metallic clank with gritty scrape of earth and stones, clods falling, close-mic at ground level outdoors, isolated, no music"
+    },
+    {
+      "id": "070-tracteur-ralenti",
+      "image": "le tracteur au ralenti dans le champ, puis la clé qui coupe le moteur (scène « tourne encore », zéro, réponse « tu coupes le moteur »)",
+      "duree": 5,
+      "prompt": "Farm tractor diesel engine idling in an open field, steady low rumble with a slight rattle, then the key turned and the engine shuts off with a last shudder and silence, medium-close outdoors, isolated, no music"
+    },
+    {
+      "id": "070-canon-75",
+      "image": "les canons de 1916 qui tirent, l'obus jaillit du tube (principe « le tir », repos « tirés »)",
+      "duree": 3,
+      "prompt": "World War One field gun firing a single shot: sharp heavy cannon blast with a short rolling echo across open countryside, medium distance, isolated, no music"
+    },
+    {
+      "id": "070-verrous-fusee",
+      "image": "dans la fusée, la masselotte recule et les verrous s'écartent (principe, éclaté « verrous »)",
+      "reprend": "clic-mecanisme"
+    },
+    {
+      "id": "070-petardement",
+      "image": "la destruction de l'obus par les démineurs, loin de tout : la colonne de terre et de feu au loin (réponse « il part »)",
+      "duree": 4,
+      "prompt": "Controlled demolition of an old buried artillery shell heard from far away: one deep muffled boom with a thump of earth thrown up and a long fading rumble over empty fields, distant, isolated, no music"
+    },
+    {
+      "id": "070-caisse-cahote",
+      "image": "la caisse de l’obus de 1916 cahote en route, la fusée ne bouge pas (repos « en route, elle dort », 40,7 → 41,9)",
+      "duree": 2,
+      "prompt": "Wooden ammunition crate jolting on a horse-drawn cart over a rough dirt road: a few dull wooden knocks and creaks, a heavy steel shell shifting slightly inside, close-mic outdoors, isolated, no music",
+      "reserve": true
+    }
+  ],
   "sfx": [
     {
       "type": "space",
@@ -166,18 +319,99 @@
     },
     {
       "type": "sample",
+      "file": "amb-vent.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -30,
+      "curve": [
+        [
+          0,
+          1
+        ],
+        [
+          "tobench-0.04",
+          1
+        ],
+        [
+          "tobench",
+          0
+        ],
+        [
+          42.15,
+          0
+        ],
+        [
+          42.2,
+          0.7
+        ],
+        [
+          47.15,
+          0.7
+        ],
+        [
+          47.2,
+          1
+        ],
+        [
+          "tochute-0.05",
+          1
+        ],
+        [
+          "tochute",
+          0
+        ],
+        [
+          "tocta-0.04",
+          0
+        ],
+        [
+          "tocta",
+          1
+        ],
+        [
+          80.55,
+          1
+        ],
+        [
+          80.6,
+          0
+        ],
+        [
+          "toloop-0.05",
+          0
+        ],
+        [
+          "toloop",
+          1
+        ]
+      ]
+    },
+    {
+      "type": "sample",
       "file": "amb-tension.wav",
       "loop": true,
       "from": 0,
-      "gain": -16,
+      "gain": -24,
       "curve": [
         [
           0,
           0.8
         ],
         [
+          "tobench",
+          0.8
+        ],
+        [
           "explode",
+          0.35
+        ],
+        [
+          "torepos",
           0.5
+        ],
+        [
+          47.2,
+          0.7
         ],
         [
           "tozero",
@@ -193,10 +427,18 @@
         ],
         [
           "tocta",
-          0.4
+          0.3
         ],
         [
-          "rewind",
+          "like",
+          0.2
+        ],
+        [
+          "abo",
+          0.15
+        ],
+        [
+          "toloop",
           0.8
         ]
       ]
@@ -205,7 +447,37 @@
       "type": "sample",
       "file": "sig-dossier.wav",
       "at": 0.02,
+      "dur": 1.4,
+      "fade": 0.8,
+      "gain": -10,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "CR03-debris-aile.wav",
+      "at": 0.02,
+      "dur": 0.34,
+      "fade": 0.14,
       "gain": -8,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "070-tracteur-ralenti.wav",
+      "loop": true,
+      "from": 10.1,
+      "to": 11.45,
+      "fade": 0.25,
+      "gain": -22,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "CR03-debris-aile.wav",
+      "at": 11.22,
+      "dur": 0.32,
+      "fade": 0.12,
+      "gain": -9,
       "bus": "main"
     },
     {
@@ -214,7 +486,7 @@
       "at": "ouvre-0.7",
       "to": "ouvre-0.04",
       "offset": 0.6,
-      "gain": -18
+      "gain": -20
     },
     {
       "type": "hush",
@@ -235,45 +507,167 @@
       "file": "sig-ouverture.wav",
       "at": "ouvre$+0.38",
       "offset": 1.75,
-      "gain": -2,
-      "bus": "main",
       "dur": 0.55,
-      "fade": 0.2
+      "fade": 0.2,
+      "gain": -2,
+      "bus": "main"
     },
     {
       "type": "sample",
-      "file": "riser.wav",
-      "at": "tozero-2",
-      "to": "tozero",
-      "offset": 1.5,
-      "gain": -22
+      "file": "070-canon-75.wav",
+      "at": "principe:tir",
+      "dur": 1.1,
+      "fade": 0.6,
+      "gain": -10
+    },
+    {
+      "type": "sample",
+      "file": "clic-mecanisme.wav",
+      "at": "principe:verrou$+0.02",
+      "dur": 0.35,
+      "fade": 0.1,
+      "gain": -8,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "clic-mecanisme.wav",
+      "at": "principe:autres$+0.03",
+      "dur": 0.35,
+      "fade": 0.1,
+      "gain": -9,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "070-petardement.wav",
+      "at": 42.5,
+      "dur": 2.6,
+      "fade": 1.2,
+      "gain": -16,
+      "pan": -0.3
+    },
+    {
+      "type": "sample",
+      "file": "070-tracteur-ralenti.wav",
+      "loop": true,
+      "from": 48.3,
+      "to": 51.05,
+      "fade": 0.7,
+      "gain": -24,
+      "bus": "fx",
+      "curve": [
+        [
+          48.3,
+          0.5
+        ],
+        [
+          "tozero",
+          1
+        ]
+      ]
     },
     {
       "type": "sample",
       "file": "impact-lourd.wav",
       "at": "tozero",
-      "gain": -17,
-      "bus": "main"
-    },
-    {
-      "type": "sample",
-      "file": "impact-lourd.wav",
-      "at": "trigger",
+      "dur": 0.3,
+      "fade": 0.15,
       "gain": -15,
       "bus": "main"
     },
     {
       "type": "sample",
+      "file": "070-tracteur-ralenti.wav",
+      "loop": true,
+      "from": 55.45,
+      "to": 57.55,
+      "fade": 0.35,
+      "gain": -22,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "070-tracteur-ralenti.wav",
+      "at": 57.35,
+      "offset": 4.45,
+      "dur": 0.6,
+      "fade": 0.15,
+      "gain": -18
+    },
+    {
+      "type": "sample",
+      "file": "070-petardement.wav",
+      "at": "trigger",
+      "dur": 1,
+      "fade": 0.3,
+      "gain": -6,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "070-petardement.wav",
+      "at": "trigger+1",
+      "offset": 1,
+      "dur": 0.85,
+      "fade": 0.5,
+      "gain": -12
+    },
+    {
+      "type": "sample",
       "file": "impact-sec.wav",
-      "at": "verdict",
-      "gain": -15
+      "at": "tochute-0.03",
+      "dur": 0.36,
+      "fade": 0.16,
+      "gain": -14,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "clic-mecanisme.wav",
+      "at": "comment:armée$+0.04",
+      "dur": 0.35,
+      "fade": 0.1,
+      "gain": -9,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "070-tracteur-ralenti.wav",
+      "loop": true,
+      "from": "toloop",
+      "to": 92,
+      "fade": 0.4,
+      "gain": -26,
+      "bus": "fx"
     },
     {
       "type": "sample",
       "file": "sig-boucle.wav",
-      "at": "rewind",
-      "gain": -8,
-      "offset": 0.6
+      "at": "boucle$-0.97",
+      "dur": 1.86,
+      "fade": 0.06,
+      "gain": -9,
+      "bus": "main"
     }
-  ]
+  ],
+  "coverAvant": {
+    "at": "eclate$",
+    "title": [
+      "L'obus",
+      "de 14-18"
+    ],
+    "cam": {
+      "tx": 4.6,
+      "ty": 19.9,
+      "tz": 0,
+      "d": 165,
+      "az": -20,
+      "el": 30,
+      "shift": -430,
+      "side": 0,
+      "fov": 28,
+      "roll": 0
+    }
+  }
 }
