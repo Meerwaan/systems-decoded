@@ -15318,6 +15318,11 @@
           "nom": "rendu",
           "debut": "2026-12-10T20:58:54.351Z",
           "fin": "2026-12-10T21:04:55.295Z"
+        },
+        {
+          "nom": "blender-heros",
+          "debut": "2026-12-11T16:42:39.112Z",
+          "fin": "2026-12-11T17:07:18.903Z"
         }
       ],
       "agents": [
@@ -15555,6 +15560,17 @@
           "nom": "cover",
           "debut": "2026-12-10T23:18:33.486Z",
           "fin": "2026-12-10T23:21:54.026Z"
+        },
+        {
+          "nom": "blender-kit",
+          "debut": "2026-12-11T02:32:27.880Z",
+          "note": "pilote Blender 072 (session side)",
+          "fin": "2026-12-11T03:09:12.497Z"
+        },
+        {
+          "nom": "blender-rendu",
+          "debut": "2026-12-11T03:09:12.497Z",
+          "fin": "2026-12-11T07:23:22.422Z"
         }
       ],
       "agents": [
@@ -15939,6 +15955,1276 @@
           "hebdo": 74
         }
       ]
+    },
+    "078": {
+      "etapes": [
+        {
+          "nom": "faits",
+          "debut": "2026-12-12T20:55:52.987Z",
+          "fin": "2026-12-12T20:59:33.834Z"
+        },
+        {
+          "nom": "script",
+          "debut": "2026-12-12T20:59:33.834Z",
+          "fin": "2026-12-12T21:17:33.260Z"
+        },
+        {
+          "nom": "contre-verif",
+          "debut": "2026-12-12T21:17:33.260Z",
+          "fin": "2026-12-12T21:59:07.391Z"
+        },
+        {
+          "nom": "voix",
+          "debut": "2026-12-12T21:59:07.391Z"
+        }
+      ],
+      "agents": [
+        {
+          "nom": "faits",
+          "genre": "autre",
+          "jetons": 87462
+        },
+        {
+          "nom": "scenariste",
+          "genre": "autre",
+          "jetons": 129008
+        },
+        {
+          "nom": "contre-verif",
+          "genre": "autre",
+          "jetons": 62737
+        }
+      ],
+      "jauges": []
+    },
+    "074": {
+      "etapes": [
+        {
+          "nom": "faits",
+          "debut": "2026-12-12T20:55:53.567Z",
+          "fin": "2026-12-12T21:00:12.108Z"
+        },
+        {
+          "nom": "script",
+          "debut": "2026-12-12T21:00:12.108Z",
+          "fin": "2026-12-12T21:17:32.605Z"
+        },
+        {
+          "nom": "contre-verif",
+          "debut": "2026-12-12T21:17:32.605Z",
+          "fin": "2026-12-12T21:59:11.393Z"
+        },
+        {
+          "nom": "voix",
+          "debut": "2026-12-12T21:59:11.393Z",
+          "fin": "2026-12-13T01:43:08.650Z"
+        },
+        {
+          "nom": "decors",
+          "debut": "2026-12-13T01:43:08.650Z",
+          "fin": "2026-12-13T01:43:37.516Z"
+        },
+        {
+          "nom": "decors",
+          "debut": "2026-12-13T01:43:37.516Z",
+          "fin": "2026-12-13T03:20:20.394Z"
+        },
+        {
+          "nom": "decors",
+          "debut": "2026-12-13T03:20:20.394Z",
+          "fin": "2026-12-13T04:14:47.304Z"
+        },
+        {
+          "nom": "passe",
+          "debut": "2026-12-13T04:14:47.304Z",
+          "fin": "2026-12-13T05:02:10.833Z"
+        },
+        {
+          "nom": "decors",
+          "debut": "2026-12-13T06:43:11.324Z",
+          "fin": "2026-12-13T06:43:37.489Z"
+        },
+        {
+          "nom": "passe",
+          "debut": "2026-12-13T06:43:37.489Z",
+          "fin": "2026-12-13T06:59:28.469Z"
+        },
+        {
+          "nom": "actes",
+          "debut": "2026-12-13T07:20:08.291Z",
+          "fin": "2026-12-13T07:46:31.767Z"
+        },
+        {
+          "nom": "relecture",
+          "debut": "2026-12-13T07:46:31.767Z",
+          "fin": "2026-12-13T07:51:49.980Z"
+        },
+        {
+          "nom": "brouillon",
+          "debut": "2026-12-13T07:51:49.980Z",
+          "fin": "2026-12-13T08:19:04.942Z"
+        },
+        {
+          "nom": "rendu",
+          "debut": "2026-12-13T08:19:04.942Z",
+          "fin": "2026-12-13T08:26:03.168Z"
+        }
+      ],
+      "agents": [
+        {
+          "nom": "faits",
+          "genre": "autre",
+          "jetons": 106901
+        },
+        {
+          "nom": "scenariste",
+          "genre": "autre",
+          "jetons": 138919
+        },
+        {
+          "nom": "contre-verif",
+          "genre": "autre",
+          "jetons": 66896
+        },
+        {
+          "nom": "architecte",
+          "genre": "architecte",
+          "modele": "opus",
+          "jetons": 253844,
+          "minutes": 21,
+          "outils": 49,
+          "images": 3
+        },
+        {
+          "nom": "decor-habitacle",
+          "genre": "decor",
+          "modele": "opus",
+          "jetons": 304599,
+          "minutes": 31,
+          "outils": 59,
+          "images": 11
+        },
+        {
+          "nom": "decor-portiere",
+          "genre": "decor",
+          "modele": "opus",
+          "jetons": 278604,
+          "minutes": 25,
+          "outils": 53,
+          "images": 66
+        },
+        {
+          "nom": "decor-levevitre",
+          "genre": "decor",
+          "modele": "opus",
+          "jetons": 230095,
+          "minutes": 18,
+          "outils": 42,
+          "images": 41
+        },
+        {
+          "nom": "decor-habitacle-p2",
+          "genre": "decor",
+          "modele": "opus",
+          "jetons": 190151,
+          "minutes": 17,
+          "outils": 45,
+          "images": 10
+        },
+        {
+          "nom": "retoucheur-porte-p2",
+          "genre": "retoucheur",
+          "modele": "opus",
+          "jetons": 192197,
+          "minutes": 16,
+          "outils": 55,
+          "images": 11
+        },
+        {
+          "nom": "retoucheur-porte-p3",
+          "genre": "retoucheur",
+          "modele": "opus",
+          "jetons": 223285,
+          "minutes": 14,
+          "outils": 53,
+          "images": 10
+        },
+        {
+          "nom": "decor-habitacle-p3",
+          "genre": "decor",
+          "modele": "opus",
+          "jetons": 188659,
+          "minutes": 16,
+          "outils": 54,
+          "images": 17
+        },
+        {
+          "nom": "decorateur",
+          "genre": "decorateur",
+          "modele": "opus",
+          "jetons": 163302,
+          "minutes": 10,
+          "outils": 38,
+          "images": 10
+        },
+        {
+          "nom": "chef-de-production",
+          "genre": "autre",
+          "jetons": 199239
+        },
+        {
+          "nom": "retoucheur-A-p3",
+          "genre": "retoucheur",
+          "modele": "opus",
+          "jetons": 197790,
+          "minutes": 13,
+          "outils": 46,
+          "images": 7
+        },
+        {
+          "nom": "retoucheur-B-p3",
+          "genre": "retoucheur",
+          "modele": "opus",
+          "jetons": 159741,
+          "minutes": 13,
+          "outils": 45,
+          "images": 10
+        },
+        {
+          "nom": "retoucheur",
+          "genre": "autre",
+          "jetons": 26658
+        },
+        {
+          "nom": "retoucheur-passe4",
+          "genre": "autre"
+        },
+        {
+          "nom": "acte1",
+          "genre": "autre",
+          "jetons": 175696
+        },
+        {
+          "nom": "acte2",
+          "genre": "autre",
+          "jetons": 200312
+        },
+        {
+          "nom": "acte3",
+          "genre": "autre",
+          "jetons": 176100
+        },
+        {
+          "nom": "fin",
+          "genre": "autre",
+          "jetons": 158844
+        },
+        {
+          "nom": "monteur-son",
+          "genre": "autre",
+          "jetons": 117044
+        }
+      ],
+      "jauges": [
+        {
+          "t": "2026-12-13T01:43:38.146Z",
+          "quoi": "",
+          "session": 1,
+          "hebdo": 12
+        },
+        {
+          "t": "2026-12-13T05:02:10.184Z",
+          "quoi": "",
+          "session": 76,
+          "hebdo": 22
+        },
+        {
+          "t": "2026-12-13T06:43:10.681Z",
+          "quoi": "",
+          "session": 0,
+          "hebdo": 22
+        },
+        {
+          "t": "2026-12-13T06:43:38.133Z",
+          "quoi": "",
+          "session": 0,
+          "hebdo": 22
+        },
+        {
+          "t": "2026-12-13T06:59:27.829Z",
+          "quoi": "",
+          "session": 14,
+          "hebdo": 24
+        },
+        {
+          "t": "2026-12-13T06:59:44.871Z",
+          "quoi": "",
+          "session": 14,
+          "hebdo": 24
+        }
+      ]
+    },
+    "076": {
+      "etapes": [
+        {
+          "nom": "faits",
+          "debut": "2026-12-12T20:55:55.833Z",
+          "fin": "2026-12-12T20:59:49.541Z"
+        },
+        {
+          "nom": "script",
+          "debut": "2026-12-12T20:59:49.541Z",
+          "fin": "2026-12-12T21:17:32.679Z"
+        },
+        {
+          "nom": "contre-verif",
+          "debut": "2026-12-12T21:17:32.679Z",
+          "fin": "2026-12-12T22:03:48.173Z"
+        },
+        {
+          "nom": "voix",
+          "debut": "2026-12-12T22:03:48.173Z",
+          "fin": "2026-12-13T01:57:58.485Z"
+        },
+        {
+          "nom": "script",
+          "debut": "2026-12-13T01:57:58.485Z",
+          "fin": "2026-12-13T03:21:14.665Z"
+        },
+        {
+          "nom": "voix",
+          "debut": "2026-12-13T03:21:14.665Z",
+          "fin": "2026-12-13T06:45:09.201Z"
+        },
+        {
+          "nom": "decors",
+          "debut": "2026-12-13T06:45:09.201Z",
+          "fin": "2026-12-13T06:45:40.181Z"
+        },
+        {
+          "nom": "decors",
+          "debut": "2026-12-13T06:45:40.181Z",
+          "fin": "2026-12-13T08:06:52.151Z"
+        },
+        {
+          "nom": "actes",
+          "debut": "2026-12-13T11:45:08.898Z",
+          "fin": "2026-12-13T11:45:33.890Z"
+        },
+        {
+          "nom": "actes",
+          "debut": "2026-12-13T11:45:33.890Z",
+          "fin": "2026-12-13T12:21:57.048Z"
+        },
+        {
+          "nom": "son",
+          "debut": "2026-12-13T12:21:57.048Z",
+          "fin": "2026-12-13T12:27:41.852Z"
+        },
+        {
+          "nom": "relecture",
+          "debut": "2026-12-13T12:27:41.852Z",
+          "fin": "2026-12-13T12:48:48.717Z"
+        },
+        {
+          "nom": "brouillon",
+          "debut": "2026-12-13T13:03:27.443Z",
+          "fin": "2026-12-13T13:13:15.678Z"
+        },
+        {
+          "nom": "rendu",
+          "debut": "2026-12-13T13:13:15.678Z",
+          "fin": "2026-12-13T13:21:16.200Z"
+        }
+      ],
+      "agents": [
+        {
+          "nom": "faits",
+          "genre": "autre",
+          "jetons": 95533
+        },
+        {
+          "nom": "scenariste",
+          "genre": "autre",
+          "jetons": 123629
+        },
+        {
+          "nom": "contre-verif",
+          "genre": "autre",
+          "jetons": 64352
+        },
+        {
+          "nom": "architecte",
+          "genre": "architecte",
+          "modele": "opus",
+          "jetons": 261051,
+          "minutes": 19,
+          "outils": 55,
+          "images": 3
+        },
+        {
+          "nom": "decor-douche",
+          "genre": "decor",
+          "modele": "opus",
+          "jetons": 270355,
+          "minutes": 26,
+          "outils": 50,
+          "images": 13
+        },
+        {
+          "nom": "decor-mitigeur",
+          "genre": "decor",
+          "modele": "opus",
+          "jetons": 227379,
+          "minutes": 20,
+          "outils": 35,
+          "images": 33
+        },
+        {
+          "nom": "decor-douche-p2",
+          "genre": "decor",
+          "modele": "opus",
+          "jetons": 184160,
+          "minutes": 18,
+          "outils": 61,
+          "images": 14
+        },
+        {
+          "nom": "decor-mitigeur-p2",
+          "genre": "decor",
+          "modele": "opus",
+          "jetons": 135557,
+          "minutes": 11,
+          "outils": 24,
+          "images": 7
+        },
+        {
+          "nom": "decor-mitigeur-p3",
+          "genre": "decor",
+          "modele": "opus",
+          "jetons": 116241,
+          "minutes": 10,
+          "outils": 26,
+          "images": 38
+        },
+        {
+          "nom": "decor-douche-p3",
+          "genre": "decor",
+          "modele": "opus",
+          "jetons": 143500,
+          "minutes": 12,
+          "outils": 45,
+          "images": 8
+        },
+        {
+          "nom": "chef-de-production",
+          "genre": "autre",
+          "jetons": 1265000
+        },
+        {
+          "nom": "retoucheur",
+          "genre": "retoucheur",
+          "jetons": 165000,
+          "modele": "opus",
+          "minutes": 16,
+          "outils": 59,
+          "images": 60
+        },
+        {
+          "nom": "acte2",
+          "genre": "acte",
+          "modele": "opus",
+          "jetons": 173727,
+          "minutes": 12,
+          "outils": 42,
+          "images": 40
+        },
+        {
+          "nom": "acte2b",
+          "genre": "acte",
+          "modele": "opus",
+          "jetons": 180402,
+          "minutes": 12,
+          "outils": 36,
+          "images": 44
+        },
+        {
+          "nom": "acte3",
+          "genre": "acte",
+          "modele": "opus",
+          "jetons": 171833,
+          "minutes": 12,
+          "outils": 39,
+          "images": 26
+        },
+        {
+          "nom": "acte1",
+          "genre": "acte",
+          "modele": "opus",
+          "jetons": 170443,
+          "minutes": 11,
+          "outils": 29,
+          "images": 32
+        },
+        {
+          "nom": "fin",
+          "genre": "acte",
+          "modele": "opus",
+          "jetons": 169307,
+          "minutes": 11,
+          "outils": 35,
+          "images": 26
+        },
+        {
+          "nom": "monteur-son",
+          "genre": "monteur-son",
+          "modele": "opus",
+          "jetons": 119175,
+          "minutes": 5,
+          "outils": 29,
+          "images": 0
+        }
+      ],
+      "jauges": [
+        {
+          "t": "2026-12-13T06:45:08.558Z",
+          "quoi": "",
+          "session": 3,
+          "hebdo": 23
+        },
+        {
+          "t": "2026-12-13T06:45:39.543Z",
+          "quoi": "",
+          "session": 3,
+          "hebdo": 23
+        },
+        {
+          "t": "2026-12-13T08:06:51.480Z",
+          "quoi": "",
+          "session": 63,
+          "hebdo": 31
+        },
+        {
+          "t": "2026-12-13T11:45:08.204Z",
+          "quoi": "",
+          "session": 0,
+          "hebdo": 33
+        },
+        {
+          "t": "2026-12-13T11:45:34.522Z",
+          "quoi": "",
+          "session": 0,
+          "hebdo": 33
+        },
+        {
+          "t": "2026-12-13T12:48:47.972Z",
+          "quoi": "",
+          "session": 22,
+          "hebdo": 36
+        }
+      ]
+    },
+    "077": {
+      "etapes": [
+        {
+          "nom": "faits",
+          "debut": "2026-12-12T20:55:57.217Z",
+          "fin": "2026-12-12T20:59:34.749Z"
+        },
+        {
+          "nom": "script",
+          "debut": "2026-12-12T20:59:34.749Z",
+          "fin": "2026-12-12T21:17:32.848Z"
+        },
+        {
+          "nom": "contre-verif",
+          "debut": "2026-12-12T21:17:32.848Z",
+          "fin": "2026-12-12T21:59:06.274Z"
+        },
+        {
+          "nom": "voix",
+          "debut": "2026-12-12T21:59:06.274Z",
+          "fin": "2026-12-12T22:05:50.934Z"
+        },
+        {
+          "nom": "sons",
+          "debut": "2026-12-12T22:05:50.934Z",
+          "fin": "2026-12-12T22:07:01.792Z"
+        },
+        {
+          "nom": "script",
+          "debut": "2026-12-13T01:57:59.118Z",
+          "fin": "2026-12-13T03:22:00.086Z"
+        },
+        {
+          "nom": "voix",
+          "debut": "2026-12-13T03:22:00.086Z"
+        }
+      ],
+      "agents": [
+        {
+          "nom": "faits",
+          "genre": "autre",
+          "jetons": 80201
+        },
+        {
+          "nom": "scenariste",
+          "genre": "autre",
+          "jetons": 139120
+        },
+        {
+          "nom": "contre-verif",
+          "genre": "autre",
+          "jetons": 76679
+        }
+      ],
+      "jauges": []
+    },
+    "075": {
+      "etapes": [
+        {
+          "nom": "faits",
+          "debut": "2026-12-12T20:55:58.018Z",
+          "fin": "2026-12-12T21:00:10.641Z"
+        },
+        {
+          "nom": "script",
+          "debut": "2026-12-12T21:00:10.641Z",
+          "fin": "2026-12-12T21:17:32.764Z"
+        },
+        {
+          "nom": "contre-verif",
+          "debut": "2026-12-12T21:17:32.764Z",
+          "fin": "2026-12-12T22:03:45.694Z"
+        },
+        {
+          "nom": "voix",
+          "debut": "2026-12-12T22:03:45.694Z",
+          "fin": "2026-12-13T06:45:06.022Z"
+        },
+        {
+          "nom": "decors",
+          "debut": "2026-12-13T06:45:06.022Z",
+          "fin": "2026-12-13T06:45:32.092Z"
+        },
+        {
+          "nom": "decors",
+          "debut": "2026-12-13T06:45:32.092Z",
+          "fin": "2026-12-13T08:00:08.482Z"
+        },
+        {
+          "nom": "actes",
+          "debut": "2026-12-13T08:00:08.482Z",
+          "fin": "2026-12-13T08:31:18.841Z"
+        },
+        {
+          "nom": "son",
+          "debut": "2026-12-13T08:31:18.841Z",
+          "fin": "2026-12-13T08:39:32.717Z"
+        },
+        {
+          "nom": "relecture",
+          "debut": "2026-12-13T08:39:32.717Z",
+          "fin": "2026-12-13T11:45:19.908Z"
+        },
+        {
+          "nom": "passe",
+          "debut": "2026-12-13T11:45:19.908Z",
+          "fin": "2026-12-13T12:06:34.839Z"
+        },
+        {
+          "nom": "brouillon",
+          "debut": "2026-12-13T12:06:34.839Z",
+          "fin": "2026-12-13T12:10:20.059Z"
+        },
+        {
+          "nom": "rendu",
+          "debut": "2026-12-13T12:10:20.059Z",
+          "fin": "2026-12-13T12:16:27.613Z"
+        }
+      ],
+      "agents": [
+        {
+          "nom": "faits",
+          "genre": "autre",
+          "jetons": 92866
+        },
+        {
+          "nom": "scenariste",
+          "genre": "autre",
+          "jetons": 137446
+        },
+        {
+          "nom": "contre-verif",
+          "genre": "autre",
+          "jetons": 63611
+        },
+        {
+          "nom": "architecte",
+          "genre": "architecte",
+          "modele": "opus",
+          "jetons": 279825,
+          "minutes": 21,
+          "outils": 48,
+          "images": 18
+        },
+        {
+          "nom": "decor-salon",
+          "genre": "decor",
+          "modele": "opus",
+          "jetons": 245772,
+          "minutes": 18,
+          "outils": 36,
+          "images": 28
+        },
+        {
+          "nom": "decor-prise",
+          "genre": "decor",
+          "modele": "opus",
+          "jetons": 266881,
+          "minutes": 25,
+          "outils": 35,
+          "images": 30
+        },
+        {
+          "nom": "retoucheur-decors",
+          "genre": "retoucheur",
+          "modele": "opus",
+          "jetons": 167377,
+          "minutes": 13,
+          "outils": 45,
+          "images": 11
+        },
+        {
+          "nom": "decorateur",
+          "genre": "decorateur",
+          "modele": "opus",
+          "jetons": 165833,
+          "minutes": 9,
+          "outils": 43,
+          "images": 6
+        },
+        {
+          "nom": "retoucheur-decors-p3",
+          "genre": "retoucheur",
+          "modele": "opus",
+          "jetons": 150372,
+          "minutes": 9,
+          "outils": 43,
+          "images": 9
+        },
+        {
+          "nom": "chef-de-production",
+          "genre": "autre",
+          "jetons": 177105
+        },
+        {
+          "nom": "acte1",
+          "genre": "acte",
+          "modele": "opus",
+          "jetons": 185132,
+          "minutes": 10,
+          "outils": 35,
+          "images": 26
+        },
+        {
+          "nom": "acte2",
+          "genre": "acte",
+          "modele": "opus",
+          "jetons": 165811,
+          "minutes": 8,
+          "outils": 33,
+          "images": 26
+        },
+        {
+          "nom": "acte2b",
+          "genre": "acte",
+          "modele": "opus",
+          "jetons": 167294,
+          "minutes": 8,
+          "outils": 42,
+          "images": 26
+        },
+        {
+          "nom": "acte3",
+          "genre": "acte",
+          "modele": "opus",
+          "jetons": 167914,
+          "minutes": 8,
+          "outils": 35,
+          "images": 32
+        },
+        {
+          "nom": "fin",
+          "genre": "acte",
+          "modele": "opus",
+          "jetons": 189488,
+          "minutes": 10,
+          "outils": 32,
+          "images": 26
+        },
+        {
+          "nom": "monteur-son",
+          "genre": "monteur-son",
+          "modele": "opus",
+          "jetons": 143969,
+          "minutes": 8,
+          "outils": 34,
+          "images": 0
+        }
+      ],
+      "jauges": [
+        {
+          "t": "2026-12-13T06:45:32.738Z",
+          "quoi": "",
+          "session": 3,
+          "hebdo": 23
+        },
+        {
+          "t": "2026-12-13T07:58:56.023Z",
+          "quoi": "",
+          "session": 57,
+          "hebdo": 30
+        },
+        {
+          "t": "2026-12-13T08:41:24.301Z",
+          "quoi": "",
+          "session": 79,
+          "hebdo": 33
+        }
+      ]
+    },
+    "073": {
+      "etapes": [
+        {
+          "nom": "faits",
+          "debut": "2026-12-12T20:55:59.380Z",
+          "fin": "2026-12-12T21:00:26.227Z"
+        },
+        {
+          "nom": "script",
+          "debut": "2026-12-12T21:00:26.227Z",
+          "fin": "2026-12-12T21:17:32.215Z"
+        },
+        {
+          "nom": "contre-verif",
+          "debut": "2026-12-12T21:17:32.215Z",
+          "fin": "2026-12-12T21:59:03.941Z"
+        },
+        {
+          "nom": "voix",
+          "debut": "2026-12-12T21:59:03.941Z",
+          "fin": "2026-12-12T22:01:29.635Z"
+        },
+        {
+          "nom": "decors",
+          "debut": "2026-12-12T22:01:29.635Z",
+          "fin": "2026-12-12T22:01:41.351Z"
+        },
+        {
+          "nom": "decors",
+          "debut": "2026-12-12T22:01:41.351Z",
+          "fin": "2026-12-12T23:07:09.531Z"
+        },
+        {
+          "nom": "actes",
+          "debut": "2026-12-12T23:08:02.575Z",
+          "fin": "2026-12-12T23:08:14.269Z"
+        },
+        {
+          "nom": "actes",
+          "debut": "2026-12-12T23:08:14.269Z",
+          "fin": "2026-12-12T23:36:09.197Z"
+        },
+        {
+          "nom": "relecture",
+          "debut": "2026-12-12T23:36:09.197Z",
+          "fin": "2026-12-12T23:38:39.486Z"
+        },
+        {
+          "nom": "brouillon",
+          "debut": "2026-12-12T23:38:39.486Z",
+          "fin": "2026-12-12T23:55:46.852Z"
+        },
+        {
+          "nom": "passe",
+          "debut": "2026-12-12T23:55:46.852Z",
+          "fin": "2026-12-12T23:56:46.536Z"
+        },
+        {
+          "nom": "rendu",
+          "debut": "2026-12-12T23:56:46.536Z",
+          "fin": "2026-12-13T00:03:58.572Z"
+        },
+        {
+          "nom": "passe",
+          "debut": "2026-12-13T01:46:18.713Z",
+          "fin": "2026-12-13T01:47:18.361Z"
+        },
+        {
+          "nom": "decors",
+          "debut": "2026-12-13T01:47:18.361Z",
+          "fin": "2026-12-13T02:43:53.995Z"
+        },
+        {
+          "nom": "actes",
+          "debut": "2026-12-13T02:45:01.687Z",
+          "fin": "2026-12-13T02:45:45.286Z"
+        },
+        {
+          "nom": "actes",
+          "debut": "2026-12-13T02:45:45.286Z",
+          "fin": "2026-12-13T03:19:04.231Z"
+        },
+        {
+          "nom": "relecture",
+          "debut": "2026-12-13T03:19:04.231Z",
+          "fin": "2026-12-13T03:19:46.513Z"
+        },
+        {
+          "nom": "brouillon",
+          "debut": "2026-12-13T03:19:46.513Z",
+          "fin": "2026-12-13T03:35:59.383Z"
+        },
+        {
+          "nom": "rendu",
+          "debut": "2026-12-13T03:35:59.383Z",
+          "fin": "2026-12-13T03:41:54.463Z"
+        }
+      ],
+      "agents": [
+        {
+          "nom": "faits",
+          "genre": "autre",
+          "jetons": 87946
+        },
+        {
+          "nom": "scenariste",
+          "genre": "autre",
+          "jetons": 134106
+        },
+        {
+          "nom": "accroche",
+          "genre": "autre",
+          "jetons": 150000
+        },
+        {
+          "nom": "contre-verif",
+          "genre": "autre",
+          "jetons": 63437
+        },
+        {
+          "nom": "architecte",
+          "genre": "architecte",
+          "modele": "session",
+          "jetons": 284819,
+          "minutes": 21,
+          "outils": 64,
+          "images": 13
+        },
+        {
+          "nom": "decor-salle",
+          "genre": "decor",
+          "modele": "session",
+          "jetons": 247097,
+          "minutes": 22,
+          "outils": 44,
+          "images": 51
+        },
+        {
+          "nom": "decor-siphon",
+          "genre": "decor",
+          "modele": "session",
+          "jetons": 284239,
+          "minutes": 28,
+          "outils": 39,
+          "images": 38
+        },
+        {
+          "nom": "retoucheur-decors",
+          "genre": "retoucheur",
+          "modele": "session",
+          "jetons": 165439,
+          "minutes": 9,
+          "outils": 35,
+          "images": 4
+        },
+        {
+          "nom": "decorateur",
+          "genre": "decorateur",
+          "modele": "session",
+          "jetons": 164156,
+          "minutes": 10,
+          "outils": 35,
+          "images": 24
+        },
+        {
+          "nom": "chef-de-production",
+          "genre": "autre",
+          "jetons": 140558
+        },
+        {
+          "nom": "acte1",
+          "genre": "acte",
+          "modele": "opus",
+          "jetons": 112594,
+          "minutes": 6,
+          "outils": 21,
+          "images": 28
+        },
+        {
+          "nom": "acte2",
+          "genre": "acte",
+          "modele": "opus",
+          "jetons": 114343,
+          "minutes": 7,
+          "outils": 25,
+          "images": 30
+        },
+        {
+          "nom": "acte3",
+          "genre": "acte",
+          "modele": "opus",
+          "jetons": 135315,
+          "minutes": 10,
+          "outils": 31,
+          "images": 43
+        },
+        {
+          "nom": "fin",
+          "genre": "acte",
+          "modele": "opus",
+          "jetons": 130806,
+          "minutes": 9,
+          "outils": 32,
+          "images": 30
+        },
+        {
+          "nom": "acte2b",
+          "genre": "acte",
+          "modele": "opus",
+          "jetons": 119060,
+          "minutes": 7,
+          "outils": 22,
+          "images": 30
+        },
+        {
+          "nom": "monteur-son",
+          "genre": "monteur-son",
+          "modele": "opus",
+          "jetons": 128956,
+          "minutes": 6,
+          "outils": 31
+        },
+        {
+          "nom": "retoucheur",
+          "genre": "retoucheur",
+          "modele": "opus",
+          "jetons": 164831,
+          "minutes": 10,
+          "outils": 44,
+          "images": 30
+        },
+        {
+          "nom": "chef-de-production-2",
+          "genre": "autre",
+          "jetons": 149036
+        },
+        {
+          "nom": "decor-salle-v3",
+          "genre": "decor",
+          "modele": "opus",
+          "jetons": 297043,
+          "minutes": 27,
+          "outils": 42,
+          "images": 11
+        },
+        {
+          "nom": "decor-siphon-v3",
+          "genre": "decor",
+          "modele": "opus",
+          "jetons": 288336,
+          "minutes": 23,
+          "outils": 41,
+          "images": 30
+        },
+        {
+          "nom": "retoucheur-v3",
+          "genre": "retoucheur",
+          "modele": "opus",
+          "jetons": 177814,
+          "minutes": 13,
+          "outils": 62,
+          "images": 8
+        },
+        {
+          "nom": "decorateur-v3",
+          "genre": "decorateur",
+          "modele": "opus",
+          "jetons": 129305,
+          "minutes": 9,
+          "outils": 30,
+          "images": 7
+        },
+        {
+          "nom": "retoucheur-v3-p3",
+          "genre": "retoucheur",
+          "modele": "opus",
+          "jetons": 137371,
+          "minutes": 8,
+          "outils": 33,
+          "images": 7
+        },
+        {
+          "nom": "chef-de-production-3",
+          "genre": "autre",
+          "jetons": 161135
+        },
+        {
+          "nom": "chef-de-production-4",
+          "genre": "autre",
+          "jetons": 111715
+        },
+        {
+          "nom": "retoucheur-v5",
+          "genre": "retoucheur",
+          "modele": "opus",
+          "jetons": 164509,
+          "minutes": 13,
+          "outils": 59,
+          "images": 30
+        },
+        {
+          "nom": "chef-de-production-4b",
+          "genre": "autre",
+          "jetons": 128730
+        },
+        {
+          "nom": "retoucheur-v6",
+          "genre": "autre",
+          "jetons": 164057
+        }
+      ],
+      "jauges": [
+        {
+          "t": "2026-12-12T22:01:30.345Z",
+          "quoi": "",
+          "session": 32,
+          "hebdo": 7
+        },
+        {
+          "t": "2026-12-12T22:01:42.080Z",
+          "quoi": "",
+          "session": 32,
+          "hebdo": 7
+        },
+        {
+          "t": "2026-12-12T23:07:12.642Z",
+          "quoi": "",
+          "session": 52,
+          "hebdo": 10
+        },
+        {
+          "t": "2026-12-12T23:08:03.218Z",
+          "quoi": "",
+          "session": 52,
+          "hebdo": 10
+        },
+        {
+          "t": "2026-12-12T23:08:13.622Z",
+          "quoi": "",
+          "session": 52,
+          "hebdo": 10
+        },
+        {
+          "t": "2026-12-13T00:04:04.324Z",
+          "quoi": "",
+          "session": 67,
+          "hebdo": 12
+        },
+        {
+          "t": "2026-12-13T01:47:19.005Z",
+          "quoi": "",
+          "session": 5,
+          "hebdo": 12
+        },
+        {
+          "t": "2026-12-13T02:33:39.822Z",
+          "quoi": "",
+          "session": 23,
+          "hebdo": 15
+        },
+        {
+          "t": "2026-12-13T02:43:53.347Z",
+          "quoi": "",
+          "session": 25,
+          "hebdo": 15
+        },
+        {
+          "t": "2026-12-13T02:45:45.923Z",
+          "quoi": "",
+          "session": 25,
+          "hebdo": 15
+        },
+        {
+          "t": "2026-12-13T03:19:03.593Z",
+          "quoi": "",
+          "session": 34,
+          "hebdo": 16
+        },
+        {
+          "t": "2026-12-13T03:41:53.751Z",
+          "quoi": "",
+          "session": 47,
+          "hebdo": 18
+        }
+      ]
+    },
+    "079": {
+      "etapes": [
+        {
+          "nom": "faits",
+          "debut": "2026-12-12T20:56:04.412Z",
+          "fin": "2026-12-12T20:58:17.238Z"
+        },
+        {
+          "nom": "script",
+          "debut": "2026-12-12T20:58:17.238Z",
+          "fin": "2026-12-12T21:17:33.660Z"
+        },
+        {
+          "nom": "contre-verif",
+          "debut": "2026-12-12T21:17:33.660Z",
+          "fin": "2026-12-12T22:03:38.708Z"
+        },
+        {
+          "nom": "voix",
+          "debut": "2026-12-12T22:03:38.708Z",
+          "fin": "2026-12-12T22:04:22.553Z"
+        },
+        {
+          "nom": "voix",
+          "debut": "2026-12-12T22:04:22.553Z"
+        }
+      ],
+      "agents": [
+        {
+          "nom": "faits",
+          "genre": "autre",
+          "jetons": 68718
+        },
+        {
+          "nom": "scenariste",
+          "genre": "autre",
+          "jetons": 121212
+        },
+        {
+          "nom": "contre-verif",
+          "genre": "autre",
+          "jetons": 64888
+        }
+      ],
+      "jauges": []
     }
   }
 }
