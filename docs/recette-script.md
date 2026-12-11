@@ -64,6 +64,7 @@ Merwan, sur le 035 (passage à niveau) : « la vidéo est très bien, mais on pa
 - **Le spectateur repart avec une chose qu'il peut expliquer à quelqu'un.** Le test : à la fin du principe, peut-il répondre à « et pourquoi ça marche ? » en une phrase ? Sinon, le principe est à réécrire.
 - **Le principe = la loi + le geste + un chiffre** : la physique en mots de tous les jours (« le métal chauffé se dilate », « la pression pousse sur la plus petite surface »), montrée sur la pièce même pendant que la voix la dit, et un ordre de grandeur qui frappe (« une barrière qui casse sous le poids d'une main »). Le chiffre est sourcé (`sources`) ou devient un ordre de grandeur.
 - **Le vocabulaire du métier, expliqué une fois** : le mot juste (« la lisse », « le fusible mécanique ») suivi de ce qu'il veut dire. C'est ce que les électriciens et les techniciens partagent.
+- **Vulgarisé pour tout le monde, irréprochable pour le pro** (Merwan, 14/12 : « on vulgarise pour toucher un max de monde, mais on doit être pro »). Le test, sur chaque phrase : un ado de 12 ans la comprend du premier coup, et un pro du métier n'y trouve rien à corriger. Donc : **trois mots du métier au plus par film**, chacun traduit dans la même phrase par une image du quotidien (« une photodiode, un œil qui compte la lumière ») ou par son étiquette à l'écran ; jamais deux mots du métier dans la même phrase ; une simplification oui, une approximation fausse non (le pro décroche et le dit en commentaire) ; pas de familier qui fait amateur (« genre », « truc », « machin ») — on tutoie, on ne bricole pas.
 - **Pas de cours** : une seule loi par film, jamais deux. Pas de formule, pas d'unité à symbole à l'écran. Le principe reste au présent, à la 2ᵉ personne quand c'est possible.
 - **Le dossier de faits le prépare** : la section « Le mécanisme ouvert » de `faits` donne déjà « pourquoi ça marche » en une phrase sourcée ; le scénariste n'a qu'à la dire.
 
@@ -76,7 +77,11 @@ Merwan, sur le 035 (passage à niveau) : « la vidéo est très bien, mais on pa
 
 ## 6. Le budget de mots
 
-**265 à 280 mots affichés** (≈ 92 à 100 s en `eleven_v4_turbo`) ; au-delà de 280, couper — la scène et le commentaire d'abord, **jamais le principe**. Le 03/11, le seuil (8 mots) part et le principe (18 à 32) entre : le film gagne ≈ 5 s, toutes au service de ce qu'on apprend.
+**La règle depuis le 14/12 (Merwan : « 60 à 65 s max, comme ça on max la complétion ») : un seul film de 60 à 65 s, partout, soit 170 à 185 mots affichés** (mesuré sur 073-079 : ≈ 3 mots par seconde, 216 mots → 72 s). On resserre la scène, le repos et les phrases des CTA ; **l'éclaté ne se raccourcit pas et reste détaillé** (Merwan, 11/12 : c'est le cœur du film) ; on ne touche ni à l'accroche A · B · C, ni à « Alors… on l'ouvre. », ni au principe, ni à la chute, ni à l'ordre de la fin (chaque CTA garde sa phrase, plus courte). `npm run script` signale au-delà de 185 mots et au-delà de 65 s de voix.
+
+**Où les gens partent, mesuré sur le 070 (obus, 18 k vues, TikTok Studio du 14/12)** : 100 % → 67 % à 3 s → 43 % à 10 s → 28 % à 25 s ; puis **l'autopsie tient** : 26 % à 30 s, 21 % à 50 s, 19 % à 60 s, 16 % à 70 s (on perd 10 points en 40 s : ce qui cultive retient) ; puis **la fin s'effondre** : 8 % à 80 s, 2 % à 90 s — la chute finit à 71 s, et le commentaire de 11 s qui suit perd la moitié de ceux qui restaient. D'où trois règles : tout se joue avant 10 s (accroche, première image, titre-choc) ; le principe et l'éclaté ne se coupent jamais ; **après la chute, 12 s au plus jusqu'à la dernière image** (réponse au C et question ≈ 5 s, like ≈ 2, abonnement ≈ 4, boucle ≈ 1). `npm run script` le signale.
+
+Avant le 14/12 (films de 66 à 100 s, jusqu'au 079) : 265 à 280 mots, puis 175 à 216 sur les 073-079. Le principe garde sa place dans le budget de 60 à 65 s : on coupe la scène et le commentaire d'abord, **jamais le principe**.
 
 | Phrase | Mots | Phrase | Mots |
 | --- | --- | --- | --- |
