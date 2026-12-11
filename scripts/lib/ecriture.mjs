@@ -29,8 +29,13 @@ export function ecriture(ep, sched) {
 
   // 1. the word budget: the film, the hook (A·B·C), the scene (the costliest ten seconds of the curve)
   const { total, hook, hookWords } = mesures(ep);
-  if (total > 280) warn(`${total} mots affichés : au-delà de 280 le film passe ≈ 100 s — couper la scène et le commentaire d'abord, jamais le principe`);
-  if (total < 240) warn(`${total} mots affichés : sous 240, vérifier que le film tient ses ≈ 85 s (60 s au moins)`);
+  // since 14/12 (Merwan): one film of 60 to 65 s everywhere, ≈ 3 words a second (073-079: 216 words → 72 s)
+  if (total > 185) warn(`${total} mots affichés : 185 au plus (60 à 65 s) — couper la scène, le repos et le commentaire d'abord, jamais le principe ni l'éclaté`);
+  if (total < 170) warn(`${total} mots affichés : 170 au moins (60 s au moins)`);
+  if (!sched.estimated && sched.duration > 65.5) warn(`${sched.duration.toFixed(1)} s de voix : 65 s au plus`);
+  if (!sched.estimated && sched.duration < 60) warn(`${sched.duration.toFixed(1)} s de voix : jamais sous 60 s`);
+  // 070 obus (14/12): 16 % still there at the end of the chute (71 s), 2 % ten seconds later: after the chute, 12 s at most to the last frame
+  { const ch = sched.beats.find((b) => b.id === "chute"); if (!sched.estimated && ch && sched.duration - ch.end > 12.5) warn(`${(sched.duration - ch.end).toFixed(1)} s après la chute : 12 au plus (commentaire ≈ 5, like ≈ 2, abonnement ≈ 4, boucle ≈ 1) — sur le 070, la moitié de ceux qui restaient part entre 70 et 80 s`); }
   if (hookWords < 26 || hookWords > 32) warn(`accroche (${hook.map((b) => b.id).join(" + ")}) : ${hookWords} mots — 26 à 32, finis avant 10 s`);
   const hookEnd = sched.beats.find((b) => b.id === hook.at(-1)?.id)?.end;
   if (!sched.estimated && hookEnd > 10.5) warn(`l'accroche finit à ${hookEnd.toFixed(1)} s : A·B·C avant 10 s`);
