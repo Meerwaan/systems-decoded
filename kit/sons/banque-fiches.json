@@ -1278,5 +1278,165 @@
     "annonce": 14,
     "fait": "2026-12-09T19:44",
     "prompt": "Car key turned in a cold ignition lock: a metallic key click and two short dashboard warning chimes, close-mic inside a quiet car cabin, isolated, no music"
+  },
+  "073-chasse": {
+    "duree": 3.45,
+    "lufs": -18.42,
+    "crete": -0.99,
+    "annonce": 44,
+    "fait": "2026-12-12T22:00",
+    "prompt": "A ceramic household toilet flushed in a small tiled bathroom: short plastic lever click, cistern water rushing into the bowl and swirling down the trap with a deep gulp, then the quieter refill trickle, close-mic, isolated, no music"
+  },
+  "073-porte-sdb": {
+    "duree": 1.38,
+    "lufs": -21.1,
+    "crete": -1,
+    "annonce": 22,
+    "fait": "2026-12-12T22:00",
+    "prompt": "A wooden interior bathroom door: handle pressed down, latch click, door swung open with a soft hinge creak in a quiet empty house, close-mic, isolated, no music"
+  },
+  "073-egout-reseau": {
+    "duree": 4.91,
+    "lufs": -19.74,
+    "crete": -1,
+    "annonce": 55,
+    "fait": "2026-12-12T22:00",
+    "prompt": "Hollow underground drain pipe ambience heard through a dry floor drain: very faint distant water trickle, low airy resonance of a long pipe, slight echo, very quiet and soft, isolated, no music"
+  },
+  "073-douche-bonde": {
+    "duree": 4,
+    "lufs": -9.6,
+    "crete": -1,
+    "annonce": 44,
+    "fait": "2026-12-12T22:00",
+    "prompt": "A shower turned on in an empty tiled bathroom: water spraying onto a ceramic shower tray and running into a small metal floor drain, draining with a soft gurgle as the trap fills up, close-mic, isolated, no music"
+  },
+  "073-grille-bonde": {
+    "duree": 0.46,
+    "lufs": -13.85,
+    "crete": -1,
+    "annonce": 17,
+    "fait": "2026-12-12T22:00",
+    "prompt": "A small stainless steel shower drain grate lifted off its frame: light metallic scrape and a soft clink on ceramic tile, close-mic, isolated, no music"
+  },
+  "076-chasse": {
+    "duree": 3.67,
+    "lufs": -7.69,
+    "crete": -1,
+    "annonce": 44,
+    "fait": "2026-12-12T22:05",
+    "prompt": "Toilet flush heard through a thin bathroom wall about three meters away, water rushing down then the cistern refilling with a steady hiss, ceramic tiled room, isolated, no music"
+  },
+  "077-sifflement": {
+    "duree": 4,
+    "lufs": -8,
+    "crete": -1,
+    "annonce": 44,
+    "fait": "2026-12-12T22:06",
+    "prompt": "Faint high-pitched coil whine from a small phone charger plugged into a wall socket in a silent bedroom at night: a thin soft electronic whistle wavering slightly up and down, heard from about one meter, isolated, no music"
+  },
+  "077-paquets": {
+    "duree": 3,
+    "lufs": -21.71,
+    "crete": -1,
+    "annonce": 33,
+    "fait": "2026-12-12T22:06",
+    "prompt": "Tiny ferrite transformer on a circuit board buzzing in short repeated bursts: rhythmic groups of fine electrical ticks with clean silences between them, very close-mic, dry, isolated, no music"
+  },
+  "077-fiche": {
+    "duree": 1,
+    "lufs": -18.51,
+    "crete": -1,
+    "annonce": 11,
+    "fait": "2026-12-12T22:06",
+    "prompt": "Small phone charger pulled out of a wall socket by hand: a short dry plastic scrape and the click of two metal prongs leaving the outlet, close-mic, isolated, no music"
+  },
+  "077-crepitement": {
+    "duree": 0.5,
+    "lufs": -21.75,
+    "crete": -1,
+    "annonce": 17,
+    "fait": "2026-12-12T22:06",
+    "prompt": "Faint dry crackling and tiny pops from inside an overheating plastic phone charger plugged into a wall outlet, small and close, no explosion, isolated, no music"
+  },
+  "076-tiroir-glisse": {
+    "duree": 0.98,
+    "lufs": -10.79,
+    "crete": -1,
+    "annonce": 17,
+    "fait": "2026-12-12T22:07",
+    "prompt": "Small brass spool sliding inside a brass cylinder under running water, short soft metallic slide, close-mic, isolated, no music"
+  },
+  "076-tiroir-claque": {
+    "duree": 0.88,
+    "lufs": -21.54,
+    "crete": -1,
+    "annonce": 11,
+    "fait": "2026-12-12T22:07",
+    "prompt": "Small brass valve spool slamming shut against a metal seat inside a pipe full of water, single muffled metallic clack, close-mic, isolated, no music"
+  },
+  "076-douche-coupee": {
+    "duree": 3,
+    "lufs": -9.55,
+    "crete": -1,
+    "annonce": 33,
+    "fait": "2026-12-12T22:08",
+    "prompt": "Shower spray abruptly cut off, the stream collapses into a few last drips on a tiled shower floor, close, isolated, no music"
+  },
+  "076-manette": {
+    "duree": 1.69,
+    "lufs": -23.14,
+    "crete": -1,
+    "annonce": 22,
+    "fait": "2026-12-12T22:08",
+    "prompt": "Chrome thermostatic shower knob turned by hand from one end to the other, soft plastic ratchet ticks and a small click at the stop, close-mic, isolated, no music"
+  },
+  "078-brosse": {
+    "duree": 3.93,
+    "lufs": -11.69,
+    "crete": -1,
+    "annonce": 44,
+    "fait": "2026-12-14T16:06",
+    "prompt": "Automatic car wash: a large rotating cloth-and-foam brush rolling over a car hood, rhythmic wet slapping and soft whooshing of the strips on sheet metal, heard from inside the car, isolated, no music"
+  },
+  "078-jets": {
+    "duree": 3,
+    "lufs": -7.7,
+    "crete": -1,
+    "annonce": 33,
+    "fait": "2026-12-14T16:06",
+    "prompt": "High-pressure water jets hitting a car windshield, a dense drumming spray on glass heard from inside the cabin, steady then fading, isolated, no music"
+  },
+  "078-balais": {
+    "duree": 2.44,
+    "lufs": -22.57,
+    "crete": -1,
+    "annonce": 28,
+    "fait": "2026-12-14T16:06",
+    "prompt": "Car windshield wipers starting by themselves on wet glass: small electric motor whirr and two quick sweeps of rubber blades squeaking softly across the windshield, heard from inside the car, isolated, no music"
+  },
+  "078-balai-brosse": {
+    "duree": 0.12,
+    "lufs": null,
+    "crete": -1,
+    "annonce": 17,
+    "fait": "2026-12-14T16:06",
+    "prompt": "A car wiper arm caught by a spinning car-wash brush: a hard plastic thwack, rubber blade snapping and scraping against the glass, close, isolated, no music"
+  },
+  "078-goutte": {
+    "duree": 0.71,
+    "lufs": -23.15,
+    "crete": -1,
+    "annonce": 11,
+    "fait": "2026-12-14T16:06",
+    "prompt": "A single heavy raindrop hitting a car windshield, one soft wet tap on glass heard from inside the quiet cabin, very close, isolated, no music"
+  },
+  "078-manette": {
+    "duree": 0.87,
+    "lufs": -20.68,
+    "crete": -1,
+    "annonce": 11,
+    "fait": "2026-12-14T16:06",
+    "prompt": "Car wiper stalk pushed down by hand: two small firm plastic detent clicks of a steering column switch, close-mic inside a quiet car, isolated, no music"
   }
 }

@@ -1224,6 +1224,278 @@
       "famille": "sujet",
       "sujet": "B01",
       "image": "la clé qui tourne dans le contact, le carillon du tableau (scène « clé », zéro « Tu tournes la clé »)"
+    },
+    {
+      "id": "079-goutte-entonnoir",
+      "duree": 1,
+      "prompt": "A single water drop falling from a small plastic drain hose into a plastic funnel above a sink trap: one soft wet plip with a tiny hollow resonance, very close-mic, quiet utility room at night, isolated, no music",
+      "famille": "sujet",
+      "sujet": "079",
+      "image": "la goutte qui tombe du bout du tuyau d'évacuation dans l'entonnoir du siphon (accroche « goutte », promesse « recracher », réponse « Une goutte », chute, like, boucle)"
+    },
+    {
+      "id": "079-clapet-retour",
+      "duree": 1,
+      "prompt": "Small spring-loaded check valve snapping shut inside a brass plumbing fitting: one muffled short metallic tock, close-mic, dry, isolated, no music",
+      "famille": "sujet",
+      "sujet": "079",
+      "image": "le clapet anti-retour qui se referme derrière l'eau froide (éclaté « clapet »)"
+    },
+    {
+      "id": "079-soupape-lache",
+      "duree": 3,
+      "prompt": "Pressure relief valve on a domestic water heater lifting off its seat: a short soft hiss of water forcing through a brass valve, then a thin trickle of water running down a small plastic drain pipe, close-mic, isolated, no music",
+      "famille": "sujet",
+      "sujet": "079",
+      "image": "le ressort cède, la soupape se soulève et l'eau en trop passe dans le tuyau (réponse « cède », « file »)"
+    },
+    {
+      "id": "079-manette",
+      "duree": 3,
+      "prompt": "Hand lifting the plastic lever of a water heater safety valve: a small plastic click, then a short gush of water pouring into a plastic drain funnel, then a second click as the lever snaps back, close-mic, isolated, no music",
+      "famille": "sujet",
+      "sujet": "079",
+      "image": "la main soulève la manette du groupe, l'eau coule dans l'entonnoir, la manette retombe (comment « soulève sa manette »)"
+    },
+    {
+      "id": "073-chasse",
+      "duree": 4,
+      "prompt": "A ceramic household toilet flushed in a small tiled bathroom: short plastic lever click, cistern water rushing into the bowl and swirling down the trap with a deep gulp, then the quieter refill trickle, close-mic, isolated, no music",
+      "famille": "sujet",
+      "sujet": "073",
+      "image": "la chasse tirée : l'eau tourbillonne dans la cuvette, file par le coude, puis le remplissage qui refait le bouchon (accroche, repos « chaque chasse », boucle)"
+    },
+    {
+      "id": "073-porte-sdb",
+      "duree": 2,
+      "prompt": "A wooden interior bathroom door: handle pressed down, latch click, door swung open with a soft hinge creak in a quiet empty house, close-mic, isolated, no music",
+      "famille": "sujet",
+      "sujet": "073",
+      "image": "la porte de la salle de bain qu'on ouvre au retour de vacances, puis qu'on ferme au départ (scène « Tu rentres », zéro « Tu pars »)"
+    },
+    {
+      "id": "073-egout-reseau",
+      "duree": 5,
+      "prompt": "Hollow underground drain pipe ambience heard through a dry floor drain: very faint distant water trickle, low airy resonance of a long pipe, slight echo, very quiet and soft, isolated, no music",
+      "famille": "sujet",
+      "sujet": "073",
+      "image": "l'air du réseau qui respire sous la grille sèche de la bonde (scène « l'égout respire », réponse « l'égout monte »), tenu bas sur le bus fx"
+    },
+    {
+      "id": "073-douche-bonde",
+      "duree": 4,
+      "prompt": "A shower turned on in an empty tiled bathroom: water spraying onto a ceramic shower tray and running into a small metal floor drain, draining with a soft gurgle as the trap fills up, close-mic, isolated, no music",
+      "famille": "sujet",
+      "sujet": "073",
+      "image": "la douche rouverte : l'eau tombe sur le bac, file dans la bonde et remplit le coude (réponse « Tu rouvres l'eau », commentaire « fais-la couler »)"
+    },
+    {
+      "id": "073-grille-bonde",
+      "duree": 1.5,
+      "prompt": "A small stainless steel shower drain grate lifted off its frame: light metallic scrape and a soft clink on ceramic tile, close-mic, isolated, no music",
+      "famille": "sujet",
+      "sujet": "073",
+      "image": "la grille inox de la bonde qu'on soulève (éclaté « Sous la grille »)"
+    },
+    {
+      "id": "075-aspirateur",
+      "duree": 5,
+      "prompt": "Household canister vacuum cleaner running steadily indoors in a living room, motor whine and airflow hum, heard from two meters away at floor level, isolated, no music",
+      "famille": "sujet",
+      "sujet": "075",
+      "image": "l'aspirateur qui tourne encore dans le salon pendant qu'on tire la fiche (accroche, scène, repos)"
+    },
+    {
+      "id": "075-fiche-sort",
+      "duree": 1.5,
+      "prompt": "Electrical plug being pulled out of a European wall socket: short dry friction of metal pins sliding against spring contacts and plastic, ending in a soft release, very close, isolated, no music",
+      "famille": "sujet",
+      "sujet": "075",
+      "image": "la fiche qui glisse hors des alvéoles de la prise murale, frottement métal-plastique (accroche, scène, zéro, comment)"
+    },
+    {
+      "id": "075-arc-debranche",
+      "duree": 1,
+      "prompt": "Tiny electric arc snapping as a plug is pulled from a mains wall socket under load: a single very short sharp crackling snap, small and dry, not a big short circuit, very close, isolated, no music",
+      "famille": "sujet",
+      "sujet": "075",
+      "image": "le petit arc de rupture entre broche et pince au débranchement : un claquement sec et bref, pas un court-circuit (accroche, principe, zéro, réponse)"
+    },
+    {
+      "id": "074-leve-vitre",
+      "duree": 3,
+      "prompt": "Car power window going up: steady electric whine of a small DC motor and worm gear inside a car door, the glass sliding up through its rubber channels, close-mic from inside the car, isolated, no music",
+      "famille": "sujet",
+      "sujet": "074",
+      "image": "la glace qui monte dans la portière, moteur et vis sans fin (accroche, scène « monte », principe)"
+    },
+    {
+      "id": "075-moteur-coupe",
+      "duree": 3,
+      "prompt": "Household vacuum cleaner motor switched off: the whine winds down smoothly from full speed to silence, airflow fading out, medium-close, indoors, isolated, no music",
+      "famille": "sujet",
+      "sujet": "075",
+      "image": "le moteur de l'aspirateur privé de courant qui ralentit et s'éteint (réponse, chute, comment)"
+    },
+    {
+      "id": "074-moteur-force",
+      "duree": 2,
+      "prompt": "Car power window motor straining against an obstruction: the electric whine slows down and drops in pitch under load while the glass presses into a rubber seal, close-mic inside a car door, isolated, no music",
+      "famille": "sujet",
+      "sujet": "074",
+      "image": "le moteur qui force et ralentit quand la glace touche le poignet (zéro « ralentit », principe « freinée »)"
+    },
+    {
+      "id": "075-interrupteur",
+      "duree": 1,
+      "prompt": "Plastic rocker power switch on a household vacuum cleaner pressed off by a thumb: one firm small click, very close, isolated, no music",
+      "famille": "sujet",
+      "sujet": "075",
+      "image": "le pouce qui éteint l'aspirateur à son interrupteur avant de débrancher (comment)"
+    },
+    {
+      "id": "074-inversion",
+      "duree": 2.5,
+      "prompt": "Car power window auto-reverse: the motor stops abruptly with a small relay click, then whirs back in the opposite direction as the glass slides down its channel, close-mic inside a car door, isolated, no music",
+      "famille": "sujet",
+      "sujet": "074",
+      "image": "le calculateur inverse : le moteur s'arrête net puis la glace redescend (accroche « redescend », réponse « redescend »)"
+    },
+    {
+      "id": "076-chasse",
+      "duree": 4,
+      "prompt": "Toilet flush heard through a thin bathroom wall about three meters away, water rushing down then the cistern refilling with a steady hiss, ceramic tiled room, isolated, no music",
+      "famille": "sujet",
+      "sujet": "076",
+      "image": "la chasse tirée derrière la cloison, le réservoir qui se remplit (accroche « chasse », scène « boit », like)"
+    },
+    {
+      "id": "077-sifflement",
+      "duree": 4,
+      "prompt": "Faint high-pitched coil whine from a small phone charger plugged into a wall socket in a silent bedroom at night: a thin soft electronic whistle wavering slightly up and down, heard from about one meter, isolated, no music",
+      "famille": "sujet",
+      "sujet": "077",
+      "image": "le sifflement aigu du chargeur dans la prise, qui monte et descend (accroche « siffle », scène « monte », boucle) — doux, jamais tenu sous la voix sur main"
+    },
+    {
+      "id": "077-paquets",
+      "duree": 3,
+      "prompt": "Tiny ferrite transformer on a circuit board buzzing in short repeated bursts: rhythmic groups of fine electrical ticks with clean silences between them, very close-mic, dry, isolated, no music",
+      "famille": "sujet",
+      "sujet": "077",
+      "image": "le transformateur qui bourdonne par paquets, une pause, un paquet (réponse « Un paquet. Une pause. », « vibre »)"
+    },
+    {
+      "id": "077-fiche",
+      "duree": 1,
+      "prompt": "Small phone charger pulled out of a wall socket by hand: a short dry plastic scrape and the click of two metal prongs leaving the outlet, close-mic, isolated, no music",
+      "famille": "sujet",
+      "sujet": "077",
+      "image": "la main tire la fiche du chargeur hors de la prise (comment « débranches »)"
+    },
+    {
+      "id": "077-crepitement",
+      "duree": 1.5,
+      "prompt": "Faint dry crackling and tiny pops from inside an overheating plastic phone charger plugged into a wall outlet, small and close, no explosion, isolated, no music",
+      "famille": "sujet",
+      "sujet": "077",
+      "image": "le crépitement d'un chargeur qui surchauffe (comment « crépitement »)"
+    },
+    {
+      "id": "074-bouton",
+      "duree": 1,
+      "prompt": "A car door power window switch flicked by a finger: one soft plastic click of the rocker switch in the armrest, very close-mic, isolated, no music",
+      "famille": "sujet",
+      "sujet": "074",
+      "image": "le bouton de vitre qu'on tire à fond ou qu'un genou enfonce (promesse « bouton », scène « s'agenouille », commentaire)"
+    },
+    {
+      "id": "074-joint",
+      "duree": 1,
+      "prompt": "Car side window glass closing fully into the top rubber seal: one soft muffled thump with a short squeak of rubber, heard from inside the car, isolated, no music",
+      "famille": "sujet",
+      "sujet": "074",
+      "image": "la glace qui se ferme dans le joint du haut (chute, boucle)"
+    },
+    {
+      "id": "076-tiroir-glisse",
+      "duree": 1.5,
+      "prompt": "Small brass spool sliding inside a brass cylinder under running water, short soft metallic slide, close-mic, isolated, no music",
+      "famille": "sujet",
+      "sujet": "076",
+      "image": "le tiroir de laiton qui glisse entre ses sièges quand la cire pousse (principe « décale », réponse « pousse »)"
+    },
+    {
+      "id": "076-tiroir-claque",
+      "duree": 1,
+      "prompt": "Small brass valve spool slamming shut against a metal seat inside a pipe full of water, single muffled metallic clack, close-mic, isolated, no music",
+      "famille": "sujet",
+      "sujet": "076",
+      "image": "le tiroir qui claque en fin de course sur le siège chaud (réponse « ferme »)"
+    },
+    {
+      "id": "076-douche-coupee",
+      "duree": 3,
+      "prompt": "Shower spray abruptly cut off, the stream collapses into a few last drips on a tiled shower floor, close, isolated, no music",
+      "famille": "sujet",
+      "sujet": "076",
+      "image": "le jet de la douche qui s'effondre en gouttes sur le carrelage (réponse « s'arrête »)"
+    },
+    {
+      "id": "076-manette",
+      "duree": 2,
+      "prompt": "Chrome thermostatic shower knob turned by hand from one end to the other, soft plastic ratchet ticks and a small click at the stop, close-mic, isolated, no music",
+      "famille": "sujet",
+      "sujet": "076",
+      "image": "la main qui tourne la manette chromée d'une butée à l'autre (commentaire « tourne »)"
+    },
+    {
+      "id": "078-brosse",
+      "duree": 4,
+      "prompt": "Automatic car wash: a large rotating cloth-and-foam brush rolling over a car hood, rhythmic wet slapping and soft whooshing of the strips on sheet metal, heard from inside the car, isolated, no music",
+      "famille": "sujet",
+      "sujet": "078",
+      "image": "la grande brosse du tunnel de lavage qui tourne et avance sur le capot (accroche, scène « roule », boucle)"
+    },
+    {
+      "id": "078-jets",
+      "duree": 3,
+      "prompt": "High-pressure water jets hitting a car windshield, a dense drumming spray on glass heard from inside the cabin, steady then fading, isolated, no music",
+      "famille": "sujet",
+      "sujet": "078",
+      "image": "les jets du portique qui noient le pare-brise en nappe (repos « rideau », zéro « noient »)"
+    },
+    {
+      "id": "078-balais",
+      "duree": 2.5,
+      "prompt": "Car windshield wipers starting by themselves on wet glass: small electric motor whirr and two quick sweeps of rubber blades squeaking softly across the windshield, heard from inside the car, isolated, no music",
+      "famille": "sujet",
+      "sujet": "078",
+      "image": "les balais qui partent seuls et balaient le verre mouillé (accroche « démarrent », réponse « partent »)"
+    },
+    {
+      "id": "078-balai-brosse",
+      "duree": 1.5,
+      "prompt": "A car wiper arm caught by a spinning car-wash brush: a hard plastic thwack, rubber blade snapping and scraping against the glass, close, isolated, no music",
+      "famille": "sujet",
+      "sujet": "078",
+      "image": "les bras d'essuie-glace qui frappent la brosse en rotation (réponse « brosse »)"
+    },
+    {
+      "id": "078-goutte",
+      "duree": 1,
+      "prompt": "A single heavy raindrop hitting a car windshield, one soft wet tap on glass heard from inside the quiet cabin, very close, isolated, no music",
+      "famille": "sujet",
+      "sujet": "078",
+      "image": "une grosse goutte qui s'écrase sur le pare-brise (principe « goutte », boucle)"
+    },
+    {
+      "id": "078-manette",
+      "duree": 1,
+      "prompt": "Car wiper stalk pushed down by hand: two small firm plastic detent clicks of a steering column switch, close-mic inside a quiet car, isolated, no music",
+      "famille": "sujet",
+      "sujet": "078",
+      "image": "la manette d'essuie-glace basculée de AUTO à OFF (comment « Off »)"
     }
   ]
 }
