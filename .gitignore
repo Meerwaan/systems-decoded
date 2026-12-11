@@ -167,3 +167,6 @@ episodes/*/gen/
 episodes/*/snapshots/
 episodes/*/audio/takes/
 episodes/*/audio/bed.wav
+
+# Essais & rendus Blender lourds
+essais/
