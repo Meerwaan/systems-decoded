@@ -1,0 +1,573 @@
+{
+  "id": "B01",
+  "serie": "boutique",
+  "slug": "booster",
+  "title": "Booster de batterie",
+  "fps": 30,
+  "lead": 0.2,
+  "tail": 0.45,
+  "voice": {
+    "name": "Eric",
+    "voiceId": "9osbeK6KzhDRV0yX4rTq",
+    "model": "eleven_v4_turbo",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "speed": 1,
+    "seed": 21,
+    "language": "fr"
+  },
+  "cover": {
+    "at": 63.3,
+    "title": [
+      "Booster de",
+      "batterie"
+    ],
+    "cam": {
+      "shift": -430
+    },
+    "note": "10/12 : comme le 068, le sujet dans son vrai lieu et sa vraie lumière (plan du film), plus l'éclaté sur la grille"
+  },
+  "post": {
+    "keyword": "Booster batterie",
+    "caption": "Booster batterie, le démarreur de poche : un matin de gel, ta batterie est morte… et pourtant elle n'est pas vide. Une boîte qui tient dans ta main lance ton moteur : on l'a ouverte, des pinces jusqu'aux cellules. Dans ton coffre, ce soir : de quoi redémarrer… ou rien ?",
+    "hashtags": [
+      "#boosterbatterie",
+      "#batterievoiture",
+      "#mecanique",
+      "#garagiste",
+      "#depannage"
+    ],
+    "pinned": "Une batterie déchargée peut geler par grand froid. Gelée, on ne la booste pas. Dans ton coffre, ce soir : de quoi redémarrer… ou rien ?",
+    "shop": {
+      "produit": "TOPDON JS3000",
+      "phrase": "Beaucoup marchent comme ça. Celle du panier, c'est la TOPDON JS3000 : d'après sa fiche, elle est protégée contre l'inversion de polarité et contre le retour de charge."
+    }
+  },
+  "sources": [
+    "La scène est un scénario : un matin de gel, la voiture qui a dormi dehors, le retard, le démarreur qui traîne puis le clic ; aucun cas daté — dossier B01 § 2",
+    "Une batterie « morte » n'est souvent pas vide : ce qui lui manque, c'est le courant (résistance interne élevée à froid ou à l'usure) — Midtronics [S] ; tension de repos ≈ 12,4 V ≈ 50 à 80 % de charge, tableaux de vendeurs [O]",
+    "Un démarreur de batterie portable (une batterie lithium, deux pinces, une électronique de sécurité) démarre une voiture et se recharge en USB — fiches TOPDON [P], AstroAI / Lectron [S]",
+    "Pince rouge sur la borne + ; la noire là où le dit la notice, sinon sur une masse métallique loin de la batterie — notices Kia et Harbor Freight [P] ; les notices des boosters à pinces intelligentes peuvent dire autre chose, d'où « là où le dit ta notice »",
+    "Éclaté : boîtier de pince qui mesure la tension et la polarité, interrupteur électronique (MOSFET ou relais) qui laisse passer ou non le courant, cellules lithium — AstroAI, Lectron, vendeurs [S] ; protections listées sur la fiche TOPDON [P]",
+    "Toute batterie freine son propre courant (résistance interne) : la tension chute d'autant plus que le courant est fort ; une batterie plomb froide a une résistance interne élevée — Midtronics [S] ; la cellule lithium haute décharge à quelques milliohms est dans le dossier B01 § 4 (point 2) sans source nommée : la voix dit seulement « presque pas »",
+    "Ton démarreur tire plus de 400 A : appel > 650 A moteur arrêté puis ≈ 400 A établis (diesel 4 cylindres), ≈ 750 A de crête (petit essence) ; la tension plonge à ≈ 4,2 V puis ≈ 8 V — PowerStream citant une thèse Ohio State [S]",
+    "Pinces posées à l'envers : l'interrupteur reste ouvert, aucun courant (sur la plupart des modèles) ; bien posées, l'électronique ferme l'interrupteur et les pinces deviennent vivantes — AstroAI, Lectron [S] ; protection d'inversion de polarité, fiche TOPDON [P]",
+    "Le booster se met en parallèle de la batterie et fournit l'essentiel du courant de démarrage pendant ≈ 2 à 5 s ; c'est l'alternateur qui recharge ensuite — notices fabricants [S]",
+    "Moteur lancé : l'électronique empêche le courant de revenir dans la boîte (protection contre le retour de charge) — fiche TOPDON [P], dossier B01 § 4",
+    "Un démarrage coûte quelques watt-heures (≈ 0,8 Wh sur un petit essence ; ≈ 3 kW pendant ≈ 2,4 s, soit 2 à 3 Wh, sur un diesel) — PowerStream [S], ordre de grandeur [O] ; contre-vérification du 09/12",
+    "Prochain dossier (071) : ta bouilloire s'éteint quand l'eau bout, sans aucun thermomètre — fait validé du 071, déjà annoncé par le 070",
+    "Épinglé : une batterie déchargée peut geler par grand froid (sans chiffre : les sources se contredisent) — Midtronics / cars.com [S/O] ; gelée, elle ne se booste pas (risque de rupture ou d'explosion) — notice Kia [P]",
+    "Légende TikTok Shop (post.shop) : TOPDON JS3000, protections annoncées contre l'inversion de polarité et le retour de charge — fiche vendeur TOPDON (PDF lu) [P] ; le film reste générique, aucune marque ni aucun chiffre d'emballage dans la voix",
+    "L'image reconstitue : la voiture au gel, le banc batterie / booster repris de la fin du 068, l'intérieur d'un booster générique (aucune marque), le trajet du courant en parallèle jusqu'au démarreur",
+    "En-tête : le compte à rebours jusqu’au second tour de clé (« Zéro ») est illustratif ; la tension affichée de ta batterie ne prend que trois valeurs sourcées : ≈ 12,4 V au repos [O], ≈ 4,2 V puis ≈ 8 V pendant un démarrage à froid sans aide [S, PowerStream]",
+    "L’image reconstitue aussi : la voiture (compacte générique, moteur transversal, batterie à l’avant gauche), le démarreur et la couronne du volant moteur, la cosse de masse (un anneau de levage du moteur), le boîtier de pince et sa LED, l’interrupteur dessiné en porte, les « goulets » de la résistance interne (une image, pas une mesure) ; la cuisine et la bouilloire de l’annonce sont celles du dossier 071"
+  ],
+  "hookTitle": [
+    "Batterie *morte*",
+    "mais pas vide"
+  ],
+  "beats": [
+    {
+      "id": "accroche",
+      "text": "Ta batterie est *morte*. Pourtant, elle n'est pas +vide+.",
+      "vo": "[tense] Ta batterie est morte. Pourtant, elle n'est pas vide.",
+      "voAlt": [
+        "[firm, matter-of-fact] Ta batterie est morte. Pourtant, elle n'est pas vide."
+      ],
+      "voir": "Le banc de la fin du 068 sorti dehors, un matin de gel, soleil bas en contre-jour : plan bas au ras du pare-chocs, capot ouvert ; la batterie aux rayons X éteinte au centre, sur 40 % de la largeur (câble rouge, pince sur la borne +), le booster générique plein et peint posé sur l'aile, pris dans le soleil rasant (c'est lui qui éclaire le quart de la bande) ; derrière, le givre gagne le pare-brise à vue d'œil ; dès l'image 1 le voyant batterie rouge du tableau clignote puis s'éteint, une haleine blanche traverse le cadre ; titre-choc dans la zone haute ; sur « vide », la jauge dans le bac se remplit à moitié, vert pâle"
+    },
+    {
+      "id": "promesse",
+      "hold": 0.3,
+      "text": "Et une boîte qui tient dans ta main redémarre ta *voiture*. Mais alors… il lui manque quoi ?",
+      "vo": "[firm, matter-of-fact] Et une boîte qui tient dans ta main redémarre ta voiture. [short pause] Mais alors... il lui manque quoi ?",
+      "voir": "Une main gantée soulève le booster plein devant l'objectif, la voiture givrée entière derrière lui (la boîte paraît aussi grande que le capot) ; sur « quoi », retour sur la batterie aux rayons X : sa jauge à moitié pleine, et un point d'interrogation de courant rouge qui bute à sa borne"
+    },
+    {
+      "id": "scene",
+      "hold": 0.3,
+      "text": "Matin de gel, déjà en retard. Tu tournes la clé : le démarreur traîne, puis *clic*. Plus rien. Pince rouge sur le plus. Et la noire… pas n'importe *où*.",
+      "vo": "[tense] Matin de gel, déjà en retard. Tu tournes la clé : le démarreur traîne, puis clic. Plus rien. Pince rouge sur le plus. Et la noire... pas n'importe où.",
+      "voir": "Même instant, même voiture : l'horloge du tableau à 7:52 sous le givre, la clé qui tourne, le démarreur aux rayons X qui tourne au ralenti puis s'arrête sur un clic, le tableau qui s'éteint ; puis plongée sur le moteur, la pince rouge qui mord la borne + ; la pince noire en suspens au-dessus, qui hésite entre la borne − et le bloc moteur : le booster entier dans le cadre, prêt à s'ouvrir"
+    },
+    {
+      "id": "ouvre",
+      "hold": 0.4,
+      "text": "Alors… on l'ouvre.",
+      "vo": "[calm] Alors... on l'ouvre.",
+      "voAlt": [
+        "[calm] Alors... [short pause] on l'ouvre."
+      ],
+      "voir": "Le booster plein, de trois quarts sur son halo, s'ouvre en cascade sur l'axe de ses câbles sur « on » : coque, pinces, boîtier de pince, carte, interrupteur, bloc de cellules"
+    },
+    {
+      "id": "eclate",
+      "hold": 0.2,
+      "text": "Sur le câble, un boîtier qui mesure ta batterie. Dans la boîte, un interrupteur électronique : la porte. Et au fond… le cœur : des cellules au +lithium+.",
+      "vo": "[conversational, curious] Sur le câble, un boîtier qui mesure ta batterie. Dans la boîte, un interrupteur électronique : la porte. Et au fond... le cœur : des cellules au lithium.",
+      "voAlt": [
+        "[curious] Sur le câble, un boîtier qui mesure ta batterie. Dans la boîte, un interrupteur électronique : la porte. Et au fond... le cœur : des cellules au lithium."
+      ],
+      "voir": "On suit le chemin du courant à l'envers, des pinces vers le fond : le boîtier de pince (LED, capteurs, étiquette « mesure ») ; la carte et son interrupteur, une porte qui reste fermée (étiquette « la porte ») ; puis le bloc de cellules lithium plein, posé seul sur son halo, qui s'allume en vert (étiquette « lithium »)"
+    },
+    {
+      "id": "principe",
+      "text": "Pourquoi ça marche ? Toute batterie freine son propre courant : sa résistance interne. Ton démarreur tire plus de [400|quatre cents] ampères. Froide, la tienne freine fort : sa tension *s'effondre*. Le +lithium+, bien moins.",
+      "vo": "[curious] Pourquoi ça marche ? [short pause] Toute batterie freine son propre courant : sa résistance interne. Ton démarreur tire plus de quatre cents ampères. Froide, la tienne freine fort : sa tension s'effondre. Le lithium, bien moins.",
+      "voir": "Côte à côte, la batterie plomb givrée et le bloc lithium, chacun avec un goulet à sa sortie : le courant (traits rouges) se bouscule dans le goulet étroit et givré du plomb, chiffre géant « 400 A » en zone haute ; la jauge de tension du plomb plonge de 12 à 4 ; à côté, le goulet large du lithium laisse passer le flot vert et sa jauge bouge à peine"
+    },
+    {
+      "id": "repos",
+      "text": "La noire : là où le dit ta notice, sinon une masse métallique, loin de la batterie. Pinces à l'envers ? Sur la plupart, la porte reste fermée. À l'endroit, elle s'ouvre. Reste ta *clé*.",
+      "vo": "[warm, conversational] La noire : là où le dit ta notice, sinon une masse métallique, loin de la batterie. Pinces à l'envers ? Sur la plupart, la porte reste fermée. À l'endroit, elle s'ouvre. Reste ta clé.",
+      "voAlt": [
+        "[curious] La noire : là où le dit ta notice, sinon une masse métallique, loin de la batterie. Pinces à l'envers ? Sur la plupart, la porte reste fermée. À l'endroit, elle s'ouvre. Reste ta clé."
+      ],
+      "voir": "Retour au moteur givré : la pince noire se pose sur un support métallique du bloc, loin de la batterie (étiquette « masse ») ; en incrustation, les pinces inversées : LED rouge, la porte reste fermée, le câble éteint ; remises à l'endroit : LED verte, la porte s'ouvre, les pinces s'allument en vert ; on finit sur la clé dans le contact, immobile"
+    },
+    {
+      "id": "zero",
+      "hold": 0.2,
+      "text": "*Zéro*. Tu tournes la clé. Ton démarreur réclame son courant. Ta batterie ne suit pas.",
+      "vo": "[firm, matter-of-fact] Zéro. Tu tournes la clé. Ton démarreur réclame son courant. Ta batterie ne suit pas.",
+      "voir": "Le chrono à zéro ; la clé tourne en gros plan ; vue aux rayons X du moteur : le démarreur s'enclenche et aspire, la batterie givrée ne lâche qu'un filet rouge, sa jauge plonge"
+    },
+    {
+      "id": "reponse",
+      "hold": 0.3,
+      "text": "Le courant part de la boîte. Il longe ta batterie, droit au démarreur. Qui +tourne+. Le moteur *prend*. La porte se referme : rien ne revient dans la boîte.",
+      "vo": "[tense] Le courant part de la boîte. Il longe ta batterie, droit au démarreur. Qui tourne. Le moteur prend. La porte se referme : rien ne revient dans la boîte.",
+      "voir": "Le climax en grand, moteur aux rayons X : un flot vert jaillit des cellules, file par le câble rouge, longe la batterie éteinte et plonge dans le démarreur ; son pignon engrène la couronne du volant moteur, qui tourne de plus en plus vite, les pistons pompent ; sur « prend », le moteur s'ébroue, la vapeur d'échappement sort dans le froid ; puis la porte du booster claque fermée, une flèche de retour rouge bute contre elle"
+    },
+    {
+      "id": "chute",
+      "hold": 0.4,
+      "text": "La boîte ne recharge *pas* ta batterie. Quelques secondes, elle prend le +relais+. Ton alternateur fera le reste.",
+      "vo": "[firm, matter-of-fact] La boîte ne recharge pas ta batterie. Quelques secondes, elle prend le relais. Ton alternateur fera le reste.",
+      "voir": "Plan large du moteur qui tourne : la jauge de la batterie reste où elle était pendant le démarrage, le booster déjà débranché ; sur « alternateur », la courroie entraîne l'alternateur et un filet vert remonte enfin dans la batterie"
+    },
+    {
+      "id": "comment",
+      "hold": 0.3,
+      "text": "Il lui manquait quoi ? Un démarrage coûte quelques watt-heures : ta batterie n'est pas vide. Elle ne peut plus +pousser+. En +commentaire+ : dans ton coffre, ce soir, de quoi redémarrer… ou *rien* ?",
+      "vo": "[conversational, curious] Il lui manquait quoi ? [short pause] Un démarrage coûte quelques watt-heures : ta batterie n'est pas vide. Elle ne peut plus pousser. [short pause] En commentaire : dans ton coffre, ce soir, de quoi redémarrer... ou rien ?",
+      "voAlt": [
+        "[curious] Il lui manquait quoi ? [short pause] Un démarrage coûte quelques watt-heures : ta batterie n'est pas vide. Elle ne peut plus pousser. [short pause] En commentaire : dans ton coffre, ce soir, de quoi redémarrer... ou rien ?"
+      ],
+      "voir": "La batterie aux rayons X, sa jauge à moitié pleine : le démarrage n'en prélève qu'une fine tranche ; le goulet givré de sa sortie, qui étrangle le courant ; puis le coffre de la voiture qui s'ouvre sur un coffre vide, la place du booster marquée en pointillé"
+    },
+    {
+      "id": "like",
+      "text": "+Like+ : pour celui dont la voiture dort dehors, cet *hiver*.",
+      "vo": "[warm, conversational] Like : [short pause] pour celui dont la voiture dort dehors, cet hiver.",
+      "voAlt": [
+        "[firm, matter-of-fact] Like : [short pause] pour celui dont la voiture dort dehors, cet hiver."
+      ],
+      "voir": "Une rue au petit matin, des voitures garées sous le givre, une seule avec son tableau allumé"
+    },
+    {
+      "id": "abo",
+      "hold": 0.2,
+      "text": "+Abonne-toi+ : prochain dossier, ta *bouilloire*. Elle s'éteint quand l'eau bout… sans aucun +thermomètre+.",
+      "vo": "[serious] Abonne-toi : [short pause] prochain dossier, ta bouilloire. Elle s'éteint quand l'eau bout... sans aucun thermomètre.",
+      "voir": "Le panneau « S'abonner pour l'ouvrir » et ses chevrons ; une bouilloire pleine aux rayons X dans une cuisine au petit matin, la vapeur qui monte, son interrupteur qui saute"
+    },
+    {
+      "id": "boucle",
+      "text": "Et un matin de gel…",
+      "vo": "[calm] Et un matin de gel,",
+      "voir": "Retour au banc dehors : le givre regagne le pare-brise, le voyant batterie rouge se rallume au tableau ; la dernière image est la première"
+    }
+  ],
+  "cues": {
+    "choc": "accroche:morte",
+    "vide": "accroche:vide",
+    "boite": "promesse:boîte",
+    "quoi": "promesse:quoi",
+    "gel": "scene:gel",
+    "cle": "scene:clé",
+    "traine": "scene:traîne",
+    "clic": "scene:clic",
+    "pince": "scene:pince",
+    "plus": "scene:plus#2",
+    "noire": "scene:noire",
+    "nimporte": "scene:n'importe",
+    "toopen": "ouvre-0.12",
+    "explode": "ouvre:l'ouvre",
+    "cable": "eclate:câble",
+    "mesure": "eclate:mesure",
+    "interrupteur": "eclate:interrupteur",
+    "porte": "eclate:porte",
+    "coeur": "eclate:cœur",
+    "lithium": "eclate:lithium",
+    "freine": "principe:freine",
+    "resistance": "principe:résistance",
+    "ampere": "principe:400",
+    "effondre": "principe:s'effondre",
+    "bienmoins": "principe:bien",
+    "notice": "repos:notice",
+    "masse": "repos:masse",
+    "envers": "repos:l'envers",
+    "fermee": "repos:fermée",
+    "endroit": "repos:l'endroit",
+    "souvre": "repos:s'ouvre",
+    "cle2": "repos:clé",
+    "tozero": "zero-0.12",
+    "tournes": "zero:tournes",
+    "reclame": "zero:réclame",
+    "suit": "zero:suit",
+    "part": "reponse:part",
+    "longe": "reponse:longe",
+    "demarreur": "reponse:démarreur",
+    "tourne": "reponse:tourne",
+    "trigger": "reponse:prend-0.05",
+    "referme": "reponse:referme",
+    "revient": "reponse:revient",
+    "toverdict": "chute-0.12",
+    "verdict": "chute:pas",
+    "relais": "chute:relais",
+    "alternateur": "chute:alternateur",
+    "tocta": "comment-0.12",
+    "watt": "comment:watt",
+    "pousser": "comment:pousser",
+    "commentaire": "comment:commentaire",
+    "coffre": "comment:coffre",
+    "redemarrer": "comment:redémarrer",
+    "rien": "comment:rien",
+    "hiver": "like:hiver",
+    "prochain": "abo:prochain",
+    "bouilloire": "abo:bouilloire",
+    "thermometre": "abo:thermomètre",
+    "toloop": "boucle-0.12",
+    "rewind": "boucle:matin"
+  },
+  "bedVolume": 0.8,
+  "sons": [
+    {
+      "id": "B01-demarreur-faible",
+      "image": "le démarreur traîne dans le froid, de plus en plus lent, puis un seul clic et plus rien (scène « traîne », « clic » ; zéro « ne suit pas »)",
+      "duree": 3,
+      "prompt": "Car starter motor cranking weakly on a freezing morning with a dying battery: three slow labored turns getting slower, then a single dry click of the starter solenoid and silence, heard from the driver's seat, isolated, no music"
+    },
+    {
+      "id": "B01-moteur-prend",
+      "image": "le démarreur tourne franc, puis le moteur prend et se pose au ralenti (réponse « tourne », « prend »)",
+      "duree": 4,
+      "prompt": "Petrol car engine cranking strongly for two seconds, then catching and settling into a steady cold idle, heard from just outside the open hood on a quiet frosty morning, isolated, no music"
+    },
+    {
+      "id": "B01-pince-borne",
+      "image": "la pince rouge en cuivre mord la borne + de la batterie ; la noire sur la masse (scène « plus », repos « masse »)",
+      "duree": 1,
+      "prompt": "Heavy spring-loaded copper battery clamp snapping shut onto a lead car battery terminal: one sharp metallic bite with a short spring rattle, close-mic, isolated, no music"
+    },
+    {
+      "id": "B01-alarme-pince",
+      "image": "le boîtier de pince bipe, LED rouge, quand les pinces sont à l'envers (repos « à l'envers »)",
+      "duree": 1.5,
+      "prompt": "Small portable car jump starter clamp module warning: fast repeating high-pitched electronic beeps for one second from a little plastic box at arm's length, isolated, no music"
+    },
+    {
+      "id": "B01-cle-contact",
+      "reserve": true,
+      "image": "la clé qui tourne dans le contact, le carillon du tableau (scène « clé », zéro « Tu tournes la clé »)",
+      "duree": 1.2,
+      "prompt": "Car key turned in a cold ignition lock: a metallic key click and two short dashboard warning chimes, close-mic inside a quiet car cabin, isolated, no music"
+    }
+  ],
+  "sfx": [
+    {
+      "type": "space",
+      "mix": 0.18
+    },
+    {
+      "type": "sample",
+      "file": "amb-vent.wav",
+      "loop": true,
+      "from": 0,
+      "to": "toloop+2",
+      "gain": -29,
+      "bus": "under",
+      "curve": [
+        [
+          0,
+          1
+        ],
+        [
+          "toopen",
+          0.8
+        ],
+        [
+          "eclate",
+          0.1
+        ],
+        [
+          "principe$",
+          0.1
+        ],
+        [
+          "repos",
+          0.7
+        ],
+        [
+          "tozero",
+          0.5
+        ],
+        [
+          "trigger",
+          0.7
+        ],
+        [
+          "toverdict",
+          0.45
+        ],
+        [
+          "tocta",
+          0.25
+        ],
+        [
+          "like-0.15",
+          0.7
+        ],
+        [
+          "abo-0.13",
+          0
+        ],
+        [
+          "toloop",
+          1
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "to": "ouvre",
+      "gain": -18,
+      "bus": "under",
+      "curve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          "clic",
+          1
+        ],
+        [
+          "toopen",
+          0.9
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": "repos",
+      "to": "toverdict",
+      "gain": -16,
+      "bus": "under",
+      "fade": 0.6,
+      "curve": [
+        [
+          "repos",
+          0.35
+        ],
+        [
+          "envers",
+          0.6
+        ],
+        [
+          "tozero",
+          0.9
+        ],
+        [
+          "trigger",
+          1
+        ],
+        [
+          "referme",
+          0.4
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "sig-dossier.wav",
+      "at": 0.02,
+      "gain": -8,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "B01-cle-contact.wav",
+      "at": "cle-0.22",
+      "gain": -24,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "B01-demarreur-faible.wav",
+      "at": "cle+0.56",
+      "offset": 0.8,
+      "dur": 1.7,
+      "fade": 0.12,
+      "gain": -22,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "B01-pince-borne.wav",
+      "at": "plus-0.02",
+      "offset": 0.3,
+      "gain": -14,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "aspiration.wav",
+      "at": "ouvre-0.7",
+      "to": "ouvre-0.04",
+      "offset": 0.6,
+      "gain": -20
+    },
+    {
+      "type": "hush",
+      "from": "ouvre",
+      "to": "ouvre$+0.02",
+      "depth": -90
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.16",
+      "dur": 0.3,
+      "gain": -5,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.38",
+      "offset": 1.75,
+      "dur": 0.45,
+      "fade": 0.2,
+      "gain": -2,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "B01-pince-borne.wav",
+      "at": "masse-0.02",
+      "offset": 0.3,
+      "gain": -16,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "B01-alarme-pince.wav",
+      "at": "repos:l'envers$+0.03",
+      "dur": 0.55,
+      "fade": 0.15,
+      "gain": -22,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "060-contact-sec.wav",
+      "at": "repos:s'ouvre$+0.03",
+      "gain": -14,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "tozero",
+      "dur": 0.35,
+      "fade": 0.15,
+      "gain": -17,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "B01-cle-contact.wav",
+      "at": "tournes-0.04",
+      "gain": -24,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "B01-demarreur-faible.wav",
+      "at": "zero:courant$+0.03",
+      "offset": 1.05,
+      "dur": 0.5,
+      "fade": 0.15,
+      "gain": -22,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "B01-moteur-prend.wav",
+      "at": "reponse:tourne$+0.04",
+      "offset": 0.95,
+      "dur": 2,
+      "fade": 0.8,
+      "gain": -17,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "060-contact-sec.wav",
+      "at": "reponse:referme$+0.03",
+      "gain": -14,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "impact-sec.wav",
+      "at": "verdict",
+      "gain": -20,
+      "bus": "fx",
+      "dur": 0.45,
+      "fade": 0.15
+    },
+    {
+      "type": "sample",
+      "file": "sig-boucle.wav",
+      "at": "rewind",
+      "offset": 0.6,
+      "gain": -8
+    }
+  ],
+  "coverAvant": {
+    "at": "eclate$",
+    "title": [
+      "Booster de",
+      "batterie"
+    ],
+    "cam": {
+      "tx": -20,
+      "ty": 98,
+      "tz": 80,
+      "d": 128,
+      "az": -44,
+      "el": 18,
+      "shift": -380,
+      "side": 0,
+      "fov": 30,
+      "roll": 0
+    },
+    "state": {
+      "explode": 1,
+      "lift": 0,
+      "cable": 1,
+      "clamp": 1,
+      "cells": 1,
+      "skin": 1,
+      "bonnet": 1
+    }
+  }
+}
