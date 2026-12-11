@@ -569,6 +569,86 @@
         "approx": true,
         "videos": 79
       }
+    },
+    "2026-12-11": {
+      "tiktok": {
+        "abonnes": 2647,
+        "likes": 27900,
+        "videos": 81
+      },
+      "instagram": {
+        "abonnes": 43000,
+        "approx": true,
+        "videos": 80
+      },
+      "youtube": {
+        "abonnes": 1340,
+        "approx": true,
+        "videos": 84
+      }
+    },
+    "2026-12-12": {
+      "instagram": {
+        "abonnes": 43000,
+        "approx": true,
+        "videos": 80
+      },
+      "youtube": {
+        "abonnes": 1340,
+        "approx": true,
+        "videos": 84
+      },
+      "tiktok": {
+        "abonnes": 2687,
+        "likes": 28300,
+        "videos": 81
+      }
+    },
+    "2026-12-13": {
+      "tiktok": {
+        "abonnes": 2690,
+        "likes": 28300,
+        "videos": 83
+      },
+      "youtube": {
+        "abonnes": 1340,
+        "approx": true,
+        "videos": 85
+      },
+      "instagram": {
+        "abonnes": 43000,
+        "approx": true,
+        "videos": 81
+      }
+    },
+    "2026-12-14": {
+      "tiktok": {
+        "abonnes": 2700,
+        "likes": 28400,
+        "videos": 84
+      },
+      "instagram": {
+        "abonnes": 43000,
+        "approx": true,
+        "videos": 82
+      },
+      "youtube": {
+        "abonnes": 1340,
+        "approx": true,
+        "videos": 86
+      }
+    },
+    "2026-12-15": {
+      "tiktok": {
+        "abonnes": 2705,
+        "likes": 28500,
+        "videos": 84
+      },
+      "instagram": {
+        "abonnes": 43000,
+        "approx": true,
+        "videos": 83
+      }
     }
   }
 }
