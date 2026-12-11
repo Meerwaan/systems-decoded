@@ -1,0 +1,16 @@
+# 073 — ce que les décors ont changé (à lire avant `docs/073-actes.md`)
+
+1. **Première image fixée** (`POSE0` = candidate N, planche `.cache/planches/073/cles-v1.jpg`) : cuvette coupée vue côté fenêtre, S vert (`litWC` 0,8), air d'égout rouge qui monte du tuyau et s'arrête net contre l'eau (`gasWC` 1, nombre neuf). FIRST : `halfWC` 1, `see` 0, `under` 1, `sewer` 1, `flush` **0** (avec 0,2 l'air ne se voit plus dans le S). acte1 part de là ; il fait vivre `gasWC` (rafales) et ne lance la chasse qu'après l'accroche.
+2. **Éclaté** : levées grille 36,5 · écrou 33,5 · corps 25,5 · coude 20 (coude au-dessus du receveur). Pose finale `VIEW.exploded` recalée : la cascade tient y 440–1160 mais ne fait que ≈ 25–30 % de la largeur (bonde de 11 cm) → acte2 suit la grille qui monte de près puis recule sur la pile, et finit sur `heart` ; jamais un plan large immobile. Planche du décor : `.cache/planches/073/ouvre-decor.jpg`.
+3. **Poses recalées** par les décors : `exploded`, `heart`, `wcHalf`, `wcTrap`, `rise`, `house`, `stack` (état de `stack` : `under` 1, `wall` 1, `gas` 0,8, `gasWC` 0,8, `sewer` 0,8 — 50 % éclairé). `plunge` reste à régler par son acte.
+4. **Abattant toujours relevé** (siphon.js ne lit pas `WC.seat.open`). Tourbillon de la chasse visible seulement à el ≥ 12°.
+5. **Dalle** : sa face haute s'éteint entre `under` 0,85 et 0,95 — poses `section`, `sectionLow`, `dip` sans voile.
+6. **Habillage** (`habillage.js`, branché dans world.js) : rouleau de papier, sèche-serviettes et serviette, tablette et flacons dans la douche, tapis de bain. Le tapis fait une masse sombre en bas de `rise` : cadrer au-dessus.
+7. **Climax** (`rise`, volutes qui sortent par la grille) : non vérifié sur image avec l'état réel — à prouver par acte3 (point 7 du 064 : le plan le plus fort du film).
+
+## Reprise image v3 (13/12, standard 064) — à lire avant de reprendre les actes
+- **Plus de verre ni de fantôme** : `under` et `wall` sont des écorchés PLEINS (salle.js, `CUT`) ; siphon.js dessine tous ses tuyaux pleins et ne fantôme plus rien. Pour voir l'air ou l'eau DANS un tuyau (colonne `stack`, `plunge`, tuyau du WC) : monter `xray` (nouveau, 0→1 : U, corps, tuyaux, colonne en verre, l'eau pleine), le temps d'une ou deux phrases, puis le redescendre. `xray` seulement au principe (« ce bouchon du coude »), pose `VIEW.sectionX` (`under` 1, `xray` 1, `litShower` 0,8).
+- Une caméra dans l'épaisseur du sol voit désormais du béton plein (hors découpes) : reprendre `plunge` et l'ancienne `stack`.
+- Poses neuves ou changées (world.js) : `wc` (cuvette entière 80 %), `bonde` (contre-jour, az 60 : COUPE nette quelques images avant « on l'ouvre » vers `exploded`, az −20), `exploded`, `door`, `stack`, `house`, `sectionX`, `climax` (proche, panache ≈ 60 % ; son sommet touche l'en-tête), `climaxWide`. acte2.js l. 17-18 : `BONDE_IN` d 58, `BONDE` d 52 (sinon la grille retombe à 43 %).
+- Climax : depuis `VIEW.section`, `level` → 0,45 + `vapor`, `through` 0→1, montée ≈ 2,5 s `power2.inOut` vers `VIEW.climax` ; puis `rain` 1, `level` → 1, `litShower` 1 : coupé net à la grille, `gas` → 0 en 0,8 s.
+- POSE0 = C' (cuvette coupée vue basse, az −72, el 6, 73 % éclairé) ; FIRST `flush` 0,1. RP reçoit `halfWC` (salle.js ouvre le sol côté fenêtre). Lumière : clé neutre, fill 0, la pièce dans sa pénombre : ne pas rallumer la pièce dans les actes.
