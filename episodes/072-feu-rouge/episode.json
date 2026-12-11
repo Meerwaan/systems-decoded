@@ -1,0 +1,576 @@
+{
+  "id": "072",
+  "serie": "dossier",
+  "slug": "feu-rouge",
+  "title": "Feu rouge",
+  "fps": 30,
+  "lead": 0.2,
+  "tail": 0.45,
+  "voice": {
+    "name": "Eric",
+    "voiceId": "9osbeK6KzhDRV0yX4rTq",
+    "model": "eleven_v4_turbo",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "speed": 1,
+    "seed": 21,
+    "language": "fr"
+  },
+  "hookTitle": [
+    "Ton feu *rouge*",
+    "t'a senti"
+  ],
+  "cover": {
+    "at": "accroche:vert+0.4",
+    "title": [
+      "Feu",
+      "rouge"
+    ],
+    "cam": {
+      "tx": 130,
+      "ty": 150,
+      "tz": 100,
+      "d": 555,
+      "az": 2,
+      "el": -13.3,
+      "fov": 50,
+      "shift": -430,
+      "side": 0,
+      "roll": 0
+    }
+  },
+  "post": {
+    "keyword": "Feu rouge",
+    "caption": "Feu rouge : la nuit, il passe au vert pile quand tu arrives. Un fil sous la route te sent. À ton feu, tu t'arrêtes sur le rectangle… ou juste avant ?",
+    "hashtags": [
+      "#feurouge",
+      "#voiture",
+      "#velo",
+      "#codedelaroute",
+      "#permisdeconduire"
+    ],
+    "pinned": "Pour le vélo, le Cerema prévoit un capteur thermique ou vidéo près du feu, pas une boucle. À ton feu, tu t'arrêtes sur le rectangle… ou juste avant ?",
+    "instagram": {
+      "caption": "Tu arrives : ton feu passe au vert. Ce n'est pas de la chance.\n\nDossier 072 : le feu rouge ouvert. La nuit, quand le carrefour est calme, ses feux attendent au rouge. Avant la ligne, un rectangle découpé dans l'asphalte cache un fil de cuivre : la boucle de détection. Le métal de ta voiture change sa fréquence, le détecteur le sent, et le contrôleur calcule ton vert pour que tu n'aies pas à t'arrêter. Mais à vélo, avec peu de métal, il peut t'oublier au rouge.\n\nÀ ton feu : tu t'arrêtes sur le rectangle… ou juste avant ?",
+      "hashtags": [
+        "#feurouge",
+        "#voiture",
+        "#velo",
+        "#codedelaroute",
+        "#permisdeconduire"
+      ]
+    },
+    "youtube": {
+      "title": "Tu arrives, ton feu passe au vert… ce n'est pas de la chance : le feu rouge décodé",
+      "description": "Dossier 072 — le feu rouge ouvert : pourquoi, la nuit, ton feu passe au vert pile quand tu arrives. Aux heures creuses, beaucoup de carrefours passent en micro-régulation : leurs feux restent au rouge tant qu'aucun véhicule n'est détecté, puis donnent le vert au premier arrivé (fiche Cerema n° 38, août 2021). En circulation dense, c'est au contraire un plan de feux fixe : ce n'est donc vrai qu'au carrefour calme. Avant la ligne d'arrêt, un rectangle découpé dans l'enrobé cache la boucle de détection : un câble isolé, en cuivre, noyé dans une saignée et relié à l'armoire du carrefour. Dans l'armoire, le détecteur fait osciller un courant dans la boucle (entre environ 10 et 200 kHz selon les modèles) : le métal d'un véhicule y fait naître des courants induits, l'inductance de la boucle baisse et la fréquence de résonance monte. Le détecteur sent ce décalage (et se recale en continu pour la température et l'humidité), puis envoie une demande au contrôleur, qui quitte le rouge un délai calculé après la détection, pour que le véhicule n'ait pas à s'arrêter. Une boucle est peu sensible aux petites masses de métal : un vélo, un scooter ou une moto arrêtés peuvent ne pas être détectés ; la fiche Cerema prévoit pour les cyclistes un capteur thermique ou vidéo près du feu. Passer au rouge reste une infraction. La scène est un scénario reconstitué. Sources : Cerema fiche n° 38 « Micro-régulation des feux », arrêté du 18 juin 2003 (contrôleurs de carrefour), fiche Pepperl+Fuchs LC10-2-D, Wikipédia (Induction loop).\n\nÉlectriciens, techniciens de la signalisation : qu'est-ce qu'on a simplifié ? Et toi : à ton feu, tu t'arrêtes sur le rectangle… ou juste avant ?",
+      "hashtags": [
+        "#shorts",
+        "#feurouge",
+        "#voiture",
+        "#velo",
+        "#science"
+      ]
+    },
+    "captionAvant": "Feu rouge, le feu tricolore à la demande : la nuit, au carrefour vide, tu arrives et il passe au vert pile pour toi. Quelque chose sous la route t'a senti venir. Mais à vélo, il peut t'oublier. Ton feu du coin, la nuit : il t'attend… ou il tourne tout seul ?",
+    "pinnedAvant": "Une fois lancé, ce vert dure au moins six secondes : la réglementation l'impose. Ton feu du coin, la nuit : il t'attend, ou il tourne seul ?"
+  },
+  "sources": [
+    "La scène est un scénario : le carrefour vide la nuit, la voiture, le cycliste au rouge et la voiture qui le débloque sont reconstitués ; aucun cas daté — dossier de faits 072",
+    "La nuit, au carrefour calme (micro-régulation, heures creuses), les feux véhicules restent au rouge en l'absence de véhicules ; une détection donne le vert « premier détecté, premier servi » ; en trafic dense, plan de feux fixe — d'où « pas de la chance » limité à la nuit — Cerema fiche n° 38, août 2021 [P]",
+    "Si rien n'est détecté, le repos au rouge n'est pas quitté (« tu restes planté là ») — Cerema fiche n° 38 [P]",
+    "Boucle de détection : câble isolé noyé dans une saignée sciée dans l'enrobé, refermée au mastic ; détection en pied de feu et en amont de la ligne — Cerema fiche n° 38 [P] ; fil de cuivre — Ornikar, extrait de recherche [S]",
+    "Le câble file jusqu'à l'armoire du carrefour (le contrôleur), soumise à l'arrêté du 18/06/2003 — Légifrance [P] ; « grise, au coin » : dossier de faits",
+    "Le détecteur à boucle (carte dans l'armoire) alimente la boucle et mesure sa fréquence de résonance ; un véhicule la change ; il se recale en continu (température, humidité, vieillissement) — Pepperl+Fuchs LC10-2-D [P]",
+    "Le métal du véhicule fait naître des courants induits qui font baisser l'inductance, donc monter la fréquence — Wikipédia « Induction loop / Loop detector » [S], Pepperl+Fuchs [P]",
+    "« Plus de dix mille fois par seconde » : fréquence de travail ≈ 10 à 200 kHz selon le modèle — Wikipédia [S], dit en ordre de grandeur (plancher)",
+    "Le détecteur envoie une demande au contrôleur, qui quitte le repos T secondes après la détection, T calculé pour que le véhicule n'ait pas à s'arrêter — Cerema fiche n° 38 [P]",
+    "Une boucle ignore les petites masses de métal : vélos, scooters, motos arrêtés peuvent ne pas être détectés — Wikipédia « Induction loop » [S] ; dit « peu de métal », jamais « vélo carbone » ; en France, la fiche 38 prévoit pour les cyclistes un capteur thermique ou vidéo [P] : d'où « peut t'oublier »",
+    "Le vert qui tombe pour la voiture et le cycliste de la même voie : reconstitution logique (une phase sert la voie), non décrite telle quelle par une source",
+    "« Ton feu ne te voit pas, il sent du métal » : vrai pour la boucle du film ; ailleurs, radar sur mât, vidéo ou thermique existent — Cerema fiche n° 38 [P]",
+    "Aucune invitation à passer au rouge : en France, aucune exception trouvée, c'est une infraction — dossier de faits 072",
+    "Prochain dossier (073) : tes toilettes donnent sur l'égout, rien ne les ferme, et ça ne sent rien — fait validé du 073",
+    "Épinglé : le vert dure au moins six secondes, « conformément à la réglementation » — Cerema fiche n° 38 [P]",
+    "L'image reconstitue le carrefour, la saignée, le parcours du câble et l'armoire ; nombre de spires, taille et profondeur de la boucle non sourcés : non dits, non chiffrés à l'écran",
+    "L'image reconstitue aussi l'en-tête : « 00:00 » compte le temps passé arrêté au rouge (illustratif, aucune durée sourcée) ; « Détecteur : rien / présence » montre le seuil du détecteur (Pepperl+Fuchs LC10-2-D, Cerema fiche 38) ; l'onde du détecteur et les anneaux du champ sont des schémas, pas une mesure ; la voiture est celle du dossier 067 (sans marque)"
+  ],
+  "beats": [
+    {
+      "id": "accroche",
+      "text": "Tu arrives : ton feu passe au *vert*. La nuit, ce n'est pas la chance.",
+      "vo": "[tense] Tu arrives : ton feu passe au vert. La nuit, ce n'est pas la chance.",
+      "voAlt": [
+        "[firm, matter-of-fact] Tu arrives : ton feu passe au vert. La nuit, ce n'est pas la chance."
+      ],
+      "voir": "Contre-plongée au ras de l'asphalte sec, la nuit, carrefour vide, juste avant la ligne d'arrêt : au premier plan ta roue avant et le coin de ta calandre, pleins et peints, déjà en mouvement vers le feu, sur 40 % de la largeur, éclairés par un lampadaire au sodium et leurs propres phares (le sujet allumé sur plus d'un quart de la bande) ; derrière eux et au-dessus, la tête de feu pleine, son rouge allumé, la menace ; sous le pneu, la chaussée aux rayons X laisse voir le rectangle de fil de cuivre, petit, qui s'allume en vert veille quand la roue entre dessus ; sur « vert », le feu bascule et son halo vert inonde le capot ; sur « chance », la roue passe la ligne sans freiner."
+    },
+    {
+      "id": "promesse",
+      "hold": 0.3,
+      "text": "Un fil de cuivre sous l'asphalte a senti ta +voiture+. Mais à vélo, pourquoi peut-il t'oublier au *rouge* ?",
+      "vo": "[firm, matter-of-fact] Un fil de cuivre sous l'asphalte a senti ta voiture. [short pause] Mais à vélo, pourquoi peut-il t'oublier au rouge ?",
+      "voir": "On plonge sous la roue avant : la chaussée en coupe aux rayons X, le fil de cuivre dans sa saignée s'allume en vert veille quand le plancher de la voiture passe au-dessus ; puis le même carrefour, la nuit, un cycliste seul arrêté à la ligne, sa tête de feu rouge au-dessus de lui, le fil sous sa roue qui reste éteint."
+    },
+    {
+      "id": "scene",
+      "hold": 0.3,
+      "text": "Carrefour vide : tout était au rouge… pour personne. Donc si rien ne te sent, tu restes *planté* là. Regarde la route avant ton feu : un rectangle +découpé+.",
+      "vo": "[tense] Carrefour vide : tout était au rouge... pour personne. Donc si rien ne te sent, tu restes planté là. Regarde la route avant ton feu : un rectangle découpé.",
+      "voir": "Le carrefour entier de trois quarts haut, la nuit, désert : les quatre têtes de feu au rouge, aucune voiture, le chrono du HUD tourne ; « tu restes planté là » : ta voiture arrêtée seule à la ligne sous le rouge, le chrono continue, rien ne bouge ; « regarde la route » : la caméra descend au ras de l'enrobé avant la ligne, le phare éclaire le rectangle découpé et son joint de mastic noir, seul en lumière."
+    },
+    {
+      "id": "ouvre",
+      "hold": 0.4,
+      "text": "Alors… on l'ouvre.",
+      "vo": "[calm] Alors... on l'ouvre.",
+      "voAlt": [
+        "[calm] Alors... [short pause] on l'ouvre."
+      ],
+      "voir": "Gros plan de trois quarts sur la plaque d'enrobé découpée, pleine, sur son halo ; sur « on l'ouvre », l'éclaté monte sur l'axe vertical : couche d'asphalte, joint de mastic, fil de cuivre dans sa saignée, câble de liaison qui plonge vers la chambre de tirage."
+    },
+    {
+      "id": "eclate",
+      "hold": 0.2,
+      "text": "Dans cette saignée, ce fil fait le tour : la +boucle+ de détection. Puis il file jusqu'à l'armoire grise du coin. Et là… le cœur : le +détecteur+.",
+      "vo": "[conversational, curious] Dans cette saignée, ce fil fait le tour : la boucle de détection. Puis il file jusqu'à l'armoire grise du coin. Et là... le cœur : le détecteur.",
+      "voAlt": [
+        "[curious] Dans cette saignée, ce fil fait le tour : la boucle de détection. Puis il file jusqu'à l'armoire grise du coin. Et là... le cœur : le détecteur."
+      ],
+      "voir": "On suit le fil : une lueur court le long du rectangle dans sa saignée (étiquette « boucle »), plonge dans la chambre de tirage, file sous le trottoir jusqu'à l'armoire grise au coin du carrefour ; l'armoire passe aux rayons X, sa carte « détecteur » s'allume, pleine, « le cœur »."
+    },
+    {
+      "id": "principe",
+      "text": "Pourquoi ça marche ? Dans la boucle, le courant oscille plus de [10 000|dix mille] fois par seconde. Mais le métal de ta voiture perturbe son champ : l'+inductance+ baisse, donc la fréquence *monte*.",
+      "vo": "[curious] Pourquoi ça marche ? [short pause] Dans la boucle, le courant oscille plus de dix mille fois par seconde. Mais le métal de ta voiture perturbe son champ : l'inductance baisse, donc la fréquence monte.",
+      "voir": "En coupe, la boucle seule sous la chaussée : un courant vert va et vient dans le fil, le champ respire en anneaux autour, et le chiffre géant « plus de 10 000 fois par seconde » ; le plancher de la voiture descend au-dessus, de petits tourbillons de courant s'allument dans sa tôle, les anneaux se tassent (étiquette « inductance ») et l'onde sur l'écran du détecteur se resserre : la fréquence monte."
+    },
+    {
+      "id": "repos",
+      "text": "Le détecteur guette. Dès qu'elle monte, il prévient le contrôleur, qui calcule ton vert : pile pour que tu n'aies pas à t'arrêter. Sauf que tout ça… dépend du *métal*.",
+      "vo": "[warm, conversational] Le détecteur guette. Dès qu'elle monte, il prévient le contrôleur, qui calcule ton vert : pile pour que tu n'aies pas à t'arrêter. Sauf que tout ça... dépend du métal.",
+      "voAlt": [
+        "[curious] Le détecteur guette. Dès qu'elle monte, il prévient le contrôleur, qui calcule ton vert : pile pour que tu n'aies pas à t'arrêter. Sauf que tout ça... dépend du métal."
+      ],
+      "voir": "La carte du détecteur dans l'armoire, son onde calme au repos ; elle se resserre, un trait de lumière court jusqu'au contrôleur (étiquette), qui fait défiler un délai ; plan large sur la route : la voiture approche et la tête de feu passe au vert juste avant qu'elle arrive, elle ne freine pas ; « dépend du métal » : la voiture passe aux rayons X, seule sa caisse de tôle reste allumée."
+    },
+    {
+      "id": "zero",
+      "hold": 0.2,
+      "text": "*Zéro*. Même carrefour, même nuit. Mais cette fois, tu es à vélo. Tu t'arrêtes au rouge, pile sur le rectangle.",
+      "vo": "[firm, matter-of-fact] Zéro. Même carrefour, même nuit. Mais cette fois, tu es à vélo. Tu t'arrêtes au rouge, pile sur le rectangle.",
+      "voir": "Chrono à zéro, même carrefour désert la nuit : un cycliste seul entre dans le cadre en roue libre et s'arrête à la ligne, le pneu avant pile sur le rectangle découpé ; au-dessus de lui, la tête de feu rouge en contre-plongée."
+    },
+    {
+      "id": "reponse",
+      "hold": 0.3,
+      "text": "Sous ta roue, la fréquence frémit… à peine. Parfois, le détecteur ne dit rien, donc ton rouge *tient*. Puis une voiture arrive derrière. La fréquence saute. Le feu passe au +vert+, pour vous deux.",
+      "vo": "[tense] Sous ta roue, la fréquence frémit... à peine. Parfois, le détecteur ne dit rien, donc ton rouge tient. Puis une voiture arrive derrière. La fréquence saute. Le feu passe au vert, pour vous deux.",
+      "voir": "Le climax en grand, en coupe sous le cycliste : le vélo fin au-dessus des anneaux du champ qui bougent à peine ; l'onde du détecteur frémit sous son seuil ; le feu reste rouge, le chrono tourne, le cycliste attend seul ; des phares derrière lui : la voiture roule sur la boucle, les anneaux s'écrasent, l'onde bondit au-delà du seuil, le trait de lumière file à l'armoire, et la tête de feu bascule au vert sur le cycliste et la voiture."
+    },
+    {
+      "id": "chute",
+      "hold": 0.4,
+      "text": "Voilà le secret : ce feu ne te voit *pas*. Il ne voit personne. Il sent seulement du +métal+.",
+      "vo": "[firm, matter-of-fact] Voilà le secret : ce feu ne te voit pas. Il ne voit personne. Il sent seulement du métal.",
+      "voir": "Vu depuis la boucle, aux rayons X : le cycliste et le conducteur en silhouettes de verre, transparents, ignorés ; seules la caisse de la voiture et les petites pièces de métal du vélo s'allument, l'une énorme, les autres minuscules ; sur « métal », la caisse brille en vert et le nom du compte s'allume."
+    },
+    {
+      "id": "comment",
+      "hold": 0.3,
+      "text": "Alors, pourquoi peut-il t'oublier à vélo ? Souvent, trop peu de métal. En +commentaire+ : à ton feu, tu t'arrêtes +sur+ le rectangle… ou juste *avant* ?",
+      "vo": "[conversational, curious] Alors, pourquoi peut-il t'oublier à vélo ? [short pause] Souvent, trop peu de métal. [short pause] En commentaire : à ton feu, tu t'arrêtes sur le rectangle... ou juste avant ?",
+      "voAlt": [
+        "[curious] Alors, pourquoi peut-il t'oublier à vélo ? [short pause] Souvent, trop peu de métal. [short pause] En commentaire : à ton feu, tu t'arrêtes sur le rectangle... ou juste avant ?"
+      ],
+      "voir": "Le vélo seul sur la boucle : ses quelques pièces de métal (jantes, chaîne) brillent faiblement à côté de l'empreinte massive d'une voiture ; l'onde du détecteur, presque plate ; puis le carrefour de nuit, la ligne d'arrêt et le rectangle découpé juste avant elle, panneau de la question à deux camps : « sur le rectangle » contre « juste avant »."
+    },
+    {
+      "id": "like",
+      "text": "+Like+ : pour ton pote cycliste, bloqué au *rouge* sans savoir pourquoi.",
+      "vo": "[warm, conversational] Like : [short pause] pour ton pote cycliste, bloqué au rouge sans savoir pourquoi.",
+      "voAlt": [
+        "[firm, matter-of-fact] Like : [short pause] pour ton pote cycliste, bloqué au rouge sans savoir pourquoi."
+      ],
+      "voir": "Un autre carrefour désert, la nuit : un cycliste attend au rouge, pied à terre, regarde le feu qui ne bouge pas, le chrono tourne ; chevrons vers le bouton like."
+    },
+    {
+      "id": "abo",
+      "hold": 0.2,
+      "text": "+Abonne-toi+ : prochain dossier, tes toilettes donnent sur l'égout, rien ne les ferme… et ça ne sent *rien*.",
+      "vo": "[serious] Abonne-toi : [short pause] prochain dossier, tes toilettes donnent sur l'égout, rien ne les ferme... et ça ne sent rien.",
+      "voir": "Panneau du prochain dossier : des toilettes en coupe aux rayons X, le tuyau qui descend vers l'égout sans clapet ni porte ; chevrons « S'abonner pour l'ouvrir »."
+    },
+    {
+      "id": "boucle",
+      "text": "Un peu comme quand…",
+      "vo": "[calm] Un peu comme quand,",
+      "voir": "Retour au ras de l'asphalte avant la ligne d'arrêt, la nuit, la tête de feu rouge au-dessus, la calandre qui entre dans le cadre : la dernière image raccorde sur la première."
+    }
+  ],
+  "cues": {
+    "choc": "accroche:vert",
+    "chance": "accroche:chance",
+    "cuivre": "promesse:cuivre",
+    "velo1": "promesse:vélo",
+    "plante": "scene:planté",
+    "regarde": "scene:Regarde",
+    "decoupe": "scene:découpé",
+    "tobench": "ouvre-0.12",
+    "explode": "ouvre:l'ouvre",
+    "saignee": "eclate:saignée",
+    "ring": "eclate:boucle",
+    "cabinet": "eclate:l'armoire",
+    "heartw": "eclate:cœur",
+    "detecteur": "eclate:détecteur",
+    "tenk": "principe:dix",
+    "champ": "principe:champ",
+    "inductance": "principe:l'inductance",
+    "rise": "principe:monte",
+    "guette": "repos:guette",
+    "controleur": "repos:contrôleur",
+    "green1": "repos:vert",
+    "depend": "repos:métal",
+    "tozero": "zero-0.12",
+    "velo2": "zero:vélo",
+    "onrect": "zero:rectangle",
+    "fremit": "reponse:frémit",
+    "tient": "reponse:tient",
+    "derriere": "reponse:derrière",
+    "trigger": "reponse:saute-0.05",
+    "green2": "reponse:vert",
+    "toverdict": "chute-0.12",
+    "verdict": "chute:pas",
+    "metalw": "chute:métal",
+    "tocta": "comment-0.12",
+    "reponseA": "comment:rectangle",
+    "reponseB": "comment:avant",
+    "toloop": "boucle-0.12",
+    "rewind": "boucle:comme"
+  },
+  "bedVolume": 0.8,
+  "sons": [
+    {
+      "id": "072-voiture-arrive",
+      "image": "la voiture qui arrive seule au carrefour de nuit, ralentit sur la boucle puis repart sans s'arrêter (accroche, scène, repos, réponse « une voiture arrive »)",
+      "duree": 4,
+      "prompt": "A single car approaching slowly on an empty city street at night, engine at low revs, tyres rolling on dry asphalt, easing off then accelerating gently away, passing close to the microphone at ground level, isolated, no music"
+    },
+    {
+      "id": "072-feu-relais",
+      "image": "dans l'armoire du carrefour, le relais claque quand la tête de feu bascule au vert (accroche « vert », réponse « vert »)",
+      "reprend": "relais"
+    },
+    {
+      "id": "072-velo-roue-libre",
+      "image": "le cycliste arrive en roue libre et s'arrête à la ligne (zéro, réponse, like)",
+      "duree": 3,
+      "prompt": "A city bicycle coasting with its rear freewheel ticking, then a short soft brake squeal and the bike stopping on asphalt, a foot touching the ground, close-mic, quiet night, isolated, no music"
+    },
+    {
+      "id": "072-carrefour-nuit",
+      "image": "le carrefour vide en pleine nuit, tout au rouge pour personne (scène, zéro, like)",
+      "duree": 5,
+      "prompt": "Empty urban crossroads at one in the morning: near silence, very distant traffic hum, a faint electrical hum from a traffic light pole and its grey roadside cabinet, light breeze, no voices, isolated, no music"
+    },
+    {
+      "id": "072-armoire-porte",
+      "reserve": true,
+      "image": "la porte métallique de l'armoire grise du carrefour qui s'ouvre (éclaté « armoire »)",
+      "duree": 1.5,
+      "prompt": "A grey sheet-metal roadside electrical cabinet door unlatched and swung open: a dry metallic latch click and a thin hinge creak, close-mic, outdoors at night, isolated, no music"
+    }
+  ],
+  "sfx": [
+    {
+      "type": "space",
+      "mix": 0.18
+    },
+    {
+      "type": "sample",
+      "file": "072-carrefour-nuit.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -30,
+      "fade": 0.3,
+      "curve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          "scene-0.12",
+          1
+        ],
+        [
+          "tobench",
+          0.8
+        ],
+        [
+          "explode",
+          0.3
+        ],
+        [
+          "principe-0.12",
+          0.2
+        ],
+        [
+          "repos:calcule",
+          0.7
+        ],
+        [
+          "repos:sauf",
+          0.35
+        ],
+        [
+          "tozero",
+          1
+        ],
+        [
+          "trigger",
+          1
+        ],
+        [
+          "toverdict",
+          0.4
+        ],
+        [
+          "tocta",
+          0.3
+        ],
+        [
+          "like-0.12",
+          0.6
+        ],
+        [
+          "abo",
+          0.3
+        ],
+        [
+          "toloop",
+          0.9
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -24,
+      "curve": [
+        [
+          0,
+          0.7
+        ],
+        [
+          "scene-0.12",
+          0.8
+        ],
+        [
+          "tobench",
+          0.9
+        ],
+        [
+          "explode",
+          0.3
+        ],
+        [
+          "repos",
+          0.4
+        ],
+        [
+          "depend",
+          0.8
+        ],
+        [
+          "tozero",
+          0.9
+        ],
+        [
+          "trigger",
+          1
+        ],
+        [
+          "green2",
+          0.3
+        ],
+        [
+          "toverdict",
+          0.35
+        ],
+        [
+          "tocta",
+          0.2
+        ],
+        [
+          "abo",
+          0.12
+        ],
+        [
+          "toloop",
+          0.7
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "sig-dossier.wav",
+      "at": 0.02,
+      "dur": 1.2,
+      "fade": 0.7,
+      "gain": -12,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "072-voiture-arrive.wav",
+      "at": 0,
+      "offset": 1,
+      "dur": 1.25,
+      "fade": 0.5,
+      "gain": -16
+    },
+    {
+      "type": "sample",
+      "file": "relais.wav",
+      "at": "accroche:vert$+0.02",
+      "dur": 0.25,
+      "fade": 0.1,
+      "gain": -8,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "072-voiture-arrive.wav",
+      "at": "accroche$+0.02",
+      "offset": 1.75,
+      "dur": 0.75,
+      "fade": 0.4,
+      "gain": -14
+    },
+    {
+      "type": "sample",
+      "file": "aspiration.wav",
+      "at": "ouvre-0.36",
+      "to": "ouvre-0.04",
+      "offset": 0.6,
+      "gain": -18
+    },
+    {
+      "type": "hush",
+      "from": "ouvre",
+      "to": "ouvre$+0.02",
+      "depth": -90
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.16",
+      "dur": 0.3,
+      "gain": -5,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.38",
+      "offset": 1.75,
+      "dur": 0.55,
+      "fade": 0.2,
+      "gain": -2,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "072-armoire-porte.wav",
+      "at": "eclate:là$",
+      "dur": 0.8,
+      "fade": 0.4,
+      "gain": -8
+    },
+    {
+      "type": "sample",
+      "file": "072-voiture-arrive.wav",
+      "at": "principe:seconde$",
+      "offset": 1.5,
+      "dur": 1.1,
+      "fade": 0.5,
+      "gain": -20
+    },
+    {
+      "type": "sample",
+      "file": "relais.wav",
+      "at": "repos:vert$",
+      "dur": 0.25,
+      "fade": 0.1,
+      "gain": -12
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "tozero",
+      "dur": 0.35,
+      "fade": 0.2,
+      "gain": -16,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "072-velo-roue-libre.wav",
+      "at": "zero:carrefour$-0.13",
+      "dur": 0.85,
+      "fade": 0.35,
+      "gain": -16
+    },
+    {
+      "type": "sample",
+      "file": "072-velo-roue-libre.wav",
+      "at": "zero:rouge$-0.16",
+      "offset": 1.4,
+      "dur": 0.6,
+      "fade": 0.3,
+      "gain": -10
+    },
+    {
+      "type": "sample",
+      "file": "072-voiture-arrive.wav",
+      "at": "reponse:tient$",
+      "offset": 0.4,
+      "dur": 2.7,
+      "fade": 0.6,
+      "gain": -20
+    },
+    {
+      "type": "sample",
+      "file": "relais.wav",
+      "at": "reponse:saute$+0.01",
+      "dur": 0.3,
+      "fade": 0.1,
+      "gain": -7,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "relais.wav",
+      "at": "reponse:vert$+0.01",
+      "dur": 0.25,
+      "fade": 0.1,
+      "gain": -10
+    },
+    {
+      "type": "sample",
+      "file": "impact-sec.wav",
+      "at": "verdict+0.34",
+      "dur": 0.5,
+      "fade": 0.25,
+      "gain": -14
+    },
+    {
+      "type": "sample",
+      "file": "sig-boucle.wav",
+      "at": "boucle$+0.02",
+      "offset": 0.6,
+      "gain": -8,
+      "bus": "main"
+    }
+  ]
+}

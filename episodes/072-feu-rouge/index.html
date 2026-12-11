@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Système Décodé · 072 · Feu rouge</title>
+    <link rel="stylesheet" href="gen/brand.css" />
+    <script src="gen/gsap.min.js"></script>
+    <style>
+      /* Les dispositifs récurrents (en-tête, étiquettes, titre barré, les trois appels à l'action) sont stylés dans
+         kit/brand.css. Ici : ce qui n'existe que dans cet épisode. */
+
+      /* le second compteur de l'en-tête (.hud__count est signal par défaut) : « rien » signal, « présence » veille (main.js) */
+      #hud-count { color: var(--ink); }
+      /* les étiquettes : couleur fixée par identifiant (.chip--live est signal par défaut). Veille : ce qui vit du
+         système ; encre : les pièces au repos, les lieux ; signal : le rouge, ce qui ne se passe pas. */
+      #chip-cuivre, #chip-boucle, #chip-coeur, #chip-champ, #chip-controleur, #chip-presence { color: var(--veille); }
+      #chip-rect, #chip-mastic, #chip-enrobe, #chip-saignee, #chip-cable, #chip-armoire, #chip-inductance, #chip-toi, #chip-seuil { color: var(--ink); }
+      #chip-rien, #chip-rouge { color: var(--signal); }
+      /* cachées tant qu'un acte ne les pose pas (chip() les fait entrer) : sinon elles s'empilent à leur place par défaut */
+      #chip-cuivre, #chip-rouge, #chip-rect, #chip-mastic, #chip-enrobe, #chip-saignee, #chip-boucle, #chip-cable, #chip-armoire,
+      #chip-coeur, #chip-champ, #chip-inductance, #chip-controleur, #chip-toi, #chip-seuil, #chip-rien, #chip-presence { opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <!-- data-labels="xl" : les étiquettes XL (depuis le 25/11, docs/recette-actes.md → « Ce qui s'affiche ») -->
+    <div id="root" data-labels="xl" data-composition-id="main" data-start="0" data-duration="89.8" data-width="1080" data-height="1920">
+      <canvas id="stage" width="1080" height="1920"></canvas>
+      <div id="vignette" class="layer"></div>
+      <div id="hud-shade"></div>
+      <div id="title-shade"></div>
+      <svg id="leaders" viewBox="0 0 1080 1920"></svg>
+
+      <header id="hud">
+        <div class="hud__tag"><i class="hud__dot"></i><span>Dossier 072</span></div>
+        <div class="hud__title" id="hud-title">Feu rouge</div>
+        <div class="hud__clock" id="hud-clock">00:00</div>
+        <div class="hud__count" id="hud-count"><span id="hud-count-l">Détecteur</span><b id="hud-count-v">présence</b></div>
+        <div class="hud__rule"></div>
+        <nav class="hud__acts">
+          <span>01 Menace</span><span>02 Autopsie</span><span>03 Réponse</span>
+          <em class="hud__brand">Système Décodé</em>
+        </nav>
+      </header>
+
+      <!-- 01 · MENACE (acte1.js) — un ou deux mots par étiquette, jamais deux l'une sur l'autre -->
+      <div id="chip-cuivre" class="chip chip--live"><span>Sous l'asphalte</span><b>Cuivre</b></div>
+      <div id="chip-rouge" class="chip chip--live"><b>Rouge</b></div>
+      <div id="chip-rect" class="chip chip--live"><span>Avant la ligne</span><b>Rectangle</b></div>
+
+      <!-- 02 · AUTOPSIE (acte2.js : l'éclaté ; acte2b.js : le principe, le repos) -->
+      <div id="chip-mastic" class="chip chip--live"><b>Mastic</b></div>
+      <div id="chip-enrobe" class="chip chip--live"><b>Asphalte</b></div>
+      <div id="chip-saignee" class="chip chip--live"><b>Saignée</b></div>
+      <div id="chip-boucle" class="chip chip--live"><span>Détection</span><b>Boucle</b></div>
+      <div id="chip-cable" class="chip chip--live"><b>Câble</b></div>
+      <div id="chip-armoire" class="chip chip--live"><span>Au coin</span><b>Armoire</b></div>
+      <div id="chip-coeur" class="chip chip--live"><span>Le cœur</span><b>Détecteur</b></div>
+      <div id="chip-champ" class="chip chip--live"><b>Champ</b></div>
+      <div id="chip-inductance" class="chip chip--live"><span>Baisse</span><b>Inductance</b></div>
+      <div id="chip-controleur" class="chip chip--live"><span>Calcule ton vert</span><b>Contrôleur</b></div>
+
+      <!-- 03 · RÉPONSE (acte3.js) : un seul panneau à la fois dans la zone haute -->
+      <div id="chip-toi" class="chip chip--live"><span>À vélo</span><b>Toi</b></div>
+      <div id="chip-seuil" class="chip chip--live"><b>Seuil</b></div>
+      <div id="chip-rien" class="chip chip--live"><span>Détecteur</span><b>Rien</b></div>
+      <div id="chip-presence" class="chip chip--live"><span>Détecteur</span><b>Présence</b></div>
+
+      <!-- la chute (fin.js) : l'idée reçue, barrée, puis corrigée -->
+      <div id="retitle">
+        <div class="kicker" id="retitle-k">Ton feu</div>
+        <div id="retitle-main">
+          <span id="retitle-slot">
+            <span id="retitle-a">Te voit<i id="retitle-strike"></i></span>
+            <span id="retitle-b" class="is-veille">Sent le métal</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- appels à l'action (fin.js) : désignent l'interface, ne la remplacent pas -->
+      <div id="rail-follow" class="rail"><i></i><i></i><i></i></div>
+      <div id="rail-like" class="rail"><i></i><i></i><i></i></div>
+      <div id="rail-comment" class="rail"><i></i><i></i><i></i></div>
+
+      <section id="net" class="panel">
+        <div class="panel__h"><span>Ça remonte chez</span><span id="net-n">1 personne</span></div>
+        <div id="net-grid"><i id="net-wave"></i></div>
+      </section>
+
+      <section id="next">
+        <div class="panel__h"><span>Prochain dossier · 073</span><span>Classé</span></div>
+        <div id="next-title"><span id="next-redact"></span></div>
+        <!-- un seul fait comme appât ; aucun chiffre qui ne soit déjà sourcé -->
+        <div id="next-fact"><span>Tes toilettes donnent sur l'égout. Rien ne les ferme.</span></div>
+        <div id="next-cta"><span>S'abonner pour l'ouvrir</span><span>+</span></div>
+      </section>
+
+      <!-- hors-série (filmCall) : le long vers lequel la promo envoie — le mot YouTube, jamais son logo -->
+      <section id="film">
+        <div class="panel__h"><span>Film complet</span><span id="film-length">0 min 00</span></div>
+        <div id="film-title">Le titre</div>
+        <div id="film-bar"><i></i></div>
+        <div id="film-where"><span>Sur YouTube</span><span>Système Décodé</span></div>
+      </section>
+
+      <!-- la question du commentaire posée en DEUX réponses (duelCall, fin.js) : chacune s'allume quand la voix la dit, le film ne
+           répond jamais à la place du spectateur — prendre parti fait commenter. Une question fermée à deux issues seulement. -->
+      <div id="duel">
+        <div class="kicker">À ton feu, tu t'arrêtes</div>
+        <div id="duel-row"><span id="duel-a" class="duel__opt">Sur le rectangle</span><span class="duel__or">ou</span><span id="duel-b" class="duel__opt">Juste avant</span></div>
+        <div id="duel-you"><span>À toi · en commentaire</span><i id="duel-caret"></i></div>
+      </div>
+
+      <div id="callouts" class="layer"></div>
+      <div id="hook"></div>
+      <div id="captions"></div>
+      <div id="flash" class="layer"></div>
+
+      <!-- AUDIO:START (généré par scripts/build.mjs — ne pas éditer à la main) -->
+      <audio id="vo" src="audio/voix.wav" data-start="0" data-track-index="10" data-volume="1"></audio>
+      <audio id="bed" src="audio/bed.wav" data-start="0" data-track-index="12" data-volume="0.8"></audio>
+      <!-- AUDIO:END -->
+    </div>
+
+    <script src="gen/episode.data.js"></script>
+    <script src="gen/bundle.js"></script>
+    <script>
+      const tl = window.SD.build();
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
