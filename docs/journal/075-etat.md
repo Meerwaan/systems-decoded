@@ -1,0 +1,33 @@
+# 075 étincelle de la prise : état du chef de production
+
+Consigne (13/12) : de l'architecte à la PORTE DE PLANCHE (4 vignettes : image 0, éclaté, principe, climax, à côté de 064-planche.jpg, 270 px, huit points). Les actes ne partent PAS sans le go de la session principale. Voix 73,1 s et 5 sons 075-* faits, 0 crédit. Three.js du kit. 2 agents à la fois au plus (074 et 076 tournent aussi), arrêt > 85 %.
+
+- 13/12 ~06:46 UTC : jauge 3 % / hebdo 23 %. hookTitle présent (« Ta prise fait / une *étincelle* ») : pas d'agent accroche. src = modèle vierge.
+- Vague 1 : architecte (lancé).
+- ~07:08 : architecte rendu (aaa3fa7e6e00262a7, 280 k, 48 outils, 21 min). Décors neufs salon.js + prise.js ; actes acte1/2/2b/3/fin ; candidates A (POSE0, 17-22 % sur bouchons) B 44 % C 65 % D 49 % dans docs/075-actes.md. Ses « à changer ailleurs » (catalogue, script --words) hors de mon périmètre : non appliqués.
+- ~07:35 : décors rendus — salon (aac9f698fa95f8efc, 246 k, 36 outils, 18 min), prise (a3c5add8845d7a482, 267 k, 35 outils, 25 min). Appliqués : POSE0 A2, VIEW.exploded/explodedIn/terminal (prise), LAMP z 26. Non appliqués (pas une ligne) : trous Ø 6,7 du mur + mur coupé sans face + cordon PLUG.cord 0x2b2d30 dans salon.js → passe 2.
+- Planche porte v1 : .cache/planches/075/porte/p1.jpg (json p1.json, état forcé). Image 0 : B face 61 % retenue (A2 67 % mais prise coupée au bord gauche ; A3-A6 ratées, géométrie prise x0 / aspirateur x120). Éclaté explodedIn bon mais pièces coupées au bord, exploded petit/sombre. Principe pointLow et climax : macro illisible, gris/orange, deux néons (flow vert + arc), salon noir → ✗ points 4, 7, 8.
+- ~08:05 : passe 2 rendue — retoucheur décors (aae0dbdec7cccc0f7, 167 k, 45 outils, 13 min : trous mur, cordon, climax extérieur + climaxIn, pointLow de profil, flow × (1−0,88 arc), exploded d90 side 60) · décorateur (af53093c30f572a2b, 166 k, 43 outils, 9 min : plaid, coussins, livre, tapis, cadre ; image 0 intacte 59-61 %). POSE0 = B face.
+- Planche porte v2 : .cache/planches/075/porte/p2.jpg + essais c.jpg. Climax extérieur ≈ image 0 (pas plus fort) ; essai « rasant d24 az −78 el −6 » bien plus fort (broche à nu, éclair, gerbe). Éclaté : blob blanc surexposé (plaque/fiche) au premier plan à droite, pinces ≈ 30 %. Principe encore chargé de blocs gris. → passe 3 (retoucheur neuf). Jauge 49 % / hebdo 29 %.
+- ~08:55 : passe 3 rendue (acc46eb346206982f, 150 k, 43 outils, 9 min) : climax rasant extérieur, explodedEnd pinces 40 %, pointLow sobre, plaque satinée. acte3 l. 12 (climax STAGED half 0) appliquée. Check passe.
+- PORTE : .cache/planches/075/porte/porte-064.jpg (064 dessus, 075 dessous ; seule : p3.jpg / p3.json). Grille 1-7 ✓ (7 côté décor), 8 ✓ avec réserve sur le principe. docs/075-actes-maj.md écrit.
+- ARRÊT avant les actes (consigne) : attendre le go de la session principale. Reste : 5 actes (acte1, acte2, acte2b, acte3, fin), son, relecture, brouillon, qa, rendu, couverture, iphone.
+- Jauge fin de porte : 57 % / hebdo 30 %. Jetons d'agents ≈ 1,28 M (280+246+267+167+166+150 k).
+- ~09:00 : GO des actes (session principale ; exigences dans docs/075-actes-maj.md § Go). Vague A : acte1 + acte2. Jauge 58 % / hebdo 30 %.
+- ~09:12 : vague A rendue — acte1 (a2fed9d414bf40a54, 185 k, 35 outils, 10 min), acte2 (a9a91ffe3d4495a11, 166 k, 33 outils, 8 min). Appliqués : main.js courant 100 % pendant l'accroche, VIEW.room salon entier. Faibles : acte1 fente brûlée 3,95-10,3, tug 12,75 ; acte2 cadre blanc flou 18,4-18,8, façade domine 19,4-20,4, borne 23,75. Vague B : acte2b + acte3.
+- ~09:32 : vague B rendue — acte2b (a7b2ea4b1ebe482a0, 167 k, 42 outils, 8 min), acte3 (a34d6b3bf22a51a6c, 168 k, 35 outils, 8 min). main.js l.56 en-tête (Un point pendant perle/pont, Coupé dès PULL.part) appliqué. Faibles : burst 31,3 / 44,36 boule blanche, pince coupée 32,4-34,7, moteur 35 % 38,15, verre coque 39,3-41, arc petit climaxIn, plaque claire 47,5-48,8 ; suie invisible sur duo, VIEW.crater rate la lèvre (prise.js/world.js → retoucheur). Jauge 73 %. Vague C : fin seul.
+- ~09:45 : fin rendue (abec3f51c854758b0, 189 k, 32 outils, 10 min). Appliqués : cratère 0,2 / tore 0,21-0,045, pédale 1,2 cm, en-tête run > 0,05. Check passe (⚠ contraste nav 69,04). Restent pour le retoucheur : suie faceA (duo { tx 3.55, ty 20, tz 1, d 54, az −30, el 6, fov 34, shift −60 }), brassWorn élargi, boucle « Arc » 0,6 s avant l'arc. Jauge 77 %. Vague D : monteur-son.
+- ~10:00 : monteur-son rendu (aa7412ea6d711ecb9, 144 k, 34 outils, 8 min) : 17 ponctuels, oreille ✓, 0 ✗/⚠ ; réserve `075-fiche-glisse` (1,5 s) ajoutée à `sons` = CRÉDITS, décision de Merwan.
+- Relecture : .cache/planches/075/relecture/r1-r5.jpg + ouv.jpg (ouverture) ; planche 6 instants à côté du 064 : relecture/six-064.jpg (0,04 · 10,6 · 20,69 · 28,5 · 45,8 · 62,5). Tient à côté du 064.
+- LISTE POUR LE RETOUCHEUR (un seul, après go ; à fusionner avec le qa du brouillon) :
+  acte2 ouverture : prise petite avant (17,9-18,2 ≈ 45 %), aplat flou 18,4, pièces petites 19,2-20,4 (pinces ≈ 15 %) → serrer, pinces ≥ 40 % dès 19,5 et ≥ 70 % à 20,2 ; borne 23,6 sombre et chargée.
+  acte1 : plaque brûlée 5,0 et 8,4 (fente) ; HUD « Arc 0 % » à 0,04.
+  acte2b : deux tirets verts `flow` avec l'arc 30,5 (un seul néon) ; boule blanche burst 31,3 ; coque X 38,2 anneaux de verre, moteur petit.
+  acte3 : boule burst 44,36 (burst 0,6).
+  fin + prise.js : suie poste A invisible 60,5-62,5 (« noir ») ; cratère 55,5 anneau doré ; boucle « Arc » 0,6 s avant l'arc.
+- ARRÊT avant le brouillon (consigne). Jauge 79 % / hebdo 33 % (remise à zéro 11:40 UTC). Jetons d'agents dossier ≈ 2,15 M.
+- 13/12 12:45 (go session principale) : UN retoucheur (271 914 jetons, 86 outils, 20 min) sur les 7 points → docs/journal/075-retouche.md. Puis suie élargie à la main (prise.js l.237-238 : white 5,4/4,4, faceA 2,6) : le « noir » se lit à 62,5-63,4. Son de réserve 075-fiche-glisse retiré de `sons` (non fabriqué, décision).
+- Brouillon + qa : voix calée 0 ms, -14,02 LUFS, oreille ✓ ; ✗ « parasite » 72,63 = crépitement de l'arc de la boucle (voulu, comme l'image 0). Plage lente 6,5-10 s.
+- Rendu final renders/075-etincelle-prise.mp4 (73,1 s), qa identique ; couverture (--gpu : le rendu logiciel dépasse 30 s de chargement) ; iPhone 29,2 Mio.
+- Planche finale avec le 064 : .cache/planches/075/finale/finale-064.jpg. Réserve : cratère 55,5 encore peu lisible. posts.mjs NON lancé (attend « go 075 »).
+- 13/12 ~13:25 : retouche 2 (fin.js seul, 95 577 jetons) : 55,2-57,8 recul alvéole A noircie → prise entière ; 57,8-58,9 aspirateur entier ≈ 43 % depuis l'avant de la pièce. Rendu final refait (13:24), qa identique (72,63 = arc de la boucle), iPhone 29,3 Mio. Couverture inchangée. posts.mjs attend « go 075 ».
