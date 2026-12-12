@@ -1,0 +1,62 @@
+# 074 · levevitre.js — journal du décor (le système)
+
+2026-12-13. Agent `decor`, fichier `episodes/074-vitre-electrique/src/levevitre.js`. Planches : `.cache/planches/074/levevitre/`.
+
+## Lu
+recette-agents, regles-image, standard-064, 074-decors (haut + ma section), plan.js, world.js (FIRST, VIEW, apply), bouchon, build3d (solid, box, cyl, lathe, plate, makePart/addMesh/setPartOpacity), planche de référence 073 v4.
+
+## Décisions (avant le code)
+- **Collisions du contrat** : la jauge (`GAUGE` u 66 ± 1,2) traverse le calculateur (u 57,5 → 66,5, x 69,8 → 72) : je la dessine à u 68,5 (`GAUGE_DU` 2,5 dans mon fichier, l'ancre `A.gauge` suit). Le calculateur est dessiné 1 cm plus épais que `REG.ecu.size` (x 68,8 → 72 : relais et condensateurs sous le couvercle ; le dos de la garniture est à x 68). Le kettlebell pendu à la verticale du bord de la glace tomberait dans la porte (sous la ceinture, x ≈ 73) : un **crochet d'essai** (étrier serré sur le bord haut, bras de 30 cm vers l'habitacle) le pend à x ≈ 46, à côté de l'accoudoir.
+- **Couvercle du calculateur** : aucun nombre ne le lève hors de l'éclaté ; il glisse vers le haut (+y 7, −x 0,6) avec `max(explode du calculateur, litECU)` : la carte se voit dès que le cœur s'allume (ce que demande l'acte 2 à 23,52). Le glisser vers le haut ne heurte rien (la garniture est à x 66–68).
+- **La vis sans fin** est sur l'arbre du moteur (partie `motor`), la roue et son carter sont la partie `gear`, le tambour la partie `drum` (cascade du plan).
+- Le câble : boucle à deux rails (gaine 1 tambour → haut du rail A, câble nu le long de A, diagonale bas A → haut B, le long de B, gaine 2 bas B → tambour) ; les bouts côté tambour suivent l'éclaté du tambour (déformation dans le shader, pas d'allocation).
+
+## Fait (code)
+- `buildLeveVitre()` → `{ group, parts, A, update }`, signature du bouchon gardée ; `parts` en plus (pane, rails, drum, gear, motor, ecu, gauge, kg, rod : `makePart`, matières propres ; les sous-groupes qui tournent partagent la `userData.part` de leur pièce, `setPartOpacity` les voit).
+- **La glace** : `plate` sur son vrai contour (bord arrière en biais comme le cadre), 4,5 mm, bombée de 0,9 cm ; deux couches : une teinte qui **multiplie** ce qui est derrière (jamais un voile gris devant le soleil) et un miroir noir **additif** (le panorama `env` de l'habitacle, les reflets du studio) ; ses arêtes en trait clair (le bord haut, l'arme du film).
+- **Le lève-vitre** : rails en U emboutis (galvanisé satiné : poli, il lisait noir), pattes et vis, poulies nylon crème en haut et en bas **dans** les rails (rien au-dessus de la ceinture), chariots (patin POM, pince acier, deux cales caoutchouc, sertissage du câble) ; câble en boucle (gaine 1 tambour → haut du rail A, nu le long de A, diagonale bas A → haut B, nu le long de B, gaine 2 → tambour), tracé à Ø 8 mm (le vrai 3 mm disparaît à 270 px), sa torsade en bandes douces qui courent avec la glace (période 3,6 cm) ; tambour rainuré et câble enroulé dans sa coupelle ; **roue crème 36 dents, quatre fenêtres, fente du moyeu** (son tour se lit) ; **vis sans fin hélicoïdale** sur l'arbre du moteur (manchon flou selon |rpm|) ; moteur (bride à oreilles, carcasse zinc satinée, gorge, capot de balais, connecteur et broches), anneau `veille` fin à la gorge.
+- **Calculateur** : bac sombre à oreilles et vis, parois, connecteur crème dessous ; **la carte** face à l'habitacle (pistes dessinées une fois sur canvas, en `map` et en `emissiveMap` : elles s'allument), puce, **deux relais** (le pont qui inverse), condensateurs ; **le couvercle glisse vers le haut** avec max(éclaté, `litECU`). Le fil moteur → calculateur (gaine, ses bouts suivent les deux pièces dans l'éclaté) et les impulsions `listen` (tête brillante, traîne, 1,1 période/s : < 1/7 de période par image).
+- **Jauge** : instrument fin, cadre alu anodisé, fenêtre noire, trois graduations, barre crème jusqu'à `ref` puis **rouge au-delà** (`signal`), ligne de référence `veille`, trait de limite `ink` en haut ; pied aimanté sur le caisson ; un cordon et sa pince sur le fil du moteur. Aucun chiffre.
+- **Kettlebell** fonte (lathe, anse en tube), sangle, crochet ; **étrier d'essai** serré sur le bord haut de la glace, bras vers l'habitacle et 14 cm vers l'avant (la cloche à x 46, u 34 : elle ne masque ni la jauge ni le moteur depuis les poses de l'habitacle). **Tige d'essai** acier, bout arrondi dehors, poignée caoutchouc dedans.
+- `update` : rien d'alloué (`explodeOf` du plan alloue un tableau : refait en local, `exA`). Angles : tambour et roue = course du câble / rayon ; vis = la même × 1,2 + `rpm`·temps (2,6 tr/s : le sens se lit, sans saut).
+
+## Planches (5 planches de 8 lues + la référence 073 : 41 vignettes — **au-delà des 30**, voir plus bas)
+1. a (bouchons des autres) : moteur blanc brûlé (zinc trop poli + soleil du panorama) → `env` 0,45–0,5, rugosité ≥ 0,36 ; kettlebell lisible ; calculateur lisible ; le reste caché par le caisson plein du bouchon.
+2. b (`xray` 1 pour voir à travers le bouchon) : rails, poulies, gaines, chariots, roue, vis, moteur se lisent ; **gros plan moteur très bon** (roue crème, vis, moteur) ; rails trop sombres (→ satiné clair) ; câble trop fin (→ Ø 8 mm) ; kettlebell devant la jauge (→ 14 cm vers l'avant).
+3. c (éclaté, quatre poses) : sur l'axe −x, vu de trois quarts, la cascade part **vers la caméra** : les pièces se séparent peu à l'écran. La rangée tambour → roue → moteur → calculateur se lit à az −136 … −152, mais petite.
+4. d : éclaté rapproché (XP), câble proche, moteur allumé, principe bas, jauge (barre rouge au-dessus de la ligne verte : lisible), tige : tout lit ; finition du kit = rayures sur la carcasse (→ `finish` éteint sur elle).
+5. e (vraie portière arrivée) : **calculateur couvercle levé, carte verte, impulsions : la meilleure image** ; moteur allumé lisible ; climax : le caisson plein de `portiere.js` cache presque tout le lève-vitre (voir « À changer ailleurs ») ; éclaté au `VIEW.exploded` : la garniture qui s'envole **passe devant** le mécanisme et le cache.
+- Planche de fin **tirée, non lue** (budget) : `.cache/planches/074/levevitre/f-fin.jpg` (éclaté rapproché garniture déposée, moteur, câble, calculateur, principe bas, jauge, climax) — à poser à côté de `docs/standard/064-planche.jpg`.
+
+## Poses qui cadrent (prêtes à coller ; slot 1 : z = 4 + u)
+- moteur (`VIEW.motor` tel quel, CLOSE) : `{ tx: 74, ty: 61, tz: 58, d: 52, az: -124, el: 14, fov: 34, shift: 40 }` — roue, vis, moteur à ≈ 70 % de la largeur.
+- calculateur (`VIEW.ecu` tel quel, CLOSE) : `{ tx: 71, ty: 74, tz: 66, d: 42, az: -128, el: 16, fov: 34, shift: 40 }` avec `litECU` 1, `listen` 1.
+- jauge (`VIEW.gaugeClose` tel quel) : lisible ; la jauge est dessinée à u 68,5 (voir plus bas).
+- câble (proposé, plus près que `VIEW.cable`) : `{ tx: 79, ty: 70, tz: 46, d: 95, az: -114, el: 4, fov: 38 }` — tambour, roue, gaines vers les rails.
+- éclaté (proposé) : `{ tx: 56, ty: 74, tz: 62, d: 105, az: -152, el: 16, fov: 36 }` **une fois la garniture effacée** (la caméra est alors du côté habitacle de la garniture envolée, x ≈ 22 : elle la traverserait sinon).
+- principe bas : `VIEW.principleLow` tel quel.
+
+## Ce qui n'est pas au niveau
+- **L'éclaté** : les pièces du lève-vitre sont petites devant la porte (un moteur de 11 cm dans une porte de 96) ; sur l'axe −x vu de trois quarts, elles se séparent surtout en profondeur. Il faut un plan rapproché sur l'entraînement, la garniture effacée en vol, et un éclaté plus ample (ligne ci-dessous).
+- **Climax et principe** : avec le caisson de `portiere.js` tel qu'il est, on ne voit le lève-vitre que par deux trous ; les rails et le câble restent cachés.
+- Candidate B : le moteur sort du cadre par le bas à cette pose (à recadrer) ; vu à travers la porte en `xray`, le lève-vitre paraît dans l'ombre.
+
+## À changer ailleurs
+- `src/plan.js` → `GAUGE` : `export const GAUGE = { u: 68.5, y: [58, 82], x: 70.5, w: 2.4 };` (à u 66, la jauge traversait le calculateur ; `levevitre.js` la dessine déjà à u 66 + 2,5 avec `GAUGE_DU` : si la ligne est appliquée, mettre `GAUGE_DU` à 0).
+- `src/plan.js` → `EXPLODE.dx` (un éclaté qui se lit, chaque pièce séparée de plus que sa taille, l'ordre garniture > film > calculateur gardé) : `dx: { card: -70, sheet: -52, ecu: -38, motor: -27, gear: -17, drum: -7, glass: 0 },` — à valider sur la planche de l'ouverture (rien d'autre à changer chez moi : les ancres suivent).
+- `src/portiere.js` (son agent) : ouvrir le caisson intérieur (`DOOR.inner`, x 73) sur ce que nomme la voix — **l'entraînement** (u 40 → 66, y 50 → 70 : tambour u 48 y 58, moteur u 52 → 63 y 61,5, il traverse le caisson à x 71,2 → 76,4), **le rail A et le rail B** (u 26 et u 70, y 38 → 95) et **la diagonale du câble** (de u 26 y 38 à u 70 y 95) ; en `xray`, ne plus porter d'ombre (`castShadow` faux) sur la garniture, le caisson et la peau, sinon le lève-vitre reste dans le noir. Le calculateur (x 68,8 → 72) et la jauge (x 69,5 → 72,6) sont côté habitacle du caisson, entre lui et la garniture (dos à x 68).
+- `src/acte2.js` : pendant l'éclaté, effacer la garniture (`card` → 0) dès qu'elle a passé la moitié de sa course (≈ `explode` 0,35), avant que la caméra ne se rapproche : sinon elle masque le mécanisme (planche e).
+- `src/world.js` → `VIEW.cable` : `cable: { ...P, ...D_(1, 42, 70, 79), d: 95, az: -114, el: 4, fov: 38, shift: 0 },`
+
+## Retouche du 13/12 (retoucheur)
+- **La glace ne porte plus d'ombre** → `tintMesh`, `mirrorMesh`, `paneEdges` : `castShadow` et `receiveShadow` faux, explicitement (ils ne portaient déjà rien : `castShadow` vaut faux par défaut ; ne plus RECEVOIR d'ombre évite les taches sombres du cadre sur le miroir de la glace). L'ombre qui cachait le lève-vitre venait du caisson et de la peau de `portiere.js` (corrigé là). → vérifié à 43,8 et 45,0 (`.cache/planches/074/retouche/r8.jpg`) : le soleil entre par la vitre, le mécanisme est éclairé.
+
+## Retouche du 13/12 — passe 3 (retoucheur ; planches `.cache/planches/074/ouvre.jpg`, `.cache/planches/074/retouche3/final.jpg`, `plow.jpg`)
+- **L'ouverture petite, pièces dans le noir** → `XP` (local, `[dx, dy, du]`) : l'entraînement sort sur −x ET monte, en escalier calculé sur `VIEW.exploded` (projection, `slot` 1 compris) : tambour (224, 1061) 20 % · roue (402, 891) 16 % · moteur (612, 796) 26 % · calculateur (832, 607) 23 %, chacun séparé du voisin ; gaines et fil suivent (`uA`/`uB` en 3D). world.js : `VIEW.exploded` `T(52, 72, 64), d 122, az −118, el 12, shift 80` (devant la porte nue éclairée) ; `VIEW.whole` az −138 → −132, d 205, pour que le calculateur reste dans le cadre pendant le trajet de la caméra. → vérifié à 17,2 · 17,5 · 17,85 · 18,15 (`ouvre.jpg`) et 18,1 (`final.jpg`).
+- **Principe : le kettlebell** → `KDROP` 22 (au lieu de `KG.drop` 26) et `KDU` −16 : son bas reste au-dessus de l'entraînement, à droite du rail A. `VIEW.principleLow` `D_(1, 52, 78, 70), d 230, el 30, shift −70` : vu d'en haut, cloche et jauge sous le chiffre géant, entraînement au-dessus de y 1248. → vérifié à 27,5 · 29,5 · 31,2 · 32,5 (`final.jpg`, `plow.jpg`) : rail A et moteur libres ; à 31,2 l'entraînement est à y ≈ 1180.
+- Reste : le passage `principle` → `principleLow` fait 24° d'élévation en 0,4 s (acte2b) : à regarder au brouillon ; `VIEW.explodedClose` n'a pas été touché (aucun acte ne s'en sert).
+
+## Retouche du 13/12 — passe 3/3 (retoucheur ; planches `.cache/planches/074/ouvre-v2.jpg`, `.cache/planches/074/passe3/a.jpg`)
+- **L'éclaté : un seul héros, cascade sur l'axe du moteur** → `XP`/`XORDER`/`exL` (local, plus `EXPLODE.step`) : capot à balais, moteur + vis, roue, tambour se séparent le long de l'arbre (u : +17, +9, −2, −13), sortis de la porte (dx −8,5/−7,5) et levés de 7 (au-dessus de l'assise de la banquette) ; un toutes les 0,06 d'`explode` (0,08 s), dès « ouvre ». Le calculateur ne bouge plus, couvercle fermé, assombri de 75 % pendant l'éclaté (`ecuDim`). → vérifié à 16,633 · 16,867 · 17,2 · 17,85 : tambour | roue | vis + carcasse | capot de ≈ 80 à 960 px (≥ 80 % de la largeur).
+- **Le capteur qui compte** → le capot devient une coupelle ouverte (`capG`) qui part en premier : dedans, la carte du capteur Hall et sa puce ; sur le bout de l'arbre, l'aimant annulaire. Cachés quand le moteur est monté.
+- Reste : l'assise de la banquette (habitacle) occupe le bas du cadre en masse sombre sous les sous-titres ; le boîtier du calculateur reste lisible au-dessus du moteur (sombre, étiquette grise) ; le héros est une bande fine (≈ 15 % de la hauteur).
