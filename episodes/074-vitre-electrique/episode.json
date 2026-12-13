@@ -1,0 +1,526 @@
+{
+  "id": "074",
+  "serie": "dossier",
+  "slug": "vitre-electrique",
+  "title": "La vitre anti-pincement",
+  "fps": 30,
+  "lead": 0.2,
+  "tail": 0.45,
+  "voice": {
+    "name": "Eric",
+    "voiceId": "9osbeK6KzhDRV0yX4rTq",
+    "model": "eleven_v4_turbo",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "speed": 1,
+    "seed": 21,
+    "language": "fr"
+  },
+  "cover": {
+    "at": "accroche:coincé",
+    "title": [
+      "La vitre",
+      "anti-pincement"
+    ],
+    "cam": {
+      "tx": 76,
+      "ty": 126,
+      "tz": -58,
+      "d": 62,
+      "az": -104,
+      "el": -22,
+      "shift": -430,
+      "side": 0,
+      "fov": 42,
+      "roll": 0
+    }
+  },
+  "post": {
+    "keyword": "Vitre électrique anti-pincement",
+    "caption": "Vitre électrique anti-pincement : ton doigt est coincé, et la vitre redescend toute seule. Pourtant, rien sur la glace ne sent ton doigt. Ton bouton de vitre : tu le tires… ou tu le pousses ?",
+    "hashtags": [
+      "#vitreelectrique",
+      "#voiture",
+      "#mecanique",
+      "#mecanicien",
+      "#parents"
+    ],
+    "pinned": "Aux États-Unis, presque toutes les voitures des accidents mortels de vitre avaient un bouton à bascule. Le tien : tu le tires… ou tu le pousses ?",
+    "instagram": {
+      "caption": "Ton doigt est coincé. Ta vitre redescend toute seule. Mais elle ne sent pas ton doigt.\n\nDossier 074 : la vitre anti-pincement ouverte. Aucun capteur sur la glace : dans ta porte, un moteur et sa vis sans fin enroulent un câble qui hisse la vitre, et le calculateur de porte écoute le moteur. Plus la glace est freinée, plus le moteur force et tire de courant : passé sa limite, le calculateur inverse. Quand elle recule, la règle fixe le seuil : avant cent newtons de serrage, environ dix kilos.\n\nTon bouton de vitre : tu le tires… ou tu le pousses ?",
+      "hashtags": [
+        "#vitreelectrique",
+        "#voiture",
+        "#mecanique",
+        "#mecanicien",
+        "#parents"
+      ]
+    },
+    "youtube": {
+      "title": "Ton doigt est coincé… et ta vitre redescend toute seule : l'anti-pincement ouvert",
+      "description": "Dossier 074 — la vitre électrique anti-pincement ouverte : pourquoi ta vitre de voiture redescend toute seule quand un doigt est coincé, alors qu'aucun capteur n'est posé sur la glace. Dans la porte, un moteur à courant continu et sa vis sans fin enroulent un câble sur un tambour, et le câble hisse la glace dans ses rails. Le calculateur de porte mesure le courant et la vitesse du moteur : plus la glace est freinée, plus le moteur ralentit et tire de courant. Le calculateur compare ce courant à une référence apprise (elle suit le gel et l'usure) plus une marge ; au-dessus, il arrête le moteur et l'inverse. Le règlement ONU R21 fixe le seuil : inverser avant de serrer à plus de 100 newtons (environ dix kilos), sur une zone de 200 à 4 millimètres au-dessus du bord de la glace ; sous 4 millimètres, rien n'est exigé. Mais la règle n'impose pas ce recul : sans dispositif d'inversion, la fermeture n'est permise que dans des cas encadrés, comme un interrupteur qu'il faut tenir. La scène est un scénario reconstitué d'après la NHTSA (2004) : des enfants ferment la vitre en s'agenouillant ou en s'appuyant sur l'interrupteur. Sources : UN R21, FMVSS 118, Federal Register du 15/09/2004, note d'application Microchip AVR480, notices Kia et Polestar.\n\nMécaniciens, électroniciens auto : qu'est-ce qu'on a simplifié ? Et toi : ton bouton de vitre, tu le tires… ou tu le pousses ?",
+      "hashtags": [
+        "#shorts",
+        "#voiture",
+        "#mecanique",
+        "#vitreelectrique",
+        "#science"
+      ]
+    }
+  },
+  "sources": [
+    "Aucun capteur sur la glace : le calculateur devine le pincement de façon indirecte, au courant et à la vitesse du moteur — Microchip AVR480 / AN7559 [P]",
+    "Plus la glace est freinée, plus le moteur ralentit et tire de courant (le couple suit le courant) ; le calculateur compare au courant de référence plus une marge, puis arrête et inverse le moteur — AN7559 [P]",
+    "Le calculateur apprend l'effort normal : seuil adaptatif (vieillissement, gel, humidité), référence moyennée sur 8 mesures — AN7559 [P]",
+    "Les pièces : moteur à courant continu, vis sans fin, tambour et câble, glissières, glace, calculateur de porte — AN7559 fig. 2, EP1271739 (résumé), notices Kia et Polestar [P] ; matières et tailles : l'image reconstitue",
+    "Reculer avant de serrer à plus de 100 newtons — UN R21 5.8.3.1.1, FMVSS 118 S5.1 [P] ; 100 N ≈ 10 kg : calcul (100 / 9,81) [O]",
+    "La loi n'impose pas le recul : sans dispositif d'inversion, la fermeture n'est permise que dans des cas encadrés, dont l'interrupteur tenu en continu — UN R21 5.8.2, 5.8.3, 5.8.4.1 [P]",
+    "Bouton tenu : la fermeture exige une action continue, tu lâches, elle s'arrête — UN R21 5.8.4.1 [P] ; d'un coup, la fermeture automatique compte sur l'inversion (R21 5.8.3) [P] ; nuance non dite : R21 5.8.2.9 permet la fermeture d'un coup sans inverseur pour la seule vitre conducteur (d'où « côté passagers » dans la chute) ; notice Kia (à mi-course, l'anti-pincement ne joue pas) [P] non généralisée — contre-vérification 12/12",
+    "Des enfants ferment la vitre en s'agenouillant ou en s'appuyant sur l'interrupteur ; presque tous les véhicules des accidents avaient des interrupteurs à bascule ou à levier, plus sensibles que ceux qu'on tire (épinglé) — NHTSA, Federal Register 15/09/2004 [P], chiffres américains",
+    "La scène (l'enfant à genoux sur son bouton, le bras dehors, la glace qui monte vers son poignet) est un scénario typique, reconstitué d'après NHTSA 2004 : aucun cas daté",
+    "Prochain dossier : l'étincelle quand tu débranches, ta prise n'est pas cassée — docs/faits/075-etincelle-prise.md, annonce donnée par le lot du 12/12",
+    "L'image reconstitue : la portière (panneau, accoudoir, interrupteur à bascule, joints, glace teintée), l'habitacle d'une compacte cinq portes garée au soleil couchant, les gens (silhouettes pleines), le lève-vitre à câble à deux rails et son calculateur de porte : formes, tailles, matières reconstituées d'après AN7559 fig. 2 et EP1271739",
+    "L'en-tête : « Écart » (les centimètres entre le bord de la glace et le doigt ou le poignet) est l'horloge de la scène reconstituée, aucune vitesse de glace n'est sourcée ni affichée ; « Force » lit la jauge de courant reconstituée, plafonnée à la limite de 100 N (R21 5.8.3.1.1)",
+    "La jauge de courant, la ligne de référence verte et le kettlebell de 10 kg sont des figures de démonstration (100 N ≈ 10 kg : calcul) ; la tige de la question du commentaire rappelle les tiges d'essai de la règle (R21 5.8.3, FMVSS 118 S8), sans diamètre affiché"
+  ],
+  "beats": [
+    {
+      "id": "accroche",
+      "text": "Ton doigt est *coincé*. Ta vitre redescend toute seule. Mais elle ne sent pas ton +doigt+.",
+      "vo": "[tense] Ton doigt est coincé. Ta vitre redescend toute seule. Mais elle ne sent pas ton doigt.",
+      "voAlt": [
+        "[firm, matter-of-fact] Ton doigt est coincé. Ta vitre redescend toute seule. Mais elle ne sent pas ton doigt."
+      ],
+      "voir": "Plan bas depuis l'intérieur de la portière, contre-jour du soleil par la fenêtre : la glace pleine monte dès l'image 1 et pince un doigt posé sur le haut du cadre, contre le joint ; sur « coincé », le doigt plie sous le bord du verre ; sur « redescend », la glace s'arrête net et repart vers le bas ; au fond de la porte aux rayons X, le moteur du lève-vitre, petit mais lisible, s'allume en vert ; sur « ne sent pas », la glace reste nue : aucun capteur dessus."
+    },
+    {
+      "id": "promesse",
+      "hold": 0.3,
+      "text": "Son +moteur+ t'a senti. Sauf que tout dépend de ton autre doigt : celui du *bouton*.",
+      "vo": "[firm, matter-of-fact] Son moteur t'a senti. [short pause] Sauf que tout dépend de ton autre doigt : celui du bouton.",
+      "voir": "La caméra descend le long de la glace jusqu'au moteur au fond de la porte, qui tourne et s'allume ; raccord sur l'accoudoir : le bouton de vitre en gros plan de trois quarts, un index posé dessus, prêt à le tirer."
+    },
+    {
+      "id": "scene",
+      "hold": 0.3,
+      "text": "Derrière, ton enfant s'agenouille sur son bouton, bras dehors. La glace monte vers son *poignet*.",
+      "vo": "[tense] Derrière, ton enfant s'agenouille sur son bouton, bras dehors. [short pause] La glace monte vers son poignet.",
+      "voir": "Même voiture, même seconde, banquette arrière : un enfant à genoux, son genou écrase le bouton de sa portière, le bras sorti par la fenêtre ; la glace monte vers son poignet, le chrono du HUD compte les centimètres qui restent ; la portière passe aux rayons X sur « poignet » : on voit dedans le lève-vitre qui tire."
+    },
+    {
+      "id": "ouvre",
+      "hold": 0.4,
+      "text": "Alors… on l'ouvre.",
+      "vo": "[calm] Alors... on l'ouvre.",
+      "voAlt": [
+        "[calm] Alors... [short pause] on l'ouvre."
+      ],
+      "voir": "Le lève-vitre sorti de la porte, plein sur son halo, de trois quarts : moteur, vis sans fin, tambour, câble, rails, glace ; sur « on l'ouvre », l'éclaté part en cascade le long de l'axe des rails."
+    },
+    {
+      "id": "eclate",
+      "hold": 0.2,
+      "text": "Dans la porte, un moteur et sa vis sans fin enroulent un câble, qui hisse la glace. Le cœur… le +calculateur+ : il écoute le moteur.",
+      "vo": "[conversational, curious] Dans la porte, un moteur et sa vis sans fin enroulent un câble, qui hisse la glace. Le cœur... le calculateur : il écoute le moteur.",
+      "voAlt": [
+        "[curious] Dans la porte, un moteur et sa vis sans fin enroulent un câble, qui hisse la glace. Le cœur... le calculateur : il écoute le moteur."
+      ],
+      "voir": "Éclaté nommé, on suit la force : le moteur à balais (étiquette) tourne sa vis sans fin, qui entraîne la roue et le tambour ; le câble gainé s'enroule et file jusqu'au chariot de la glace, qui monte entre ses deux rails ; puis la caméra remonte le fil jusqu'au boîtier du calculateur de porte, carte ouverte, qui s'allume en vert : « le cœur », une onde verte qui court du moteur vers lui."
+    },
+    {
+      "id": "principe",
+      "text": "Plus la glace est freinée, plus le moteur force, donc plus il tire de +courant+. Et elle recule avant [100|cent] newtons : environ [10|dix] kilos.",
+      "vo": "[curious] Plus la glace est freinée, plus le moteur force, donc plus il tire de courant. Et elle recule avant cent newtons : environ dix kilos.",
+      "voir": "Sur la pièce même, en coupe : la glace monte et une main la retient par le bord ; le rotor du moteur ralentit, une jauge de courant collée au fil grimpe vers le rouge ; un trait marqué cent newtons barre la jauge, et sous le bord de la glace pend un poids de dix kilos (chiffre géant « 10 kg »)."
+    },
+    {
+      "id": "repos",
+      "text": "Le calculateur apprend l'effort normal. Donc l'effort en trop… c'est un *poignet*.",
+      "vo": "[warm, conversational] Le calculateur apprend l'effort normal. Donc l'effort en trop... c'est un poignet.",
+      "voAlt": [
+        "[curious] Le calculateur apprend l'effort normal. Donc l'effort en trop... c'est un poignet."
+      ],
+      "voir": "Le lève-vitre remonté, au repos : la glace monte à vide, la jauge de courant suit sa ligne de référence verte, qui se recale quand du givre prend sur le joint ; puis cut sur la banquette arrière : la glace à deux doigts du poignet de l'enfant, la jauge prête à bondir."
+    },
+    {
+      "id": "zero",
+      "hold": 0.2,
+      "text": "*Zéro*. La glace touche. Le moteur ralentit : son courant +monte+.",
+      "vo": "[firm, matter-of-fact] Zéro. La glace touche. Le moteur ralentit : son courant monte.",
+      "voir": "Chrono à zéro : le bord de la glace touche le poignet contre le joint du cadre ; raccord dans la porte aux rayons X : le rotor ralentit, la jauge de courant franchit sa ligne verte et monte en rouge."
+    },
+    {
+      "id": "reponse",
+      "hold": 0.3,
+      "text": "Il passe la limite. Le calculateur inverse. La glace +redescend+.",
+      "vo": "[tense] Il passe la limite. Le calculateur inverse. La glace redescend.",
+      "voir": "Le climax en grand, de trois quarts dans la porte ouverte aux rayons X : la jauge rouge touche le trait des cent newtons, le calculateur flashe, le moteur s'arrête net puis repart à l'envers ; vis sans fin et tambour tournent dans l'autre sens, le câble file, la glace redescend sur toute la hauteur de la porte ; plan sur l'enfant : son poignet libre ressort de la fenêtre."
+    },
+    {
+      "id": "chute",
+      "hold": 0.4,
+      "text": "La loi n'oblige *pas* ta vitre à reculer. Côté passagers, c'est reculer… ou te faire tenir le +bouton+.",
+      "vo": "[firm, matter-of-fact] La loi n'oblige pas ta vitre à reculer. Côté passagers, c'est reculer... ou te faire tenir le bouton.",
+      "voir": "Deux portières côte à côte : à gauche, la glace monte seule et recule sur l'obstacle, calculateur vert ; à droite, sans inverseur, la glace ne monte que tant qu'un doigt tient le bouton, et s'arrête dès qu'il le lâche ; sur « bouton », le bouton de droite s'allume et le nom du compte s'allume."
+    },
+    {
+      "id": "comment",
+      "hold": 0.3,
+      "text": "Ton autre doigt ? Tenu, tu lâches : elle s'arrête. D'un coup, tu comptes sur son recul. En +commentaire+ : ton bouton, tu le *tires*… ou tu le *pousses* ?",
+      "vo": "[conversational, curious] Ton autre doigt ? [short pause] Tenu, tu lâches : elle s'arrête. D'un coup, tu comptes sur son recul. [short pause] En commentaire : ton bouton, tu le tires... ou tu le pousses ?",
+      "voAlt": [
+        "[curious] Ton autre doigt ? [short pause] Tenu, tu lâches : elle s'arrête. D'un coup, tu comptes sur son recul. [short pause] En commentaire : ton bouton, tu le tires... ou tu le pousses ?"
+      ],
+      "voir": "Gros plan de trois quarts sur le bouton de vitre : l'index le tient, la glace monte au rythme du doigt et s'arrête net quand il lâche ; puis un coup sec, la glace monte seule, calculateur vert, elle rencontre une tige et recule ; panneau de la question à deux camps, deux boutons côte à côte : « tirer » contre « pousser »."
+    },
+    {
+      "id": "like",
+      "text": "+Like+ : pour les parents de petits *passagers*.",
+      "vo": "[warm, conversational] Like : [short pause] pour les parents de petits passagers.",
+      "voAlt": [
+        "[firm, matter-of-fact] Like : [short pause] pour les parents de petits passagers."
+      ],
+      "voir": "La banquette arrière vue de l'avant, vitres baissées : l'enfant assis, la main près du bouton, le parent au volant dans le rétroviseur ; chevrons vers le bouton like."
+    },
+    {
+      "id": "abo",
+      "hold": 0.2,
+      "text": "+Abonne-toi+ : prochain dossier, l'étincelle quand tu débranches. Ta prise n'est *pas* cassée.",
+      "vo": "[serious] Abonne-toi : [short pause] prochain dossier, l'étincelle quand tu débranches. Ta prise n'est pas cassée.",
+      "voir": "Panneau du prochain dossier : une fiche qu'on tire d'une prise murale, une petite étincelle bleue entre la broche et l'alvéole ; chevrons « S'abonner pour l'ouvrir »."
+    },
+    {
+      "id": "boucle",
+      "text": "Ce soir, dans ta voiture…",
+      "vo": "[calm] Ce soir, dans ta voiture,",
+      "voir": "Retour dans la portière, plan bas en contre-jour, la glace pleine immobile et le doigt posé sur le haut du cadre : la dernière image raccorde sur la première."
+    }
+  ],
+  "hookTitle": [
+    "Doigt *coincé* :",
+    "ta vitre recule"
+  ],
+  "cues": {
+    "choc": "accroche:coincé",
+    "tobench": "ouvre-0.12",
+    "explode": "ouvre:ouvre",
+    "toprincipe": "principe-0.12",
+    "cent": "principe:cent",
+    "dix": "principe:dix",
+    "tozero": "zero-0.12",
+    "inverse": "reponse:inverse",
+    "trigger": "reponse:inverse+0.42",
+    "toverdict": "chute-0.12",
+    "pas": "chute:pas",
+    "verdict": "chute:bouton",
+    "tocta": "comment-0.12",
+    "qtire": "comment:tires",
+    "qpousse": "comment:pousses",
+    "toloop": "boucle-0.12",
+    "rewind": "boucle:dans"
+  },
+  "bedVolume": 0.8,
+  "sons": [
+    {
+      "id": "074-leve-vitre",
+      "image": "la glace qui monte dans la portière, moteur et vis sans fin (accroche, scène « monte », principe)",
+      "duree": 3,
+      "prompt": "Car power window going up: steady electric whine of a small DC motor and worm gear inside a car door, the glass sliding up through its rubber channels, close-mic from inside the car, isolated, no music"
+    },
+    {
+      "id": "074-moteur-force",
+      "image": "le moteur qui force et ralentit quand la glace touche le poignet (zéro « ralentit », principe « freinée »)",
+      "duree": 2,
+      "prompt": "Car power window motor straining against an obstruction: the electric whine slows down and drops in pitch under load while the glass presses into a rubber seal, close-mic inside a car door, isolated, no music"
+    },
+    {
+      "id": "074-inversion",
+      "image": "le calculateur inverse : le moteur s'arrête net puis la glace redescend (accroche « redescend », réponse « redescend »)",
+      "duree": 2.5,
+      "prompt": "Car power window auto-reverse: the motor stops abruptly with a small relay click, then whirs back in the opposite direction as the glass slides down its channel, close-mic inside a car door, isolated, no music"
+    },
+    {
+      "id": "074-bouton",
+      "image": "le bouton de vitre qu'on tire à fond ou qu'un genou enfonce (promesse « bouton », scène « s'agenouille », commentaire)",
+      "duree": 1,
+      "prompt": "A car door power window switch flicked by a finger: one soft plastic click of the rocker switch in the armrest, very close-mic, isolated, no music"
+    },
+    {
+      "id": "074-joint",
+      "reserve": true,
+      "image": "la glace qui se ferme dans le joint du haut (chute, boucle)",
+      "duree": 1,
+      "prompt": "Car side window glass closing fully into the top rubber seal: one soft muffled thump with a short squeak of rubber, heard from inside the car, isolated, no music"
+    }
+  ],
+  "sfx": [
+    {
+      "type": "space",
+      "mix": 0.18
+    },
+    {
+      "type": "sample",
+      "file": "amb-rue.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -31,
+      "curve": [
+        [
+          0,
+          1
+        ],
+        [
+          "tobench",
+          0.8
+        ],
+        [
+          "explode",
+          0.15
+        ],
+        [
+          "toprincipe",
+          0.25
+        ],
+        [
+          "tozero",
+          0.8
+        ],
+        [
+          "trigger",
+          1
+        ],
+        [
+          "toverdict",
+          0.8
+        ],
+        [
+          "tocta",
+          0.7
+        ],
+        [
+          "toloop",
+          1
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -22,
+      "curve": [
+        [
+          0,
+          0.6
+        ],
+        [
+          "tobench",
+          0.9
+        ],
+        [
+          "explode",
+          0.3
+        ],
+        [
+          "toprincipe",
+          0.35
+        ],
+        [
+          "repos",
+          0.45
+        ],
+        [
+          "tozero",
+          0.9
+        ],
+        [
+          "trigger",
+          1
+        ],
+        [
+          "trigger+0.4",
+          0.25
+        ],
+        [
+          "toverdict",
+          0.15
+        ],
+        [
+          "tocta",
+          0.15
+        ],
+        [
+          "abo",
+          0.12
+        ],
+        [
+          "toloop",
+          0.7
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "sig-dossier.wav",
+      "at": 0.02,
+      "dur": 1.2,
+      "fade": 0.7,
+      "gain": -12,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "074-moteur-force.wav",
+      "at": 0,
+      "offset": 0.5,
+      "dur": 1.45,
+      "fade": 0.3,
+      "gain": -9,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "074-inversion.wav",
+      "at": 1.98,
+      "dur": 1.4,
+      "fade": 0.5,
+      "gain": -11,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "074-bouton.wav",
+      "at": "promesse$-0.08",
+      "dur": 0.5,
+      "fade": 0.2,
+      "gain": -8,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "074-bouton.wav",
+      "at": "scene:bouton$-0.1",
+      "dur": 0.5,
+      "fade": 0.2,
+      "gain": -8,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "074-leve-vitre.wav",
+      "at": "scene:bouton$+0.11",
+      "dur": 2.45,
+      "fade": 0.6,
+      "gain": -7,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "aspiration.wav",
+      "at": "ouvre-0.7",
+      "to": "ouvre-0.04",
+      "offset": 0.6,
+      "gain": -18
+    },
+    {
+      "type": "hush",
+      "from": "ouvre",
+      "to": "ouvre$+0.02",
+      "depth": -90
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.16",
+      "dur": 0.3,
+      "gain": -5,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.38",
+      "offset": 1.75,
+      "dur": 0.55,
+      "fade": 0.2,
+      "gain": -2,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "074-leve-vitre.wav",
+      "at": "eclate:vis+0.04",
+      "gain": -8,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "074-moteur-force.wav",
+      "at": 27.15,
+      "offset": 0.1,
+      "dur": 1.4,
+      "fade": 0.5,
+      "gain": -13,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "074-inversion.wav",
+      "at": 31.45,
+      "dur": 1.3,
+      "fade": 0.5,
+      "gain": -13,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "tozero",
+      "dur": 0.3,
+      "fade": 0.2,
+      "gain": -16,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "074-moteur-force.wav",
+      "at": 39.02,
+      "dur": 1.6,
+      "fade": 0.5,
+      "gain": -10,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "074-inversion.wav",
+      "at": 43.82,
+      "gain": -9,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "impact-sec.wav",
+      "at": "chute$+0.05",
+      "gain": -15,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "074-leve-vitre.wav",
+      "at": "toloop+0.02",
+      "dur": 2.3,
+      "fade": 0.6,
+      "gain": -9,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "sig-boucle.wav",
+      "at": "boucle$+0.02",
+      "offset": 0.6,
+      "gain": -8,
+      "bus": "main"
+    }
+  ]
+}
