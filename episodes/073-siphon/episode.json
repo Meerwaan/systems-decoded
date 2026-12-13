@@ -1,0 +1,692 @@
+{
+  "id": "073",
+  "serie": "dossier",
+  "slug": "siphon",
+  "title": "Le siphon",
+  "fps": 30,
+  "lead": 0.2,
+  "tail": 0.45,
+  "voice": {
+    "name": "Eric",
+    "voiceId": "9osbeK6KzhDRV0yX4rTq",
+    "model": "eleven_v4_turbo",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "speed": 1,
+    "seed": 21,
+    "language": "fr"
+  },
+  "cover": {
+    "at": 0.6,
+    "title": [
+      "Le",
+      "siphon"
+    ],
+    "cam": {
+      "shift": -430
+    },
+    "note": "12/12, architecte : comme le 068 et le 071, le sujet dans son vrai lieu et sa vraie lumière (la première image : la cuvette au ras du carrelage, en contre-jour, la chasse qui tourne) ; à recaler sur la vraie première image"
+  },
+  "post": {
+    "keyword": "Siphon",
+    "caption": "Siphon, la garde d'eau : sous tes WC, ni clapet ni porte vers l'égout. Ce qui les ferme tient dans un coude de porcelaine. Ta douche la moins utilisée : siphon plein… ou sec ?",
+    "hashtags": [
+      "#plomberie",
+      "#plombier",
+      "#salledebain",
+      "#bricolage",
+      "#maison"
+    ],
+    "pinned": "Le coude des WC a été breveté en 1775 par un horloger écossais, Alexander Cumming. Ta douche la moins utilisée : siphon plein, ou sec ?",
+    "instagram": {
+      "caption": "Tes toilettes donnent sur l'égout. Rien ne les ferme… et ça ne sent rien.\n\nDossier 073 : le siphon ouvert. Sous ta cuvette, aucun clapet, aucune porte : un coude moulé dans la porcelaine, qui garde toujours un fond d'eau. Ta douche, ton lavabo, ton évier ont le même. Pour remonter, l'air de l'égout devrait chasser ce bouchon d'environ cinq centimètres : il ne pousse pas assez fort. Mais une douche qu'on n'utilise plus, personne ne la remplit : son eau s'évapore, et l'odeur remonte par la bonde. Le geste : y faire couler de l'eau.\n\nTa douche la moins utilisée : siphon plein… ou sec ?",
+      "hashtags": [
+        "#plomberie",
+        "#plombier",
+        "#salledebain",
+        "#bricolage",
+        "#maison"
+      ]
+    },
+    "youtube": {
+      "title": "Tes toilettes donnent sur l'égout… et ça ne sent rien : le siphon décodé",
+      "description": "Dossier 073 — le siphon ouvert : pourquoi tes toilettes, reliées à l'égout sans clapet ni porte, ne sentent rien. Une cuvette classique a un siphon intégré : un coude moulé dans la céramique, qui garde en permanence un fond d'eau, la garde d'eau (ou joint hydraulique). Ta douche, ton lavabo, ton évier en ont un aussi, sous la bonde ; tous se déversent dans la chute d'eaux usées, la colonne qui descend vers l'égout. L'air ne traverse pas ce bouchon : pour passer, il devrait le chasser du coude, donc pousser plus fort que le poids de l'eau. Les normes de siphons de lavabo, d'évier (NF EN 274) et de sol (NF EN 1253-1) prévoient une garde d'environ 50 mm ; pour une cuvette, c'est un ordre de grandeur. Cinq centimètres d'eau pèsent à peu près 490 pascals, un demi-pour-cent de la pression de l'air : peu, mais plus que ce que pousse l'air d'un réseau ventilé, dont la colonne monte jusqu'au toit pour éviter qu'une vidange n'aspire l'eau des siphons voisins. Chaque chasse, chaque douche refait le niveau. Mais une douche, une salle d'eau ou un évier de cave qu'on n'utilise plus, personne ne les remplit : en quelques semaines à quelques mois selon la chaleur et l'air sec, l'eau s'évapore et l'air du réseau remonte par la bonde. Le geste : y faire couler de l'eau. Si l'odeur revient sans absence, la ventilation est peut-être en cause : c'est l'affaire d'un plombier. La scène est un scénario reconstitué. Sources : Futura (Siphon ; Ventilation primaire, NF DTU 60.11 P2), This Old House (How a trap can lose water), notice Wavin HepvO, NF EN 274 et NF EN 1253-1 (fiches fabricants), INRS fiche toxicologique n° 32.\n\nPlombiers, chauffagistes : qu'est-ce qu'on a simplifié ? Et toi : ta douche la moins utilisée, son siphon est plein… ou sec ?",
+      "hashtags": [
+        "#shorts",
+        "#plomberie",
+        "#plombier",
+        "#salledebain",
+        "#science"
+      ]
+    }
+  },
+  "sources": [
+    "Une cuvette de WC classique n'a ni clapet ni porte : son siphon intégré, un coude moulé dans la céramique, garde l'eau en permanence — dossier de faits § 1 et § 4 ; Futura « Siphon » (lue) [S]",
+    "Le siphon bloque la remontée des odeurs de l'égout grâce à l'eau retenue dans le coude — Futura « Siphon » (lue) [S]",
+    "Scène : retour d'absence, l'eau du siphon d'une douche inutilisée a disparu et l'air du réseau remonte par la bonde — Labomaison (résumé) [S], This Old House (évaporation, lue) [S] ; scénario typique, aucun cas réel daté",
+    "Odeur d'œuf pourri : hydrogène sulfuré, perceptible dès 0,02 à 0,1 ppm — INRS fiche toxicologique n° 32 (résumé) [S] ; rien n'est dit de sa toxicité",
+    "Douche, siphon de sol : un coude sous la grille ; tous les appareils se déversent dans la chute d'eaux usées (la colonne) — dossier § 4 ; Futura « Ventilation primaire » (lue) [S]",
+    "Garde d'eau d'environ cinq centimètres : 50 mm pour les siphons de lavabo et d'évier (NF EN 274, fiches Nicoll) et de sol (NF EN 1253-1, au moins 50 mm) [S] ; ≈ 50 mm pour une cuvette (RéFEA, résumé) [O] — d'où « environ »",
+    "Principe : l'air ne passe qu'en chassant l'eau du coude, donc en poussant plus fort que son poids ; 5 cm d'eau ≈ 490 Pa — calcul ρgh, dossier § 4 [O] ; la voix ne dit pas le chiffre en pascals",
+    "Chaque chasse refait le niveau du coude — mécanisme usuel, dossier § 4 et § 11 [S]",
+    "Un siphon qu'on n'utilise plus se vide par évaporation, en semaines à mois selon la chaleur — dossier § 4 [O] ; aucun délai n'est dit",
+    "Réflexe : faire couler de l'eau dans la bonde d'une douche ou d'une pièce inutilisée — Labomaison (résumé) [S], Virginia DH (résumé) [S] ; aucun volume dit",
+    "Épinglé : coude en S breveté par Alexander Cumming le 11/11/1775 — National Archives, Science Museum (résumés) [S]",
+    "Annonce : la vitre électrique remonte sans sentir le doigt et redescend (anti-pincement) — docs/faits/074-vitre-electrique.md, consigne du lot",
+    "Image : la salle de bain, la cuvette et son coude en S moulé, la bonde et son coude en U, la colonne en gaine et le réseau sous la dalle sont une reconstitution à l’échelle d’une salle de bain type ; la coupe des deux siphons, l’eau qui s’évapore, l’air qui remonte et le bouchon qui se reforme sont reconstitués — aucune cote n’est affichée hors de la garde d’environ cinq centimètres que dit la voix",
+    "En-tête : « Plein » / « Sec » et « Garde » en % lisent l’état du siphon de douche dans le récit (100 % : l’eau au ras du seuil ; 0 % : sous le haut du coude) ; aucun nombre de jours n’est affiché (aucun délai sourcé)",
+    "Bonde de douche : un seul siphon (le coude en U) sous la grille, comme le dit la voix ; les bondes à cloche existent aussi, l’image ne les montre pas (deux gardes en série seraient une faute de plomberie)"
+  ],
+  "beats": [
+    {
+      "id": "accroche",
+      "voAlt": [
+        "[firm, matter-of-fact] Tes toilettes donnent sur l'égout. Rien ne les ferme... et ça ne sent rien."
+      ],
+      "text": "Tes toilettes donnent sur l'*égout*. Rien ne les ferme… et ça ne sent *rien*.",
+      "vo": "[tense] Tes toilettes donnent sur l'égout. Rien ne les ferme... et ça ne sent rien.",
+      "voir": "Contre-plongée au ras du carrelage, de trois quarts : la cuvette blanche, pleine et peinte, sur 40 % de la largeur, éclairée par la lumière du matin d'une fenêtre de salle de bain ; la chasse est déjà tirée à l'image 1, l'eau tourbillonne dans la cuvette ; sous le sol, aux rayons X, le coude de porcelaine se vide d'un coup puis se remplit, petit bouchon d'eau vert veille, et derrière lui le gros tuyau noir qui plonge vers l'égout, la menace en signal ; sur « égout », la caméra descend le long du tuyau ; sur « rien », le coude est plein et immobile, rien ne remonte."
+    },
+    {
+      "id": "promesse",
+      "hold": 0.3,
+      "text": "Entre toi et l'égout : une flaque d'+eau+. Mais après tes vacances, pourquoi ta douche *pue* ?",
+      "vo": "[firm, matter-of-fact] Entre toi et l'égout : une flaque d'eau. [short pause] Mais après tes vacances, pourquoi ta douche pue ?",
+      "voir": "Gros plan en coupe sur le coude de la cuvette : la surface de l'eau, plate, verte, entre l'air de la salle de bain en haut et le tuyau noir en bas ; puis on glisse dans la même salle de bain jusqu'à la douche voisine, sa bonde vue de près, et une volute d'odeur en signal qui sort de la grille."
+    },
+    {
+      "id": "scene",
+      "hold": 0.3,
+      "text": "Tu rentres : ça sent l'œuf *pourri*. Pas tes toilettes : l'égout *respire*… par la +bonde+ de ta douche.",
+      "vo": "[tense] Tu rentres : ça sent l'œuf pourri. Pas tes toilettes : l'égout respire... par la bonde de ta douche.",
+      "voir": "La porte de la salle de bain s'ouvre, une valise au premier plan, le chrono du HUD compte les jours d'absence ; « pas tes toilettes » : la cuvette, son coude plein, calme ; on pivote vers le bac de douche, sec, la caméra descend au ras de la grille de la bonde : des volutes signal en montent, lentes, et sous la grille aux rayons X le coude est vide jusqu'au tuyau."
+    },
+    {
+      "id": "ouvre",
+      "hold": 0.4,
+      "voAlt": [
+        "[calm] Alors... [short pause] on l'ouvre."
+      ],
+      "text": "Alors… on l'ouvre.",
+      "vo": "[calm] Alors... on l'ouvre.",
+      "voir": "Gros plan de trois quarts sur la bonde de douche, pleine, sur son halo ; sur « on l'ouvre », l'éclaté monte sur l'axe vertical : grille, cloche, corps du siphon, coude, tuyau d'évacuation qui file vers la colonne."
+    },
+    {
+      "id": "eclate",
+      "hold": 0.2,
+      "voAlt": [
+        "[curious] Sous la grille, un coude : le siphon. Ta cuvette a un coude pareil, moulé dans sa porcelaine. Dessous, la colonne file à l'égout. Et au creux... le cœur : la garde d'eau."
+      ],
+      "text": "Sous la grille, un coude : le +siphon+. Ta cuvette a un coude pareil, moulé dans sa porcelaine. Dessous, la +colonne+ file à l'égout. Et au creux… le cœur : la +garde d'eau+.",
+      "vo": "[conversational, curious] Sous la grille, un coude : le siphon. Ta cuvette a un coude pareil, moulé dans sa porcelaine. Dessous, la colonne file à l'égout. Et au creux... le cœur : la garde d'eau.",
+      "voir": "On suit le chemin de l'eau : le siphon de douche éclaté (étiquette « siphon ») ; un trait de lumière court jusqu'à la cuvette coupée en deux, son coude moulé dans la céramique allumé (étiquette « cuvette ») ; les deux tuyaux rejoignent la grosse colonne verticale qui descend vers l'égout (étiquette « colonne ») ; on revient au creux du coude : le bouchon d'eau vert, plein, seul allumé, « le cœur » (étiquette « garde d'eau »)."
+    },
+    {
+      "id": "principe",
+      "text": "Pourquoi ça marche ? Pour passer, l'air doit chasser ce bouchon du coude. Mais environ [5|cinq] centimètres d'eau, c'est trop *lourd* pour l'égout.",
+      "vo": "[curious] Pourquoi ça marche ? [short pause] Pour passer, l'air doit chasser ce bouchon du coude. Mais environ cinq centimètres d'eau, c'est trop lourd pour l'égout.",
+      "voir": "Le coude seul en coupe, de trois quarts : côté égout, des volutes d'air signal poussent sur la surface de l'eau, qui s'abaisse un peu de ce côté et monte de l'autre, puis revient ; une règle verticale mesure la hauteur du bouchon, chiffre géant « environ 5 cm » ; l'air pousse encore, l'eau tient, les volutes refluent vers le tuyau."
+    },
+    {
+      "id": "repos",
+      "voAlt": [
+        "[curious] Chaque chasse la renouvelle. Mais une douche oubliée... personne ne la remplit."
+      ],
+      "text": "Chaque chasse la renouvelle. Mais une douche oubliée… personne ne la *remplit*.",
+      "vo": "[warm, conversational] Chaque chasse la renouvelle. Mais une douche oubliée... personne ne la remplit.",
+      "voir": "La cuvette en coupe : une chasse, la cascade emporte tout, la dernière eau retombe et refait le bouchon au même niveau ; à côté, le siphon de la douche, immobile, son eau un peu plus basse, la grille sèche au-dessus."
+    },
+    {
+      "id": "zero",
+      "hold": 0.2,
+      "text": "*Zéro*. Tu pars. Donc l'eau du coude… s'évapore.",
+      "vo": "[firm, matter-of-fact] Zéro. Tu pars. Donc l'eau du coude... s'évapore.",
+      "voir": "Chrono à zéro, la porte de la salle de bain se ferme, la lumière baisse ; le siphon de douche en coupe aux rayons X : la surface du bouchon descend lentement, de fines volutes de vapeur en montent, le chrono des jours défile."
+    },
+    {
+      "id": "reponse",
+      "hold": 0.3,
+      "text": "Le niveau baisse. Plus de bouchon : l'égout *monte*. Tu rouvres l'eau… le bouchon se +reforme+.",
+      "vo": "[tense] Le niveau baisse. Plus de bouchon : l'égout monte. Tu rouvres l'eau... le bouchon se reforme.",
+      "voir": "Le climax en grand, le siphon de douche en coupe : le niveau passe sous le haut du coude, le passage s'ouvre et l'air de l'égout s'engouffre en volutes signal par le coude vide, monte par la grille et envahit la salle de bain ; la douche s'ouvre, l'eau tombe en pluie sur le bac, file dans la bonde, remplit le coude, la surface remonte, se ferme en vert veille, les volutes sont coupées net et se dissipent."
+    },
+    {
+      "id": "chute",
+      "hold": 0.4,
+      "text": "Le secret : ce n'est *pas* le tuyau qui te protège. C'est l'eau que tu y +laisses+.",
+      "vo": "[firm, matter-of-fact] Le secret : ce n'est pas le tuyau qui te protège. C'est l'eau que tu y laisses.",
+      "voir": "Aux rayons X, toute la maison : les tuyaux en verre, transparents, éteints ; seuls s'allument en vert, un à un, les petits bouchons d'eau au creux de chaque coude, cuvette, douche, lavabo, évier ; sur « laisses », le nom du compte s'allume."
+    },
+    {
+      "id": "comment",
+      "hold": 0.3,
+      "voAlt": [
+        "[curious] Pourquoi elle puait ? [short pause] Son eau s'était évaporée : fais-la couler, ce soir. [short pause] En commentaire : ta douche oubliée... siphon plein, ou sec ?"
+      ],
+      "text": "Pourquoi elle puait ? Son eau s'était évaporée : fais-la couler, ce soir. En +commentaire+ : ta douche oubliée… siphon plein, ou *sec* ?",
+      "vo": "[conversational, curious] Pourquoi elle puait ? [short pause] Son eau s'était évaporée : fais-la couler, ce soir. [short pause] En commentaire : ta douche oubliée... siphon plein, ou sec ?",
+      "voir": "Le siphon de douche vide en coupe, puis le robinet qu'on ouvre : l'eau descend dans la bonde et refait le bouchon ; puis la question à deux camps, le coude plein en vert à gauche, le coude sec en signal à droite : « plein » contre « sec »."
+    },
+    {
+      "id": "like",
+      "voAlt": [
+        "[firm, matter-of-fact] Like : [short pause] pour ton pote qui part en vacances."
+      ],
+      "text": "+Like+ : pour ton pote qui part en *vacances*.",
+      "vo": "[warm, conversational] Like : [short pause] pour ton pote qui part en vacances.",
+      "voir": "Une valise qu'on ferme dans un couloir, la porte d'une salle d'eau entrouverte derrière, sa douche sèche ; chevrons vers le bouton like."
+    },
+    {
+      "id": "abo",
+      "hold": 0.2,
+      "text": "+Abonne-toi+ : prochain dossier, ta vitre de voiture ne sent pas ton doigt… mais elle *redescend*.",
+      "vo": "[serious] Abonne-toi : [short pause] prochain dossier, ta vitre de voiture ne sent pas ton doigt... mais elle redescend.",
+      "voir": "Panneau du prochain dossier : une portière de voiture, la vitre qui remonte vers un doigt posé sur le joint, et qui repart vers le bas ; chevrons « S'abonner pour l'ouvrir »."
+    },
+    {
+      "id": "boucle",
+      "text": "Pendant ce temps, chez toi…",
+      "vo": "[calm] Pendant ce temps, chez toi,",
+      "voir": "Retour au ras du carrelage de la salle de bain, la cuvette de trois quarts dans la lumière du matin, le tuyau noir sous le sol aux rayons X : la dernière image raccorde sur la première."
+    }
+  ],
+  "hookTitle": [
+    "Siphon : *égout*",
+    "ouvert chez toi"
+  ],
+  "cues": {
+    "choc": "accroche:égout",
+    "ferme": "accroche:ferme",
+    "sent": "accroche:sent",
+    "flaque": "promesse:flaque",
+    "pue": "promesse:pue",
+    "rentres": "scene:rentres",
+    "pourri": "scene:pourri",
+    "pastoi": "scene:toilettes",
+    "respire": "scene:respire",
+    "bonde": "scene:bonde",
+    "tobench": "ouvre-0.12",
+    "explode": "ouvre:ouvre",
+    "grille": "eclate:grille",
+    "siphon": "eclate:siphon",
+    "cuvette": "eclate:cuvette",
+    "porcelaine": "eclate:porcelaine",
+    "colonne": "eclate:colonne",
+    "creux": "eclate:creux",
+    "coeur": "eclate:cœur",
+    "garde": "eclate:garde",
+    "toprincipe": "principe-0.12",
+    "chasser": "principe:chasser",
+    "cinq": "principe:cinq",
+    "lourd": "principe:lourd",
+    "torepos": "repos-0.12",
+    "chasse": "repos:chasse",
+    "oubliee": "repos:oubliée",
+    "remplit": "repos:remplit",
+    "tozero": "zero-0.12",
+    "pars": "zero:pars",
+    "evapore": "zero:s'évapore",
+    "baisse": "reponse:baisse",
+    "plus": "reponse:plus",
+    "monte": "reponse:monte",
+    "rouvres": "reponse:rouvres",
+    "trigger": "reponse:reforme-0.05",
+    "toverdict": "chute-0.12",
+    "pas": "chute:pas",
+    "verdict": "chute:laisses",
+    "tocta": "comment-0.12",
+    "evaporee": "comment:évaporée",
+    "couler": "comment:couler",
+    "commentaire": "comment:commentaire",
+    "qplein": "comment:plein",
+    "qsec": "comment:sec",
+    "vacances": "like:vacances",
+    "prochain": "abo:prochain",
+    "redescend": "abo:redescend",
+    "toloop": "boucle-0.12",
+    "rewind": "boucle:chez"
+  },
+  "bedVolume": 0.8,
+  "sons": [
+    {
+      "id": "073-chasse",
+      "image": "la chasse tirée : l'eau tourbillonne dans la cuvette, file par le coude, puis le remplissage qui refait le bouchon (accroche, repos « chaque chasse », boucle)",
+      "duree": 4,
+      "prompt": "A ceramic household toilet flushed in a small tiled bathroom: short plastic lever click, cistern water rushing into the bowl and swirling down the trap with a deep gulp, then the quieter refill trickle, close-mic, isolated, no music"
+    },
+    {
+      "id": "073-porte-sdb",
+      "image": "la porte de la salle de bain qu'on ouvre au retour de vacances, puis qu'on ferme au départ (scène « Tu rentres », zéro « Tu pars »)",
+      "duree": 2,
+      "prompt": "A wooden interior bathroom door: handle pressed down, latch click, door swung open with a soft hinge creak in a quiet empty house, close-mic, isolated, no music"
+    },
+    {
+      "id": "073-egout-reseau",
+      "image": "l'air du réseau qui respire sous la grille sèche de la bonde (scène « l'égout respire », réponse « l'égout monte »), tenu bas sur le bus fx",
+      "duree": 5,
+      "prompt": "Hollow underground drain pipe ambience heard through a dry floor drain: very faint distant water trickle, low airy resonance of a long pipe, slight echo, very quiet and soft, isolated, no music"
+    },
+    {
+      "id": "073-bulles-garde",
+      "image": "le dernier filet d'eau du coude laisse passer l'air : un glouglou (réponse « Plus de bouchon »)",
+      "reprend": "046-bulles-garde"
+    },
+    {
+      "id": "073-douche-bonde",
+      "image": "la douche rouverte : l'eau tombe sur le bac, file dans la bonde et remplit le coude (réponse « Tu rouvres l'eau », commentaire « fais-la couler »)",
+      "duree": 4,
+      "prompt": "A shower turned on in an empty tiled bathroom: water spraying onto a ceramic shower tray and running into a small metal floor drain, draining with a soft gurgle as the trap fills up, close-mic, isolated, no music"
+    },
+    {
+      "id": "073-grille-bonde",
+      "reserve": true,
+      "image": "la grille inox de la bonde qu'on soulève (éclaté « Sous la grille »)",
+      "duree": 1.5,
+      "prompt": "A small stainless steel shower drain grate lifted off its frame: light metallic scrape and a soft clink on ceramic tile, close-mic, isolated, no music"
+    }
+  ],
+  "sfx": [
+    {
+      "type": "space",
+      "mix": 0.18
+    },
+    {
+      "type": "sample",
+      "file": "amb-interieur-nuit.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -32,
+      "curve": [
+        [
+          0,
+          1
+        ],
+        [
+          "tobench",
+          1
+        ],
+        [
+          "explode",
+          0.35
+        ],
+        [
+          "eclate$",
+          0.35
+        ],
+        [
+          "principe",
+          0.8
+        ],
+        [
+          "tozero",
+          1
+        ],
+        [
+          "trigger",
+          1
+        ],
+        [
+          "toverdict",
+          0.5
+        ],
+        [
+          "tocta",
+          0.8
+        ],
+        [
+          "toloop",
+          1
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -24,
+      "curve": [
+        [
+          0,
+          0.6
+        ],
+        [
+          "tobench",
+          0.9
+        ],
+        [
+          "explode",
+          0.3
+        ],
+        [
+          "principe",
+          0.35
+        ],
+        [
+          "torepos",
+          0.45
+        ],
+        [
+          "tozero",
+          0.9
+        ],
+        [
+          "trigger",
+          1
+        ],
+        [
+          "trigger+0.1",
+          0.2
+        ],
+        [
+          "toverdict",
+          0.12
+        ],
+        [
+          "tocta",
+          0.2
+        ],
+        [
+          "abo",
+          0.12
+        ],
+        [
+          "toloop",
+          0.7
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "073-egout-reseau.wav",
+      "loop": true,
+      "from": 0,
+      "to": "promesse-0.1",
+      "fade": 0.5,
+      "gain": -23,
+      "bus": "fx",
+      "curve": [
+        [
+          0,
+          1
+        ],
+        [
+          "ferme",
+          0.8
+        ],
+        [
+          "sent",
+          0.45
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "073-egout-reseau.wav",
+      "loop": true,
+      "from": 7.8,
+      "to": "tobench",
+      "fade": 0.3,
+      "gain": -22,
+      "bus": "fx",
+      "curve": [
+        [
+          7.8,
+          0.2
+        ],
+        [
+          8.6,
+          1
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          12.2,
+          0.3
+        ],
+        [
+          13.3,
+          0.35
+        ],
+        [
+          13.9,
+          1
+        ],
+        [
+          16,
+          1
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "073-egout-reseau.wav",
+      "loop": true,
+      "from": "colonne-0.8",
+      "to": 26.05,
+      "fade": 0.4,
+      "gain": -22,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "073-egout-reseau.wav",
+      "loop": true,
+      "from": 30.4,
+      "to": "torepos",
+      "fade": 0.3,
+      "gain": -20,
+      "bus": "fx",
+      "curve": [
+        [
+          30.4,
+          0.3
+        ],
+        [
+          31.5,
+          1
+        ],
+        [
+          "lourd",
+          1
+        ],
+        [
+          36.2,
+          0.3
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "073-egout-reseau.wav",
+      "loop": true,
+      "from": "plus+0.1",
+      "to": 49.7,
+      "fade": 0.4,
+      "gain": -18,
+      "bus": "fx",
+      "curve": [
+        [
+          45.62,
+          0.4
+        ],
+        [
+          46.1,
+          0.7
+        ],
+        [
+          46.8,
+          1
+        ],
+        [
+          48.9,
+          1
+        ],
+        [
+          49.7,
+          0.1
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "073-egout-reseau.wav",
+      "loop": true,
+      "from": "tocta",
+      "to": "couler",
+      "fade": 0.3,
+      "gain": -24,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "sig-dossier.wav",
+      "at": 0.02,
+      "dur": 1.2,
+      "fade": 0.7,
+      "gain": -12,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "073-porte-sdb.wav",
+      "at": "rentres+0.22",
+      "dur": 1.2,
+      "fade": 0.4,
+      "gain": -8,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "aspiration.wav",
+      "at": "ouvre-0.7",
+      "to": "ouvre-0.04",
+      "offset": 0.6,
+      "gain": -18
+    },
+    {
+      "type": "hush",
+      "from": "ouvre",
+      "to": "ouvre$+0.02",
+      "depth": -90
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.16",
+      "dur": 0.3,
+      "gain": -5,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.38",
+      "offset": 1.75,
+      "dur": 0.55,
+      "fade": 0.2,
+      "gain": -2,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "073-grille-bonde.wav",
+      "at": "ouvre$+0.84",
+      "dur": 0.45,
+      "fade": 0.15,
+      "gain": -16,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-lent.wav",
+      "at": "eclate:siphon$+0.04",
+      "dur": 1.1,
+      "fade": 0.6,
+      "gain": -22,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "073-chasse.wav",
+      "at": "torepos+0.02",
+      "dur": 2.1,
+      "fade": 0.6,
+      "gain": -12,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "tozero",
+      "dur": 0.35,
+      "fade": 0.2,
+      "gain": -16,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "073-porte-sdb.wav",
+      "at": "pars+0.18",
+      "dur": 0.9,
+      "fade": 0.3,
+      "gain": -9,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "046-bulles-garde.wav",
+      "at": "plus+0.58",
+      "dur": 0.9,
+      "fade": 0.4,
+      "gain": -12,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "whoosh-lent.wav",
+      "at": "plus+0.6",
+      "dur": 1.4,
+      "fade": 0.6,
+      "gain": -18,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "073-douche-bonde.wav",
+      "at": "rouvres-0.3",
+      "dur": 2.7,
+      "fade": 0.9,
+      "gain": -20,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "073-douche-bonde.wav",
+      "at": "couler-0.4",
+      "dur": 1.8,
+      "fade": 0.6,
+      "gain": -22,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "073-chasse.wav",
+      "at": "toloop+0.03",
+      "dur": 1.25,
+      "fade": 0.5,
+      "gain": -16,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "sig-boucle.wav",
+      "at": "boucle$+0.02",
+      "offset": 0.6,
+      "gain": -8,
+      "bus": "main"
+    }
+  ]
+}
