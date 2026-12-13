@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Système Décodé · Kit média · Musée de l'Air et de l'Espace</title>
+<style>
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url("../../../kit/fonts/barlow-condensed-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url("../../../kit/fonts/barlow-condensed-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 800; src: url("../../../kit/fonts/barlow-condensed-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400; src: url("../../../kit/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 500; src: url("../../../kit/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 700; src: url("../../../kit/fonts/jetbrains-mono-latin-700-normal.woff2") format("woff2"); }
+
+@page { size: A4; margin: 0; }
+:root { --ink: #E9E4D8; --veille: #5CFFB0; --signal: #FF5B2E; --bg: #08090A; --card: #0F1112; --line: #22262A; --dim: #8D8B84; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); }
+body { color: var(--ink); font-family: "JetBrains Mono", monospace; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; padding: 14mm 14mm 12mm; position: relative; overflow: hidden; page-break-after: always; display: flex; flex-direction: column; }
+.page:last-child { page-break-after: auto; }
+.top { display: flex; justify-content: space-between; align-items: center; font-size: 8.5pt; letter-spacing: .18em; color: var(--dim); text-transform: uppercase; }
+.top .dot::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--veille); margin-right: 7px; vertical-align: middle; }
+.top b { color: var(--veille); font-weight: 500; }
+.foot { margin-top: auto; padding-top: 4mm; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 7pt; color: var(--dim); letter-spacing: .08em; }
+.kicker { font-size: 8pt; letter-spacing: .22em; text-transform: uppercase; color: var(--veille); }
+.kicker::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--veille); margin-right: 8px; vertical-align: middle; }
+h1, h2, h3, .big { font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; line-height: .9; }
+h2 { font-size: 34pt; font-weight: 800; margin: 3mm 0 4mm; }
+h2 em, h1 em { font-style: normal; color: var(--veille); }
+p.lead { font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 15pt; line-height: 1.15; color: var(--ink); }
+.small { font-size: 7.5pt; line-height: 1.5; color: var(--dim); }
+
+/* page 1 */
+.cover { display: grid; grid-template-columns: 1fr 62mm; gap: 8mm; margin-top: 9mm; }
+.cover h1 { font-size: 62pt; font-weight: 800; letter-spacing: -.005em; }
+.cover .for { margin-top: 5mm; font-size: 8.5pt; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.cover .for b { color: var(--ink); font-weight: 500; }
+.cover p.lead { margin-top: 6mm; }
+.cover .sub { margin-top: 4mm; font-size: 8.5pt; line-height: 1.6; color: #BDB9AE; }
+.phone { width: 62mm; height: 110mm; border-radius: 4mm; overflow: hidden; border: 1px solid var(--line); background: #000 center/cover no-repeat; box-shadow: 0 0 40px rgba(92,255,176,.08); }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin-top: 8mm; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 2.5mm; padding: 4mm 4mm 3.5mm; }
+.stat .big { font-size: 30pt; font-weight: 700; }
+.stat .big.g { color: var(--veille); }
+.stat .l { margin-top: 2mm; font-size: 7.5pt; line-height: 1.4; color: #BDB9AE; }
+.stats-label { margin-top: 7mm; font-size: 7.5pt; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); }
+.aud { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; margin-top: 4mm; }
+.bar { display: grid; grid-template-columns: 13mm 1fr 10mm; align-items: center; gap: 3mm; font-size: 8pt; margin-bottom: 2.2mm; }
+.bar i { display: block; height: 2.2mm; border-radius: 2mm; background: var(--line); position: relative; }
+.bar i span { position: absolute; inset: 0 auto 0 0; border-radius: 2mm; background: var(--veille); }
+.bar .v { text-align: right; }
+.callout { background: var(--card); border: 1px solid var(--line); border-left: 2px solid var(--veille); border-radius: 2.5mm; padding: 4mm; }
+.callout .big { font-size: 26pt; font-weight: 700; color: var(--veille); }
+.callout p { margin-top: 2mm; font-size: 8pt; line-height: 1.5; color: #BDB9AE; }
+
+/* page 2 */
+.shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.5mm; margin-top: 2mm; }
+.shot .img { height: 75mm; border-radius: 2.5mm; border: 1px solid var(--line); background: #000 center/cover no-repeat; }
+.shot .big { font-size: 19pt; font-weight: 700; margin-top: 3mm; color: var(--veille); }
+.shot .big.w { color: var(--ink); }
+.shot .t { margin-top: 1.5mm; font-size: 7.5pt; line-height: 1.45; color: #BDB9AE; }
+.tags { display: flex; flex-wrap: wrap; gap: 2mm; margin-top: 3mm; }
+.tag { font-size: 7.5pt; padding: 1.4mm 2.6mm; border: 1px solid var(--line); border-radius: 10mm; color: var(--ink); background: var(--card); }
+.tag.l { border-color: rgba(92,255,176,.45); }
+.why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; margin-top: 4mm; }
+.why div { font-size: 8pt; line-height: 1.55; color: #BDB9AE; }
+.why b { display: block; font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; font-size: 14pt; font-weight: 700; color: var(--ink); margin-bottom: 1.5mm; line-height: 1; }
+.sec { margin-top: 8mm; }
+
+/* page 3 */
+.ideas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5mm; }
+.idea { background: var(--card); border: 1px solid var(--line); border-radius: 2.5mm; padding: 4mm; }
+.idea .n { font-size: 7.5pt; letter-spacing: .18em; color: var(--veille); text-transform: uppercase; }
+.idea .big { font-size: 19pt; font-weight: 700; margin-top: 2mm; }
+.idea .q { margin-top: 2mm; font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 12pt; line-height: 1.1; color: var(--veille); }
+.idea p { margin-top: 2mm; font-size: 7.5pt; line-height: 1.5; color: #BDB9AE; }
+.offers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5mm; margin-top: 3mm; }
+.offer { border: 1px solid var(--line); border-radius: 2.5mm; padding: 4mm; display: flex; flex-direction: column; }
+.offer.main { border-color: var(--veille); }
+.offer .n { font-size: 7.5pt; letter-spacing: .18em; color: var(--veille); text-transform: uppercase; }
+.offer p { margin-top: 2mm; font-size: 7.5pt; line-height: 1.5; color: #BDB9AE; }
+.offer .price { margin-top: auto; padding-top: 3mm; font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 20pt; text-transform: uppercase; }
+.offer.main .price { color: var(--veille); }
+.steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2.5mm; margin-top: 3mm; }
+.step { font-size: 7.3pt; line-height: 1.45; color: #BDB9AE; border-top: 2px solid var(--line); padding-top: 2mm; }
+.step b { display: block; color: var(--ink); font-weight: 500; margin-bottom: 1mm; }
+.step.g { border-top-color: var(--veille); }
+.contact { margin-top: 6mm; background: var(--card); border: 1px solid var(--line); border-radius: 2.5mm; padding: 5mm 6mm; display: flex; justify-content: space-between; align-items: center; }
+.contact .big { font-size: 26pt; font-weight: 800; }
+.contact .mail { margin-top: 1.5mm; color: var(--veille); font-size: 10pt; }
+.contact .r { text-align: right; font-size: 8pt; line-height: 1.7; color: #BDB9AE; }
+
+/* v2 : vraies images */
+.p1 { padding: 0 0 12mm; }
+.p1 > *:not(.hero) { margin-left: 14mm; margin-right: 14mm; }
+.hero { height: 118mm; background: #000 center 40%/cover no-repeat; position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 14mm 14mm 7mm; }
+.hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,9,10,.55) 0%, rgba(8,9,10,0) 28%, rgba(8,9,10,0) 50%, rgba(8,9,10,.92) 88%, #08090A 100%); }
+.hero > * { position: relative; }
+.hero h1 { font-size: 64pt; font-weight: 800; margin-top: 2mm; }
+.hero .for { margin-top: 3mm; font-size: 8.5pt; letter-spacing: .14em; text-transform: uppercase; color: #BDB9AE; }
+.hero .for b { color: var(--ink); font-weight: 500; }
+.intro { display: grid; grid-template-columns: 1fr 1.25fr; gap: 8mm; margin-top: 4mm; align-items: start; }
+.intro .sub { font-size: 8pt; line-height: 1.6; color: #BDB9AE; }
+.p1 .stats-label { margin-top: 6mm; }
+.p1 .stat { padding: 3.2mm 4mm 3mm; }
+.p1 .stat .big { font-size: 27pt; }
+.grid6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm 4mm; margin-top: 1mm; }
+.tile .img { aspect-ratio: 1080 / 780; border-radius: 2.5mm; border: 1px solid var(--line); background: #000 center/cover no-repeat; }
+.tile .t { display: flex; justify-content: space-between; align-items: baseline; margin-top: 2.5mm; font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; }
+.tile .t b { font-size: 13.5pt; font-weight: 700; color: var(--ink); }
+.tile .t .n { font-size: 13.5pt; font-weight: 700; color: var(--veille); }
+.tile p { margin-top: 1mm; font-size: 7.3pt; line-height: 1.45; color: #BDB9AE; }
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 ============ -->
+<section class="page p1">
+  <div class="hero" style="background-image:url('img/hero.jpg')">
+    <div class="top"><span class="dot">Kit média · Décembre 2026</span><b>@systemesdecodes</b></div>
+    <div class="hero-txt">
+      <div class="kicker">Dossier 000</div>
+      <h1>Système <em>Décodé</em></h1>
+      <div class="for">Préparé pour <b>le Musée de l'Air et de l'Espace</b></div>
+    </div>
+  </div>
+
+  <div class="intro">
+    <p class="lead">Tout le monde a vu un avion. Presque personne ne l'a vu de l'intérieur. Nous, on l'ouvre&nbsp;: en 3D, en une minute.</p>
+    <p class="sub">Un dossier chaque soir à 20 h sur Instagram, TikTok, YouTube et Facebook : un système, une vraie situation, et ce qui se passe dedans, pièce par pièce. Chaque fait est vérifié à la source. Plus de 80 dossiers publiés depuis septembre 2026, et des documentaires de 10 à 14 minutes sur YouTube.</p>
+  </div>
+
+  <div class="stats-label">Instagram · 60 jours, du 28/09 au 26/11/2026</div>
+  <div class="stats">
+    <div class="stat"><div class="big g">7,0 M</div><div class="l">vues</div></div>
+    <div class="stat"><div class="big">43 K</div><div class="l">abonnés, partis de zéro en septembre</div></div>
+    <div class="stat"><div class="big">1,56 M</div><div class="l">comptes touchés</div></div>
+    <div class="stat"><div class="big">517 K</div><div class="l">interactions sur les reels</div></div>
+    <div class="stat"><div class="big">112 K</div><div class="l">visites du profil</div></div>
+    <div class="stat"><div class="big">539 K</div><div class="l">vues Facebook en 28 jours, 100&nbsp;% organiques</div></div>
+  </div>
+
+  <div class="stats-label">Qui regarde</div>
+  <div class="aud">
+    <div>
+      <div class="bar"><span>18-24</span><i><span style="width:49%"></span></i><span class="v">23 %</span></div>
+      <div class="bar"><span>25-34</span><i><span style="width:100%"></span></i><span class="v">47 %</span></div>
+      <div class="bar"><span>35-44</span><i><span style="width:36%"></span></i><span class="v">17 %</span></div>
+      <div class="bar"><span>45-54</span><i><span style="width:13%"></span></i><span class="v">6 %</span></div>
+      <div class="bar"><span>Autres</span><i><span style="width:15%;background:#3A3F44"></span></i><span class="v">7 %</span></div>
+      <p class="small" style="margin-top:2mm">France 73 % · Belgique 5 % · Suisse 3 %. Le plus actif de 18 h à 21 h.</p>
+    </div>
+    <div class="callout">
+      <div class="big">70 % ont 18 à 34 ans</div>
+      <p>Des jeunes adultes, à 96 % des hommes, curieux de technique, d'aviation et d'ingénierie : le public qui ne lit pas un panneau de salle, mais qui regarde une minute de 3D jusqu'au bout, puis l'envoie à un ami.</p>
+    </div>
+  </div>
+
+  <div class="foot"><span>Facebook du 29/10 au 25/11. Abonnés au 14/12 : TikTok 2,7 k · YouTube 1,3 k.</span><span>01 / 03</span></div>
+</section>
+
+<!-- ============ PAGE 2 ============ -->
+<section class="page">
+  <div class="top"><span class="dot">Système Décodé · Kit média</span><b>@systemesdecodes</b></div>
+
+  <div class="kicker" style="margin-top:8mm">Ce qu'on a déjà ouvert</div>
+  <h2>L'air et l'espace,<br><em>c'est déjà notre terrain</em></h2>
+
+  <div class="grid6">
+    <div class="tile"><div class="img" style="background-image:url('img/brin.jpg')"></div><div class="t"><b>Brin d'arrêt</b><span class="n">566 K vues</span></div><p>Comment un câble arrête un avion de chasse en deux secondes sur un porte-avions.</p></div>
+    <div class="tile"><div class="img" style="background-image:url('img/tcas.jpg')"></div><div class="t"><b>Anti-collision</b><span class="n">101 K vues</span></div><p>Le système qui empêche deux avions de ligne de se percuter (Instagram 65 k, TikTok 36 k).</p></div>
+    <div class="tile"><div class="img" style="background-image:url('img/panier.jpg')"></div><div class="t"><b>Ravitaillement en vol</b></div><p>Le panier, le tuyau, et le pilote qui vise un trou au-dessus des nuages.</p></div>
+    <div class="tile"><div class="img" style="background-image:url('img/helico.jpg')"></div><div class="t"><b>Hélicoptère sans moteur</b></div><p>L'autorotation : pourquoi il ne tombe pas comme une pierre quand le moteur lâche.</p></div>
+    <div class="tile"><div class="img" style="background-image:url('img/canadair.jpg')"></div><div class="t"><b>Canadair</b><span class="n">17 K vues</span></div><p>Six tonnes d'eau écopées en rasant la mer, en une douzaine de secondes.</p></div>
+    <div class="tile"><div class="img" style="background-image:url('img/siege.jpg')"></div><div class="t"><b>Siège éjectable</b></div><p>Une fusée sous le siège, deux secondes pour sortir le pilote vivant.</p></div>
+  </div>
+
+  <div class="tags" style="margin-top:4mm">
+    <span class="tag">Boîte noire</span><span class="tag">Bouclier de l'ISS</span><span class="tag">Fusée autodétruite</span><span class="tag">Concorde, la dernière minute</span><span class="tag">Air Transat, 19 minutes sans moteur</span>
+    <span class="tag l">Film YouTube · Un avion en feu, 379 passagers à sortir</span><span class="tag l">Film YouTube · L'Hudson, 208 secondes</span>
+  </div>
+
+  <div class="sec" style="margin-top:6mm">
+    <div class="kicker">Pourquoi ça marche pour un musée</div>
+    <div class="why">
+      <div><b>Ça donne envie de voir le vrai</b>La 3D montre ce que la carlingue cache. La pièce exposée devient celle dont on connaît le secret : on vient la voir en vrai.</div>
+      <div><b>On le regarde jusqu'au bout</b>Chaque film est une scène : une situation, un compte à rebours, un système qui a quelques secondes pour agir. Le disjoncteur différentiel : 974 000 vues et 17 000 partages.</div>
+      <div><b>Rien d'inventé</b>Chaque fait est sourcé (rapports d'enquête, normes, documentation constructeur). Sur un dossier commun, vos équipes relisent le script avant la voix.</div>
+    </div>
+  </div>
+
+  <div class="foot"><span>13 dossiers air et espace publiés. Vues Instagram et TikTok, relevés de novembre et décembre 2026.</span><span>02 / 03</span></div>
+</section>
+
+<!-- ============ PAGE 3 ============ -->
+<section class="page">
+  <div class="top"><span class="dot">Système Décodé · Kit média</span><b>@systemesdecodes</b></div>
+
+  <div class="kicker" style="margin-top:8mm">Trois dossiers qu'on aimerait ouvrir avec vous</div>
+  <h2>Votre collection,<br><em>vue de l'intérieur</em></h2>
+
+  <div class="ideas">
+    <div class="idea"><div class="n">Hall Concorde</div><div class="big">Concorde</div><div class="q">Pour passer le mur du son, il déplaçait son carburant.</div><p>Les réservoirs d'équilibrage, le nez qui bascule, la peau qui s'allonge sous la chaleur : l'avion le plus célèbre du musée, ouvert pièce par pièce.</p></div>
+    <div class="idea"><div class="n">Esplanade</div><div class="big">Ariane 5</div><div class="q">Les premières minutes d’un lanceur.</div><p>Ce qui se passe entre l'allumage et la séparation des deux boosters, sur la fusée que chaque visiteur croise en arrivant.</p></div>
+    <div class="idea"><div class="n">Espace NAVACA · Tour de 1953</div><div class="big">Le contrôle aérien</div><div class="q">Comment deux avions ne se croisent jamais.</div><p>Le radar, le transpondeur, le contrôleur et l'alarme de dernier recours : la suite de notre dossier anti-collision, dans votre espace dédié.</p></div>
+  </div>
+
+  <div class="sec" style="margin-top:7mm">
+    <div class="kicker">Nos formats</div>
+    <div class="offers">
+      <div class="offer"><div class="n">01 · La mention</div><p>Dans un de nos dossiers air et espace, 10 à 15 secondes où la voix dit où voir l'appareil en vrai : au Musée de l'Air et de l'Espace. Le musée est tagué, le lien de la billetterie en légende.</p><div class="price">300 €</div></div>
+      <div class="offer main"><div class="n">02 · Le dossier dédié</div><p>Un court de 60 à 65 secondes, comme tous nos dossiers, sur une pièce de votre collection : 3D, voix, faits relus par vos équipes. Publié en collaboration sur Instagram (il apparaît aussi sur votre compte), et sur TikTok, YouTube Shorts et Facebook.</p><div class="price">750 €</div></div>
+      <div class="offer"><div class="n">03 · La série de trois</div><p>Trois dossiers dédiés sur la saison, par exemple autour d'une exposition ou du Salon du Bourget en juin 2027. Un rendez-vous que notre public attend.</p><div class="price">1 900 €</div></div>
+    </div>
+    <p class="small" style="margin-top:3mm">Inclus dans chaque dossier : une story avec lien le soir de la sortie et le bilan des vues. En option : le film dans vos salles, une version sans voix, en boucle, au format de vos écrans, avec le droit de la diffuser un an, 500 €. Un documentaire YouTube de 10 à 14 minutes : sur devis.</p>
+  </div>
+  </div>
+
+  <div class="sec" style="margin-top:7mm">
+    <div class="kicker">Comment ça se passe</div>
+    <div class="steps">
+      <div class="step g"><b>1 · Un appel</b>15 minutes pour choisir la pièce et le moment.</div>
+      <div class="step"><b>2 · Les faits</b>On les réunit, vos équipes les valident.</div>
+      <div class="step"><b>3 · Le script</b>Vous le relisez avant l'enregistrement de la voix.</div>
+      <div class="step"><b>4 · Le film</b>Livré pour validation sous deux semaines.</div>
+      <div class="step g"><b>5 · Les chiffres</b>Publication à 20 h, bilan des vues sept jours après.</div>
+    </div>
+  </div>
+
+  <div class="contact">
+    <div><div class="big">On en parle ?</div><div class="mail">systemesdecodes@gmail.com</div></div>
+    <div class="r">Merwan · Système Décodé<br>Instagram · TikTok : @systemesdecodes<br>YouTube : @SystèmesDécodé</div>
+  </div>
+
+  <div class="foot"><span>Tarifs hors taxes, valables jusqu'au 30/06/2027.</span><span>03 / 03</span></div>
+</section>
+
+</body>
+</html>
