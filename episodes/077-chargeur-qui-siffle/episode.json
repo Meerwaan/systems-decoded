@@ -1,0 +1,357 @@
+{
+  "id": "077",
+  "serie": "dossier",
+  "slug": "chargeur-qui-siffle",
+  "title": "Chargeur",
+  "fps": 30,
+  "lead": 0.2,
+  "tail": 0.45,
+  "voice": {
+    "name": "Eric",
+    "voiceId": "9osbeK6KzhDRV0yX4rTq",
+    "model": "eleven_v4_turbo",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "speed": 1,
+    "seed": 21,
+    "language": "fr"
+  },
+  "cover": {
+    "at": "accroche:siffle",
+    "title": [
+      "Le chargeur",
+      "qui siffle"
+    ],
+    "cam": {
+      "tx": 0,
+      "ty": 8,
+      "tz": 0,
+      "d": 120,
+      "az": -40,
+      "el": 14,
+      "shift": -430,
+      "side": 0,
+      "fov": 28,
+      "roll": 0
+    }
+  },
+  "post": {
+    "keyword": "Chargeur qui siffle",
+    "caption": "Chargeur qui siffle, le « coil whine » : ce sifflement aigu, la nuit, près de ton lit, quand ton téléphone est presque plein. Tu penses au feu ? Ce bruit-là est souvent le mode économie du chargeur, pas une panne. Un signe, lui, doit te le faire débrancher. Toi, ton chargeur seul dans la prise : il siffle… ou rien ?",
+    "hashtags": [
+      "#chargeur",
+      "#electricien",
+      "#electronique",
+      "#smartphone",
+      "#coilwhine"
+    ],
+    "pinned": "Les aigus s'éteignent avec l'âge : ton père ne l'entend peut-être pas. Ton chargeur, seul dans la prise : il siffle, ou rien ?",
+    "instagram": {
+      "caption": "Ton chargeur siffle, près de ton lit. Tu penses au feu. Ce sifflement, c'est souvent son mode économie : il ne fait presque rien.\n\nDossier 077 : le chargeur ouvert. Dedans, le courant du secteur est redressé, puis un transistor le découpe des dizaines de milliers de fois par seconde, bien au-delà de ce que l'oreille entend : d'habitude, silence. Mais quand ton téléphone est presque plein, ou quand le chargeur reste seul dans la prise, il n'a presque plus rien à donner. Pour ne presque rien consommer, son contrôleur envoie alors le courant par paquets, avec des pauses. Et la cadence de ces paquets peut tomber dans ce que tu entends : les bobines et le noyau du transformateur vibrent à ce rythme. Le signe qui doit te le faire débrancher, ce n'est pas le bruit : c'est la chaleur, une odeur, un crépitement.\n\nEt toi : ton chargeur, seul dans la prise, il siffle… ou rien ?",
+      "hashtags": [
+        "#chargeur",
+        "#electricien",
+        "#electronique",
+        "#smartphone",
+        "#coilwhine"
+      ]
+    },
+    "youtube": {
+      "title": "Ton chargeur siffle près de ton lit : quel signe doit te le faire débrancher ?",
+      "description": "Dossier 077 — le chargeur qui siffle, ouvert : d'où vient ce petit sifflement aigu qu'on entend la nuit, près du lit, quand le téléphone est presque plein ou quand le chargeur reste seul dans la prise, et quel signe doit vraiment te le faire débrancher. Un chargeur de téléphone est une alimentation à découpage : le courant du secteur est redressé, puis un transistor (MOSFET ou GaN) le découpe des dizaines de milliers de fois par seconde vers un transformateur à noyau de ferrite. À fréquence constante au-dessus de 20 kHz, c'est inaudible : l'oreille humaine s'arrête vers 20 000 vibrations par seconde. Mais à faible charge, le contrôleur passe en mode « burst » : il envoie ses impulsions par paquets, séparés de pauses, pour réduire sa consommation (en Europe, un chargeur AC-DC de 49 W au plus ne doit pas dépasser 0,10 W branché à vide, règlement 2019/1782). Si la cadence de ces paquets tombe dans la plage audible, les forces entre les bobines font vibrer bobinages, noyau et ruban isolant à ce rythme : on entend la cadence des pauses, pas la fréquence de découpage. Le vrai signe d'alerte n'est pas le bruit : un chargeur trop chaud, une odeur de plastique chaud ou un crépitement, on le débranche. La scène est un scénario reconstitué. Sources : onsemi/Fairchild AN4148, règlement (UE) 2019/1782, Wikipédia (Alimentation à découpage, Hearing range), Anker, Meilleure-Innovation.\n\nÉlectriciens, électroniciens : qu'est-ce qu'on a simplifié ? Et toi : ton chargeur, seul dans la prise, il siffle… ou rien ?",
+      "hashtags": [
+        "#shorts",
+        "#chargeur",
+        "#electricien",
+        "#electronique",
+        "#smartphone"
+      ]
+    }
+  },
+  "sources": [
+    "La scène (la nuit, le chargeur dans la prise près du lit, téléphone presque plein, sifflement qui s'accentue) est un scénario typique reconstitué, sans incident réel ; « tu as peur qu'il chauffe » est la crainte prêtée au spectateur, pas un fait ; le décompte « charge » de l'en-tête est celui du récit",
+    "Le sifflement d'un chargeur n'est pas une panne : il vient du mode « burst » à faible charge, voulu pour réduire la consommation en veille ; à faible charge, il consomme presque rien — onsemi/Fairchild AN4148 (lu) [P]",
+    "Un chargeur de téléphone est une alimentation à découpage : le secteur est redressé (pont de diodes), puis un transistor-interrupteur (MOSFET ou GaN) commandé par un contrôleur découpe le courant vers un transformateur à noyau de ferrite — AN4148 [P] ; Wikipédia FR « Alimentation à découpage » [S]",
+    "Découpage à des dizaines de milliers de fois par seconde (quelques dizaines de kHz à plus de 100 kHz) — TI LMG3624 (76-163 kHz), Infineon XDPS2201 (20-150 kHz), d'après la contre-vérification [S] ; Wikipédia FR « au-delà de 20 kHz » [S]",
+    "Pas de bruit audible à fréquence constante au-dessus de 20 kHz — AN4148 [P]",
+    "L'oreille humaine entend jusque vers 20 000 vibrations par seconde (plage 20 Hz – 20 kHz ; souvent 15-17 kHz chez l'adulte) — Purves et al., Neuroscience, NCBI NBK10924 [P] ; Wikipédia « Hearing range » [S]",
+    "Le sifflement s'accentue en fin de charge, quand la charge baisse — Meilleure-Innovation [S]",
+    "En Europe, un chargeur AC-DC de 49 W au plus, branché à vide, ne doit pas dépasser 0,10 W, depuis le 01/04/2020 — règlement (UE) 2019/1782, annexe II (lu) [P]",
+    "« Alors » entre la limite à vide et le mode burst : le burst sert à réduire la consommation en veille (AN4148 [P]) ; le lien avec la limite légale est une lecture à nous [O]",
+    "À faible charge, le contrôleur envoie les impulsions par paquets séparés de pauses ; si la cadence des paquets tombe dans la plage audible, on l'entend — AN4148 (« audible noise when the fundamental frequency of the burst switching bundles is in the range of human hearing ») [P]",
+    "Les forces d'attraction et de répulsion entre bobines font vibrer bobinages, noyau de ferrite et ruban isolant — AN4148 [P] ; magnétostriction et force de Lorentz : Meilleure-Innovation [S]",
+    "Le signe qui doit faire débrancher : un chargeur trop chaud, une odeur de plastique chaud ou un crépitement ; tiède, c'est normal — Anker FR, Meilleure-Innovation [S] (aucune source primaire)",
+    "L'image exagère la vibration du transformateur (quelques micromètres en vrai, ordre de grandeur non sourcé : rien de dit) et dessine le son en ondes ; la lueur de chaleur de l'accroche montre la crainte, pas un fait ; aucun chiffre de déplacement n'est dit",
+    "Prochain dossier (078) : des essuie-glaces en mode automatique peuvent démarrer seuls dans un lavage — manuel Polestar [P], Volvo, Tesla [S] (dossier 078, contre-vérification 077)",
+    "Épinglé : la limite haute de l'audition baisse avec l'âge, les aigus s'éteignent d'abord — Wikipédia « Hearing range » [S], NIDCD [S] ; aucun âge chiffré"
+  ],
+  "beats": [
+    {
+      "id": "accroche",
+      "text": "Ton chargeur *siffle*. À côté de ton lit. Tu penses au *feu*. Ce sifflement ? C'est souvent son mode +économie+.",
+      "vo": "[tense] Ton chargeur siffle. À côté de ton lit. Tu penses au feu. Ce sifflement ? C'est souvent son mode économie.",
+      "voAlt": [
+        "[firm, matter-of-fact] Ton chargeur siffle. À côté de ton lit. Tu penses au feu. Ce sifflement ? C'est souvent son mode économie."
+      ],
+      "voir": "Plan très bas au ras de la plinthe, la nuit : le chargeur blanc, plein et peint, dans la prise murale, sur 40 % de la largeur, sa coque éclairée en rasant par l'écran du téléphone et le lampadaire de la fenêtre (plus d'un quart de la bande) ; derrière lui, flou, le bord du lit et la silhouette endormie, le câble qui monte au téléphone sur la table de nuit (98 %) ; dès l'image 1, de fines ondes concentriques en signal sortent du bloc et battent ; sur « feu », une lueur orange signal ondule sur la coque et monte vers le drap, comme une menace ; sur « économie », la coque passe aux rayons X : dedans, le courant part en petits paquets verts, au rythme des ondes."
+    },
+    {
+      "id": "promesse",
+      "hold": 0.3,
+      "text": "Mais un signe, lui, doit te le faire *débrancher*. Lequel ?",
+      "vo": "[firm, matter-of-fact] Mais un signe, lui, doit te le faire débrancher. [short pause] Lequel ?",
+      "voir": "Même plan bas : une main entre dans le cadre et s'arrête à un centimètre de la fiche sur « débrancher », liseré signal ; elle hésite sur « lequel », les ondes battent toujours derrière elle."
+    },
+    {
+      "id": "scene",
+      "hold": 0.3,
+      "text": "Ton téléphone est presque plein… mais le sifflement *s'accentue*. Tu tends l'oreille : le +chargeur+.",
+      "vo": "[tense] Ton téléphone est presque plein... mais le sifflement s'accentue. Tu tends l'oreille : le chargeur.",
+      "voir": "Contrechamp depuis l'oreiller en légère plongée : la silhouette relève la tête dans le noir ; l'écran passe de 98 à 99 % (le chrono de charge tourne dans l'en-tête) ; les ondes signal autour de la prise grossissent et serrent leur rythme ; sur « chargeur », la caméra file le long du câble jusqu'au chargeur en gros plan de trois quarts : ce qu'on va ouvrir."
+    },
+    {
+      "id": "ouvre",
+      "hold": 0.4,
+      "text": "Alors… on l'ouvre.",
+      "vo": "[calm] Alors... [short pause] on l'ouvre.",
+      "voAlt": [
+        "[calm] Alors... [short pause] on l'ouvre."
+      ],
+      "voir": "Sur « on », le chargeur s'éclate en cascade sur son axe de branchement : broches et coque avant vers la prise, carte et composants au centre, coque arrière et connecteur USB vers le câble."
+    },
+    {
+      "id": "eclate",
+      "hold": 0.2,
+      "text": "Le secteur est redressé. Un transistor le découpe, des dizaines de milliers de fois par seconde, vers un transformateur. Et aux commandes… le cœur : le +contrôleur+.",
+      "vo": "[conversational, curious] Le secteur est redressé. Un transistor le découpe, des dizaines de milliers de fois par seconde, vers un transformateur. Et aux commandes... le cœur : le contrôleur.",
+      "voAlt": [
+        "[curious] Le secteur est redressé. Un transistor le découpe, des dizaines de milliers de fois par seconde, vers un transformateur. Et aux commandes... le cœur : le contrôleur."
+      ],
+      "voir": "L'éclaté de trois quarts suit le courant : les broches et le pont de diodes (étiquette « redressé »), où le filet vert ondulé devient continu ; le transistor (étiquette) qui clignote si vite qu'il paraît fixe ; le transformateur, bobinage de cuivre sur noyau de ferrite (étiquette), où entrent les impulsions ; puis la puce du contrôleur isolée en gros plan sur son halo, reliée au transistor par une piste verte."
+    },
+    {
+      "id": "principe",
+      "text": "Pourquoi, d'habitude, tu n'entends rien ? Ton oreille s'arrête vers [20 000|vingt mille] vibrations par seconde. Lui découpe plus vite : +silence+.",
+      "vo": "[curious] Pourquoi, d'habitude, tu n'entends rien ? [short pause] Ton oreille s'arrête vers vingt mille vibrations par seconde. Lui découpe plus vite : silence.",
+      "voir": "Le transformateur en grand, de trois quarts ; à côté, une bande éclairée (étiquette « ton oreille ») qui s'arrête net à droite ; le battement du transistor, dessiné comme une onde très serrée, file au-delà du bord de la bande, hors de portée ; chiffre géant « 20 000 » dans la zone haute ; autour du chargeur, plus aucune onde : silence."
+    },
+    {
+      "id": "repos",
+      "text": "Mais plus ta batterie se remplit, moins il *donne*.",
+      "vo": "[warm, conversational] Mais plus ta batterie se remplit, moins il donne.",
+      "voAlt": [
+        "[curious] Mais plus ta batterie se remplit, moins il donne."
+      ],
+      "voir": "Le chargeur aux rayons X, le câble et le téléphone dans le même cadre : la jauge de batterie monte, et le filet vert qui file du transformateur vers le câble s'amincit à mesure, pendant que le transistor bat toujours aussi vite."
+    },
+    {
+      "id": "zero",
+      "hold": 0.2,
+      "text": "*Zéro*. Batterie pleine. Seul dans la prise, la loi ne lui laisse qu'un +dixième de watt+.",
+      "vo": "[firm, matter-of-fact] Zéro. Batterie pleine. Seul dans la prise, la loi ne lui laisse qu'un dixième de watt.",
+      "voir": "Chrono de charge à zéro, 100 % sur l'écran ; le câble se détache du téléphone, le chargeur reste seul dans la prise ; dans la coque, le filet vers la sortie n'est plus qu'un fil ; chiffre géant « un dixième de watt » dans la zone haute."
+    },
+    {
+      "id": "reponse",
+      "hold": 0.3,
+      "text": "Alors il change de rythme. Un paquet. Une pause. Un paquet. Cette cadence, tu l'entends. Les bobines tirent, poussent. Le noyau +vibre+.",
+      "vo": "[tense] Alors il change de rythme. Un paquet. Une pause. Un paquet. Cette cadence, tu l'entends. Les bobines tirent, poussent. Le noyau vibre.",
+      "voir": "Climax, le mécanisme en grand : la puce du contrôleur s'allume ; le transistor lâche ses impulsions en paquets de barres vertes serrées, puis le vide, puis un paquet, mot pour mot avec la voix ; la cadence glisse dans la bande « ton oreille » et s'y allume ; le transformateur en très gros plan de trois quarts : à chaque paquet, les deux bobines se rapprochent d'un coup, le noyau de ferrite tremble (exagéré) et des ondes concentriques sortent de la pièce à ce rythme ; sur « vibre », la caméra recule d'un cran et l'onde traverse la coque jusqu'à la chambre."
+    },
+    {
+      "id": "chute",
+      "hold": 0.4,
+      "text": "Il ne siffle *pas* parce qu'il force. Il siffle parce qu'il fait des +pauses+.",
+      "vo": "[firm, matter-of-fact] Il ne siffle pas parce qu'il force. Il siffle parce qu'il fait des pauses.",
+      "voir": "Les paquets et leurs pauses alignés en grand comme une partition au-dessus du transformateur, la caméra glisse le long ; sur « force », les paquets s'éteignent ; sur « pauses », les blancs entre eux s'allument en vert ; le nom du compte s'allume."
+    },
+    {
+      "id": "comment",
+      "hold": 0.3,
+      "text": "La chaleur. Effleure-le du dos de la main : tiède, normal ; trop chaud, débranche-le. Odeur, crépitement : pareil. En +commentaire+ : seul dans la prise, le tien siffle… ou *rien* ?",
+      "vo": "[conversational, curious] La chaleur. [short pause] Effleure-le du dos de la main : tiède, normal ; trop chaud, débranche-le. Odeur, crépitement : pareil. [short pause] En commentaire : seul dans la prise, le tien siffle... ou rien ?",
+      "voAlt": [
+        "[curious] La chaleur. [short pause] Effleure-le du dos de la main : tiède, normal ; trop chaud, débranche-le. Odeur, crépitement : pareil. [short pause] En commentaire : seul dans la prise, le tien siffle... ou rien ?"
+      ],
+      "voir": "Retour au plan bas près du lit : une main se pose à plat sur le chargeur, halo vert doux sur « tiède » ; puis le même chargeur en signal, un filet de fumée et une petite étincelle à la fiche sur « trop chaud, odeur ou crépitement », la main tire la fiche sur « débranche-le » ; enfin le chargeur seul dans la prise, sans câble, une onde qui hésite à paraître sur « siffle », rien sur « rien » ; chevrons du rail."
+    },
+    {
+      "id": "like",
+      "text": "+Like+ : pour qui dort à côté du *sien*.",
+      "vo": "[warm, conversational] Like : [short pause] pour qui dort à côté du sien.",
+      "voAlt": [
+        "[firm, matter-of-fact] Like : [short pause] pour qui dort à côté du sien."
+      ],
+      "voir": "Plan large et bas de la chambre : le lit, la silhouette endormie, et le chargeur dans la prise, petit, ses ondes vertes qui battent doucement puis s'apaisent ; chevrons vers le bouton like."
+    },
+    {
+      "id": "abo",
+      "hold": 0.2,
+      "text": "+Abonne-toi+ : prochain dossier, tes essuie-glaces démarrent parfois en plein *lavage*… personne n'a touché.",
+      "vo": "[serious] Abonne-toi : [short pause] prochain dossier, tes essuie-glaces démarrent parfois en plein lavage... personne n'a touché.",
+      "voir": "Panneau du prochain dossier : un pare-brise vu de l'intérieur sous les jets d'un lavage, la manette d'essuie-glace sur Auto, personne au volant ne la touche ; les balais partent d'un coup ; chevrons « S'abonner pour l'ouvrir »."
+    },
+    {
+      "id": "boucle",
+      "text": "Et pendant que tu dors…",
+      "vo": "[calm] Et pendant que tu dors,",
+      "voir": "Retour au plan bas de la plinthe, la chambre dans le noir, le lit derrière, le chargeur dans la prise et ses premières ondes : la dernière image est la première."
+    }
+  ],
+  "hookTitle": [
+    "Chargeur qui",
+    "siffle : *feu* ?"
+  ],
+  "cues": {
+    "choc": "accroche:siffle",
+    "tobench": "ouvre:on-0.14",
+    "explode": "ouvre:on",
+    "tozero": "zero-0.12",
+    "trigger": "reponse:vibre-0.05",
+    "toverdict": "chute-0.12",
+    "verdict": "chute:pas",
+    "tocta": "comment-0.12",
+    "toloop": "boucle-0.12",
+    "rewind": "boucle:dors"
+  },
+  "bedVolume": 0.8,
+  "sons": [
+    {
+      "reprend": "amb-interieur-nuit",
+      "image": "la chambre silencieuse dans le noir, le fond de la pièce (accroche, scène, like, boucle)"
+    },
+    {
+      "reprend": "077-sifflement",
+      "image": "le sifflement aigu du chargeur dans la prise, qui s'accentue (accroche « siffle », scène « s'accentue », boucle) — doux, jamais tenu sous la voix sur main"
+    },
+    {
+      "reprend": "077-paquets",
+      "image": "le transformateur qui bourdonne par paquets, une pause, un paquet (réponse « Un paquet. Une pause. », « vibre »)"
+    },
+    {
+      "reprend": "077-crepitement",
+      "image": "le crépitement d'un chargeur qui surchauffe (comment « crépitement »)"
+    },
+    {
+      "reprend": "077-fiche",
+      "image": "la main tire la fiche du chargeur hors de la prise (comment « débranche-le »)"
+    }
+  ],
+  "sfx": [
+    {
+      "type": "space",
+      "mix": 0.18
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -16,
+      "curve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          "explode",
+          0.5
+        ],
+        [
+          "tozero",
+          0.9
+        ],
+        [
+          "trigger",
+          1
+        ],
+        [
+          "toverdict",
+          0.45
+        ],
+        [
+          "tocta",
+          0.4
+        ],
+        [
+          "rewind",
+          0.8
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "sig-dossier.wav",
+      "at": 0.02,
+      "gain": -8,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "aspiration.wav",
+      "at": "ouvre-0.7",
+      "to": "ouvre-0.04",
+      "offset": 0.6,
+      "gain": -18
+    },
+    {
+      "type": "hush",
+      "from": "ouvre",
+      "to": "ouvre$+0.02",
+      "depth": -90
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.16",
+      "dur": 0.3,
+      "gain": -5,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.38",
+      "offset": 1.75,
+      "gain": -2,
+      "bus": "main",
+      "dur": 0.55,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "riser.wav",
+      "at": "tozero-2",
+      "to": "tozero",
+      "offset": 1.5,
+      "gain": -22
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "tozero",
+      "gain": -17,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "trigger",
+      "gain": -15,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "impact-sec.wav",
+      "at": "verdict",
+      "gain": -15
+    },
+    {
+      "type": "sample",
+      "file": "sig-boucle.wav",
+      "at": "rewind",
+      "gain": -8,
+      "offset": 0.6
+    }
+  ]
+}
