@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Système Décodé · 076 · Le mitigeur thermostatique</title>
+    <link rel="stylesheet" href="gen/brand.css" />
+    <script src="gen/gsap.min.js"></script>
+    <style>
+      /* Les dispositifs récurrents (en-tête, étiquettes, titre barré, les trois appels à l'action) sont stylés dans
+         kit/brand.css. Ici : ce qui n'existe que dans cet épisode. */
+
+      /* le second compteur de l'en-tête (.hud__count est signal par défaut) */
+      #hud-count { color: var(--ink); }
+      /* les étiquettes : couleur fixée par identifiant (.chip--live est signal par défaut) */
+      #chip-froide, #chip-reservoir, #chip-manette, #chip-cartouche, #chip-tiroir, #chip-piston, #chip-ressort { color: var(--ink); }
+      #chip-chaude { color: var(--signal); }
+      #chip-cire { color: var(--veille); }
+    </style>
+  </head>
+  <body>
+    <!-- data-labels="xl" : les étiquettes XL (depuis le 25/11, docs/recette-actes.md → « Ce qui s'affiche ») -->
+    <div id="root" data-labels="xl" data-composition-id="main" data-start="0" data-duration="68.867" data-width="1080" data-height="1920">
+      <canvas id="stage" width="1080" height="1920"></canvas>
+      <div id="vignette" class="layer"></div>
+      <div id="hud-shade"></div>
+      <div id="title-shade"></div>
+      <svg id="leaders" viewBox="0 0 1080 1920"></svg>
+
+      <header id="hud">
+        <div class="hud__tag"><i class="hud__dot"></i><span>Dossier 076</span></div>
+        <div class="hud__title" id="hud-title">Le mitigeur thermostatique</div>
+        <div class="hud__clock" id="hud-clock">Froide</div>
+        <div class="hud__count" id="hud-count"><span id="hud-count-l">Part chaude</span><b id="hud-count-v">50 %</b></div>
+        <div class="hud__rule"></div>
+        <nav class="hud__acts">
+          <span>01 Menace</span><span>02 Autopsie</span><span>03 Réponse</span>
+          <em class="hud__brand">Système Décodé</em>
+        </nav>
+      </header>
+
+      <!-- 01 · MENACE (acte1.js) -->
+      <div id="chip-reservoir" class="chip chip--live"><span>La chasse</span><b>Réservoir</b></div>
+      <div id="chip-froide" class="chip chip--live"><span>Eau</span><b>Froide</b></div>
+      <div id="chip-chaude" class="chip chip--live"><span>Eau</span><b>Chaude</b></div>
+      <div id="chip-manette" class="chip chip--live"><span>Ta chance</span><b>Manette</b></div>
+
+      <!-- 02 · AUTOPSIE (acte2.js) -->
+      <div id="chip-cartouche" class="chip chip--live"><span>En laiton</span><b>Cartouche</b></div>
+      <div id="chip-tiroir" class="chip chip--live"><span>Il dose</span><b>Tiroir</b></div>
+      <div id="chip-cire" class="chip chip--live"><span>Le cœur</span><b>Cire</b></div>
+      
+            <!-- 02 · AUTOPSIE, suite (acte2b.js) -->
+      <div id="chip-piston" class="chip chip--live"><span>Poussé</span><b>Piston</b></div>
+      <div id="chip-ressort" class="chip chip--live"><span>Au repos</span><b>Ressort</b></div>
+
+
+      <!-- 03 · RÉPONSE (acte3.js) : un seul panneau à la fois dans la zone haute -->
+
+      <!-- la chute (fin.js) : l'idée reçue, barrée, puis corrigée -->
+      <div id="retitle">
+        <div class="kicker" id="retitle-k">Ce qu'il mesure</div>
+        <div id="retitle-main">
+          <span id="retitle-slot">
+            <span id="retitle-a">L'eau chaude<i id="retitle-strike"></i></span>
+            <span id="retitle-b" class="is-veille">Ton eau</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- appels à l'action (fin.js) : désignent l'interface, ne la remplacent pas -->
+      <div id="rail-follow" class="rail"><i></i><i></i><i></i></div>
+      <div id="rail-like" class="rail"><i></i><i></i><i></i></div>
+      <div id="rail-comment" class="rail"><i></i><i></i><i></i></div>
+
+      <!-- le like (likeCall, fin.js) : ceux à qui tu l'envoies -->
+      <section id="net" class="panel">
+        <div class="panel__h"><span>Ça arrive chez</span><span id="net-n">1 personne</span></div>
+        <div id="net-grid"><i id="net-wave"></i></div>
+      </section>
+
+      <section id="next">
+        <div class="panel__h"><span>Prochain dossier · 077</span><span>Classé</span></div>
+        <div id="next-title">Le chargeur<br>qui siffle<span id="next-redact" style="display:none"></span></div>
+        <!-- un seul fait comme appât ; aucun chiffre qui ne soit déjà sourcé -->
+        <div id="next-fact"><span>Il siffle près de ton lit. Tu penses au feu.</span></div>
+        <div id="next-cta"><span>S'abonner pour l'ouvrir</span><span>+</span></div>
+      </section>
+
+      <!-- la question du commentaire posée en DEUX réponses (duelCall, fin.js) : chacune s'allume quand la voix la dit, le film ne
+           répond jamais à la place du spectateur — prendre parti fait commenter. Une question fermée à deux issues seulement. -->
+      <div id="duel">
+        <div class="kicker">Ta manette, ce soir ?</div>
+        <div id="duel-row"><span id="duel-a" class="duel__opt">Elle glisse</span><span class="duel__or">ou</span><span id="duel-b" class="duel__opt">Elle accroche</span></div>
+        <div id="duel-you"><span>À toi · en commentaire</span><i id="duel-caret"></i></div>
+      </div>
+
+      <div id="callouts" class="layer"></div>
+      <div id="hook"></div>
+      <div id="captions"></div>
+      <div id="flash" class="layer"></div>
+
+      <!-- AUDIO:START (généré par scripts/build.mjs — ne pas éditer à la main) -->
+      <audio id="vo" src="audio/voix.wav" data-start="0" data-track-index="10" data-volume="1"></audio>
+      <audio id="bed" src="audio/bed.wav" data-start="0" data-track-index="12" data-volume="0.8"></audio>
+      <!-- AUDIO:END -->
+    </div>
+
+    <script src="gen/episode.data.js"></script>
+    <script src="gen/bundle.js"></script>
+    <script>
+      const tl = window.SD.build();
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
