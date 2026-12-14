@@ -1,0 +1,596 @@
+{
+  "id": "076",
+  "serie": "__SERIE__",
+  "slug": "mitigeur-thermostatique",
+  "title": "Mitigeur thermostatique",
+  "fps": 30,
+  "lead": 0.2,
+  "tail": 0.45,
+  "voice": {
+    "name": "Eric",
+    "voiceId": "9osbeK6KzhDRV0yX4rTq",
+    "model": "eleven_v4_turbo",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "speed": 1,
+    "seed": 21,
+    "language": "fr"
+  },
+  "cover": {
+    "at": "accroche:chasse",
+    "title": [
+      "Mitigeur",
+      "thermostatique"
+    ],
+    "cam": {
+      "tx": 140,
+      "ty": 118,
+      "tz": -40,
+      "d": 150,
+      "az": 58,
+      "el": -26,
+      "shift": -430,
+      "side": 0,
+      "fov": 46,
+      "roll": 0
+    }
+  },
+  "post": {
+    "keyword": "Mitigeur thermostatique",
+    "caption": "Mitigeur thermostatique, la douche à température fixe : quelqu'un tire la chasse, le réservoir boit ton eau froide… et derrière ta manette, c'est un bloc de cire qui décide si tu te brûles. Ce soir, tourne ta manette d'un bout à l'autre : elle glisse… ou accroche ?",
+    "hashtags": [
+      "#plombier",
+      "#plomberie",
+      "#chauffagiste",
+      "#salledebain",
+      "#douche"
+    ],
+    "pinned": "La cire conduit la chaleur environ 1 000 fois moins bien que le cuivre : on y mêle de la poudre de cuivre. Ta manette : elle glisse… ou accroche ?",
+    "instagram": {
+      "caption": "Quelqu'un tire la chasse : ta douche peut brûler. Sauf si un bloc de cire veille.\n\nDossier 076 : le mitigeur thermostatique ouvert. Quand le réservoir se remplit, il boit ton eau froide et, sur un mitigeur classique, le chaud peut prendre le dessus. Derrière la manette d'un thermostatique, une cartouche en laiton : un tiroir dose le chaud et le froid, et l'eau mélangée baigne une coupelle de cire. En fondant, la cire gonfle dix à vingt fois plus qu'un liquide ordinaire et pousse un piston, qui décale le tiroir vers le froid. Son ennemi : le calcaire.\n\nCe soir, tourne ta manette d'un bout à l'autre : elle glisse… ou accroche ?",
+      "hashtags": [
+        "#plombier",
+        "#plomberie",
+        "#chauffagiste",
+        "#salledebain",
+        "#douche"
+      ]
+    },
+    "youtube": {
+      "title": "Quelqu'un tire la chasse : ta douche peut brûler… sauf avec ce bloc de cire",
+      "description": "Dossier 076 — le mitigeur thermostatique ouvert : ce qui empêche ta douche de te brûler quand quelqu'un tire la chasse. Quand le réservoir se remplit, la pression de l'eau froide peut chuter et, sur un mitigeur classique, la température de sortie peut monter. À 60 °C, l'eau brûle un enfant en une seconde, un adulte en cinq (INSPQ). Derrière la manette d'un thermostatique, une cartouche en laiton : un tiroir (ou navette) glisse entre deux sièges et dose le chaud et le froid. L'eau déjà mélangée baigne l'élément thermostatique : une coupelle de laiton remplie de cire chargée de poudre de cuivre, fermée par une membrane. En fondant, la cire gonfle environ dix à vingt fois plus que les fluides courants ; elle pousse un piston de quelques millimètres, qui décale le tiroir : plus de froid, moins de chaud. Un ressort de rappel le ramène quand la cire refroidit. Si l'eau froide est coupée net, le mélange monte, la cire pousse le tiroir en fin de course et le chaud se ferme, sous conditions (un écart de plus de 10 °C entre l'eau chaude et l'eau mitigée, selon Watts). La cire est la technologie la plus courante ; certains mitigeurs utilisent un bilame. Le calcaire grippe la cartouche : tourner sa manette d'un bout à l'autre régulièrement l'entretient. Une reconstitution : la scène est un scénario. Sources : brevets EP1875073 et EP0936524, fiche Watts ULTRAMIX TX94, Aubade, INSPQ, Santé Canada, NHS HTM 04-01 D08, Wikipédia (Wax thermostatic element).\n\nPlombiers, chauffagistes : qu'est-ce qu'on a simplifié ? Et toi : ce soir, ta manette, elle glisse… ou accroche ?",
+      "hashtags": [
+        "#shorts",
+        "#plombier",
+        "#plomberie",
+        "#chauffagiste",
+        "#salledebain"
+      ]
+    }
+  },
+  "sources": [
+    "Accroche et scène : un scénario reconstitué (aucun cas daté). Quand on tire la chasse, la pression d'eau froide peut chuter brutalement et la température de sortie d'un mitigeur sans protection monte (« le chaud gagne », « ta douche brûle ») — Aubade [S] ; risque d'échaudure, documents de sécurité de plomberie vus en recherche [S] (contre-vérification). L'image reconstitue la chute de pression, qu'aucune source ne chiffre ; aucun thermomètre ne monte à 60 °C pendant la chasse.",
+    "Un bloc de cire dans la cartouche thermostatique (la technologie la plus courante ; le bilame existe aussi) — brevet EP1875073 [P], Wikipedia Wax thermostatic element [S], fiche Watts TX94 [P].",
+    "À 60 °C, l'eau brûle un enfant en une seconde (un adulte en cinq) — INSPQ citant Feldman 1983 [P]. Dit au conditionnel (« à soixante degrés »), sans dire que la chasse y porte l'eau.",
+    "Le calcaire grippe la cartouche ; tourner la manette d'un bout à l'autre pour l'entretenir — Aubade [S].",
+    "Cartouche en laiton, tiroir (navette) entre deux sièges qui ouvre le chaud en fermant le froid et inversement — brevets EP0936524 [P], Aubade [S].",
+    "L'eau mélangée baigne la coupelle : il mesure la sortie, pas l'arrivée chaude — brevets [P], info.fr et Aubade [S].",
+    "Coupelle de laiton, cire (chargée de poudre de cuivre), piston de quelques millimètres — brevet EP1875073 [P] ; course 1,5-16 mm, Wikipedia [S].",
+    "La cire, en fondant, gonfle environ 10 à 20 fois plus que les fluides courants (« qu'un liquide ») — brevet EP1875073 [P].",
+    "Ressort de rappel qui repousse le piston quand la cire refroidit — Wikipedia [S].",
+    "Eau froide coupée net : le tiroir en fin de course, le chaud fermé, la douche s'arrête — inférence du principe ; Watts TX94 « eau mitigée coupée instantanément » si écart chaud/mitigé > 10 °C [P] ; essai de coupure D08 §7.9 [P]. Pas de « toujours ».",
+    "Annonce du 077 : un chargeur qui siffle la nuit, et la peur qu'il lâche — une expérience vécue, aucun fait (docs/faits/077-chargeur-qui-siffle.md).",
+    "Épinglé : la cire conduit la chaleur environ 1 000 fois moins bien que le cuivre, d'où la poudre de cuivre — brevet EP1875073 [P].",
+    "Promesse : « L'eau de ton ballon, vers soixante degrés » est un ordre de grandeur (ballon d'eau chaude couramment réglé vers 55-60 °C, recommandation anti-légionelles) ; la voix ne dit jamais que la chasse amène l'eau de la douche à 60 °C (contre-vérification du 13/12).",
+    "Image : le lieu est la salle de bains du dossier 073 (reconstitution) ; la paroi de douche, la plomberie dans le mur (cuivre, té sur l'eau froide vers le robinet du WC) et l'intérieur du réservoir sont reconstitués. La cartouche (ressort, coupelle de cire, piston, siège chaud, tiroir, siège froid, tête, bague) est une reconstitution qui garde l'ordre des brevets EP0936524 et EP1875073, sans marque. Chaud à gauche, froid à droite : un choix d'image, jamais étiqueté comme une règle. En-tête : « Froide / Faible / Coupée » et la « part chaude » en % sont des lectures de l'image (débit chaud contre débit froid selon la position du tiroir), jamais une température ; aucun thermomètre pendant la chasse."
+  ],
+  "beats": [
+    {
+      "id": "accroche",
+      "text": "Quelqu'un tire la chasse : ta douche peut *brûler*. Sauf si un bloc de +cire+ veille.",
+      "vo": "[tense] Quelqu'un tire la chasse : ta douche peut brûler. Sauf si un bloc de cire veille.",
+      "voAlt": [
+        "[firm, matter-of-fact] Quelqu'un tire la chasse : ta douche peut brûler. Sauf si un bloc de cire veille."
+      ],
+      "voir": "Première image : contre-plongée depuis le carrelage du bac, lumière du matin rasante en contre-jour : la pomme de douche et son jet, éclairés sur plus d'un quart de la bande, sur 40 % du cadre, le jet qui fume déjà à l'image 1, une petite main d'enfant dessous ; derrière la cloison aux rayons X, le réservoir de la chasse se vide et tire sur le même tuyau d'eau froide (signal) ; la manette chromée au mur, petite mais lisible ; sur « brûler », la vapeur gonfle et la main recule d'un coup ; sur « cire », la manette s'allume en veille et la vapeur retombe."
+    },
+    {
+      "id": "promesse",
+      "hold": 0.3,
+      "text": "Ton ballon à [60|soixante] degrés brûle un enfant en une seconde. Mais ce bloc peut se *gripper*.",
+      "vo": "[firm, matter-of-fact] Ton ballon à soixante degrés brûle un enfant en une seconde. [short pause] Mais ce bloc peut se gripper.",
+      "voir": "Chiffre géant 60 °C dans la zone haute, la petite main sous le jet en dessous, un trait de « 1 s » qui file ; sur « bloc », la caméra traverse la manette jusqu'à la coupelle de cire dans la cartouche ; sur « gripper », une croûte blanche de calcaire grimpe sur le tiroir et le bloque."
+    },
+    {
+      "id": "scene",
+      "hold": 0.3,
+      "text": "Le réservoir boit ton eau +froide+, et le chaud peut gagner. Sous le jet, ton enfant. Ta seule chance : la *manette*.",
+      "vo": "[tense] Le réservoir boit ton eau froide, et le chaud peut gagner. Sous le jet, ton enfant. [short pause] Ta seule chance : la manette.",
+      "voir": "Même seconde, le mur en coupe aux rayons X : le tuyau froid se vide vers le réservoir qui se remplit, le filet bleu maigrit, le rouge gonfle dans le mélange (aucun chiffre de température) ; on redescend sur l'enfant sous le jet qui fume ; on finit serré sur la manette chromée, la cartouche devinée derrière."
+    },
+    {
+      "id": "ouvre",
+      "hold": 0.4,
+      "text": "Alors… on l'ouvre.",
+      "vo": "[calm] Alors... on l'ouvre.",
+      "voAlt": [
+        "[calm] Alors... [short pause] on l'ouvre."
+      ],
+      "voir": "La manette se dévisse et la cartouche glisse hors du corps ; sur « ouvre », cascade sur l'axe de la cartouche : bague, sièges, tiroir, ressort, coupelle, piston s'écartent en file."
+    },
+    {
+      "id": "eclate",
+      "hold": 0.2,
+      "text": "La cartouche, en +laiton+. Entre le chaud et le froid, un +tiroir+ qui dose. Et dans ton mélange… le cœur : une coupelle de *cire*.",
+      "vo": "[conversational, curious] La cartouche, en laiton. Entre le chaud et le froid, un tiroir qui dose. Et dans ton mélange... le cœur : une coupelle de cire.",
+      "voAlt": [
+        "[curious] La cartouche, en laiton. Entre le chaud et le froid, un tiroir qui dose. Et dans ton mélange... le cœur : une coupelle de cire."
+      ],
+      "voir": "L'éclaté de trois quarts, étiquettes XL : l'entrée chaude (rouge) et l'entrée froide (bleue) aux deux bouts, le tiroir qui glisse entre ses deux sièges, puis on descend dans le flux mélangé jusqu'à la coupelle de laiton, ouverte en coupe sur sa cire."
+    },
+    {
+      "id": "principe",
+      "text": "Pourquoi ça marche ? En fondant, la cire gonfle [10|dix] à [20|vingt] fois plus qu'un liquide ordinaire. Donc elle pousse un +piston+, qui décale le tiroir vers le *froid*.",
+      "vo": "[curious] Pourquoi ça marche ? [short pause] En fondant, la cire gonfle dix à vingt fois plus qu'un liquide ordinaire. Donc elle pousse un piston, qui décale le tiroir vers le froid.",
+      "voir": "Gros plan en coupe sur la coupelle : la cire passe de solide mat à liquide brillant et monte contre la membrane ; chiffre géant ×10 à ×20 ; le piston sort de quelques millimètres et pousse le tiroir : la fente chaude se rétrécit, la froide s'élargit."
+    },
+    {
+      "id": "repos",
+      "text": "Au repos, un +ressort+ repousse le piston. Mais si ton eau froide *lâche* ?",
+      "vo": "[warm, conversational] Au repos, un ressort repousse le piston. Mais si ton eau froide lâche ?",
+      "voAlt": [
+        "[curious] Au repos, un ressort repousse le piston. Mais si ton eau froide lâche ?"
+      ],
+      "voir": "La cartouche refermée, en rayons X dans le mur : le ressort de rappel respire avec la cire, le tiroir flotte entre ses sièges ; sur « lâche », on remonte le tuyau froid qui tremble."
+    },
+    {
+      "id": "zero",
+      "hold": 0.2,
+      "text": "*Zéro*. Ton eau froide est coupée. Reste le +chaud+.",
+      "vo": "[firm, matter-of-fact] Zéro. Ton eau froide est coupée. Reste le chaud.",
+      "voir": "Le chrono tombe à zéro : le filet bleu s'arrête d'un coup dans le tuyau, seul le rouge entre dans la cartouche, le mélange vire au rouge vers la pomme de douche, l'enfant toujours dessous."
+    },
+    {
+      "id": "reponse",
+      "hold": 0.3,
+      "text": "Alors la cire gonfle. Le piston pousse le tiroir : le chaud se +ferme+. Ta douche s'arrête.",
+      "vo": "[tense] Alors la cire gonfle. Le piston pousse le tiroir : le chaud se ferme. Ta douche s'arrête.",
+      "voir": "Le mécanisme en grand, de trois quarts, plein cadre : la cire gonfle à vue, le piston jaillit, le tiroir file en fin de course et claque sur le siège chaud ; plan large : le jet de la douche s'effondre en gouttes, la vapeur retombe, la petite main est sauve."
+    },
+    {
+      "id": "chute",
+      "hold": 0.4,
+      "text": "Il ne regarde *pas* ton eau chaude. Il mesure l'eau qui te +touche+.",
+      "vo": "[firm, matter-of-fact] Il ne regarde pas ton eau chaude. Il mesure l'eau qui te touche.",
+      "voir": "Sur « pas », l'entrée chaude s'éteint en gris ; on suit l'eau mélangée de la coupelle jusqu'à la pomme de douche et la main, le tout s'allume en vert veille (aucun capteur dessiné au pommeau)."
+    },
+    {
+      "id": "comment",
+      "hold": 0.3,
+      "text": "Ce qui le grippe ? Le +calcaire+. Ce soir, tourne ta manette d'un bout à l'autre. En +commentaire+ : elle glisse… ou *accroche* ?",
+      "vo": "[conversational, curious] Ce qui le grippe ? [short pause] Le calcaire. Ce soir, tourne ta manette d'un bout à l'autre. [short pause] En commentaire : elle glisse... ou accroche ?",
+      "voAlt": [
+        "[curious] Ce qui le grippe ? [short pause] Le calcaire. Ce soir, tourne ta manette d'un bout à l'autre. [short pause] En commentaire : elle glisse... ou accroche ?"
+      ],
+      "voir": "Le tiroir couvert d'une croûte blanche qui frotte sur son siège ; puis une main tourne la manette chromée d'une butée à l'autre, la graduation défile ; duel « glisse / accroche »."
+    },
+    {
+      "id": "like",
+      "text": "+Like+ : pour celui qui tire la *chasse*.",
+      "vo": "[warm, conversational] Like : [short pause] pour celui qui tire la chasse.",
+      "voAlt": [
+        "[firm, matter-of-fact] Like : [short pause] pour celui qui tire la chasse."
+      ],
+      "voir": "La chasse tirée de l'autre côté de la cloison en rayons X, et la douche qui coule tranquille, sans vapeur, la manette en veille."
+    },
+    {
+      "id": "abo",
+      "hold": 0.2,
+      "text": "+Abonne-toi+ : prochain dossier, ton chargeur *siffle* près de ton lit… et tu penses au feu.",
+      "vo": "[serious] Abonne-toi : [short pause] prochain dossier, ton chargeur siffle près de ton lit... et tu penses au feu.",
+      "voir": "Panneau « S'abonner pour l'ouvrir » et ses chevrons ; une chambre dans le noir, un chargeur seul dans la prise au pied du lit, une onde sonore minuscule qui en sort."
+    },
+    {
+      "id": "boucle",
+      "text": "Et au réveil…",
+      "vo": "[calm] Et au réveil,",
+      "voir": "Le jour se lève sur la salle de bains, on redescend en contre-plongée depuis le bac : la pomme de douche qui coule, la chasse derrière la cloison : l'image rejoint la première."
+    }
+  ],
+  "hookTitle": [
+    "Ta douche",
+    "peut te *brûler*"
+  ],
+  "cues": {
+    "choc": "accroche:brûle",
+    "tobench": "ouvre-0.12",
+    "explode": "ouvre:l'ouvre",
+    "tozero": "zero-0.12",
+    "trigger": "reponse:ferme-0.05",
+    "toverdict": "chute-0.12",
+    "verdict": "chute:pas",
+    "tocta": "comment-0.12",
+    "toloop": "boucle-0.12",
+    "rewind": "boucle:réveil"
+  },
+  "bedVolume": 0.8,
+  "sons": [
+    {
+      "reprend": "L08-douche",
+      "image": "la douche qui coule (accroche, like, boucle)"
+    },
+    {
+      "id": "076-chasse",
+      "image": "la chasse tirée derrière la cloison, le réservoir qui se remplit (accroche « chasse », scène « boit », like)",
+      "duree": 4,
+      "prompt": "Toilet flush heard through a thin bathroom wall about three meters away, water rushing down then the cistern refilling with a steady hiss, ceramic tiled room, isolated, no music"
+    },
+    {
+      "id": "076-tiroir-glisse",
+      "image": "le tiroir de laiton qui glisse entre ses sièges quand la cire pousse (principe « décale », réponse « pousse »)",
+      "duree": 1.5,
+      "prompt": "Small brass spool sliding inside a brass cylinder under running water, short soft metallic slide, close-mic, isolated, no music"
+    },
+    {
+      "id": "076-tiroir-claque",
+      "image": "le tiroir qui claque en fin de course sur le siège chaud (réponse « ferme »)",
+      "duree": 1,
+      "prompt": "Small brass valve spool slamming shut against a metal seat inside a pipe full of water, single muffled metallic clack, close-mic, isolated, no music"
+    },
+    {
+      "id": "076-douche-coupee",
+      "image": "le jet de la douche qui s'effondre en gouttes sur le carrelage (réponse « s'arrête »)",
+      "duree": 3,
+      "prompt": "Shower spray abruptly cut off, the stream collapses into a few last drips on a tiled shower floor, close, isolated, no music"
+    },
+    {
+      "id": "076-manette",
+      "image": "la main qui tourne la manette chromée d'une butée à l'autre (commentaire « tourne »)",
+      "duree": 2,
+      "prompt": "Chrome thermostatic shower knob turned by hand from one end to the other, soft plastic ratchet ticks and a small click at the stop, close-mic, isolated, no music"
+    }
+  ],
+  "sfx": [
+    {
+      "type": "space",
+      "mix": 0.18
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -24,
+      "curve": [
+        [
+          0,
+          0.55
+        ],
+        [
+          10.2,
+          0.8
+        ],
+        [
+          "tobench",
+          0.9
+        ],
+        [
+          "explode",
+          0.25
+        ],
+        [
+          "principe",
+          0.3
+        ],
+        [
+          "repos",
+          0.4
+        ],
+        [
+          38.4,
+          0.8
+        ],
+        [
+          "tozero",
+          1
+        ],
+        [
+          "trigger",
+          1
+        ],
+        [
+          "trigger+0.3",
+          0.25
+        ],
+        [
+          "toverdict",
+          0.08
+        ],
+        [
+          "tocta",
+          0.15
+        ],
+        [
+          "abo",
+          0.1
+        ],
+        [
+          "toloop",
+          0.5
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "amb-interieur-nuit.wav",
+      "loop": true,
+      "from": "tobench",
+      "to": "tozero",
+      "fade": 0.4,
+      "gain": -34,
+      "bus": "under"
+    },
+    {
+      "type": "sample",
+      "file": "L08-douche.wav",
+      "loop": true,
+      "from": 0,
+      "to": "tobench",
+      "fade": 0.12,
+      "gain": -30,
+      "bus": "under",
+      "curve": [
+        [
+          0,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          8.6,
+          0.55
+        ],
+        [
+          10.2,
+          0.4
+        ],
+        [
+          13.5,
+          1
+        ],
+        [
+          15.4,
+          0.75
+        ],
+        [
+          17.6,
+          0.7
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "L08-douche.wav",
+      "loop": true,
+      "from": 41.98,
+      "to": 47.3,
+      "fade": 0.1,
+      "gain": -30,
+      "bus": "under",
+      "curve": [
+        [
+          41.98,
+          1
+        ],
+        [
+          43.22,
+          0.4
+        ],
+        [
+          47.2,
+          0.4
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "L08-douche.wav",
+      "loop": true,
+      "from": 48.9,
+      "fade": 0.6,
+      "gain": -32,
+      "bus": "under",
+      "curve": [
+        [
+          48.9,
+          0.5
+        ],
+        [
+          "tocta",
+          0.3
+        ],
+        [
+          60.15,
+          0.9
+        ],
+        [
+          "abo",
+          0.7
+        ],
+        [
+          "toloop",
+          1
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "sig-dossier.wav",
+      "at": 0.02,
+      "dur": 1.2,
+      "fade": 0.7,
+      "gain": -12,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "076-chasse.wav",
+      "at": 0.02,
+      "offset": 0.4,
+      "dur": 2.6,
+      "fade": 1.2,
+      "gain": -25,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "076-tiroir-glisse.wav",
+      "at": "promesse:gripper$+0.04",
+      "dur": 0.45,
+      "fade": 0.15,
+      "gain": -15,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "076-chasse.wav",
+      "at": 10.2,
+      "offset": 1.4,
+      "dur": 2.4,
+      "fade": 0.9,
+      "gain": -24,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "aspiration.wav",
+      "at": "ouvre-0.7",
+      "to": "ouvre-0.04",
+      "offset": 0.6,
+      "gain": -18
+    },
+    {
+      "type": "hush",
+      "from": "ouvre",
+      "to": "ouvre$+0.02",
+      "depth": -90
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.16",
+      "dur": 0.3,
+      "gain": -5,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.38",
+      "offset": 1.75,
+      "dur": 0.55,
+      "fade": 0.2,
+      "gain": -2,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "076-tiroir-glisse.wav",
+      "at": 23.46,
+      "dur": 0.75,
+      "fade": 0.25,
+      "gain": -19,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "pieces-glissent.wav",
+      "at": 27.95,
+      "dur": 0.8,
+      "fade": 0.3,
+      "gain": -12,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "076-tiroir-glisse.wav",
+      "at": 33.3,
+      "dur": 0.9,
+      "fade": 0.3,
+      "gain": -16,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "069-electrovanne.wav",
+      "at": 40.04,
+      "dur": 0.4,
+      "fade": 0.15,
+      "gain": -8,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "076-tiroir-glisse.wav",
+      "at": 44.6,
+      "dur": 0.98,
+      "fade": 0.3,
+      "gain": -15,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "076-tiroir-claque.wav",
+      "at": 46.72,
+      "dur": 0.45,
+      "fade": 0.2,
+      "gain": -5,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "076-douche-coupee.wav",
+      "at": 47.25,
+      "offset": 1.55,
+      "dur": 1.45,
+      "fade": 0.4,
+      "gain": -18,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "impact-sec.wav",
+      "at": 48.84,
+      "dur": 0.35,
+      "fade": 0.15,
+      "gain": -14,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "076-manette.wav",
+      "at": 55.34,
+      "gain": -2,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "076-chasse.wav",
+      "at": 60.62,
+      "dur": 2.8,
+      "fade": 1.2,
+      "gain": -22,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "sig-boucle.wav",
+      "at": "boucle$+0.02",
+      "offset": 0.6,
+      "gain": -8,
+      "bus": "main"
+    }
+  ]
+}
