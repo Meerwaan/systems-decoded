@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Système Décodé · 075 · L'étincelle de la prise</title>
+    <link rel="stylesheet" href="gen/brand.css" />
+    <script src="gen/gsap.min.js"></script>
+    <style>
+      /* Les dispositifs récurrents (en-tête, étiquettes, titre barré, les trois appels à l'action) sont stylés dans
+         kit/brand.css. Ici : ce qui n'existe que dans cet épisode. */
+
+      /* le second compteur de l'en-tête (.hud__count est signal par défaut) */
+      #hud-count { color: var(--ink); }
+      /* les étiquettes : couleur fixée par identifiant (.chip--live est signal par défaut) */
+      /* la barre des actes passe devant un mur clair (check 4,43:1 à 36,5 s sur bouchons) : cernée, comme au 073 */
+      .hud__acts span, .hud__acts em { text-shadow: 0 0 6px rgba(0, 0, 0, 0.95), 0 0 14px rgba(0, 0, 0, 0.8); }
+      .hud__acts em { color: rgb(175, 173, 165); }
+      #chip-aspi, #chip-alveole, #chip-broche, #chip-borne { color: var(--ink); }
+      #chip-point, #chip-arc { color: var(--signal); }
+      #chip-pince, #chip-bobine { color: var(--veille); }
+      /* les callouts de l'éclaté en XL, comme les étiquettes */
+      #root[data-labels="xl"] .co__t { font-size: 62px; }
+      /* LA COURBE DU COURANT (main.js, nombre d'état `wave`) : la zone haute, une seule chose à la fois */
+      #wave { position: absolute; left: 160px; top: 470px; width: 760px; height: 280px; opacity: 0; pointer-events: none; }
+      #wave .kicker { position: absolute; left: 0; top: 0; }
+      #wave svg { position: absolute; left: 0; top: 50px; width: 760px; height: 220px; overflow: hidden; }
+      #wave-zero { stroke: var(--ink); stroke-opacity: 0.45; stroke-width: 3; stroke-dasharray: 10 10; }
+      #wave-path { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: round; }
+      #wave-z { position: absolute; right: 0; top: 136px; font: 600 30px/1 "JetBrains Mono", monospace; color: var(--ink); opacity: 0.7; text-transform: uppercase; }
+    </style>
+  </head>
+  <body>
+    <!-- data-labels="xl" : les étiquettes XL (depuis le 25/11, docs/recette-actes.md → « Ce qui s'affiche ») -->
+    <div id="root" data-labels="xl" data-composition-id="main" data-start="0" data-duration="73.1" data-width="1080" data-height="1920">
+      <canvas id="stage" width="1080" height="1920"></canvas>
+      <div id="vignette" class="layer"></div>
+      <div id="hud-shade"></div>
+      <div id="title-shade"></div>
+      <svg id="leaders" viewBox="0 0 1080 1920"></svg>
+
+      <header id="hud">
+        <div class="hud__tag"><i class="hud__dot"></i><span>Dossier 075</span></div>
+        <div class="hud__title" id="hud-title">L'étincelle de la prise</div>
+        <div class="hud__clock" id="hud-clock">Arc</div>
+        <div class="hud__count" id="hud-count"><span id="hud-count-l">Courant</span><b id="hud-count-v">0 %</b></div>
+        <div class="hud__rule"></div>
+        <nav class="hud__acts">
+          <span>01 Menace</span><span>02 Autopsie</span><span>03 Réponse</span>
+          <em class="hud__brand">Système Décodé</em>
+        </nav>
+      </header>
+
+      <!-- 01 · MENACE (acte1.js) -->
+      <div id="chip-aspi" class="chip chip--live"><span>Il tourne</span><b>Aspirateur</b></div>
+      <div id="chip-point" class="chip chip--live"><span>Tout le courant</span><b>Un point</b></div>
+
+      <!-- 02 · AUTOPSIE (acte2.js) -->
+      <div id="chip-alveole" class="chip chip--live"><span>Les deux</span><b>Alvéoles</b></div>
+      <div id="chip-pince" class="chip chip--live"><span>À ressort</span><b>Pince</b></div>
+      <div id="chip-broche" class="chip chip--live"><span>Ta fiche</span><b>Broche</b></div>
+      <div id="chip-borne" class="chip chip--live"><span>Le câble du mur</span><b>Borne</b></div>
+      <div id="chip-arc" class="chip chip--live"><span>Le métal saute</span><b>Arc</b></div>
+      <div id="chip-bobine" class="chip chip--live"><span>Le moteur</span><b>Bobine</b></div>
+      <!-- la courbe du courant (main.js) : 1 ms = 19 px, le point reste au centre -->
+      <div id="wave">
+        <div class="kicker" id="wave-k">Courant</div>
+        <svg viewBox="0 0 760 220"><line id="wave-zero" x1="0" y1="110" x2="760" y2="110" /><path id="wave-path" d="M0 110.0L6 102.1L12 94.2L18 86.5L24 79.1L30 71.9L36 65.1L42 58.8L48 53.0L54 47.7L60 43.0L66 39.0L72 35.7L78 33.1L84 31.3L90 30.3L96 30.0L102 30.5L108 31.8L114 33.9L120 36.7L126 40.3L132 44.5L138 49.4L144 54.9L150 60.9L156 67.4L162 74.3L168 81.5L174 89.1L180 96.8L186 104.7L192 112.6L198 120.6L204 128.4L210 136.0L216 143.3L222 150.4L228 157.0L234 163.2L240 168.9L246 173.9L252 178.4L258 182.2L264 185.2L270 187.6L276 189.1L282 189.9L288 189.9L294 189.1L300 187.6L306 185.2L312 182.2L318 178.4L324 173.9L330 168.9L336 163.2L342 157.0L348 150.4L354 143.3L360 136.0L366 128.4L372 120.6L378 112.6L384 104.7L390 96.8L396 89.1L402 81.5L408 74.3L414 67.4L420 60.9L426 54.9L432 49.4L438 44.5L444 40.3L450 36.7L456 33.9L462 31.8L468 30.5L474 30.0L480 30.3L486 31.3L492 33.1L498 35.7L504 39.0L510 43.0L516 47.7L522 53.0L528 58.8L534 65.1L540 71.9L546 79.1L552 86.5L558 94.2L564 102.1L570 110.0L576 117.9L582 125.8L588 133.5L594 140.9L600 148.1L606 154.9L612 161.2L618 167.0L624 172.3L630 177.0L636 181.0L642 184.3L648 186.9L654 188.7L660 189.7L666 190.0L672 189.5L678 188.2L684 186.1L690 183.3L696 179.7L702 175.5L708 170.6L714 165.1L720 159.1L726 152.6L732 145.7L738 138.5L744 130.9L750 123.2L756 115.3L762 107.4L768 99.4L774 91.6L780 84.0L786 76.7L792 69.6L798 63.0L804 56.8L810 51.1L816 46.1L822 41.6L828 37.8L834 34.8L840 32.4L846 30.9L852 30.1L858 30.1L864 30.9L870 32.4L876 34.8L882 37.8L888 41.6L894 46.1L900 51.1L906 56.8L912 63.0L918 69.6L924 76.7L930 84.0L936 91.6L942 99.4L948 107.4L954 115.3L960 123.2L966 130.9L972 138.5L978 145.7L984 152.6L990 159.1L996 165.1L1002 170.6L1008 175.5L1014 179.7L1020 183.3L1026 186.1L1032 188.2L1038 189.5L1044 190.0L1050 189.7L1056 188.7L1062 186.9L1068 184.3L1074 181.0L1080 177.0L1086 172.3L1092 167.0L1098 161.2L1104 154.9L1110 148.1L1116 140.9L1122 133.5L1128 125.8L1134 117.9L1140 110.0" /><circle id="wave-dot" cx="380" cy="110" r="16" fill="#e9e4d8" /></svg>
+        <div id="wave-z">zéro</div>
+      </div>
+
+
+      <!-- 03 · RÉPONSE (acte3.js) : un seul panneau à la fois dans la zone haute -->
+
+      <!-- la chute (fin.js) : l'idée reçue, barrée, puis corrigée -->
+      <div id="retitle">
+        <div class="kicker" id="retitle-k">L'étincelle vient de</div>
+        <div id="retitle-main">
+          <span id="retitle-slot">
+            <span id="retitle-a">Ta prise<i id="retitle-strike"></i></span>
+            <span id="retitle-b" class="is-veille">Ton appareil</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- appels à l'action (fin.js) : désignent l'interface, ne la remplacent pas -->
+      <div id="rail-follow" class="rail"><i></i><i></i><i></i></div>
+      <div id="rail-like" class="rail"><i></i><i></i><i></i></div>
+      <div id="rail-comment" class="rail"><i></i><i></i><i></i></div>
+
+      <section id="net" class="panel">
+        <div class="panel__h"><span>Ça remonte chez</span><span id="net-n">1 personne</span></div>
+        <div id="net-grid"><i id="net-wave"></i></div>
+      </section>
+
+      <section id="next">
+        <div class="panel__h"><span>Prochain dossier · 076</span><span>Classé</span></div>
+        <div id="next-title">Le mitigeur<br>thermostatique<span id="next-redact" style="display:none"></span></div>
+        <!-- un seul fait comme appât ; aucun chiffre qui ne soit déjà sourcé -->
+        <div id="next-fact"><span>Quelqu’un tire la chasse. Ta douche ne change pas.</span></div>
+        <div id="next-cta"><span>S'abonner pour l'ouvrir</span><span>+</span></div>
+      </section>
+
+      <!-- hors-série (filmCall) : le long vers lequel la promo envoie — le mot YouTube, jamais son logo -->
+      <section id="film">
+        <div class="panel__h"><span>Film complet</span><span id="film-length">0 min 00</span></div>
+        <div id="film-title">Le titre</div>
+        <div id="film-bar"><i></i></div>
+        <div id="film-where"><span>Sur YouTube</span><span>Système Décodé</span></div>
+      </section>
+
+      <!-- la question du commentaire posée en DEUX réponses (duelCall, fin.js) : chacune s'allume quand la voix la dit, le film ne
+           répond jamais à la place du spectateur — prendre parti fait commenter. Une question fermée à deux issues seulement. -->
+      <div id="duel">
+        <div class="kicker">Autour de tes prises…</div>
+        <div id="duel-row"><span id="duel-a" class="duel__opt">Propre</span><span class="duel__or">ou</span><span id="duel-b" class="duel__opt">Noir</span></div>
+        <div id="duel-you"><span>À toi · en commentaire</span><i id="duel-caret"></i></div>
+      </div>
+
+      <div id="callouts" class="layer"></div>
+      <div id="hook"></div>
+      <div id="captions"></div>
+      <div id="flash" class="layer"></div>
+
+      <!-- AUDIO:START (généré par scripts/build.mjs — ne pas éditer à la main) -->
+      <audio id="vo" src="audio/voix.wav" data-start="0" data-track-index="10" data-volume="1"></audio>
+      <audio id="bed" src="audio/bed.wav" data-start="0" data-track-index="12" data-volume="0.8"></audio>
+      <!-- AUDIO:END -->
+    </div>
+
+    <script src="gen/episode.data.js"></script>
+    <script src="gen/bundle.js"></script>
+    <script>
+      const tl = window.SD.build();
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

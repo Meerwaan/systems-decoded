@@ -1,0 +1,853 @@
+{
+  "id": "075",
+  "serie": "dossier",
+  "slug": "etincelle-prise",
+  "title": "L'étincelle de la prise",
+  "fps": 30,
+  "lead": 0.2,
+  "tail": 0.45,
+  "voice": {
+    "name": "Eric",
+    "voiceId": "9osbeK6KzhDRV0yX4rTq",
+    "model": "eleven_v4_turbo",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "speed": 1,
+    "seed": 21,
+    "language": "fr"
+  },
+  "cover": {
+    "at": "accroche:débranches",
+    "title": [
+      "L'étincelle",
+      "de la prise"
+    ],
+    "cam": {
+      "tx": 0,
+      "ty": 20,
+      "tz": 2.5,
+      "d": 58,
+      "az": -38,
+      "el": 6,
+      "shift": -430,
+      "side": 0,
+      "fov": 34,
+      "roll": 0
+    }
+  },
+  "post": {
+    "keyword": "Étincelle prise",
+    "caption": "Étincelle prise : quand tu débranches, un petit éclair… et ta prise n'est pas cassée. Ce qui se joue entre ta broche et une pince à ressort, ralenti et ouvert. Toi, autour de tes prises : propre… ou noir ?",
+    "hashtags": [
+      "#electricien",
+      "#electricite",
+      "#prise",
+      "#bricolage",
+      "#maison"
+    ],
+    "pinned": "Noir autour des trous, odeur de plastique chaud, fiche qui tient mal : coupe le disjoncteur. Toi, autour de tes prises : propre, ou noir ?",
+    "instagram": {
+      "caption": "Tu débranches : une étincelle. Mais ta prise n'est pas cassée.\n\nDossier 075 : la prise ouverte. Derrière les deux alvéoles, une pince à ressort serre chaque broche de ta fiche. Quand tu débranches un appareil qui tourne, le contact rétrécit jusqu'à un dernier point de métal, qui fond : le courant ne s'arrête pas sur commande, il saute l'écart en emportant du métal. C'est un arc. Il s'éteint quand le courant s'annule, cent fois par seconde. Un moteur, lui, est une bobine qui l'entretient. Et chaque arc arrache un peu de métal à tes contacts.\n\nToi, autour de tes prises : propre… ou noir ?",
+      "hashtags": [
+        "#electricien",
+        "#electricite",
+        "#prise",
+        "#bricolage",
+        "#maison"
+      ]
+    },
+    "youtube": {
+      "title": "Tu débranches, une étincelle… et ta prise n'est pas cassée : l'arc de la prise décodé",
+      "description": "Dossier 075 — l'étincelle quand tu débranches une prise : ce n'est pas une prise cassée, c'est un arc électrique. Quand tu retires la fiche d'un appareil en marche, la surface de contact entre la broche et la pince à ressort de la prise rétrécit jusqu'à un dernier point. Tout le courant y passe : il chauffe, fond, s'étire en pont de métal puis se vaporise, et le courant continue à travers cette vapeur métallique : c'est l'arc. En alternatif à 50 Hz, le courant passe par zéro cent fois par seconde, et l'arc s'éteint près de l'un de ces zéros (il peut se réamorcer). Le moteur d'un aspirateur est une bobine : elle s'oppose à l'arrêt du courant et entretient l'arc, d'où une étincelle plus forte. Petite et brève, l'étincelle est normale ; mais chaque arc fond et arrache un peu de métal aux contacts. Le bon geste : éteindre l'appareil avant de débrancher, puis tirer sur la fiche, jamais sur le câble. Noir autour des trous, odeur de plastique chaud, fiche qui tient mal : coupe le disjoncteur. La scène est un scénario reconstitué. Sources : TE Connectivity (Contact Arcing Phenomenon ; inductance des bobines de relais), fiche Schneider Electric Unica NU505918F, INRS ED 6344, Selectra, Anker, ASUS.\n\nÉlectriciens : qu'est-ce qu'on a simplifié ? Et toi : autour de tes prises, propre… ou noir ?",
+      "hashtags": [
+        "#shorts",
+        "#electricien",
+        "#electricite",
+        "#prise",
+        "#science"
+      ]
+    }
+  },
+  "sources": [
+    "Une petite étincelle apparaît quand on débranche un appareil en plein fonctionnement ; petite et brève, elle est normale, la prise n'est pas cassée — Selectra (prise étincelle au branchement) ; Anker ; ASUS FAQ 1043735 [S]",
+    "La scène (un aspirateur débranché en marche, le soir) est un scénario ; l'image reconstitue le contact au ralenti : aucune source ne chronomètre l'étincelle d'une prise.",
+    "En s'écartant, la surface de contact rétrécit jusqu'à un dernier point, qui chauffe, fond, s'étire en pont puis explose en vapeur métallique : l'arc s'allume — TE Connectivity, Contact Arcing Phenomenon, sept. 2020 [P]",
+    "Le courant ne s'arrête pas sur commande, il saute le dernier écart en emportant du métal — formulation vulgarisée du dossier de faits (§ 11) d'après TE Connectivity [P] ; « le dernier millimètre » est une image, pas une mesure",
+    "L'arc alternatif s'éteint près d'un passage par zéro du courant (il peut se réamorcer) — TE Connectivity [P] ; à 50 Hz, le courant s'annule cent fois par seconde — calcul [O]",
+    "Pièces : alvéoles, contacts (pinces) à ressort qui serrent les broches, bornes à vis ou à connexion rapide qui serrent le câble de l'installation — fiche Schneider Electric Unica NU505918F [P]",
+    "Un moteur est une bobine : elle s'oppose à l'arrêt du courant (contre-tension −e = L·di/dt), ce qui entretient ou amplifie l'arc — TE Connectivity, inductance de bobine de relais [P], vulgarisé",
+    "Chaque arc fond et arrache un peu de métal aux contacts (érosion, transfert de matière) — TE Connectivity [P] ; « chaque arc abîme un peu plus le métal » — Selectra [S]",
+    "L'étincelle vient de l'appareil qui n'a pas fini de consommer, pas de la prise — dossier de faits § 6, d'après TE Connectivity [P] et Selectra [S]",
+    "Éteindre l'appareil avant de débrancher — Selectra [S] ; sans courant, pas d'arc : un arc demande une tension et un courant minimaux — TE Connectivity [P]",
+    "Débrancher en tirant sur la fiche, jamais sur le câble — INRS ED 6344 [P]",
+    "Noir autour des trous, odeur de plastique chaud, fiche qui tient mal : couper le disjoncteur — Selectra (prise qui chauffe ou noircit) [S] (épinglé, question du commentaire)",
+    "Prochain dossier (076) : dans le mitigeur thermostatique de la douche, une cire qui fond ferme l'eau chaude — fait validé pour l'annonce, sourcé dans docs/faits/076-mitigeur-thermostatique.md",
+    "Image : la prise double et la fiche de l'aspirateur (classe II, deux broches, le trou qui reçoit la broche de terre de la prise) sont des reconstitutions génériques d'après la fiche Schneider Unica NU505918F (alvéoles, volet, contacts à ressort, bornes, support) ; aucune cote n'est affichée.",
+    "Image : la coupe de la prise, le dernier point, le pont de métal fondu, l'arc et les gouttes de métal sont reconstitués au ralenti et grossis, d'après la description de TE Connectivity (Contact Arcing Phenomenon) ; le moteur de l'aspirateur aux rayons X est générique.",
+    "En-tête : le mot (Branché, Un point, Arc, Coupé) et « Courant » en % de la crête, calculé sur une sinusoïde à 50 Hz (calcul, ordre de grandeur) ; la courbe du courant affichée au principe et au climax est la même sinusoïde, pas une mesure."
+  ],
+  "beats": [
+    {
+      "id": "accroche",
+      "voir": "Contre-plongée au ras de la plinthe, la prise murale grande à gauche du centre : la fiche de l'aspirateur sort déjà de ses alvéoles et un éclair jaillit entre broche et plaque ; derrière, flou, l'aspirateur tourne encore dans le salon du soir ; sur « pas cassée », la plaque reste intacte, nette.",
+      "text": "Tu débranches : une *étincelle*. Mais ta prise n'est +pas+ cassée.",
+      "vo": "[tense] Tu débranches : une étincelle. Mais ta prise n'est pas cassée.",
+      "voAlt": [
+        "[firm, matter-of-fact] Tu débranches : une étincelle. Mais ta prise n'est pas cassée."
+      ]
+    },
+    {
+      "id": "promesse",
+      "hold": 0.3,
+      "voir": "La plaque passe aux rayons X : dans le câble, le courant (veille) file encore vers la fiche qui s'en va ; sur « ronge », un grain de métal noirci saute de la pince ; sur « lequel ? », la main s'arrête net à un centimètre de la fiche.",
+      "text": "C'est ton courant qui refuse de s'+arrêter+. Sauf qu'il ronge ta prise. Un geste l'en empêche… *lequel* ?",
+      "vo": "[firm, matter-of-fact] C'est ton courant qui refuse de s'arrêter. [short pause] Sauf qu'il ronge ta prise. Un geste l'en empêche... lequel ?"
+    },
+    {
+      "id": "scene",
+      "hold": 0.3,
+      "voir": "Même instant, au ralenti, chrono HUD en millisecondes : l'aspirateur tourne (son moteur visible aux rayons X), la fiche glisse de quelques millimètres hors de l'alvéole ; dedans, la surface de contact broche-pince rétrécit en orange jusqu'à un seul point brillant, où converge tout le courant.",
+      "text": "Ton aspirateur tourne. Ta fiche glisse. Le contact rétrécit… jusqu'à un point. Tout le courant passe *là*.",
+      "vo": "[tense] Ton aspirateur tourne. Ta fiche glisse. Le contact rétrécit... jusqu'à un point. Tout le courant passe là."
+    },
+    {
+      "id": "ouvre",
+      "hold": 0.4,
+      "voir": "Sur « on l'ouvre », la prise s'éclate en cascade sur l'axe des broches : plaque, volet, alvéoles, pinces, bornes, support et boîtier s'écartent dans l'ordre, de trois quarts.",
+      "text": "Alors… on l'ouvre.",
+      "vo": "[calm] Alors... on l'ouvre.",
+      "voAlt": [
+        "[calm] Alors... [short pause] on l'ouvre."
+      ]
+    },
+    {
+      "id": "eclate",
+      "hold": 0.2,
+      "voir": "On suit le chemin dans l'éclaté : une alvéole, puis la pince à ressort qui se referme sur la broche (étiquette PINCE), la borne qui serre le câble du mur (étiquette BORNE), puis on plonge entre broche et pince sur le dernier point de contact, qui luit.",
+      "text": "Derrière les deux alvéoles, une +pince+ à ressort serre chaque broche. Puis la borne, qui tient le câble du mur. Et entre broche et pince… le dernier *point*.",
+      "vo": "[conversational, curious] Derrière les deux alvéoles, une pince à ressort serre chaque broche. Puis la borne, qui tient le câble du mur. Et entre broche et pince... le dernier point.",
+      "voAlt": [
+        "[curious] Derrière chaque alvéole, une pince à ressort serre ta broche. Puis la borne, qui tient le câble du mur. Et entre broche et pince... le dernier point."
+      ]
+    },
+    {
+      "id": "principe",
+      "voir": "Gros plan sur le point, de trois quarts : il fond, la broche recule, le courant (trait veille) saute l'écart en emportant des grains de métal : l'arc ; sur « cent fois par seconde », chiffre géant 100 / s, la courbe du courant descend à zéro et l'arc s'éteint à ce zéro.",
+      "text": "Pourquoi ? Ton courant ne s'arrête pas sur commande. Donc il saute l'écart en emportant du métal : c'est un +arc+. Il s'éteint quand le courant s'annule : [100|cent] fois par *seconde*.",
+      "vo": "[curious] Pourquoi ? [short pause] Ton courant ne s'arrête pas sur commande. Donc il saute l'écart en emportant du métal : c'est un arc. Il s'éteint quand le courant s'annule : cent fois par seconde."
+    },
+    {
+      "id": "repos",
+      "voir": "On remonte le câble jusqu'à l'aspirateur aux rayons X : son moteur plein, la bobine de cuivre enroulée qui tourne et tient le courant (flux veille qui boucle) ; sur « s'arrête », retour éclair vers la fiche dans la prise.",
+      "text": "Mais ton aspirateur a un moteur. Sa bobine refuse que le courant s'*arrête*.",
+      "vo": "[warm, conversational] Mais ton aspirateur a un moteur. Sa bobine refuse que le courant s'arrête.",
+      "voAlt": [
+        "[curious] Mais ton aspirateur a un moteur. Sa bobine refuse que le courant s'arrête."
+      ]
+    },
+    {
+      "id": "zero",
+      "hold": 0.2,
+      "voir": "Ralenti extrême en très gros plan : la broche sort de la pince, le dernier point rougit, fond, s'étire en pont de métal liquide… et éclate en vapeur sur « explose ».",
+      "text": "Ta fiche s'écarte. Le point fond. S'étire. *Explose*.",
+      "vo": "[firm, matter-of-fact] Ta fiche s'écarte. Le point fond. S'étire. Explose."
+    },
+    {
+      "id": "reponse",
+      "hold": 0.3,
+      "voir": "Le climax en grand : l'arc s'allume entre broche et pince et remplit le cadre ; au loin la bobine du moteur pousse (flux veille qui remonte le câble), des gouttes de métal arrachées volent de la broche ; la courbe du courant touche zéro et l'arc s'éteint d'un coup : noir, la broche fume à peine.",
+      "text": "L'arc s'+allume+. Ta bobine le nourrit. Il arrache du métal. Le courant s'annule… l'arc s'*éteint*.",
+      "vo": "[tense] L'arc s'allume. Ta bobine le nourrit. Il arrache du métal. Le courant s'annule... l'arc s'éteint."
+    },
+    {
+      "id": "chute",
+      "hold": 0.4,
+      "voir": "Plan large : l'aspirateur s'est tu au fond ; retour sur la pince sortie de l'éclaté, un petit cratère noirci là où l'arc a mordu ; une flèche part de l'appareil et finit sur la pince sur « paie ».",
+      "text": "Le piège : l'étincelle vient de ton appareil *allumé*, pas de ta prise. C'est ta prise qui +paie+.",
+      "vo": "[firm, matter-of-fact] Le piège : l'étincelle vient de ton appareil allumé, pas de ta prise. C'est ta prise qui paie."
+    },
+    {
+      "id": "comment",
+      "hold": 0.3,
+      "voir": "La main éteint l'aspirateur à son interrupteur, le moteur s'arrête, puis elle tire la fiche franchement : aucun éclair ; sur « autour de tes prises », deux prises côte à côte, une propre, une noircie autour des alvéoles.",
+      "text": "Ce geste ? Éteins l'appareil, puis débranche. En +commentaire+ : autour de tes prises… propre, ou *noir* ?",
+      "vo": "[conversational, curious] Ce geste ? [short pause] Éteins l'appareil, puis débranche. [short pause] En commentaire : autour de tes prises... propre, ou noir ?",
+      "voAlt": [
+        "[curious] Ce geste ? [short pause] Éteins l'appareil, puis débranche. [short pause] En commentaire : autour de tes prises... propre, ou noir ?"
+      ]
+    },
+    {
+      "id": "like",
+      "voir": "Une main tire une fiche par son câble : la gaine se tend et se plie à la sortie de la fiche ; la fiche, elle, reste coincée.",
+      "text": "+Like+ : pour ton ami qui tire le *câble*.",
+      "vo": "[warm, conversational] Like : [short pause] pour ton ami qui tire le câble.",
+      "voAlt": [
+        "[firm, matter-of-fact] Like : [short pause] pour ton ami qui tire le câble."
+      ]
+    },
+    {
+      "id": "abo",
+      "hold": 0.2,
+      "voir": "Panneau du prochain dossier : une douche, le mitigeur aux rayons X, une pastille de cire qui fond et pousse un clapet qui ferme l'arrivée chaude ; chevrons vers le bouton s'abonner.",
+      "text": "+Abonne-toi+ : prochain dossier, quelqu'un tire la *chasse* pendant ta douche… et l'eau ne change pas.",
+      "vo": "[serious] Abonne-toi : [short pause] prochain dossier, quelqu'un tire la chasse pendant ta douche... et l'eau ne change pas."
+    },
+    {
+      "id": "boucle",
+      "voir": "Une serviette sur l'épaule, on revient au salon du soir : la main tend vers la fiche de l'aspirateur, le cadre glisse jusqu'à la contre-plongée de l'image 1.",
+      "text": "En sortant de ta douche…",
+      "vo": "[calm] En sortant de ta douche,"
+    }
+  ],
+  "hookTitle": [
+    "Ta prise fait",
+    "une *étincelle*"
+  ],
+  "cues": {
+    "choc": "accroche:étincelle",
+    "toopen": "ouvre-0.12",
+    "explode": "ouvre:ouvre",
+    "point": "scene:point",
+    "tozero": "zero-0.12",
+    "explose": "zero:explose",
+    "trigger": "reponse:allume-0.05",
+    "eteint": "reponse:éteint",
+    "toverdict": "chute-0.12",
+    "verdict": "chute:pas",
+    "tocta": "comment-0.12",
+    "toloop": "boucle-0.12",
+    "rewind": "boucle:douche"
+  },
+  "bedVolume": 0.8,
+  "sons": [
+    {
+      "id": "075-aspirateur",
+      "image": "l'aspirateur qui tourne encore dans le salon pendant qu'on tire la fiche (accroche, scène, repos)",
+      "duree": 5,
+      "prompt": "Household canister vacuum cleaner running steadily indoors in a living room, motor whine and airflow hum, heard from two meters away at floor level, isolated, no music"
+    },
+    {
+      "id": "075-fiche-sort",
+      "image": "la fiche qui glisse hors des alvéoles de la prise murale, frottement métal-plastique (accroche, scène, zéro, comment)",
+      "duree": 1.5,
+      "prompt": "Electrical plug being pulled out of a European wall socket: short dry friction of metal pins sliding against spring contacts and plastic, ending in a soft release, very close, isolated, no music"
+    },
+    {
+      "id": "075-arc-debranche",
+      "image": "le petit arc de rupture entre broche et pince au débranchement : un claquement sec et bref, pas un court-circuit (accroche, principe, zéro, réponse)",
+      "duree": 1,
+      "prompt": "Tiny electric arc snapping as a plug is pulled from a mains wall socket under load: a single very short sharp crackling snap, small and dry, not a big short circuit, very close, isolated, no music"
+    },
+    {
+      "id": "075-moteur-coupe",
+      "image": "le moteur de l'aspirateur privé de courant qui ralentit et s'éteint (réponse, chute, comment)",
+      "duree": 3,
+      "prompt": "Household vacuum cleaner motor switched off: the whine winds down smoothly from full speed to silence, airflow fading out, medium-close, indoors, isolated, no music"
+    },
+    {
+      "id": "075-interrupteur",
+      "image": "le pouce qui éteint l'aspirateur à son interrupteur avant de débrancher (comment)",
+      "duree": 1,
+      "prompt": "Plastic rocker power switch on a household vacuum cleaner pressed off by a thumb: one firm small click, very close, isolated, no music"
+    }
+  ],
+  "sfx": [
+    {
+      "type": "space",
+      "mix": 0.18
+    },
+    {
+      "type": "sample",
+      "file": "amb-interieur-nuit.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -34,
+      "curve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          "toopen",
+          1
+        ],
+        [
+          "explode",
+          0.35
+        ],
+        [
+          "principe",
+          0.6
+        ],
+        [
+          "tozero",
+          0.8
+        ],
+        [
+          "toverdict",
+          1
+        ],
+        [
+          "tocta",
+          1
+        ],
+        [
+          "toloop",
+          1
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -24,
+      "curve": [
+        [
+          0,
+          0.6
+        ],
+        [
+          "promesse",
+          0.75
+        ],
+        [
+          "scene",
+          0.8
+        ],
+        [
+          "toopen",
+          1
+        ],
+        [
+          "explode",
+          0.3
+        ],
+        [
+          "principe",
+          0.35
+        ],
+        [
+          "repos",
+          0.5
+        ],
+        [
+          "tozero",
+          0.9
+        ],
+        [
+          "trigger",
+          1
+        ],
+        [
+          "eteint",
+          1
+        ],
+        [
+          "eteint+0.1",
+          0.2
+        ],
+        [
+          "toverdict",
+          0.12
+        ],
+        [
+          "tocta",
+          0.2
+        ],
+        [
+          "abo",
+          0.12
+        ],
+        [
+          "toloop",
+          0.7
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "sig-dossier.wav",
+      "at": 0.02,
+      "dur": 1.2,
+      "fade": 0.7,
+      "gain": -12,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "075-arc-debranche.wav",
+      "at": 0.02,
+      "dur": 0.28,
+      "fade": 0.1,
+      "gain": -10,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "etincelle.wav",
+      "loop": true,
+      "from": 0.2,
+      "to": 2.45,
+      "fade": 0.05,
+      "gain": -30,
+      "bus": "fx",
+      "curve": [
+        [
+          0.2,
+          0.7
+        ],
+        [
+          0.4,
+          0.35
+        ],
+        [
+          0.95,
+          0.35
+        ],
+        [
+          1.1,
+          0.9
+        ],
+        [
+          1.3,
+          0.35
+        ],
+        [
+          1.98,
+          0.35
+        ],
+        [
+          2.1,
+          1
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "075-fiche-sort.wav",
+      "at": 2.2,
+      "offset": 0.5,
+      "dur": 0.32,
+      "fade": 0.1,
+      "gain": -14,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "amb-electrique.wav",
+      "loop": true,
+      "from": 3.95,
+      "to": 8.4,
+      "fade": 0.06,
+      "gain": -10,
+      "bus": "fx",
+      "curve": [
+        [
+          3.95,
+          1
+        ],
+        [
+          4.15,
+          0.55
+        ],
+        [
+          5.64,
+          0.55
+        ],
+        [
+          5.75,
+          0.9
+        ],
+        [
+          6.02,
+          0.5
+        ],
+        [
+          7.5,
+          0.9
+        ],
+        [
+          7.85,
+          0.55
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "075-aspirateur.wav",
+      "loop": true,
+      "from": 10.28,
+      "to": 17.3,
+      "fade": 0.05,
+      "gain": -15,
+      "bus": "fx",
+      "curve": [
+        [
+          10.28,
+          1
+        ],
+        [
+          10.38,
+          1
+        ],
+        [
+          10.5,
+          0.4
+        ],
+        [
+          11.38,
+          0.4
+        ],
+        [
+          11.5,
+          0.9
+        ],
+        [
+          11.72,
+          0.4
+        ],
+        [
+          12.9,
+          0.4
+        ],
+        [
+          13.05,
+          0.22
+        ],
+        [
+          16.5,
+          0.22
+        ],
+        [
+          17.3,
+          0
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "aspiration.wav",
+      "at": "ouvre-0.7",
+      "to": "ouvre-0.04",
+      "offset": 0.6,
+      "gain": -18
+    },
+    {
+      "type": "hush",
+      "from": "ouvre",
+      "to": "ouvre$+0.02",
+      "depth": -90
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.16",
+      "dur": 0.3,
+      "gain": -5,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.38",
+      "offset": 1.75,
+      "dur": 0.55,
+      "fade": 0.2,
+      "gain": -2,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "verrou.wav",
+      "at": "eclate:broche$+0.01",
+      "dur": 0.35,
+      "fade": 0.1,
+      "gain": -12,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "075-arc-debranche.wav",
+      "at": 31.06,
+      "offset": 0.12,
+      "dur": 0.2,
+      "fade": 0.08,
+      "gain": -12,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "etincelle.wav",
+      "loop": true,
+      "from": 31.1,
+      "to": 35.32,
+      "fade": 0.05,
+      "gain": -12,
+      "bus": "fx",
+      "curve": [
+        [
+          31.1,
+          0.6
+        ],
+        [
+          32.5,
+          0.6
+        ],
+        [
+          32.6,
+          1
+        ],
+        [
+          32.88,
+          1
+        ],
+        [
+          33,
+          0.6
+        ],
+        [
+          33.5,
+          0.6
+        ],
+        [
+          33.6,
+          1
+        ],
+        [
+          33.84,
+          1
+        ],
+        [
+          33.95,
+          0.6
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "075-aspirateur.wav",
+      "loop": true,
+      "from": 36.9,
+      "to": "tozero",
+      "fade": 0.06,
+      "gain": -15,
+      "bus": "fx",
+      "curve": [
+        [
+          36.9,
+          1
+        ],
+        [
+          37.08,
+          0.4
+        ],
+        [
+          38.44,
+          0.4
+        ],
+        [
+          38.55,
+          0.85
+        ],
+        [
+          38.8,
+          0.4
+        ],
+        [
+          40.68,
+          0.4
+        ],
+        [
+          40.8,
+          0.85
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "tozero",
+      "dur": 0.35,
+      "fade": 0.2,
+      "gain": -16,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "etincelle.wav",
+      "at": "zero:fond$+0.02",
+      "dur": 0.32,
+      "fade": 0.15,
+      "gain": -12,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "075-arc-debranche.wav",
+      "at": "zero$+0.02",
+      "offset": 0.1,
+      "dur": 0.32,
+      "fade": 0.12,
+      "gain": -5,
+      "bus": "main"
+    },
+    {
+      "type": "hush",
+      "from": 45.2,
+      "to": 45.66,
+      "depth": -14
+    },
+    {
+      "type": "sample",
+      "file": "075-arc-debranche.wav",
+      "at": 45.69,
+      "offset": 0.13,
+      "dur": 0.24,
+      "fade": 0.1,
+      "gain": -4,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "etincelle.wav",
+      "loop": true,
+      "from": 45.7,
+      "to": "eteint",
+      "fade": 0.04,
+      "gain": -8,
+      "bus": "fx",
+      "curve": [
+        [
+          45.7,
+          1
+        ],
+        [
+          45.85,
+          0.55
+        ],
+        [
+          46.16,
+          0.55
+        ],
+        [
+          46.25,
+          1
+        ],
+        [
+          46.48,
+          1
+        ],
+        [
+          46.6,
+          0.55
+        ],
+        [
+          47.36,
+          0.55
+        ],
+        [
+          47.45,
+          1
+        ],
+        [
+          47.62,
+          1
+        ],
+        [
+          47.75,
+          0.6
+        ],
+        [
+          48.56,
+          0.6
+        ],
+        [
+          48.65,
+          1
+        ],
+        [
+          48.88,
+          1
+        ],
+        [
+          49,
+          0.5
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "impact-sec.wav",
+      "at": 55.1,
+      "dur": 0.5,
+      "fade": 0.25,
+      "gain": -12,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "075-aspirateur.wav",
+      "loop": true,
+      "from": "tocta",
+      "to": 58.14,
+      "fade": 0.08,
+      "gain": -15,
+      "bus": "fx",
+      "curve": [
+        [
+          57.13,
+          1
+        ],
+        [
+          57.3,
+          0.4
+        ],
+        [
+          57.78,
+          0.4
+        ],
+        [
+          57.95,
+          0.8
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "075-interrupteur.wav",
+      "at": 58.02,
+      "fade": 0.05,
+      "gain": -12,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "075-moteur-coupe.wav",
+      "at": 58.08,
+      "dur": 1.7,
+      "fade": 0.9,
+      "gain": -22,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "075-fiche-sort.wav",
+      "at": 59.41,
+      "offset": 0.55,
+      "dur": 0.35,
+      "fade": 0.12,
+      "gain": -12,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "sig-boucle.wav",
+      "at": "boucle$+0.02",
+      "offset": 1.3,
+      "gain": -8,
+      "bus": "main"
+    }
+  ]
+}
