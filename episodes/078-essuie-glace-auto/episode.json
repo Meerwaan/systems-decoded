@@ -1,0 +1,367 @@
+{
+  "id": "078",
+  "serie": "dossier",
+  "slug": "essuie-glace-auto",
+  "title": "Essuie-glace automatique",
+  "fps": 30,
+  "lead": 0.2,
+  "tail": 0.45,
+  "voice": {
+    "name": "Eric",
+    "voiceId": "9osbeK6KzhDRV0yX4rTq",
+    "model": "eleven_v4_turbo",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "speed": 1,
+    "seed": 21,
+    "language": "fr"
+  },
+  "cover": {
+    "at": "eclate$",
+    "title": [
+      "L'essuie-glace",
+      "automatique"
+    ],
+    "cam": {
+      "tx": 0,
+      "ty": 8,
+      "tz": 0,
+      "d": 120,
+      "az": -40,
+      "el": 14,
+      "shift": -430,
+      "side": 0,
+      "fov": 28,
+      "roll": 0
+    }
+  },
+  "post": {
+    "keyword": "Essuie-glace automatique",
+    "caption": "Essuie-glace automatique, le capteur de pluie : tes balais partent seuls, même sous les rouleaux du lavage. Derrière ton rétroviseur, un boîtier fait courir une lumière que tu ne vois pas. Ta manette est sur Auto… ou sur Off ?",
+    "hashtags": [
+      "#essuieglace",
+      "#capteurdepluie",
+      "#lavageauto",
+      "#voiture",
+      "#garagiste"
+    ],
+    "pinned": "Une seule bulle d'air sous sa colle suffit à le dérégler : au changement de pare-brise, elle ne se réutilise pas. Ta manette : Auto, ou Off ?",
+    "instagram": {
+      "caption": "Tes essuie-glaces démarrent en plein lavage. Personne n'a touché.\n\nDossier 078 : le capteur de pluie ouvert. Derrière ton rétroviseur, un boîtier collé au verre envoie de l'infrarouge dans ton pare-brise, à environ quarante-cinq degrés. Sur du verre sec, la lumière est trop penchée pour sortir : elle revient vers une photodiode, c'est la réflexion totale. Une goutte lui ouvre une sortie, la photodiode reçoit moins, et le calculateur lance les balais. Sous les jets d'un lavage, il fait exactement pareil. D'après les manuels, avant un lavage automatique, on passe les essuie-glaces sur Off.\n\nEt toi : ta manette, Auto… ou Off ?",
+      "hashtags": [
+        "#essuieglace",
+        "#capteurdepluie",
+        "#lavageauto",
+        "#voiture",
+        "#garagiste"
+      ]
+    },
+    "youtube": {
+      "title": "Tes essuie-glaces démarrent en plein lavage… personne n'a touché : le capteur de pluie ouvert",
+      "description": "Dossier 078 — l'essuie-glace automatique ouvert : comment tes balais démarrent seuls quand il pleut, et pourquoi ils peuvent partir sous les rouleaux d'un lavage. Derrière le rétroviseur, un capteur de pluie est collé à l'intérieur du pare-brise par une couche optique (colle ou silicone, environ un millimètre). Ses diodes envoient de l'infrarouge, invisible, dans le verre, à environ 45 degrés. Sur du verre sec, ce faisceau est trop incliné pour sortir : il est renvoyé en entier vers une photodiode, c'est la réflexion totale (angle limite d'environ 42 degrés entre verre et air). Une goutte sur la face extérieure relève cette limite vers 60 degrés : une partie de la lumière fuit dans l'eau, la photodiode en reçoit moins, et le calculateur lance les balais, à une cadence réglée sur la vitesse à laquelle l'eau s'accumule. Il ne mesure pas la quantité de pluie : il voit le verre perdre sa lumière. Dans un lavage automatique, il réagit donc comme sous un orage ; les manuels Polestar et Kia (et, d'après leurs pages, Volvo et Tesla) demandent de couper le mode automatique avant d'entrer. Une reconstitution : la scène est un scénario. Sources : Wikipédia (Rain sensor), Hella, brevets US5414257, US6526820 et US6084519, manuels Polestar 2 et Kia.\n\nGaragistes, pare-brisiers : qu'est-ce qu'on a simplifié ? Et toi : ta manette, Auto… ou Off ?",
+      "hashtags": [
+        "#shorts",
+        "#essuieglace",
+        "#capteurdepluie",
+        "#voiture",
+        "#lavageauto"
+      ]
+    }
+  },
+  "sources": [
+    "Scène : un scénario typique (tunnel de lavage, mode automatique resté actif) ; l'image reconstitue le trajet de la lumière et les balais qui balaient sous la brosse, qu'aucune source ne filme [S]",
+    "Dans une station de lavage automatique, les essuie-glaces peuvent être activés et endommagés — manuel Polestar 2 [P] ; mode lavage qui coupe le déclenchement auto — manuel Kia [P]",
+    "Le capteur de pluie est un boîtier collé à l'intérieur du pare-brise, derrière le rétroviseur — Mister-Auto, Ornikar, Pilkington via recherche [S]",
+    "Il envoie de la lumière infrarouge, invisible pour les occupants, dans le pare-brise — brevet US6084519 (Control Devices) ; Hella, « Rain, sun or something else perhaps? » [P]",
+    "Des diodes infrarouges émettent, une photodiode reçoit (le nombre de diodes varie selon le fabricant) — Hella [P] ; brevet US6526820 (Valeo) [P] ; L'Argus 20/12/1999 (Lucas) [P]",
+    "Le boîtier est couplé au verre par une couche optique (colle ou silicone, ≈ 1 mm) — brevet US6526820 [P] ; brevet US5414257 (Introlab) : colle optique [P] ; fiche Hella [P]",
+    "Le faisceau entre dans le verre à environ 45 degrés — Wikipedia « Rain sensor » [S] ; brevet US5414257 : 30 à 60°, de préférence ≈ 45° [P]",
+    "Sur verre sec, réflexion totale : angle limite verre/air d'environ 42°, sous les 45° du faisceau — Wikipedia [S] ; 41,8° calculé avec des indices moyens [O]",
+    "Une goutte relève l'angle limite (verre/eau ≈ 60°) : une partie de la lumière sort dans l'eau, la photodiode en reçoit moins — Wikipedia [S] ; Hella : « Less light is then reflected to the photodiode » [P]",
+    "Le calculateur lance les balais (cadence selon la vitesse à laquelle l'eau s'accumule) — Hella [P] ; Pilkington via recherche [S]",
+    "Il ne mesure pas la quantité de pluie, seulement la lumière perdue — Hella : la quantité exacte de pluie n'est pas mesurée [P] ; « pour lui, un lavage, c'est un orage » : déduction de ce principe et du manuel Polestar",
+    "Réflexe : avant un lavage automatique, essuie-glaces sur Off — d'après les manuels Polestar 2 et Kia [P], Volvo et Tesla [S, pages non lues (403)] ; pas toutes les voitures (Tesla n'a pas ce capteur)",
+    "Épinglé : une bulle d'air ou une poussière sous la couche de couplage provoque des dysfonctionnements, et elle ne se réutilise pas — fiche Hella « Remplacement du capteur de pluie et lumière » [P]",
+    "Prochain dossier : le groupe de sécurité du ballon laisse couler jusqu'à trois pour cent de l'eau de la cuve — Thermor [P]"
+  ],
+  "beats": [
+    {
+      "id": "accroche",
+      "text": "Tes essuie-glaces partent seuls, en plein *lavage*. Personne n'a touché. Et les rouleaux peuvent les +abîmer+.",
+      "vo": "[tense] Tes essuie-glaces partent seuls, en plein lavage. Personne n'a touché. Et les rouleaux peuvent les abîmer.",
+      "voir": "Vue basse depuis le tableau de bord, dans un tunnel de lavage, néons du portique en contre-jour : derrière le pare-brise ruisselant, la grande brosse (signal) tourne et avance vers le capot ; dès l'image 1, les deux balais partent seuls et balaient ; en haut du verre, le boîtier noir derrière le rétroviseur, petit mais lisible, s'allume en vert ; au premier plan, les mains immobiles sur le volant, la manette réglée sur AUTO."
+    },
+    {
+      "id": "promesse",
+      "hold": 0.3,
+      "text": "Une lumière invisible les a *lancés*. Qui va les +arrêter+ ?",
+      "vo": "[firm, matter-of-fact] Une lumière invisible les a lancés. [short pause] Qui va les arrêter ?",
+      "voir": "Le pare-brise passe aux rayons X, de profil : un trait d'infrarouge zigzague dans l'épaisseur du verre depuis le boîtier sous le rétroviseur ; sur « la brosse arrive », retour dehors, la brosse grossit sur le capot."
+    },
+    {
+      "id": "scene",
+      "hold": 0.3,
+      "text": "La brosse roule vers ton capot. L'ordre vient de derrière ton *rétroviseur*.",
+      "vo": "[tense] La brosse roule vers ton capot. L'ordre vient de derrière ton rétroviseur.",
+      "voir": "Le chrono part. Vue latérale basse : la brosse roule vers le capot, les bras d'essuie-glace montent vers ses poils ; puis on recule dans l'habitacle jusqu'au boîtier noir collé au verre derrière le rétroviseur, en gros plan de trois quarts."
+    },
+    {
+      "id": "ouvre",
+      "hold": 0.4,
+      "text": "Alors… on l'ouvre.",
+      "vo": "[calm] Alors... on l'ouvre.",
+      "voAlt": [
+        "[calm] Alors... [short pause] on l'ouvre."
+      ],
+      "voir": "Le boîtier noir, de trois quarts, collé au verre : sur « on », il s'éclate en cascade le long de l'axe perpendiculaire au pare-brise — capot, carte, diodes, prisme, couche de colle, verre."
+    },
+    {
+      "id": "eclate",
+      "hold": 0.2,
+      "text": "Le +capteur de pluie+ : des diodes tirent de l'infrarouge, une colle optique le fait entrer dans ton verre. Il ricoche dehors… et revient au cœur : une *photodiode*.",
+      "vo": "[conversational, curious] Le capteur de pluie : des diodes tirent de l'infrarouge, une colle optique le fait entrer dans ton verre. Il ricoche dehors... et revient au cœur : une photodiode.",
+      "voAlt": [
+        "[curious] Le capteur de pluie : des diodes tirent de l'infrarouge, une colle optique le fait entrer dans ton verre. Il ricoche dehors... et revient au cœur : une photodiode."
+      ],
+      "voir": "On suit la lumière dans l'éclaté : les diodes s'allument, le faisceau traverse le prisme et la couche de colle (étiquette « colle optique »), entre dans le verre, ricoche sur la face extérieure, redescend et frappe la photodiode, qui s'allume en vert."
+    },
+    {
+      "id": "principe",
+      "text": "Pourquoi ? À [45|quarante-cinq] degrés, la lumière est trop penchée pour sortir du verre sec : c'est la +réflexion totale+. Une goutte lui ouvre une *sortie*.",
+      "vo": "[curious] Pourquoi ? [short pause] À quarante-cinq degrés, la lumière est trop penchée pour sortir du verre sec : c'est la réflexion totale. Une goutte lui ouvre une sortie.",
+      "voir": "Coupe du pare-brise en rayons X, très grande : le faisceau frappe la face extérieure à 45° (arc d'angle et chiffre géant 45°) et rebondit en entier ; une goutte se pose dehors au point d'impact, une partie de la lumière passe dans la goutte, en rouge."
+    },
+    {
+      "id": "repos",
+      "text": "Moins de lumière ? Le calculateur lance les balais. Sauf que là, tout *ruisselle*.",
+      "vo": "[warm, conversational] Moins de lumière ? Le calculateur lance les balais. Sauf que là, tout ruisselle.",
+      "voAlt": [
+        "[curious] Moins de lumière ? Le calculateur lance les balais. Sauf que là, tout ruisselle."
+      ],
+      "voir": "La jauge de la photodiode baisse, un fil mène au calculateur qui envoie l'ordre au moteur des balais ; on recule dehors : le portique du lavage, l'eau ruisselle déjà sur tout le pare-brise."
+    },
+    {
+      "id": "zero",
+      "hold": 0.2,
+      "text": "*Zéro*. Les jets noient ton verre.",
+      "vo": "[firm, matter-of-fact] Zéro. Les jets noient ton verre.",
+      "voir": "Chrono à zéro : les jets frappent le pare-brise en nappe ; dans la coupe du verre, le faisceau fuit par des dizaines de points dans l'eau, le trait de retour vers la photodiode s'amincit."
+    },
+    {
+      "id": "reponse",
+      "hold": 0.3,
+      "text": "Le calculateur tranche. Les balais partent… sous la *brosse*.",
+      "vo": "[tense] Le calculateur tranche. Les balais partent... sous la brosse.",
+      "voir": "Le mécanisme en grand : le calculateur s'allume, le moteur et sa tringlerie tournent, les deux bras partent d'un coup et balaient sous la brosse qui tourne, vue basse depuis le capot (reconstitution)."
+    },
+    {
+      "id": "chute",
+      "hold": 0.4,
+      "text": "Il ne voit *pas* la pluie : il voit ton verre perdre sa lumière. Pour lui, un lavage, c'est un +orage+.",
+      "vo": "[firm, matter-of-fact] Il ne voit pas la pluie : il voit ton verre perdre sa lumière. Pour lui, un lavage, c'est un orage.",
+      "voir": "Retour à la vue de l'habitacle : l'eau du lavage ruisselle comme un orage sur le verre ; derrière le rétroviseur, le boîtier pulse ; la photodiode, en incrustation, presque éteinte ; le nom du compte s'allume."
+    },
+    {
+      "id": "comment",
+      "hold": 0.3,
+      "text": "Qui les arrête ? Toi : les manuels disent +Off+ avant un lavage. En commentaire : Auto… ou *Off* ?",
+      "vo": "[conversational, curious] Qui les arrête ? [short pause] Toi : les manuels disent Off avant un lavage. [short pause] En commentaire : Auto... ou Off ?",
+      "voir": "Gros plan sur la manette d'essuie-glace : un pouce la bascule de AUTO à OFF, cran par cran ; les balais retombent à plat et la brosse passe dessus sans les accrocher."
+    },
+    {
+      "id": "like",
+      "text": "+Like+ : pour celui qui file au *lavage*.",
+      "vo": "[warm, conversational] Like : [short pause] pour celui qui file au lavage.",
+      "voAlt": [
+        "[firm, matter-of-fact] Like : [short pause] pour celui qui file au lavage."
+      ],
+      "voir": "La voiture sort du tunnel, ruisselante, balais à plat, sous la lumière basse du dehors."
+    },
+    {
+      "id": "abo",
+      "hold": 0.2,
+      "text": "+Abonne-toi+ : prochain dossier, le tuyau sous ton chauffe-eau, ce groupe de sécurité qui *goutte*, et qui te protège.",
+      "vo": "[serious] Abonne-toi : [short pause] prochain dossier, le tuyau sous ton chauffe-eau, ce groupe de sécurité qui goutte, et qui te protège.",
+      "voir": "Panneau du prochain dossier : un chauffe-eau, et dessous le groupe de sécurité dont le tuyau laisse tomber une goutte ; chevrons vers la colonne de boutons."
+    },
+    {
+      "id": "boucle",
+      "text": "Et pendant qu'il goutte…",
+      "vo": "[calm] Et pendant qu'il goutte,",
+      "voir": "La goutte du tuyau tombe en gros plan et devient une goutte qui s'écrase sur le pare-brise : retour à la première image, la brosse derrière le verre."
+    }
+  ],
+  "hookTitle": [
+    "Essuie-glace : le",
+    "lavage les *abîme*"
+  ],
+  "cues": {
+    "choc": "accroche:lavage",
+    "tobench": "ouvre:on-0.14",
+    "explode": "ouvre:on",
+    "tozero": "zero-0.12",
+    "trigger": "reponse:partent-0.05",
+    "toverdict": "chute-0.12",
+    "verdict": "chute:pas",
+    "tocta": "comment-0.12",
+    "toloop": "boucle-0.12",
+    "rewind": "boucle:pendant"
+  },
+  "bedVolume": 0.8,
+  "sons": [
+    {
+      "id": "078-brosse",
+      "image": "la grande brosse du tunnel de lavage qui tourne et avance sur le capot (accroche, scène « roule », boucle)",
+      "duree": 4,
+      "prompt": "Automatic car wash: a large rotating cloth-and-foam brush rolling over a car hood, rhythmic wet slapping and soft whooshing of the strips on sheet metal, heard from inside the car, isolated, no music"
+    },
+    {
+      "id": "078-jets",
+      "image": "les jets du portique qui noient le pare-brise en nappe (repos « rideau », zéro « noient »)",
+      "duree": 3,
+      "prompt": "High-pressure water jets hitting a car windshield, a dense drumming spray on glass heard from inside the cabin, steady then fading, isolated, no music"
+    },
+    {
+      "id": "078-balais",
+      "image": "les balais qui partent seuls et balaient le verre mouillé (accroche « démarrent », réponse « partent »)",
+      "duree": 2.5,
+      "prompt": "Car windshield wipers starting by themselves on wet glass: small electric motor whirr and two quick sweeps of rubber blades squeaking softly across the windshield, heard from inside the car, isolated, no music"
+    },
+    {
+      "id": "078-balai-brosse",
+      "image": "les bras d'essuie-glace qui frappent la brosse en rotation (réponse « brosse »)",
+      "duree": 1.5,
+      "prompt": "A car wiper arm caught by a spinning car-wash brush: a hard plastic thwack, rubber blade snapping and scraping against the glass, close, isolated, no music"
+    },
+    {
+      "id": "078-goutte",
+      "image": "une grosse goutte qui s'écrase sur le pare-brise (principe « goutte », boucle)",
+      "duree": 1,
+      "prompt": "A single heavy raindrop hitting a car windshield, one soft wet tap on glass heard from inside the quiet cabin, very close, isolated, no music"
+    },
+    {
+      "id": "078-manette",
+      "reserve": true,
+      "image": "la manette d'essuie-glace basculée de AUTO à OFF (comment « Off »)",
+      "duree": 1,
+      "prompt": "Car wiper stalk pushed down by hand: two small firm plastic detent clicks of a steering column switch, close-mic inside a quiet car, isolated, no music"
+    }
+  ],
+  "sfx": [
+    {
+      "type": "space",
+      "mix": 0.18
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -16,
+      "curve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          "explode",
+          0.5
+        ],
+        [
+          "tozero",
+          0.9
+        ],
+        [
+          "trigger",
+          1
+        ],
+        [
+          "toverdict",
+          0.45
+        ],
+        [
+          "tocta",
+          0.4
+        ],
+        [
+          "rewind",
+          0.8
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "sig-dossier.wav",
+      "at": 0.02,
+      "gain": -8,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "aspiration.wav",
+      "at": "ouvre-0.7",
+      "to": "ouvre-0.04",
+      "offset": 0.6,
+      "gain": -18
+    },
+    {
+      "type": "hush",
+      "from": "ouvre",
+      "to": "ouvre$+0.02",
+      "depth": -90
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.16",
+      "dur": 0.3,
+      "gain": -5,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.38",
+      "offset": 1.75,
+      "gain": -2,
+      "bus": "main",
+      "dur": 0.55,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "riser.wav",
+      "at": "tozero-2",
+      "to": "tozero",
+      "offset": 1.5,
+      "gain": -22
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "tozero",
+      "gain": -17,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "trigger",
+      "gain": -15,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "impact-sec.wav",
+      "at": "verdict",
+      "gain": -15
+    },
+    {
+      "type": "sample",
+      "file": "sig-boucle.wav",
+      "at": "rewind",
+      "gain": -8,
+      "offset": 0.6
+    }
+  ]
+}
