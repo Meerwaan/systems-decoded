@@ -1,0 +1,364 @@
+{
+  "id": "079",
+  "serie": "dossier",
+  "slug": "groupe-de-securite",
+  "title": "Groupe de sécurité",
+  "fps": 30,
+  "lead": 0.2,
+  "tail": 0.45,
+  "voice": {
+    "name": "Eric",
+    "voiceId": "9osbeK6KzhDRV0yX4rTq",
+    "model": "eleven_v4_turbo",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "speed": 1,
+    "seed": 21,
+    "language": "fr"
+  },
+  "cover": {
+    "at": "eclate$",
+    "title": [
+      "Le groupe",
+      "de sécurité"
+    ],
+    "cam": {
+      "tx": 0,
+      "ty": 8,
+      "tz": 0,
+      "d": 120,
+      "az": -40,
+      "el": 14,
+      "shift": -430,
+      "side": 0,
+      "fov": 28,
+      "roll": 0
+    }
+  },
+  "post": {
+    "keyword": "Groupe de sécurité",
+    "caption": "Groupe de sécurité, le tuyau qui goutte sous le chauffe-eau : ce n'est pas une fuite. Ton ballon recrache l'eau que la chauffe fait gonfler, par une seule sortie. Et chez toi : sous ton chauffe-eau, ça goutte… ou c'est sec ?",
+    "hashtags": [
+      "#chauffeeau",
+      "#plomberie",
+      "#plombier",
+      "#groupedesecurite",
+      "#chauffagiste"
+    ],
+    "pinned": "Les gouttes doivent s'arrêter à la fin de la chauffe : un filet qui coule sans arrêt se fait contrôler. Chez toi : ça goutte, ou c'est sec ?",
+    "instagram": {
+      "caption": "Ton chauffe-eau goutte. Ce n'est pas une fuite.\n\nDossier 079 : le groupe de sécurité ouvert. Vissé sur l'arrivée d'eau froide de ton ballon : un robinet, un clapet qui empêche l'eau de repartir vers le réseau, et une soupape tenue fermée par un ressort taré autour de sept bars. Quand le ballon chauffe, l'eau prend de la place : environ trois litres de plus pour deux cents litres. Le ballon est fermé, elle ne se laisse pas écraser : sa seule sortie, c'est la soupape, qui laisse partir l'eau en trop par le petit tuyau.\n\nEt chez toi : sous ton chauffe-eau, ça goutte… ou c'est sec ?",
+      "hashtags": [
+        "#chauffeeau",
+        "#plomberie",
+        "#plombier",
+        "#groupedesecurite",
+        "#chauffagiste"
+      ]
+    },
+    "youtube": {
+      "title": "Ton chauffe-eau goutte… et ce n'est pas une fuite : le groupe de sécurité décodé",
+      "description": "Dossier 079 — le groupe de sécurité ouvert : pourquoi le petit tuyau sous ton chauffe-eau goutte pendant la chauffe, et pourquoi c'est lui qui te protège. Le groupe de sécurité est vissé sur l'arrivée d'eau froide du ballon : un robinet d'arrêt, un clapet anti-retour qui empêche l'eau chaude de remonter dans le réseau, et une soupape, un clapet plaqué par un ressort taré à 7 bar (Thermor la donne ouverte entre 5 et 7 bar). Quand la résistance chauffe, l'eau se dilate : chauffés de 15 à 60 °C, 200 litres gagnent environ 1,6 %, à peu près 3 litres (ordre de grandeur calculé). Le ballon est plein, le clapet interdit le retour, et l'eau ne se comprime presque pas : la pression monte jusqu'au tarage, la soupape s'ouvre, l'eau en trop part par l'évacuation, la pression redescend et la soupape se referme. Les fabricants parlent d'un écoulement qui peut atteindre 3 % du volume de la cuve. Quelques gouttes pendant la chauffe sont normales et s'arrêtent à la fin de la chauffe ; un écoulement continu, ou un groupe qui ne laisse rien sortir quand tu le manœuvres, se font contrôler. Le calcaire peut coller la soupape : Thermor conseille de manœuvrer le groupe au moins une fois par mois (soulever la manette ou tourner la molette quelques secondes, l'eau qui sort peut être très chaude). Ne jamais boucher l'évacuation, ni démonter ou régler le groupe : c'est le travail d'un pro. La scène est un scénario reconstitué. Sources : Thermor (FAQ groupe de sécurité), Jechange, Watts, Selectra.\n\nPlombiers, chauffagistes : qu'est-ce qu'on a simplifié ? Et toi : sous ton chauffe-eau, ça goutte… ou c'est sec ?",
+      "hashtags": [
+        "#shorts",
+        "#chauffeeau",
+        "#plomberie",
+        "#plombier",
+        "#groupedesecurite"
+      ]
+    }
+  },
+  "sources": [
+    "Le groupe de sécurité est vissé sur l'arrivée d'eau froide du ballon, avec un tuyau d'évacuation vers un siphon ; obligatoire sur les ballons à accumulation — fabricant, dossier de faits § 3 [S]",
+    "Pièces : robinet d'arrêt, clapet anti-retour (l'eau ne repart pas vers le réseau), soupape (un ressort contre un clapet), manette de vidange, évacuation — fabricants, dossier de faits § 4 [S]",
+    "Le ballon chauffe la nuit en heures creuses ; pendant la chauffe, un goutte-à-goutte tombe dans le siphon, normal, et s'arrête à la fin de la chauffe — Thermor, Selectra, Watts [S]",
+    "Ballon plein, clapet fermé : l'eau qui se dilate n'a nulle part où aller, la pression monte jusqu'au tarage, la soupape lâche l'eau en trop, la pression redescend, la soupape se referme — Thermor FAQ [P fabricant, lu] ; Watts [S]",
+    "Soupape tarée à 7 bar (tolérance ≥ 6,65 bar) — Watts via recherche [S] ; Thermor : elle s'ouvre entre 5 et 7 bar [P fabricant, lu]",
+    "L'eau prend de la place en chauffant et ne se comprime presque pas : 200 L chauffés de 15 à 60 °C gagnent ≈ 1,6 %, environ 3 L — calcul sur la masse volumique de l'eau [O] (les fabricants : « jusqu'à 3 % » de la cuve, Thermor [P])",
+    "Le calcaire peut coller la soupape ; un groupe muet, sans goutte pendant la chauffe ou au test, est à faire contrôler — Jechange [S] ; Thermor [P fabricant]",
+    "Manœuvrer le groupe une fois par mois : soulever la manette (ou tourner la molette) quelques secondes ; si rien ne sort, faire contrôler — Thermor (« au moins une fois par mois ») [P fabricant, lu] ; Jechange [S, lu]",
+    "La sortie d'évacuation doit rester libre, jamais bouchée (le like) — fabricant [S]",
+    "La scène (une nuit, le ballon qui chauffe, son groupe peut-être bouché par le calcaire) est un scénario typique reconstitué, sans incident réel ; aucune explosion ni pression d'explosion n'est dite ni montrée",
+    "Prochain dossier (080), la porte du lave-linge : Samsung indique « environ 2 à 3 minutes » avant que la porte s'ouvre après le cycle — docs/faits/080-porte-lave-linge.md",
+    "Épinglé : les gouttes s'arrêtent à la fin de la chauffe ; un écoulement continu se fait contrôler — Selectra [S] ; Jechange [S]",
+    "En-tête : le manomètre monte jusqu'à 7 bar, valeur de tarage (Watts [S]), puis redescend ; rien au-delà. L'image reconstitue l'intérieur du groupe (ressort, clapet, siège) d'après les fabricants, simplifié"
+  ],
+  "beats": [
+    {
+      "id": "accroche",
+      "text": "Ton chauffe-eau *goutte*. Ce n'est pas une fuite : ce tuyau te +protège+.",
+      "vo": "[tense] Ton chauffe-eau goutte. Ce n'est pas une fuite : ce tuyau te protège.",
+      "voAlt": [
+        "[firm, matter-of-fact] Ton chauffe-eau goutte. Ce n'est pas une fuite : ce tuyau te protège."
+      ],
+      "voir": "Plan bas au ras du carrelage d'un cellier, la nuit, sous la lumière d'une ampoule nue : le ballon blanc plein et peint au-dessus, le petit tuyau translucide qui descend du groupe de sécurité vers l'entonnoir, sur 40 % de la largeur ; dès l'image 1, une goutte grossit au bout du tuyau et tombe sur « goutte » dans l'entonnoir, en gros plan ; derrière, aux rayons X dans la cuve, la résistance rougeoie (la menace) ; sur « protège », le groupe de sécurité s'allume en vert au-dessus du tuyau."
+    },
+    {
+      "id": "promesse",
+      "hold": 0.3,
+      "text": "Quand il chauffe, ton ballon +recrache+ de l'eau. Et le tien, s'il ne goutte *jamais* ?",
+      "vo": "[firm, matter-of-fact] Quand il chauffe, ton ballon recrache de l'eau. [short pause] Et le tien, s'il ne goutte jamais ?",
+      "voir": "La cuve aux rayons X : l'eau chauffée monte en volutes, une poussée d'eau file vers le groupe et sort en goutte par le tuyau sur « recracher » ; sur « jamais », coupe sur un autre tuyau, le même, sec, le bout cerné de calcaire blanc, liseré signal, aucune goutte."
+    },
+    {
+      "id": "scene",
+      "hold": 0.3,
+      "text": "Cette nuit, il chauffe. L'eau gonfle, le ballon est fermé. Seule sortie : ce bloc. Bouché par le *calcaire* ?",
+      "vo": "[tense] Cette nuit, il chauffe. L'eau gonfle, le ballon est fermé. Seule sortie : ce bloc. Bouché par le calcaire ?",
+      "voir": "Même cellier, même nuit, le chrono et le manomètre de l'en-tête qui montent : coupe du ballon aux rayons X, la résistance au rouge, le niveau de l'eau qui pousse contre le dôme (flèches signal sur les parois) ; robinets fermés en haut, croix rouges ; sur « Seule sortie », la caméra descend le long du tube d'arrivée jusqu'au groupe de sécurité, plein et peint, posé au-dessus du tuyau sur son halo ; sur « bouché », une croûte de calcaire blanc envahit sa sortie."
+    },
+    {
+      "id": "ouvre",
+      "hold": 0.4,
+      "text": "Alors… on l'ouvre.",
+      "vo": "[calm] Alors... on l'ouvre.",
+      "voAlt": [
+        "[calm] Alors... [short pause] on l'ouvre."
+      ],
+      "voir": "Sur « on », le groupe de sécurité s'éclate en cascade sur son axe d'écoulement : le robinet d'arrêt part vers la gauche, le clapet anti-retour au centre, la soupape et son ressort vers le haut, la manette au-dessus, l'entonnoir d'évacuation vers le bas."
+    },
+    {
+      "id": "eclate",
+      "hold": 0.2,
+      "text": "L'eau froide entre par un robinet. Puis un +clapet+ : elle ne peut plus repartir vers le réseau. Et au bout… le cœur de ce *groupe de sécurité* : une soupape.",
+      "vo": "[conversational, curious] L'eau froide entre par un robinet. Puis un clapet : elle ne peut plus repartir vers le réseau. Et au bout... le cœur de ce groupe de sécurité : une soupape.",
+      "voAlt": [
+        "[curious] L'eau froide entre par un robinet. Puis un clapet : elle ne peut plus repartir vers le réseau. Et au bout... le cœur de ce groupe de sécurité : une soupape."
+      ],
+      "voir": "L'éclaté de trois quarts suit le chemin de l'eau froide : le filet entre par le robinet d'arrêt (étiquette), traverse le clapet anti-retour qui se referme derrière lui en vert (étiquette, la flèche du retour barrée en rouge), file vers le ballon ; puis la caméra remonte à la soupape isolée en gros plan sur son halo : le ressort qui plaque le clapet de la soupape sur son siège, la manette dessus, la sortie vers l'entonnoir dessous."
+    },
+    {
+      "id": "principe",
+      "text": "Pourquoi elle s'ouvre ? L'eau prend de la place en chauffant, et ne se laisse pas écraser. [200|Deux cents] litres chauffés : environ [3|trois] litres de +plus+.",
+      "vo": "[curious] Pourquoi elle s'ouvre ? [short pause] L'eau prend de la place en chauffant, et ne se laisse pas écraser. Deux cents litres chauffés : environ trois litres de plus.",
+      "voir": "La cuve en coupe, très grande, à côté d'une jauge : l'eau passe du bleu au chaud et son niveau monte au-dessus d'un trait ; un piston qui appuie sur l'eau ne la fait pas baisser d'un cheveu ; chiffre géant « 3 litres » dans la zone haute, et une bouteille de trois litres qui se remplit à côté de la cuve de deux cents."
+    },
+    {
+      "id": "repos",
+      "text": "Son ressort tient jusqu'à [7|sept] bars. Au bout… *rien*.",
+      "vo": "[warm, conversational] Son ressort tient jusqu'à sept bars. Au bout... rien.",
+      "voAlt": [
+        "[curious] Son ressort tient jusqu'à sept bars. Au bout... rien."
+      ],
+      "voir": "Gros plan de la soupape en coupe, de trois quarts : le ressort comprimé, le clapet collé à son siège, le manomètre de l'en-tête qui grimpe vers 7 ; sur « Au bout », travelling vers le bas le long du tuyau sec, jusqu'au bout vide au-dessus de l'entonnoir."
+    },
+    {
+      "id": "zero",
+      "hold": 0.2,
+      "text": "*Sept* bars. L'eau pousse la soupape.",
+      "vo": "[firm, matter-of-fact] Sept bars. L'eau pousse la soupape.",
+      "voir": "Le manomètre de l'en-tête touche 7 ; dans la soupape en coupe, très grande, la flèche de pression (signal) pousse sous le clapet, le ressort frémit sans céder."
+    },
+    {
+      "id": "reponse",
+      "hold": 0.3,
+      "text": "Le ressort +cède+. La soupape se soulève. L'eau en trop file. Une goutte. La pression retombe.",
+      "vo": "[tense] Le ressort cède. La soupape se soulève. L'eau en trop file. Une goutte. La pression retombe.",
+      "voir": "Climax, le mécanisme en grand : le ressort se comprime d'un coup, le clapet décolle de son siège, un jet d'eau traverse la soupape et plonge dans le tuyau ; on suit l'eau jusqu'au bout, une grosse goutte tombe dans l'entonnoir en gros plan ; le manomètre redescend sous 7, le ressort repousse le clapet sur son siège, la soupape repasse au vert."
+    },
+    {
+      "id": "chute",
+      "hold": 0.4,
+      "text": "Voilà son secret : ces gouttes ne sont *pas* une panne. C'est sa preuve de vie. L'inquiétant, c'est quand rien ne +sort+.",
+      "vo": "[firm, matter-of-fact] Voilà son secret : ces gouttes ne sont pas une panne. C'est sa preuve de vie. L'inquiétant, c'est quand rien ne sort.",
+      "voir": "Les gouttes tombent en rythme dans l'entonnoir, le groupe vert ; le nom du compte s'allume ; puis, à côté, l'autre tuyau, le même, sec, le bout cerné de calcaire, liseré signal."
+    },
+    {
+      "id": "comment",
+      "hold": 0.3,
+      "text": "Le tien ne goutte jamais ? Chaque mois, soulève sa manette. Rien ? Fais-le contrôler. En +commentaire+ : ça goutte… ou c'est *sec* ?",
+      "vo": "[conversational, curious] Le tien ne goutte jamais ? [short pause] Chaque mois, soulève sa manette. Rien ? Fais-le contrôler. [short pause] En commentaire : ça goutte... ou c'est sec ?",
+      "voAlt": [
+        "[curious] Le tien ne goutte jamais ? [short pause] Chaque mois, soulève sa manette. Rien ? Fais-le contrôler. [short pause] En commentaire : ça goutte... ou c'est sec ?"
+      ],
+      "voir": "Le groupe entier sur le tube, une main qui soulève la manette quelques secondes, l'eau qui file dans le tuyau et l'entonnoir, la main qui la rabat ; sur « Rien ne sort », la même main sur le groupe calcaire : rien ne coule ; enfin les deux tuyaux côte à côte, l'un qui goutte, l'autre sec, et les chevrons du rail."
+    },
+    {
+      "id": "like",
+      "text": "+Like+ : pour celui qui allait le *boucher*.",
+      "vo": "[warm, conversational] Like : [short pause] pour celui qui allait le boucher.",
+      "voAlt": [
+        "[firm, matter-of-fact] Like : [short pause] pour celui qui allait le boucher."
+      ],
+      "voir": "Une main qui approche un bouchon du bout du tuyau, puis s'arrête et le repose ; la goutte tombe ; chevrons vers le bouton like."
+    },
+    {
+      "id": "abo",
+      "hold": 0.2,
+      "text": "+Abonne-toi+ : prochain dossier, ta machine a fini… et garde ta *porte* encore [2|deux] minutes.",
+      "vo": "[serious] Abonne-toi : [short pause] prochain dossier, ta machine a fini... et garde ta porte encore deux minutes.",
+      "voir": "Panneau du prochain dossier (080, la porte du lave-linge verrouillée) ; chevrons « S'abonner pour l'ouvrir »."
+    },
+    {
+      "id": "boucle",
+      "text": "Et pendant qu'elle attend…",
+      "vo": "[calm] Et pendant qu'elle attend,",
+      "voir": "Retour au plan bas du cellier, la nuit, le ballon au-dessus et la goutte qui grossit au bout du tuyau : la dernière image est la première."
+    }
+  ],
+  "hookTitle": [
+    "Chauffe-eau : s'il",
+    "ne goutte *jamais* ?"
+  ],
+  "cues": {
+    "choc": "accroche:goutte",
+    "tobench": "ouvre:on-0.14",
+    "explode": "ouvre:on",
+    "tozero": "zero-0.12",
+    "trigger": "reponse:cède-0.05",
+    "toverdict": "chute-0.12",
+    "verdict": "chute:pas",
+    "tocta": "comment-0.12",
+    "toloop": "boucle-0.12",
+    "rewind": "boucle:attend"
+  },
+  "bedVolume": 0.8,
+  "sons": [
+    {
+      "id": "079-goutte-entonnoir",
+      "image": "la goutte qui tombe du bout du tuyau d'évacuation dans l'entonnoir du siphon (accroche « goutte », promesse « recracher », réponse « Une goutte », chute, like, boucle)",
+      "duree": 1,
+      "prompt": "A single water drop falling from a small plastic drain hose into a plastic funnel above a sink trap: one soft wet plip with a tiny hollow resonance, very close-mic, quiet utility room at night, isolated, no music"
+    },
+    {
+      "id": "060-resistance-chauffe",
+      "reprend": "060-resistance-chauffe",
+      "image": "dans la cuve du ballon, la résistance chauffe l'eau (accroche, scène « il chauffe », principe)"
+    },
+    {
+      "id": "079-clapet-retour",
+      "image": "le clapet anti-retour qui se referme derrière l'eau froide (éclaté « clapet »)",
+      "duree": 1,
+      "prompt": "Small spring-loaded check valve snapping shut inside a brass plumbing fitting: one muffled short metallic tock, close-mic, dry, isolated, no music"
+    },
+    {
+      "id": "079-soupape-lache",
+      "image": "le ressort cède, la soupape se soulève et l'eau en trop passe dans le tuyau (réponse « cède », « file »)",
+      "duree": 3,
+      "prompt": "Pressure relief valve on a domestic water heater lifting off its seat: a short soft hiss of water forcing through a brass valve, then a thin trickle of water running down a small plastic drain pipe, close-mic, isolated, no music"
+    },
+    {
+      "id": "079-manette",
+      "image": "la main soulève la manette du groupe, l'eau coule dans l'entonnoir, la manette retombe (comment « soulève sa manette »)",
+      "duree": 3,
+      "prompt": "Hand lifting the plastic lever of a water heater safety valve: a small plastic click, then a short gush of water pouring into a plastic drain funnel, then a second click as the lever snaps back, close-mic, isolated, no music"
+    }
+  ],
+  "sfx": [
+    {
+      "type": "space",
+      "mix": 0.18
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -16,
+      "curve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          "explode",
+          0.5
+        ],
+        [
+          "tozero",
+          0.9
+        ],
+        [
+          "trigger",
+          1
+        ],
+        [
+          "toverdict",
+          0.45
+        ],
+        [
+          "tocta",
+          0.4
+        ],
+        [
+          "rewind",
+          0.8
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "sig-dossier.wav",
+      "at": 0.02,
+      "gain": -8,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "aspiration.wav",
+      "at": "ouvre-0.7",
+      "to": "ouvre-0.04",
+      "offset": 0.6,
+      "gain": -18
+    },
+    {
+      "type": "hush",
+      "from": "ouvre",
+      "to": "ouvre$+0.02",
+      "depth": -90
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.16",
+      "dur": 0.3,
+      "gain": -5,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.38",
+      "offset": 1.75,
+      "gain": -2,
+      "bus": "main",
+      "dur": 0.55,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "riser.wav",
+      "at": "tozero-2",
+      "to": "tozero",
+      "offset": 1.5,
+      "gain": -22
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "tozero",
+      "gain": -17,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "trigger",
+      "gain": -15,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "impact-sec.wav",
+      "at": "verdict",
+      "gain": -15
+    },
+    {
+      "type": "sample",
+      "file": "sig-boucle.wav",
+      "at": "rewind",
+      "gain": -8,
+      "offset": 0.6
+    }
+  ]
+}
