@@ -17,21 +17,21 @@
     "language": "fr"
   },
   "cover": {
-    "at": "eclate$",
+    "at": "scene:bloc+0.3",
     "title": [
       "Le groupe",
       "de sécurité"
     ],
     "cam": {
-      "tx": 0,
-      "ty": 8,
-      "tz": 0,
-      "d": 120,
-      "az": -40,
-      "el": 14,
+      "tx": 90,
+      "ty": 80,
+      "tz": 31,
+      "d": 190,
+      "az": -30,
+      "el": 6,
       "shift": -430,
       "side": 0,
-      "fov": 28,
+      "fov": 34,
       "roll": 0
     }
   },
@@ -81,7 +81,8 @@
     "La scène (une nuit, le ballon qui chauffe, son groupe peut-être bouché par le calcaire) est un scénario typique reconstitué, sans incident réel ; aucune explosion ni pression d'explosion n'est dite ni montrée",
     "Prochain dossier (080), la porte du lave-linge : Samsung indique « environ 2 à 3 minutes » avant que la porte s'ouvre après le cycle — docs/faits/080-porte-lave-linge.md",
     "Épinglé : les gouttes s'arrêtent à la fin de la chauffe ; un écoulement continu se fait contrôler — Selectra [S] ; Jechange [S]",
-    "En-tête : le manomètre monte jusqu'à 7 bar, valeur de tarage (Watts [S]), puis redescend ; rien au-delà. L'image reconstitue l'intérieur du groupe (ressort, clapet, siège) d'après les fabricants, simplifié"
+    "En-tête : le manomètre monte jusqu'à 7 bar, valeur de tarage (Watts [S]), puis redescend ; rien au-delà. L'image reconstitue l'intérieur du groupe (ressort, clapet, siège) d'après les fabricants, simplifié",
+    "Image : reconstitution — une buanderie la nuit (le décor du 069 réemployé), un ballon vertical de 200 L, un groupe de sécurité 3/4\" à manette (d'autres modèles ont une molette) ; l'heure (03:04 → 03:12) et la pression affichées (4 → 7 bars) sont illustratives, seul le tarage de 7 bars est sourcé ; le gonflement de l'eau dans la cuve est exagéré pour se voir ; le piston et la bouteille de 3 L sont des maquettes du principe"
   ],
   "beats": [
     {
@@ -202,13 +203,53 @@
   ],
   "cues": {
     "choc": "accroche:goutte",
-    "tobench": "ouvre:on-0.14",
-    "explode": "ouvre:on",
+    "protege": "accroche:protège",
+    "recrache": "promesse:recrache",
+    "jamais": "promesse:jamais",
+    "tonight": "scene-0.12",
+    "gonfle": "scene:gonfle",
+    "ferme": "scene:fermé",
+    "sortie": "scene:Seule",
+    "bloc": "scene:bloc",
+    "bouche": "scene:Bouché",
+    "tobench": "ouvre-0.12",
+    "explode": "ouvre:l'ouvre",
+    "robinet": "eclate:robinet",
+    "clapet": "eclate:clapet",
+    "reseau": "eclate:réseau",
+    "coeur": "eclate:cœur",
+    "soupape": "eclate:soupape",
+    "toprincipe": "principe-0.12",
+    "place": "principe:place",
+    "ecraser": "principe:écraser",
+    "deuxcents": "principe:200",
+    "trois": "principe:3",
+    "torepos": "repos-0.04",
+    "sept": "repos:7",
+    "aubout": "repos:Au",
+    "rien": "repos:rien",
     "tozero": "zero-0.12",
+    "pousse": "zero:pousse",
     "trigger": "reponse:cède-0.05",
+    "apres": "reponse:La-0.15",
+    "souleve": "reponse:soulève",
+    "file": "reponse:file",
+    "goutte": "reponse:goutte",
+    "retombe": "reponse:retombe",
     "toverdict": "chute-0.12",
     "verdict": "chute:pas",
+    "apanne": "chute:C'est-0.12",
+    "vie": "chute:vie",
+    "sort": "chute:sort",
     "tocta": "comment-0.12",
+    "manette": "comment:manette",
+    "controle": "comment:contrôler",
+    "commentaire": "comment:commentaire",
+    "duelA": "comment:ça",
+    "duelB": "comment:sec",
+    "boucher": "like:boucher",
+    "prochain": "abo:prochain",
+    "porte": "abo:porte",
     "toloop": "boucle-0.12",
     "rewind": "boucle:attend"
   },
@@ -242,6 +283,13 @@
       "image": "la main soulève la manette du groupe, l'eau coule dans l'entonnoir, la manette retombe (comment « soulève sa manette »)",
       "duree": 3,
       "prompt": "Hand lifting the plastic lever of a water heater safety valve: a small plastic click, then a short gush of water pouring into a plastic drain funnel, then a second click as the lever snaps back, close-mic, isolated, no music"
+    },
+    {
+      "id": "079-bouteille-remplit",
+      "reserve": true,
+      "image": "la bouteille posée sur le lave-linge se remplit de 0 à 3 litres (principe « trois litres de plus », 32,44 → 33,29)",
+      "duree": 1.5,
+      "prompt": "Water rising inside a large clear plastic bottle as it fills: a soft gurgling fill with the pitch climbing as the bottle fills up, close-mic, quiet utility room at night, isolated, no music"
     }
   ],
   "sfx": [
@@ -251,47 +299,180 @@
     },
     {
       "type": "sample",
+      "file": "amb-interieur-nuit.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -30,
+      "bus": "under",
+      "curve": [
+        [
+          0,
+          1
+        ],
+        [
+          "tobench",
+          1
+        ],
+        [
+          "tobench+0.05",
+          0
+        ],
+        [
+          "toprincipe-0.05",
+          0
+        ],
+        [
+          "toprincipe",
+          0.8
+        ],
+        [
+          "toloop-0.05",
+          0.8
+        ],
+        [
+          "toloop",
+          1
+        ]
+      ]
+    },
+    {
+      "type": "sample",
       "file": "amb-tension.wav",
       "loop": true,
       "from": 0,
-      "gain": -16,
+      "gain": -24,
       "curve": [
         [
           0,
           0.8
         ],
         [
+          "tonight",
+          0.8
+        ],
+        [
+          "tobench",
+          0.9
+        ],
+        [
           "explode",
+          0.25
+        ],
+        [
+          "toprincipe",
+          0.3
+        ],
+        [
+          "torepos",
           0.5
         ],
         [
+          "aubout",
+          0.6
+        ],
+        [
+          "rien",
+          0.15
+        ],
+        [
+          "tozero-0.02",
+          0.15
+        ],
+        [
           "tozero",
-          0.9
+          1
         ],
         [
           "trigger",
           1
         ],
         [
+          "goutte",
+          0.6
+        ],
+        [
+          "retombe",
+          0.35
+        ],
+        [
           "toverdict",
-          0.45
+          0.1
         ],
         [
           "tocta",
-          0.4
+          0.15
         ],
         [
-          "rewind",
+          "abo",
+          0.1
+        ],
+        [
+          "toloop",
           0.8
         ]
       ]
     },
     {
       "type": "sample",
+      "file": "060-resistance-chauffe.wav",
+      "loop": true,
+      "from": 4.4,
+      "to": 5.7,
+      "fade": 0.2,
+      "gain": -4,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "060-resistance-chauffe.wav",
+      "loop": true,
+      "from": "tonight",
+      "to": 11.9,
+      "fade": 0.3,
+      "gain": -4,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "060-resistance-chauffe.wav",
+      "loop": true,
+      "from": "toprincipe",
+      "to": 30.4,
+      "fade": 0.4,
+      "gain": -4,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
       "file": "sig-dossier.wav",
       "at": 0.02,
-      "gain": -8,
+      "dur": 1.2,
+      "fade": 0.7,
+      "gain": -12,
       "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "079-goutte-entonnoir.wav",
+      "at": 1.18,
+      "gain": -4,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "079-goutte-entonnoir.wav",
+      "at": 6.05,
+      "gain": -6,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "reverse-swell.wav",
+      "at": 8.15,
+      "offset": 1.7,
+      "to": "tonight",
+      "gain": -16,
+      "bus": "fx"
     },
     {
       "type": "sample",
@@ -320,45 +501,90 @@
       "file": "sig-ouverture.wav",
       "at": "ouvre$+0.38",
       "offset": 1.75,
-      "gain": -2,
-      "bus": "main",
       "dur": 0.55,
-      "fade": 0.2
+      "fade": 0.2,
+      "gain": -2,
+      "bus": "main"
     },
     {
       "type": "sample",
-      "file": "riser.wav",
-      "at": "tozero-2",
-      "to": "tozero",
-      "offset": 1.5,
-      "gain": -22
+      "file": "pieces-glissent.wav",
+      "at": 19.32,
+      "dur": 0.8,
+      "fade": 0.3,
+      "gain": -12,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "079-clapet-retour.wav",
+      "at": 22.74,
+      "gain": -8,
+      "bus": "fx"
     },
     {
       "type": "sample",
       "file": "impact-lourd.wav",
       "at": "tozero",
+      "dur": 0.4,
+      "fade": 0.25,
       "gain": -17,
       "bus": "main"
     },
     {
       "type": "sample",
-      "file": "impact-lourd.wav",
-      "at": "trigger",
-      "gain": -15,
-      "bus": "main"
+      "file": "079-soupape-lache.wav",
+      "at": 40.56,
+      "dur": 2.4,
+      "fade": 0.7,
+      "gain": -22,
+      "bus": "fx"
     },
     {
       "type": "sample",
-      "file": "impact-sec.wav",
-      "at": "verdict",
-      "gain": -15
+      "file": "079-goutte-entonnoir.wav",
+      "at": 43.94,
+      "gain": -2,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "079-clapet-retour.wav",
+      "at": 44.42,
+      "gain": -8,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "079-goutte-entonnoir.wav",
+      "at": 46.14,
+      "gain": -6,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "079-goutte-entonnoir.wav",
+      "at": 49.44,
+      "gain": -8,
+      "bus": "fx"
+    },
+    {
+      "type": "sample",
+      "file": "079-manette.wav",
+      "at": 54.59,
+      "offset": 0.62,
+      "dur": 0.6,
+      "fade": 0.08,
+      "gain": -4,
+      "bus": "fx"
     },
     {
       "type": "sample",
       "file": "sig-boucle.wav",
-      "at": "rewind",
+      "at": "boucle$+0.02",
+      "offset": 0.6,
       "gain": -8,
-      "offset": 0.6
+      "bus": "main"
     }
   ]
 }
