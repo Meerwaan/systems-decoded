@@ -13,8 +13,13 @@
       /* le second compteur de l'en-tête (.hud__count est signal par défaut) */
       #hud-count { color: var(--ink); }
       /* les étiquettes : couleur fixée par identifiant (.chip--live est signal par défaut) */
-      #chip-toi { color: var(--ink); }
-      #chip-coeur { color: var(--veille); }
+      #chip-mains, #chip-colle, #chip-auto, #chip-off { color: var(--ink); }
+      #chip-brosse { color: var(--signal); }
+      #chip-capteur, #chip-diodes, #chip-coeur, #chip-reflexion, #chip-calcul { color: var(--veille); }
+      /* les callouts de l'éclaté en XL, comme les étiquettes */
+      #root[data-labels="xl"] .co__t { font-size: 62px; }
+      /* la baie claire passe sous l'en-tête : voile un peu plus dense */
+      #hud-shade { background: linear-gradient(to bottom, rgba(7, 10, 12, 0.9) 0, rgba(7, 10, 12, 0.86) 86%, rgba(7, 10, 12, 0) 100%); }
     </style>
   </head>
   <body>
@@ -29,8 +34,8 @@
       <header id="hud">
         <div class="hud__tag"><i class="hud__dot"></i><span>Dossier 078</span></div>
         <div class="hud__title" id="hud-title">L'essuie-glace automatique</div>
-        <div class="hud__clock" id="hud-clock">T−3,0 s</div>
-        <div class="hud__count" id="hud-count"><span id="hud-count-l">Mesure</span><b id="hud-count-v">0</b></div>
+        <div class="hud__clock" id="hud-clock">T−6,0 s</div>
+        <div class="hud__count" id="hud-count"><span id="hud-count-l">Balayages</span><b id="hud-count-v">0</b></div>
         <div class="hud__rule"></div>
         <nav class="hud__acts">
           <span>01 Menace</span><span>02 Autopsie</span><span>03 Réponse</span>
@@ -39,21 +44,33 @@
       </header>
 
       <!-- 01 · MENACE (acte1.js) -->
-      <div id="chip-toi" class="chip chip--live"><b>Toi</b></div>
+      <div id="chip-mains" class="chip chip--live"><span>Personne n'a touché</span><b>Tes mains</b></div>
+      <div id="chip-brosse" class="chip chip--live"><span>Elle arrive</span><b>La brosse</b></div>
 
       <!-- 02 · AUTOPSIE (acte2.js) -->
-      <div id="chip-coeur" class="chip chip--live"><span>Le cœur</span><b>En veille</b></div>
+      <div id="chip-capteur" class="chip chip--live"><span>Derrière le rétro</span><b>Capteur</b></div>
+      <div id="chip-diodes" class="chip chip--live"><span>Infrarouge</span><b>Diodes</b></div>
+      <div id="chip-colle" class="chip chip--live"><span>Collée au verre</span><b>Colle optique</b></div>
+      <div id="chip-coeur" class="chip chip--live"><span>Le cœur</span><b>Photodiode</b></div>
+
+      <!-- 02 · AUTOPSIE, le principe et le repos (acte2b.js) -->
+      <div id="chip-reflexion" class="chip chip--live"><span>Verre sec</span><b>Réflexion totale</b></div>
+      <div id="chip-calcul" class="chip chip--live"><span>Il décide</span><b>Calculateur</b></div>
 
 
       <!-- 03 · RÉPONSE (acte3.js) : un seul panneau à la fois dans la zone haute -->
 
+      <!-- ce qui est dû (fin.js) : la manette, cran par cran -->
+      <div id="chip-auto" class="chip chip--live"><span>La manette</span><b>Auto</b></div>
+      <div id="chip-off" class="chip chip--live"><span>Avant un lavage</span><b>Off</b></div>
+
       <!-- la chute (fin.js) : l'idée reçue, barrée, puis corrigée -->
       <div id="retitle">
-        <div class="kicker" id="retitle-k">Ce qui te sauve</div>
+        <div class="kicker" id="retitle-k">Ce qu'il voit</div>
         <div id="retitle-main">
           <span id="retitle-slot">
-            <span id="retitle-a">L'idée reçue<i id="retitle-strike"></i></span>
-            <span id="retitle-b" class="is-veille">La vérité</span>
+            <span id="retitle-a">La pluie<i id="retitle-strike"></i></span>
+            <span id="retitle-b" class="is-veille">Ton verre s'éteint</span>
           </span>
         </div>
       </div>
@@ -69,10 +86,10 @@
       </section>
 
       <section id="next">
-        <div class="panel__h"><span>Prochain dossier · 000</span><span>Classé</span></div>
-        <div id="next-title"><span id="next-redact"></span></div>
+        <div class="panel__h"><span>Prochain dossier · 079</span><span>Classé</span></div>
+        <div id="next-title">Le groupe<br>de sécurité<span id="next-redact" style="display:none"></span></div>
         <!-- un seul fait comme appât ; aucun chiffre qui ne soit déjà sourcé -->
-        <div id="next-fact"><span>Un fait, un seul.</span></div>
+        <div id="next-fact"><span>S'il goutte, il te protège.</span></div>
         <div id="next-cta"><span>S'abonner pour l'ouvrir</span><span>+</span></div>
       </section>
 
@@ -87,14 +104,9 @@
       <!-- la question du commentaire posée en DEUX réponses (duelCall, fin.js) : chacune s'allume quand la voix la dit, le film ne
            répond jamais à la place du spectateur — prendre parti fait commenter. Une question fermée à deux issues seulement. -->
       <div id="duel">
-        <div class="kicker">La tienne ?</div>
-        <div id="duel-row"><span id="duel-a" class="duel__opt">Réponse A</span><span class="duel__or">ou</span><span id="duel-b" class="duel__opt">Réponse B</span></div>
+        <div class="kicker">Au lavage, ta manette…</div>
+        <div id="duel-row"><span id="duel-a" class="duel__opt">Auto</span><span class="duel__or">ou</span><span id="duel-b" class="duel__opt">Off</span></div>
         <div id="duel-you"><span>À toi · en commentaire</span><i id="duel-caret"></i></div>
-      </div>
-      <div id="cta-field">
-        <div class="kicker">La question de l'accroche ?</div>
-        <!-- la réponse est déjà là, à chasse fixe : elle se révèle par sa largeur (commentCall, chars = son nombre de lettres) -->
-        <div id="cta-field-v"><span id="cta-typed" class="is-veille">RÉPONSE</span><span id="cta-caret"></span></div>
       </div>
 
       <div id="callouts" class="layer"></div>
