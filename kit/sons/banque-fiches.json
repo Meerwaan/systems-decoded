@@ -1416,6 +1416,7 @@
     "prompt": "Car windshield wipers starting by themselves on wet glass: small electric motor whirr and two quick sweeps of rubber blades squeaking softly across the windshield, heard from inside the car, isolated, no music"
   },
   "078-balai-brosse": {
+    "inutilisable": "cassé : 0,12 s, aucun niveau mesuré (fabrication du 14/12) — ne pas reprendre ; à refaire si un film le demande (retouche 2 du 078, 15/12)",
     "duree": 0.12,
     "lufs": null,
     "crete": -1,
