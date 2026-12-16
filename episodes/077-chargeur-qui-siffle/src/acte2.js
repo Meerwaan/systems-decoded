@@ -1,40 +1,118 @@
-// 02 · AUTOPSIE — "Alors… on l'ouvre." The same system on the bench, at the same place of the picture (benchCut):
-// only what stood around it changes on the cut. Then the exploded view — a short list, and the heart alone.
-// Each part has its shot on its word, with a gesture that shows what it is for. A mechanism is shown from
-// three quarters, never from the front; try four azimuths at once with `npm run look` before choosing a side.
+// 02 AUTOPSIE — ouvre, eclate (toopen → principe − 0.12). docs/077-actes.md « acte2.js », docs/077-actes-maj.md.
+//
+// « Alors… » : the charger whole, plain, three quarters, on the lamp's pool, almost still (a 6 % push); the rings of the
+// whine die out, the bedroom recedes around it (room 0.3, never black). « …on l'ouvre » : on the word, the cascade along
+// the pins' axis (+z) — the rear shell first, then the port, then the inside one part after the other (explodeOf: each
+// in power3.out, the global tween linear) — while the camera rises and swings round so the fan opens DOWN the vertical
+// frame, every part in the band 440–1240 (the rear shell kept above the captions). No current during the cascade
+// (flow 0): solid parts on their own, nothing green but what changes state. Then ONE glide through the parts the voice
+// names: the bridge (the wave turns straight there: flow comes on), the transistor (« découpe »: chop), along its bars
+// to the transformer, and down to THE CONTROLLER, lit on « cœur ». acte2b cuts at principe − 0.12.
 import { setAct } from "@kit/overlay.js";
-import { benchCut } from "@kit/blocks.js";
-import { SET, HOME, VIEW, BENCHED } from "./world.js";
+import { SET, VIEW, STAGED, BENCHED } from "./world.js";
 
-export default function acte2({ D, world, co }) {
-  const { tl, st, shot, chip } = D;
-  const t = D.times({ ouvre: "ouvre", tobench: "tobench", explode: "explode", eclate: "eclate", coeur: "eclate:cœur", principe: "principe", repos: "repos", tozero: "tozero" });
-  setAct(tl, 2, t.ouvre);
+const T = (x, y, z) => ({ tx: x, ty: y, tz: z });
 
-  // "alors…" — time stops; "…on l'ouvre": the bench, and from there the camera backs away as the system comes apart
-  st(t.ouvre - 0.05, t.tobench - t.ouvre + 0.05, { shell: 0, threat: 0, mood: 0 }, "sine.inOut");
-  const pose = benchCut(D, { at: t.tobench, set: SET.BENCH, view: VIEW.system, origin: HOME, state: BENCHED });
-  st(t.explode, 1.2, { explode: 1 }, "none");
-  shot(t.tobench + 0.02, t.eclate - t.tobench, VIEW.exploded, "sine.inOut", pose.d);
+/* ── the poses ── */
+// « Alors… »: VIEW.whole (act 1 arrives on it), and the same, 6 % nearer and turned a touch: the calm before the word
+const WHOLE = VIEW.whole;
+// (retouche 15/12: el 16 → 28 — from higher, the rear shell leaving along +z falls DOWN and out of the frame instead of
+// flying at the lens, blurred, under « ON L'OUVRE »)
+const WHOLE2 = { ...WHOLE, d: 28.2, az: -38, el: 32 };
+// the fan, once the cascade is out: from above and nearly square to the axis, so the parts fall down the frame; the
+// inside on ≈ 80 % of the width, the rear shell low (no caption between « l'ouvre » and « Le secteur »)
+// (retouche 15/12: d 38 → 30, the parts were ≈ 5 % of the width each; az −8 → −28: swinging to −8 brought the rear shell back
+// to the middle of the frame — kept round at −28 it leaves bottom right and stays out)
+// (retouche 2, 15/12: the transformer in the middle of the fan, the parts grown, the rear shell dropping out — plan.js EXPLODE.
+// Seen three quarters and lower (el 30), centred on the fan; it opens wide (FAN_W, d 40) then the camera pushes in on it (FAN).)
+const FAN_W = { ...VIEW.exploded, ...T(-1.3, 21.5, 6.2), d: 40, az: -27, el: 31, fov: 30, shift: 100, side: 10, dof: 0 };
+const FAN = { ...FAN_W, d: 35.5, az: -23, el: 29 };
+// the parts the voice names (world.js, set by the decor on its planches)
+// a dive from the fan to the bridge measured 100 °/s and smeared the frame: cut in on it instead (the same part, the
+// same side), and glide slowly while the wave turns straight there; then cut to the transistor in the breath
+const BRIDGE_IN = { ...VIEW.bridge, d: 12.5, az: -5, el: 22 };
+const BRIDGE = { ...VIEW.bridge, d: 10.6, az: -15, el: 19 };
+const TRANSISTOR_IN = { ...VIEW.transistor, d: 9.2, az: -48, el: 18 };
+const TRANSISTOR = { ...VIEW.transistor, dof: 6 }; // it keeps moving toward the bars: a lighter lens
+// along the tight bars, from the transistor toward the transformer (« des dizaines de milliers de fois par seconde »)
+const BARS = { ...VIEW.transistor, ...T(-1.2, 22.75, 6.9), d: 11, az: -18, el: 20, shift: 420, side: 60 }; // retouche: the transformer above the captions (22.6)
+const TRANSFORMER = { ...VIEW.transformer, shift: 200 }; // retouche: its windings above the captions
+const HEART = { ...VIEW.heart, d: 7.2, az: -22 }; // 37° from the transformer, not 45
+const HEART2 = { ...VIEW.heart, d: 7.8, az: -28, el: 33 }; // the same way round, a touch back: the chip and its track
 
-  // "…et au centre… le cœur."
-  shot(t.coeur - 0.4, 1.2, { tx: 0, ty: 6.5, tz: 0, d: 56, az: -52, el: 12 }, "sine.inOut");
-  st(t.coeur - 0.1, 0.4, { heart: 2.4 }, "power2.out");
-  chip("chip-coeur", world.hero.A.heart, 60, -150, t.coeur, t.repos - 0.15);
-  const cTop = co.add({ title: "Couvercle", x: 330, y: 620, align: "end", tone: "system", anchor: world.hero.A.top });
-  cTop.show(tl, t.eclate + 0.1);
-  cTop.hide(tl, t.coeur - 0.4);
+export default function acte2({ D, world }) {
+  const { tl, st, now, cut, path, punch } = D;
+  const A = world.chargeur.A;
+  const t = D.times({
+    toopen: "toopen",
+    ouvre: "explode",
+    secteur: "eclate:secteur",
+    redresse: "eclate:redressé",
+    transistor: "eclate:transistor",
+    decoupe: "eclate:découpe",
+    milliers: "eclate:milliers",
+    transfo: "eclate:transformateur",
+    commandes: "eclate:commandes",
+    coeur: "eclate:cœur",
+    controleur: "eclate:contrôleur",
+    principe: "principe",
+  });
+  const END = t.principe - 0.12; // acte2b cuts here (27.49), in the breath before « Pourquoi »
+  setAct(tl, 2, t.toopen);
 
-  // "pourquoi ça marche ?" — the principle: the heart again, close, and the law shown on the part itself
-  // (a force, a flow, a heat), never a diagram pasted beside it. The number we remember is said by the voice and shown
-  // GIANT in the top slot, counting up and landing on its word (blocks.js · keyFigure, docs/recette-actes.md):
-  //   keyFigure(tl, { at: t.chiffre, hideAt: t.repos - 0.1, value: 6, unit: "tonnes", kicker: "En douze secondes", tone: "veille" });
-  // the subject is framed under it (y > 800) while it stands, and no chip enters the top slot meanwhile.
-  st(t.principe, 0.6, { heart: 1.6 }, "sine.inOut");
-  shot(t.principe - 0.1, t.repos - t.principe + 0.1, { d: 48, az: -46, el: 14 }, "sine.inOut");
+  /* ── « Alors… » : the cut is invisible (act 1 hands VIEW.whole over, the bedroom lit, the rings beating) ── */
+  cut(t.toopen, SET.SCENE, WHOLE, {
+    ...STAGED, see: 0, explode: 0, flow: 0, chop: 0, gate: 1, burst: 1, heart: 0, buzz: 0,
+    whine: 1, mood: 1, cable: 1, unplug: 0, reach: 0, touch: 0, pull: 0, hot: 0, smoke: 0, charge: 99,
+  });
+  st(t.toopen, 0.45, { ring: "+=1.1" }, "none"); // the last rings run out as they fade (never frozen)
+  st(t.toopen + 0.12, 0.3, { whine: 0 }, "power2.out"); // the silence of the sentence
+  st(t.toopen + 0.1, 0.4, { mood: 0 }, "sine.inOut"); // frank: the rings are gone before the grade has turned
+  const back = { room: BENCHED.room, lamp: BENCHED.lamp, street: BENCHED.street, screen: BENCHED.screen, wake: 0 };
+  st(t.toopen + 0.14, 0.8, back, "sine.inOut"); // the bedroom recedes (0.3), it never goes black
+  st(t.toopen + 0.3, 0.6, { fx: BENCHED.fx, fy: BENCHED.fy, fz: BENCHED.fz, fs: BENCHED.fs }, "sine.inOut"); // the pool moves under the fan
+  now(t.toopen + 0.6, { burst: 0 }); // no rings left: the switching, continuous and mute, under the shell
 
-  // "il attend." — how it waits: a slow breath, never a flicker; the last sentence tightens, and we leave for act 3.
-  // (Since 03/11 there is no subscribe call here any more: it is asked once, at the end, with the next file.)
-  st(t.repos, 1.2, { heart: 0.8 }, "sine.inOut");
-  shot(t.repos, t.tozero - t.repos, { d: 60, az: -40 }, "sine.inOut");
+  // the camera: almost still (a 6 % push, 4° round), settling just before the word
+  path([[t.toopen, WHOLE], [t.ouvre - 0.04, WHOLE2]], { from: "go", to: "rest" });
+
+  /* ── « …on l'ouvre » : the cascade, ON the word ── */
+  st(t.ouvre, 1.2, { explode: 1 }, "none"); // each part runs power3.out on its own turn (plan.js explodeOf)
+
+  /* ── one glide: the fan, then the parts the voice names ── */
+  const toBridge = t.secteur - 0.13; // the cut in on the bridge, in the breath before « Le secteur »
+  const toTransistor = t.transistor - 0.32; // the cut to the transistor, in the breath before « Un transistor »
+  path([[t.ouvre - 0.04, WHOLE2], [t.ouvre + 0.62, FAN_W], [toBridge, FAN]], { from: "rest", to: "go" }); // out wide at ≈ 17.9, pushed in by 18.4
+  cut(toBridge, null, BRIDGE_IN);
+  path([[toBridge, BRIDGE_IN], [toTransistor, BRIDGE]], { from: "go", to: "go" });
+  cut(toTransistor, null, TRANSISTOR_IN);
+  path([
+    [toTransistor, TRANSISTOR_IN],
+    [t.decoupe - 0.07, TRANSISTOR],
+    [t.milliers + 0.1, BARS],
+    [t.transfo - 0.1, TRANSFORMER],
+    [t.coeur - 0.1, HEART],
+    [END, HEART2],
+  ], { from: "go", to: "go" });
+
+  // « Le secteur est redressé » : the wave comes in from the pins and turns straight at the bridge
+  st(t.secteur - 0.05, 0.45, { flow: 0.4 }, "sine.out"); // a thread, not a rope
+  st(t.commandes, END - 0.2 - t.commandes, { flow: 0.6 }, "sine.inOut"); // the hand-over value (acte2b), unseen as it grows
+  D.chip("chip-pont", null, 96, 500, t.redresse - 0.3, toTransistor - 0.18); // gone before the cut
+
+  // « Un transistor le découpe » : the tab looks steady, the tight bars leave it
+  now(t.decoupe, { chop: 1 });
+  punch(t.decoupe, 0.06);
+  D.chip("chip-transistor", null, 96, 500, t.transistor, t.milliers + 0.3);
+
+  // « …vers un transformateur » : the bars run into the windings
+  D.chip("chip-transfo", null, 96, 500, t.transfo, t.commandes - 0.2);
+
+  // « Et aux commandes… le cœur : le contrôleur » : the chip lights, its track to the transistor too; the rest recedes
+  st(t.coeur, 0.35, { heart: 1 }, "power2.out");
+  st(t.coeur, 0.6, { room: 0.25 }, "sine.inOut");
+  D.chip("chip-controleur", null, 96, 500, t.controleur, END - 0.16);
+  punch(t.controleur, 0.06, { hold: 0.18, down: 0.4 });
+
+  void A; // anchors kept for a chip that follows its part (none needed: the chips hold the top slot while the camera glides)
 }
