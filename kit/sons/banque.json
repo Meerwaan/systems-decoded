@@ -1475,6 +1475,7 @@
     },
     {
       "id": "078-balai-brosse",
+      "inutilisable": "cassé : 0,12 s, aucun niveau mesuré (fabrication du 14/12) — ne pas reprendre ; à refaire si un film le demande (retouche 2 du 078, 15/12)",
       "duree": 1.5,
       "prompt": "A car wiper arm caught by a spinning car-wash brush: a hard plastic thwack, rubber blade snapping and scraping against the glass, close, isolated, no music",
       "famille": "sujet",
