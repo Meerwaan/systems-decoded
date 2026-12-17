@@ -18,27 +18,30 @@ const T = (x, y, z) => ({ tx: x, ty: y, tz: z });
 const WHOLE = VIEW.whole;
 // (retouche 15/12: el 16 → 28 — from higher, the rear shell leaving along +z falls DOWN and out of the frame instead of
 // flying at the lens, blurred, under « ON L'OUVRE »)
-const WHOLE2 = { ...WHOLE, d: 28.2, az: -38, el: 32 };
+const WHOLE2 = { ...WHOLE, d: 27, az: -34, el: 44 }; // passe 4: nearer, and from higher (el 32 → 44): the rear shell drops out under the caption, never flies blurred across it
 // the fan, once the cascade is out: from above and nearly square to the axis, so the parts fall down the frame; the
 // inside on ≈ 80 % of the width, the rear shell low (no caption between « l'ouvre » and « Le secteur »)
 // (retouche 15/12: d 38 → 30, the parts were ≈ 5 % of the width each; az −8 → −28: swinging to −8 brought the rear shell back
 // to the middle of the frame — kept round at −28 it leaves bottom right and stays out)
 // (retouche 2, 15/12: the transformer in the middle of the fan, the parts grown, the rear shell dropping out — plan.js EXPLODE.
 // Seen three quarters and lower (el 30), centred on the fan; it opens wide (FAN_W, d 40) then the camera pushes in on it (FAN).)
-const FAN_W = { ...VIEW.exploded, ...T(-1.3, 21.5, 6.2), d: 40, az: -27, el: 31, fov: 30, shift: 100, side: 10, dof: 0 };
-const FAN = { ...FAN_W, d: 35.5, az: -23, el: 29 };
+// (passe 4: side −35 → −15 — the fan between the 53 px crop and x 905)
+const FAN_W = { ...VIEW.exploded, ...T(-1.3, 21.5, 6.2), d: 40, az: -27, el: 31, fov: 30, shift: 100, side: -15, dof: 0 };
+const FAN = { ...FAN_W, d: 37, az: -23, el: 29 };
 // the parts the voice names (world.js, set by the decor on its planches)
 // a dive from the fan to the bridge measured 100 °/s and smeared the frame: cut in on it instead (the same part, the
 // same side), and glide slowly while the wave turns straight there; then cut to the transistor in the breath
-const BRIDGE_IN = { ...VIEW.bridge, d: 12.5, az: -5, el: 22 };
-const BRIDGE = { ...VIEW.bridge, d: 10.6, az: -15, el: 19 };
-const TRANSISTOR_IN = { ...VIEW.transistor, d: 9.2, az: -48, el: 18 };
-const TRANSISTOR = { ...VIEW.transistor, dof: 6 }; // it keeps moving toward the bars: a lighter lens
+const BRIDGE_IN = { ...VIEW.bridge, d: 15.4, az: -5, el: 22 }; // passe 4: the parts grew (plan.js EXPLODE), the close-ups step back
+const BRIDGE = { ...VIEW.bridge, d: 13.1, az: -15, el: 19 };
+const TRANSISTOR_IN = { ...VIEW.transistor, d: 14, az: -48, el: 18 };
+// (passe 4: aimed between the transistor and the transformer, a step back: the chopped pulses leave its middle pin and run
+// to the primary INSIDE the frame, not out by its bottom edge)
+const TRANSISTOR = { ...VIEW.transistor, ...T(1.6, 21.6, 5.6), d: 14, az: -40, el: 24, shift: 0, side: 0, dof: 6 };
 // along the tight bars, from the transistor toward the transformer (« des dizaines de milliers de fois par seconde »)
-const BARS = { ...VIEW.transistor, ...T(-1.2, 22.75, 6.9), d: 11, az: -18, el: 20, shift: 420, side: 60 }; // retouche: the transformer above the captions (22.6)
+const BARS = { ...VIEW.transistor, ...T(-1.2, 22.75, 6.9), d: 13, az: -18, el: 20, shift: 420, side: 60 }; // retouche: the transformer above the captions (22.6)
 const TRANSFORMER = { ...VIEW.transformer, shift: 200 }; // retouche: its windings above the captions
-const HEART = { ...VIEW.heart, d: 7.2, az: -22 }; // 37° from the transformer, not 45
-const HEART2 = { ...VIEW.heart, d: 7.8, az: -28, el: 33 }; // the same way round, a touch back: the chip and its track
+const HEART = { ...VIEW.heart, d: 9.5, az: -22 }; // 37° from the transformer, not 45
+const HEART2 = { ...VIEW.heart, d: 10.3, az: -28, el: 33 }; // the same way round, a touch back: the chip and its track
 
 export default function acte2({ D, world }) {
   const { tl, st, now, cut, path, punch } = D;
@@ -63,7 +66,7 @@ export default function acte2({ D, world }) {
   /* ── « Alors… » : the cut is invisible (act 1 hands VIEW.whole over, the bedroom lit, the rings beating) ── */
   cut(t.toopen, SET.SCENE, WHOLE, {
     ...STAGED, see: 0, explode: 0, flow: 0, chop: 0, gate: 1, burst: 1, heart: 0, buzz: 0,
-    whine: 1, mood: 1, cable: 1, unplug: 0, reach: 0, touch: 0, pull: 0, hot: 0, smoke: 0, charge: 99,
+    whine: 1, mood: 1, cable: 1, unplug: 0, reach: 0, touch: 0, pull: 0, hot: 0, smoke: 0, dread: 0, charge: 99,
   });
   st(t.toopen, 0.45, { ring: "+=1.1" }, "none"); // the last rings run out as they fade (never frozen)
   st(t.toopen + 0.12, 0.3, { whine: 0 }, "power2.out"); // the silence of the sentence
@@ -77,7 +80,7 @@ export default function acte2({ D, world }) {
   path([[t.toopen, WHOLE], [t.ouvre - 0.04, WHOLE2]], { from: "go", to: "rest" });
 
   /* ── « …on l'ouvre » : the cascade, ON the word ── */
-  st(t.ouvre, 1.2, { explode: 1 }, "none"); // each part runs power3.out on its own turn (plan.js explodeOf)
+  st(t.ouvre, 0.95, { explode: 1 }, "none"); // each part runs power3.out on its own turn (plan.js explodeOf)
 
   /* ── one glide: the fan, then the parts the voice names ── */
   const toBridge = t.secteur - 0.13; // the cut in on the bridge, in the breath before « Le secteur »
@@ -101,8 +104,7 @@ export default function acte2({ D, world }) {
   D.chip("chip-pont", null, 96, 500, t.redresse - 0.3, toTransistor - 0.18); // gone before the cut
 
   // « Un transistor le découpe » : the tab looks steady, the tight bars leave it
-  now(t.decoupe, { chop: 1 });
-  punch(t.decoupe, 0.06);
+  now(t.decoupe, { chop: 1 }); // (passe 4: no punch here — it burnt the tab)
   D.chip("chip-transistor", null, 96, 500, t.transistor, t.milliers + 0.3);
 
   // « …vers un transformateur » : the bars run into the windings

@@ -8,35 +8,51 @@
 //     2.80  back on the charger, close: `hot` ripples on « feu » and dies        « Tu penses au feu. »
 //     4.1   the camera backs off round the rings (scale)                        « Ce sifflement ? »
 //     5.65  the shell turns to glass: the green packets on the rings' beat       « C'est souvent son mode économie. »
-// THE PROMISE: the hand comes in and stops a centimetre off the shell (6.62), a second angle as it hesitates (8.92).
-// THE SCENE: the phone 98 → 99 (10.22) · the skirting, the rings faster and the camera pushing into them (11.86) · the pillow,
-//   the head rising (13.48) · down the cable to the charger, VIEW.whole reached at rest on toopen (14.60 → 15.96).
+// THE PROMISE (passe 5, no hand): the charger slides one notch out of its socket on « débrancher » (6.62), a second angle (8.92).
+// THE SCENE: the phone 98 → 99 (10.22) · the skirting, the rings faster and the camera pushing into them (11.86) · from the bed's
+//   edge, through the nightstand, the charger far off (13.48: you listen; no head) · down the cable to the charger, VIEW.whole
+//   reached at rest on toopen (14.60 → 15.96).
 // `ring` runs "none" without a jump: 2.0 /s, then 3.5 /s from « s'accentue »'s cut — 38 on toopen (acte2 goes on from 38).
 import { setAct } from "@kit/overlay.js";
 import { POSE0, VIEW, STAGED } from "./world.js";
 
 const P = { side: 0, roll: 0, drift: 0.3, dof: 0 };
 // the hook's slide: from POSE0, a little closer and further round (never d ≤ 17: the rings would graze the lens)
-const HOOK_END = { d: 20.5, az: -37, el: 0 };
+const HOOK_END = { d: 26.5, az: -47, el: -9 }; // passe 5: a slow push round the front, the charger vibrating (`whine`). Was, passe 4: { d 38.5, az −104 }: a slow push and turn along the skirting, the charger drifting toward the centre (toward −93 it left by the left edge)
 // the bed, from the skirting: the sleeper's head on the pillow under the title card, the lamp lit above the table, the charger's
 // cable rising up the table's corner on the left (the match: what it feeds). From the bed's side the table hides the socket.
-const BED = { ...P, tx: 60, ty: 48, tz: 25, d: 112, az: -60, el: -3, fov: 34, shift: -420 };
-const BED_END = { d: 106, az: -66, el: -2 };
+// (passe 4: wide, from the room on the window side: the lamp lit on its nightstand, the sleeper's head on the pillow against its
+// glow (≤ 1/5 of the frame), the duvet, and the charger small at the skirting below — the whole sentence in one picture.
+// From the foot of the bed the head was a dark ball on a dark headboard.)
+// (passe 5: a touch higher (el 8) — the lamp lit on its nightstand (lamp 0.7: it no longer burns), the pillow striped by the
+// street lamp's bands, the duvet; no head on screen; the phone and the charger's cable at the left)
+const BED = { ...P, tx: 60, ty: 48, tz: 26, d: 205, az: -64, el: 8, fov: 34, shift: -300, side: 200 }; // side: the bed off the buttons column
+const BED_END = { d: 194, az: -68, el: 7 };
 // the charger close (VIEW.near), under the title card; then backing off round the rings, then in again as the shell turns glass
 const NEAR = VIEW.near;
 // the hand, from its side (VIEW.hand, az −70): it comes in from up and right and stops a centimetre off the shell
 // (retouche 15/12: longer lens, further back — the hand, nearer the lens than the charger, read as half the frame at d 36 fov 34;
 // at d 52 fov 23 the charger keeps its size and the hand shrinks to ≤ 1/3)
-const HAND = { ...VIEW.hand, tx: 0.3, ty: 20.8, tz: 3.2, d: 52, az: -66, el: 12, fov: 23, shift: 90 };
-// « Lequel ? »: a second angle on the hesitating hand, from the front left, higher (never closer than d 30: the hand is smooth)
-const HAND2 = { ...P, tx: 0.8, ty: 21.4, tz: 3.6, d: 47, az: -34, el: 24, fov: 22, shift: 70 }; // retouche: same lens trick
+// (passe 4: wider, from the window side, the lamp behind — the hand ≤ 1/4 of the frame; the picture pushed right (side −220)
+// so the forearm leaves by the right edge, the bed's side, and its end never shows)
+// (passe 5: NO HAND on screen. « débrancher »: the charger, seen from the side, slides one notch out of its socket (`pull` 1.4:
+// the pins show between the shell and the plate, still in their holes); « Lequel ? »: a second angle, the charger held there)
+// (passe 6: « débrancher » IN PROFILE, at the wall's skin, from the window side: the charger comes right out (`pull` 3.6) and its
+// brass pins catch the raking light between the shell and the plate)
+const HAND = { ...P, tx: 0.3, ty: 20.6, tz: 4.2, d: 35, az: -84, el: 3, fov: 34, shift: 110, side: 0 };
+const HAND2 = { ...P, tx: 0.5, ty: 20.5, tz: 2.8, d: 30, az: -40, el: 14, fov: 34, shift: 60, side: 0 };
 // the phone, its screen (VIEW.phone, further: « 98 % » whole in the frame)
 const PHONE = { ...VIEW.phone, tx: 27, d: 36 };
 // the skirting again (POSE0's side), wider, then pushing into the rings as they speed up
 const PLINTHE = { ...P, tx: 0.4, ty: 21, tz: 3, d: 36, az: -58, el: -4, fov: 36, shift: 140 };
 // the bed again, from the skirting (BED, closer): the head on the pillow lifts toward the socket. (VIEW.pillow, from above the
 // pillow, kept the head as a dark blur in the corner: the raised head did not read — planche p3, 14.2 s.)
-const PILLOW = { ...BED, tx: 66, ty: 54, tz: 27, d: 96, az: -62, el: -2, shift: -230, side: 120 }; // side: the head off the buttons column
+// (passe 5: no head — the shot is YOURS: from the bed's edge by the pillow (camera ≈ (64, 51, 26)), through the open side of
+// the nightstand, the charger in its socket far off, small, its rings beating: you are the one listening)
+// (passe 6: FROM THE PILLOW, the camera behind and above it (≈ (143, 111, 49)): the pillow sharp along the bottom, the charger far off in
+// its socket, its rings beating. No line from the pillow's height clears the nightstand's top: `table` 0 takes it, its lamp and
+// the phone out of the frame for this shot only — the lamp still lights)
+const PILLOW = { ...P, tx: 0.5, ty: 20.5, tz: 3, d: 175, az: 72, el: 31, fov: 27, shift: 260, side: 0 };
 // from above, the charger and its cable's loop on the lit parquet, diving down to the charger whole (VIEW.whole)
 const CABLE = { ...P, tx: 3, ty: 23, tz: 6, d: 64, az: -20, el: 42, fov: 34, shift: 0 };
 const WHOLE = VIEW.whole;
@@ -69,10 +85,10 @@ export default function acte1({ D }) {
   path([[0, POSE0], [tBed - 0.02, HOOK_END]]);
   punch(t.siffle, 0.06, { hold: 0.14, down: 0.22 }); // let go before the cut (1.22)
 
-  cut(tBed, null, BED, { ...L_ROOM });
+  cut(tBed, null, BED, { ...L_ROOM, lamp: 0.7 }); // passe 5: the shade no longer burns under the title card
   path([[tBed, BED], [tNear - 0.02, BED_END]]);
 
-  cut(tNear, null, NEAR, { ...L_CHARGER });
+  cut(tNear, null, NEAR, { ...L_CHARGER, lamp: 1 });
   path([
     [tNear, NEAR],
     [t.ce - 0.05, { d: 21, az: -33, el: 7 }],
@@ -82,27 +98,27 @@ export default function acte1({ D }) {
   ]);
   st(t.feu - 0.1, 0.28, { hot: 0.4 }, "power2.out");
   st(t.feu + 0.3, 0.55, { hot: 0 }, "sine.inOut"); // gone by 4.25
+  st(t.feu - 0.1, 0.25, { dread: 1 }, "power2.out"); st(t.feu + 0.75, 0.3, { dread: 0 }, "sine.inOut"); // the fire imagined, gone before « Ce sifflement ? »
   punch(t.feu, 0.06);
   st(t.eco - 0.25, 0.4, { see: 1 }, "sine.inOut"); // glass on « économie »: the packets inside, on the rings' beat
   punch(t.eco, 0.05, { hold: 0.18, down: 0.35 });
 
   /* ── the promise ── */
-  cut(tHand, null, HAND, { see: 0, hot: 0, reach: 0, touch: 0 });
+  cut(tHand, null, HAND, { see: 0, hot: 0, dread: 0, reach: 0, touch: 0, pull: 0 });
   path([
     [tHand, HAND],
-    [t.debrancher, { d: 46, az: -61, el: 11 }],
-    [tHand2 - 0.02, { d: 44.5, az: -59 }],
+    [t.debrancher, { d: 33.5, az: -87, el: 3.5 }],
+    [tHand2 - 0.02, { d: 32.5, az: -88 }],
   ]);
-  st(6.8, t.debrancher - 0.06 - 6.8, { reach: 1 }, "power2.out"); // a centimetre off the shell on « débrancher »
+  st(t.debrancher - 0.3, 0.45, { pull: 3.6 }, "power2.out"); // passe 6: out on « débrancher », the brass pins in the light (was a notch, 1.4)
+  st(t.debrancher + 0.1, 0.35, { whine: 0 }, "sine.out"); // unplugged, it no longer whines
   punch(t.debrancher, 0.05, { hold: 0.12, down: 0.3 });
 
   cut(tHand2, null, HAND2, {});
-  path([[tHand2, HAND2], [tPhone - 0.02, { d: 44, az: -27, el: 22 }]]);
-  st(t.lequel - 0.08, 0.18, { reach: 0.88 }, "power2.out"); // it hesitates
-  st(t.lequel + 0.12, 0.35, { reach: 1 }, "sine.inOut");
+  path([[tHand2, HAND2], [tPhone - 0.02, { d: 28.5, az: -33, el: 15 }]]);
 
   /* ── the scene ── */
-  cut(tPhone, null, PHONE, { reach: 0, ...L_PHONE });
+  cut(tPhone, null, PHONE, { reach: 0, pull: 0, whine: 1, ...L_PHONE });
   path([[tPhone, PHONE], [t.plein, { tx: 27.5, d: 33, az: -23, el: 35 }], [tPlinthe - 0.02, { tx: 28, d: 31.5, az: -18, el: 34 }]]);
   st(tPhone, 0.4, { screen: 1 }, "sine.out");
   now(t.plein - 0.02, { charge: 99 });
@@ -111,11 +127,10 @@ export default function acte1({ D }) {
   path([[tPlinthe, PLINTHE], [t.accentue, { d: 27, az: -50, el: -3 }], [tPillow - 0.02, { d: 21, az: -43, el: -2, shift: 120 }]]);
   punch(t.accentue, 0.06);
 
-  cut(tPillow, null, PILLOW, { ...L_ROOM });
-  path([[tPillow, PILLOW], [tCable - 0.02, { d: 90, az: -67, el: -1 }]]);
-  st(t.tu, 0.7, { wake: 1 }, "power2.inOut");
+  cut(tPillow, null, PILLOW, { ...L_ROOM, table: 0 });
+  path([[tPillow, PILLOW], [tCable - 0.02, { d: 167, az: 71.3, el: 30.6 }]]); // a slow push toward the charger (no head, no `wake`)
 
-  cut(tCable, null, CABLE, { ...L_CHARGER });
+  cut(tCable, null, CABLE, { ...L_CHARGER, table: 1 });
   path([
     [tCable, CABLE],
     [t.chargeur + 0.3, { tx: 1.5, ty: 22, tz: 5, d: 37, az: -35, el: 24 }],
