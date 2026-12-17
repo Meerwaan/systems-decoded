@@ -158,3 +158,18 @@ Un dossier ouvert chaque soir à 20 h : @systemesdecodes
 Toi : sur ton tableau électrique, tu lis 30 mA… ou rien ?
 
 #electricite #differentiel #bricolage #securite #commentcamarche
+
+## Relevé du 17/12 (19 h 37, capture de Merwan)
+
+| Réel d'essai | Fichier | Vues |
+| --- | --- | --- |
+| CR04 Lac-Mégantic | le film publié, identique | 163 (8 jours) |
+| CR05 Air Transat | le film publié, identique | 135 (7 jours) |
+| 037 parachute | le film publié, identique | 157 (≈ 26 h) |
+| 064 autorotation | la coupe, titre-choc dans l'image | 1 817 |
+| 059 canon à neige | la coupe, titre-choc dans l'image | 8 531 |
+| HS04 porte-avions (hors liste) | — | 8 149 |
+
+**Ce que ça dit** : les trois films republiés tels quels plafonnent à ≈ 150 vues, ce qui ressemble à un doublon reconnu et bridé par Instagram. Les deux coupes font 12 à 60 fois plus. Attention : le 059 et le 064 avaient déjà leur titre-choc à l'origine ; ce qui différait de l'original, c'est la coupe (film plus court, arrêté sur la question du commentaire). Seulement cinq points, mais l'écart est trop grand pour être du hasard. **Règle** : plus de film identique en réel d'essai ; chacun reçoit une première image différente de l'original. Changer les métadonnées ne sert à rien : Instagram reconnaît la vidéo à l'image et au son.
+
+**L'outil (17/12)** : `npm run reel-essai -- 004 --titre "Impossible de|*lâcher* le fil" --jusqua 5.95` → `renders/004-differentiel-essai.mp4` : la coupe sur la question du commentaire + un titre-choc dans la zone haute jusqu'à la fin de l'accroche, sous 30 Mio. Aucun crédit, aucune 3D, ≈ 2 min de calcul. Un film qui a déjà son titre-choc : `--sans-titre` (la coupe seule). Le titre ne dit que des mots de l'accroche.
