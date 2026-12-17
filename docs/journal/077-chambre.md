@@ -97,3 +97,26 @@ Fait (chambre.js seul, API et ancres intactes, `reach`/`touch`/`wake` dans le te
 
 ## Retouche du 15/12
 - 66,5 et 14 : le profil rose se lisait comme un masque à 270 px → la tête roule de ≈ 117° sur son axe crâne-menton (`head.rotation.z` −0,06 → 2,04, relevée de 1,6) : le visage part dans l'oreiller, vers +x ; on voit l'arrière de la tête et les cheveux sombres. Vérifié 14,0 (`.cache/planches/077/retouche/fin1.jpg`, `ver3.jpg`) et 66,5 (`fin1.jpg`) : plus de visage. Reste : une petite tache de peau (l'oreille, désormais côté caméra) sous les cheveux à 14 ; les mèches posées sur l'oreiller sont maintenant en l'air côté +x (hors champ dans les plans vérifiés).
+
+---
+
+## Passe 4 — 17/12 (« on perd en qualité… on devient paresseux ») · planches dans le scratchpad de session (`p4a…p4-final.jpg`), 13 images lues
+
+Avant (MP4 rendu, 0,04 · 1,5 · 3 · 8,5 · 9,5 · 14,5 · 58 · 62) : tout baigne dans un voile beige ; le mur lin derrière la prise aussi clair que le chargeur ; la dormeuse un œuf brun ; les mains roses, lisses, énormes.
+
+Fait (`chambre.js` seul, API, ancres, signature d'`update` intactes, rien alloué dans `update`) :
+- **`keyed(m, k, rim, kp)`** : tout matériau de la pièce prend la clé du studio (directionnelles) à `k`, les lampes (spots, points) à `kp` ; `rim` ajoute un liseré chaud venu d'un point derrière (contre-jour, Fresnel × orientation, `viewMatrix`). Murs `key` 0,26 → 0,07 (côtés 0,05), haut assombri dès 60 (`top` [60, 215, 0,12]), plinthe 0,55 → 0,2, parquet 0,3 → 0,13 ; lit, draps, tête de lit 0,1 ; chêne, laque, livres, céramique 0,16 ; **la plaque de la prise du 075 à 0,4** (patch à l'exécution sur cette instance, 075 intact) : le chargeur blanc, à pleine clé, est la chose la plus claire du cadre.
+- Lampe : `spill` plus serré (0,62 → 0,5 rad, pénombre 1), visé à droite de la prise (6, 20) ; `spill` 0,8 ×, `up` 0,7 ×, `glowL` 0,55 ×. **Les bandes du lampadaire ramenées sur le mur de la prise** (`STREET_DIR` local (0,78, −0,5, −0,37) au lieu de `STREET.dir`, `STREET_K` 1,5 → 2,1) : on les voit en 1,5 derrière la lampe et en contre-champ (az −70).
+- **Dormeuse** : matières à part (`skinS`, cheveux, t-shirt : clé 0,05, lampes 0,22–0,45, liseré venu du mur éclairé au-dessus de la tête de lit, `RIM_BED`) ; tête roulée à 1,85 (le visage dans l'oreiller) ; **une vraie oreille** (plaque en forme d'oreille + hélix en tube : un C qui prend la lumière ; l'essai avec une conque sombre se lisait comme un œil) ; nez, arcade, menton ajoutés (cachés dans l'oreiller à ce roulis) ; cheveux dégagés de l'oreille ; tête de lit plus claire (0xb3a690) pour que la tête s'y découpe. **Le bras pendant est retiré** (de la plinthe il se lisait comme un pouce géant devant la tête ; `buildSleeperArm` gardé).
+- **Main** : doigts affinés (r 0,9 → 0,78…0,66, pouce 1,18 → 1,06), clé 0,48 + liseré chaud de la lampe (`RIM_LAMP`), diffusion rouge réduite (`SKIN_U.x` 0,55 → 0,3), peau 0xc9a89e.
+- Essais de pose à 0,04 (non appliqués, `world.js`) : B (d 44, az −70) 13 % éclairé, D 3 %, E 14 %, **E2 `{ tx: 3, ty: 22, tz: 3, d: 24, az: -66, el: 0, fov: 48, shift: -150 }` 28 %** : le pied de table laqué et les bandes derrière, mais le lit ne se lit pas.
+
+**Encore un cran dessous, franchement :**
+- 0,04 et 3 s : le mur est maintenant sombre derrière un chargeur blanc, avec la flaque chaude à sa droite — mais POSE0 et le plan de 3 s sont si serrés que **la chambre n'entre pas dans le cadre** : le lieu ne s'y lit pas encore. C'est le cadrage des actes (voir ci-dessous).
+- 14,5 : une tête sombre, cheveux et oreille découpés — on lit « une tête », pas encore tout de suite « quelqu'un qui dort » ; le cadre `PILLOW` (acte 1) la coupe en haut à gauche, sans oreiller clair dessous. Le visage reste une boule de sphères : la tête doit rester petite (≤ 1/5 du cadre) et en contre-jour.
+- 58, 62 : la main se lit mieux (contre-jour, liseré, doigts plus fins) mais reste lisse de près : **à cadrer à un quart du cadre au plus** ; à 62 l'extrémité de l'avant-bras (boule de peau) touche le bord droit.
+
+**À changer ailleurs (passe 4) :**
+- `acte1.js` (ou `world.js` `POSE0`, au choix de l'acte) : l'accroche a besoin d'un plan où la chambre entre derrière le chargeur ; candidat mesuré : `{ ...P, tx: 3, ty: 22, tz: 3, d: 24, az: -66, el: 0, fov: 48, shift: -150, dof: 0 }` (28 % éclairé, bandes et pied de table derrière), ou garder POSE0 et faire de 1,5 s (`BED`) le plan du lieu dès 0,6 s.
+- `acte1.js` `PILLOW` : reculer et baisser la tête dans le cadre (`d: 130, shift: -150`) pour que la tête, l'oreille et l'oreiller clair tiennent entiers, à ≤ 1/5 du cadre.
+- Actes 1 et 3 (« débrancher » 8–9,5 s, « effleure-le » 58 s, « pareil » 62 s) : la main à un quart du cadre au plus (`d` ≥ 60 sur `VIEW.hand`, ou `fov` plus large) ; à 62, l'avant-bras ne doit pas toucher le bord.

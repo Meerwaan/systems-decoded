@@ -133,6 +133,8 @@ npm run srt     -- L01                         sous-titres et chapitres horodat�
 npm run compil  -- C01 [--draft]               compilation YouTube 16:9 : nos courts rendus + une voix neuve (docs/recette-compil.md)
 npm run phone   -- 003                         copie du film sous 30 Mio (renders/<ep>-iphone.mp4), pour l'envoyer au téléphone par la conversation
 npm run coupe   -- 003                         version TikTok (pilote 26/11) : le film arrêté sur la question du commentaire, sans like/abo/boucle (renders/<ep>-tiktok.mp4)
+npm run eclate  -- E01 film [--draft]          le format « éclaté » (17/12) : un objet seul, 20-25 s en boucle, sans voix ; planche : `planche --draft --zones --at 0,2.4,4` (docs/recette-eclate.md)
+npm run reel-essai -- 004 --titre "Ligne 1|*mot* ligne 2" --jusqua 5.95   réel d'essai Instagram d'un film publié : coupe + titre-choc, jamais le fichier identique (≈ 150 vues de plafond) → renders/<ep>-essai.mp4 < 30 Mio
 npm run social  [-- --out <dossier>] [--only facebook|stories|youtube]   stories, bannière YouTube, post Facebook (scripts/social.mjs)
 npm run pont    -- L06 [--video <id>] [--out <dossier>] [--textes]   le pont Instagram → YouTube d'un long : liens de la bio, stories J-1/J0/J+2 (visuels), légendes des courts liés, épinglé, relevés (renders/pont-<dossier>/)
 npm run chrono  -- 012 <étape> | stop | agent <nom> --jetons N … | jauge --session N --hebdo N   chronomètre de la fabrication
@@ -179,7 +181,7 @@ L'histoire de ces règles (tarif du 13/10, essai turbo, bancs, échec du 018) : 
 
 `kit/` est le moteur partagé (plateau, matières, overlays, `direct.js`, `blocks.js`, `figure.js`, `details.js`) ; un acte n'écrit que `st`, `shot`, `cut` (pose complète), `tl` sur des instants lus dans le script. Options `LOOK` dans `world.js` (`{ dof: 8, air: 0, finish: 1 }` sur un court) : `dof` **aux seuls gros plans**, toute autre pose dit `dof: 0` ; une option n'entre que si la planche avant / après montre un gain net à 270 px. Détail et pièges : `docs/memoire/kit-et-plateau.md`.
 
-**La barre, c'est le 064** (Merwan, 07/12 : « ma meilleure vidéo… un banger total » ; « que ce soit banger tout le temps et que ça s'améliore à chaque fois ») : un héros reconnu, plein et peint, sous une vraie lumière (soleil bas, contre-jour), dans un vrai lieu ; le néon seulement pour ce qui change d'état ; les rayons X seulement pour voir dedans. Chaque court se compare à `docs/standard/064-planche*.jpg` avant les actes et avant le rendu, et ne recule pas : `docs/standard-064.md` (les huit points), à lire par l'architecte, les décors, le décorateur, les actes et le chef de production.
+**La barre, c'est le 064** (Merwan, 07/12 : « ma meilleure vidéo… un banger total » ; « que ce soit banger tout le temps et que ça s'améliore à chaque fois ») : un héros reconnu, plein et peint, sous une vraie lumière (soleil bas, contre-jour), dans un vrai lieu ; le néon seulement pour ce qui change d'état ; les rayons X seulement pour voir dedans. Chaque court se compare à `docs/standard/064-planche*.jpg` avant les actes et avant le rendu, et ne recule pas : `docs/standard-064.md` (les huit points), à lire par l'architecte, les décors, le décorateur, les actes et le chef de production. **Jamais de recul (17/12, après le 076 : « on devient paresseux »)** : « un cran sous le 064 » n'est plus une issue — on reprend, ou Merwan l'apprend avant le brouillon ; `npm run camera` ✗ (plus de 10 % d'image quasi fixe, ou une plage fixe de 1,5 s) bloque le brouillon ; jamais un membre sans corps ni une main « pâte à modeler » en gros plan ; l'accroche montre le lieu dès la première seconde (`docs/standard-064.md` → « Jamais de recul »).
 
 **Pour que ça ne fasse jamais amateur** et **net et fluide** : `docs/memoire/regles-image.md`, à lire par tout agent de décor, de décorateur ou d'acte. L'essentiel : le sujet est le plus lisible du cadre (sombre **sur un halo**, ou clair sur sombre ; jamais sombre sur sombre) ; un mécanisme de trois quarts, jamais de face ; une coupe se pose quelques images **avant** sa phrase ; le mécanisme suit **la voix** ; plus d'un quart de tour en une seconde est une **coupe** ; ce qui ne sert pas au plan est **invisible**. Un rendu ne se livre pas avec une image parasite non voulue (`qa`).
 
@@ -222,6 +224,7 @@ Des longs de 9 à 14 minutes, 16:9, numérotés `L01`, `L02`… — « un vrai r
 | monter un acte | `docs/recette-actes.md`, `docs/<ep>-actes.md`, `docs/<ep>-actes-maj.md` |
 | le son d'un court (banque `kit/sons/`, `npm run sons`, `monteur-son`) | `docs/recette-son.md` |
 | habiller un décor | `docs/recette-decorateur.md` (catalogue `kit/lib/details.js`) |
+| passer un film dans Blender en rendu « schéma » (pièce nommée en avant, coupes craie, halo ; pilote 079 du 17/12) | `docs/recette-blender-schema.md`, `kit/blender/sdb/schema.py` |
 | réutiliser un décor | `docs/catalogue.md` (vignettes `docs/catalogue/`, promotions `docs/catalogue-promotions.md`), puis `docs/memoire/dossiers-*.md` |
 | les règles d'image | `docs/memoire/regles-image.md` ; le kit et ses pièges : `docs/memoire/kit-et-plateau.md` |
 | préparer une séance voix, une reprise, un banc | `docs/memoire/script-et-voix.md` (table des balises) ; l'histoire : `docs/memoire/voix-historique.md` |
@@ -241,4 +244,5 @@ Des longs de 9 à 14 minutes, 16:9, numérotés `L01`, `L02`… — « un vrai r
 | le format « Compte à rebours » (CRnn : un vrai jour à la seconde en ≈ 65 s, une narratrice, pilotes en réels d'essai Instagram) | `docs/recette-compte-a-rebours.md` |
 | les passes « scale » du 21/10 | `docs/scale/` |
 | emmener Instagram vers les longs YouTube (bio, stories de lien, légendes, mesure) | `docs/recette-pont-instagram-youtube.md`, `npm run pont`, `metrics/pont.json` |
+| le format court « éclaté » (Enn : l'objet seul qui s'ouvre et se referme en 20-25 s, sans voix, TikTok et Shorts, en plus du film de 20 h) | `docs/recette-eclate.md` |
 | un fait sourcé | `docs/faits/<ep>-*.md` et `<ep>-contre-verification.md` |

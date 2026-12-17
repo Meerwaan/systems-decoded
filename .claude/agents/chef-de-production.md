@@ -42,4 +42,6 @@ Avant chaque vague : `get_usage` (outil `mcp__ccd_session_mgmt__get_usage`, à c
 
 ## Ton message final, quinze lignes au plus
 
+**Jamais de recul (17/12)** : un plan « un cran sous le 064 » ne passe pas au brouillon — tu le reprends (sans plafond de passes), ou tu t'arrêtes et tu le dis avec l'image ; `npm run camera` ✗ bloque aussi le brouillon ; jamais un membre sans corps ni une main « pâte à modeler » en gros plan (`docs/standard-064.md` → « Jamais de recul »).
+
 Où en est le dossier (fait / reste) ; les fichiers livrés ; les plans un cran en dessous ; ce qui attend Merwan (la question, en une phrase) ; la jauge et les jetons d'agents du dossier ; « EN FILE : … » si tu t'es arrêté sur la jauge.
