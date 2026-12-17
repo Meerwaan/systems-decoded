@@ -15,14 +15,9 @@ import { ROOT } from "./lib/env.mjs";
 import { tool } from "./lib/ffmpeg.mjs";
 import { loadEpisode, schedule } from "./lib/episode.mjs";
 
-export function coupe(dir, { apres = "comment", marge = 0.6 } = {}) {
+/** Where the cut lands (shared with reel-essai.mjs): the end frame, the audio fade, the last words. */
+export function coupePoint(dir, { apres = "comment", marge = 0.6 } = {}) {
   const name = path.basename(dir);
-  const src = path.join(ROOT, "renders", `${name}.mp4`);
-  const out = path.join(ROOT, "renders", `${name}-tiktok.mp4`);
-  if (!fs.existsSync(src)) throw new Error(`Rendu introuvable : ${src} (npm run render -- ${name.slice(0, 3)})`);
-  const ffmpeg = tool("ffmpeg");
-  if (!ffmpeg) throw new Error("ffmpeg introuvable");
-
   const ep = loadEpisode(dir);
   const sched = schedule(ep);
   const beat = sched.beats.find((b) => b.id === apres);
@@ -39,6 +34,19 @@ export function coupe(dir, { apres = "comment", marge = 0.6 } = {}) {
   // the sound fades after the last word, never over it (0.35 s at most)
   const fadeAt = Math.max(lastWord + 0.02, end - 0.35);
   const fade = Math.max(0.05, end - fadeAt);
+  const words = beat.words?.map((w) => w.t).slice(-6).join(" ") ?? "";
+  return { name, fps, end, fade, lastWord, words, duration: sched.duration };
+}
+
+export function coupe(dir, opts = {}) {
+  const name = path.basename(dir);
+  const src = path.join(ROOT, "renders", `${name}.mp4`);
+  const out = path.join(ROOT, "renders", `${name}-tiktok.mp4`);
+  if (!fs.existsSync(src)) throw new Error(`Rendu introuvable : ${src} (npm run render -- ${name.slice(0, 3)})`);
+  const ffmpeg = tool("ffmpeg");
+  if (!ffmpeg) throw new Error("ffmpeg introuvable");
+  const { fps, end, fade, lastWord, words, duration } = coupePoint(dir, opts);
+  const sched = { duration };
 
   const r = spawnSync(
     ffmpeg,
@@ -57,7 +65,6 @@ export function coupe(dir, { apres = "comment", marge = 0.6 } = {}) {
   );
   if (r.status !== 0) throw new Error(`ffmpeg a échoué (${r.status})`);
   const mb = fs.statSync(out).size / 1048576;
-  const words = beat.words?.map((w) => w.t).slice(-6).join(" ") ?? "";
   console.log(
     `\n  ${name} · version TikTok : ${end.toFixed(1)} s au lieu de ${sched.duration.toFixed(1)} s (−${Math.round((1 - end / sched.duration) * 100)} %)` +
       `\n  dernier mot : « …${words} » à ${lastWord.toFixed(2)} s, tenue ${(end - lastWord).toFixed(2)} s` +
