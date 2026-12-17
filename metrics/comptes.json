@@ -659,12 +659,24 @@
       "instagram": {
         "abonnes": 43000,
         "approx": true,
-        "videos": 84
+        "videos": 85
       },
       "tiktok": {
-        "abonnes": 2707,
+        "abonnes": 2708,
         "likes": 28600,
-        "videos": 85
+        "videos": 86
+      }
+    },
+    "2026-12-17": {
+      "tiktok": {
+        "abonnes": 2710,
+        "likes": 28700,
+        "videos": 87
+      },
+      "instagram": {
+        "abonnes": 43000,
+        "approx": true,
+        "videos": 86
       }
     }
   }
