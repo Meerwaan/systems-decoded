@@ -32,3 +32,10 @@ Consigne (15/12) : de l'architecte à la PORTE AVANT LE BROUILLON (planche 6 ins
 - En cours : render --draft puis qa --file.
 - Moi : fin.js WIDE_A az -84 → -79, point 68.5 az -76 → -73 (la main pendante sortait en haut à droite à 66,6 ; reste un liseré dans la bande rognée à 66,5). Re-brouillon + qa : ✓ voix calée (0 ms), ✓ aucune image parasite, -14,02 LUFS, oreille ✓, éclairé 1re s 70 %, heurté 50,3 s (21,9) · 21,3 (16,7).
 - PLANCHE BROUILLON : .cache/planches/077/brouillon/brouillon-vs-064.jpg (0,04 · 18,42 · 30,6 · 48 · 52,5 · 60,5 · 60,81 · 66,5 au-dessus du 064). ARRÊT ≈ 09:35 UTC, jauge 80/72 : attend le go de Merwan pour render final, qa, cover --gpu, phone. Jetons d'agents ≈ 2,74 M (14 agents).
+
+## Reprise du 17/12 au soir (après « on devient paresseux », sur le 076)
+- Passe 4 : chambre.js (nuit, dormeuse en silhouette, mains) + chargeur.js (`whine` vit, `dread` « feu » imaginé, éclaté sur l'axe des broches ×1,3 à ×2,5, TO-220 reconnu, impulsions). Retoucheur p4 : « À changer ailleurs » appliqués, accroche dans le lieu.
+- Passe 5 : plus de mains ni de tête à l'écran (le kit ne sait pas les rendre beaux) ; « débrancher » = `pull` ; « tu tends l'oreille » = vue depuis l'oreiller.
+- Passe 6 : vraie nuit (lumière froide du volet, lampe seule chaude), coque blanc franc, une image par phrase (profil broches 8,8 · plongée `shimmer` 58 · fiche serrée 61), couette lisible.
+- Moi : transistor 20,3 s (clearcoat de `bridgeBody` 0,55 → 0,18, languette mate, qKey 0,18, kLight 3,6) ; arc du crépitement en filament ink fin (était un zigzag orange plat).
+- camera ✓ 0 %, 27 coupes ; check ✓ ; qa : voix 0 ms, -14,02 LUFS, éclairé 52 % ; ✗ parasite 60,87 s = l'étincelle voulue sur « crépitement ». Rendu 23:11, couverture, iphone (30,4 Mo). Ancien rendu : scratchpad 077/077-avant-reprise.mp4.
