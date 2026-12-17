@@ -56,7 +56,7 @@ const XC = C[2] + 5.5; // the middle of the exploded view along z
 // of the low bed and the sleeper's head on the pillow; the lamp's warm pool on the wall; the rings of the whine already beating
 // (signal). PROVISIONAL (set on stubs: .cache/planches/077/architecte/): the planche of the four, after the sets and the
 // dressing, chooses it — candidate C (three quarters, close, the shell lit) is the safe one for « éclairé ».
-export const POSE0 = { tx: 0.3, ty: 20.5, tz: 3, d: 24, az: -44, el: -2, fov: 36, shift: -150, side: 0, roll: 0, drift: 0, dof: 0 }; // C4 (chef, 15/12) : chargeur entier de trois quarts bas, 69 % éclairé ; A1 (az −91) montrait les anneaux par la tranche
+export const POSE0 = { tx: 0.5, ty: 21, tz: 3, d: 28, az: -52, el: -10, fov: 34, shift: -80, side: 0, roll: 0, drift: 0, dof: 0 }; // passe 5 (17/12): the charger BIG (≈ 50 % of the width), whole, three quarters, a touch from below, on its socket plate against the dark wall, under the title card; 56 % éclairé (planche p5-b). Was, passe 4 (17/12): the camera on the parquet against the wall (−22, 12, 2.5), from the window side, looking up along the skirting: the charger ≈ 38 % of the width, the open nightstand and the bed's lit edge behind it (« À côté de ton lit »), 26 % éclairé. (C4, d 24 az −44: a cube on a wall, no room)
 
 export const FIRST = {
   set: SET.SCENE,
@@ -64,6 +64,7 @@ export const FIRST = {
   room: 1, //      the room's light: 1 the bedroom at night as lit (lamp, street) … 0.3 a dim backdrop (the autopsy). Never 0
   lamp: 1, //      the bedside lamp, on its dimmer: the shade lit, its warm pool on the wall and the table (0–1)
   street: 1, //    the street lamp's bands through the shutter, on the back wall and the floor (0–1)
+  table: 1, //     passe 6: the nightstand, its lamp and the phone in the frame (1) or out of it (0: « Tu tends l'oreille », seen from the pillow — the lamp still lights)
   wake: 0, //      the sleeper: 0 asleep, the head on the pillow … 1 the head raised, listening (« tu tends l'oreille »)
   charge: 98, //   the phone's battery, in % (98 → 99 → 100): its screen shows it, the header's « Batterie » reads it
   screen: 0.5, //  the phone's screen lit (0 off … 1 full): it lights the cable's end and the table's top
@@ -87,6 +88,8 @@ export const FIRST = {
   heart: 0, //     THE CONTROLLER lit (veille, 0 … 1) and its track to the transistor: the heart of the exploded view and of act 3
   hot: 0, //       the shell too hot (signal, 0 … 1): a signal glow that ripples on the shell (the « feu » of the hook at ≤ 0.4; full in « trop chaud »)
   smoke: 0, //     a wisp of smoke from the pins' side and a small spark at the socket's face (0 … 1): « odeur, crépitement »
+  shimmer: 0, //   passe 6: the air above the shell trembles (heat haze, ink, never a glow; 0 … 1): « tiède » 0.5, « trop chaud » 1
+  dread: 0, //     « tu penses au feu »: the fire imagined (signal glow under/behind the charger, a backlit wisp, an ember at the plug), reversible
   cable: 1, //     the USB-C cable in the charger (1) or gone (0: the charger alone in the socket)
   unplug: 0, //    the cable's phone end: 0 in the phone … 1 off it, fallen down the table's front (« seul dans la prise »)
   /* ── the ear (#ear, main.js: the top slot) ── */
@@ -121,15 +124,15 @@ export const VIEW = {
   // the charger whole, plugged, three quarters, calm, on the lamp's pool (« Alors… »)
   whole: { ...P, ...T(0.5, 20.5, 3.2), d: 30, az: -42, el: 14, fov: 30, shift: 0 },
   // the exploded charger along +z (« …on l'ouvre »): every part reads, the controller the most lit; ≥ 60 % of the width
-  exploded: { ...P, ...T(-2.1, 21.7, 7.5), d: 32, az: -20, el: 40, fov: 30, shift: 0 },
+  exploded: { ...P, ...T(-1.3, 21.5, 6.2), d: 38, az: -23, el: 29, fov: 30, shift: 100, side: -35 },
   // close on the bridge (« redressé »), on the transistor (« Un transistor le découpe »), on the transformer, on THE CONTROLLER
-  bridge: { ...P, ...CLOSE, ...T(-4.8, 22.1, 5.0), d: 11, az: -10, el: 20, fov: 30, shift: 0 },
-  transistor: { ...P, ...CLOSE, ...T(2.0, 24.0, 5.6), d: 8, az: -40, el: 16, fov: 30, shift: 0 },
+  bridge: { ...P, ...CLOSE, ...T(-4.6, 22.1, 5.0), d: 13.6, az: -10, el: 20, fov: 30, shift: 0 },
+  transistor: { ...P, ...CLOSE, ...T(2.33, 22.75, 5.33), d: 12.5, az: -40, el: 16, fov: 30, shift: -60, side: -90 },
   // (retouche 15/12: the transformer now stands in the middle of the fan, plan.js EXPLODE — target moved with it, same framing)
-  transformer: { ...P, ...CLOSE, ...T(-1.4, 21.25, 7.1), d: 12, az: 15, el: 25, fov: 30, shift: 0 },
-  heart: { ...P, ...CLOSE, ...T(-2.6, 18.3, 5.4), d: 7, az: -30, el: 30, fov: 30, shift: 0 },
+  transformer: { ...P, ...CLOSE, ...T(-1.4, 21.25, 7.1), d: 14.2, az: 15, el: 25, fov: 30, shift: 0 },
+  heart: { ...P, ...CLOSE, ...T(-1.65, 18.3, 5.4), d: 9.2, az: -30, el: 30, fov: 30, shift: 0 },
   // the transformer big, LOW in the frame (the giant figure or the ear stands above it, y < 790; the part in y 800–1160)
-  transformerLow: { ...P, ...T(-1.4, 21.25, 7.1), d: 13, az: 15, el: 18, fov: 30, shift: -300 },
+  transformerLow: { ...P, ...T(-1.4, 21.25, 7.1), d: 15.3, az: 15, el: 18, fov: 30, shift: -300 },
   // the charger in X-ray, the cable and the phone in the same frame (« plus ta batterie se remplit, moins il donne »)
   xray: { ...P, ...T(12, 36, 18), d: 80, az: -20, el: 35, fov: 36, shift: 0 },
   // the charger in X-ray, close, alone in the socket (« Seul dans la prise »), lower in the frame (the « 0,1 » above it)
@@ -145,13 +148,13 @@ export const VIEW = {
 /** What a cut to the AUTOPSY sets (no bench: the bedroom recedes around the charger), whatever came before.
  *  `explode`, `see`, `flow`, `chop`, `gate`, `burst`, `ring`, `buzz`, `heart`, `charge` are the act's. */
 export const BENCHED = {
-  room: 0.3, lamp: 0.7, street: 0.4, wake: 0, screen: 0.3, reach: 0, touch: 0, pull: 0, whine: 0, hot: 0, smoke: 0,
+  room: 0.3, lamp: 0.7, street: 0.4, table: 1, wake: 0, screen: 0.3, reach: 0, touch: 0, pull: 0, whine: 0, hot: 0, smoke: 0, dread: 0, shimmer: 0,
   cable: 1, unplug: 0, ear: 0, cad: 0, gaps: 0, mood: 0, gel: 0, fx: -2.1, fy: 20.5, fz: 6.5, fs: 12,
 };
 /** What a cut to the STORY sets: the bedroom at night, everything solid and whole.
  *  `wake`, `charge`, `screen`, `reach`, `touch`, `pull`, `ring`, `whine`, `hot`, `smoke`, `cable`, `unplug` are the act's. */
 export const STAGED = {
-  room: 1, lamp: 1, street: 1, explode: 0, see: 0, flow: 0.3, chop: 1, gate: 1, burst: 1, buzz: 0, heart: 0,
+  room: 1, lamp: 1, street: 1, table: 1, shimmer: 0, explode: 0, see: 0, flow: 0.3, chop: 1, gate: 1, burst: 1, buzz: 0, heart: 0,
   ear: 0, cad: 0, gaps: 0, mood: 1, gel: 0, fx: C[0], fy: C[1], fz: C[2], fs: 10,
 };
 
@@ -163,36 +166,42 @@ export function buildWorld(stage) {
   if (chambre.env) { scene.environment = chambre.env; scene.environmentIntensity = 0.5; } // the bedroom's panorama in every reflection, if the decor builds one
   stage.grade.gel.set(0xff5b2e);
 
-  const RP = { room: 1, lamp: 1, street: 1, wake: 0, charge: 98, screen: 0.5, reach: 0, touch: 0, pull: 0, hot: 0, mood: 0 };
+  const RP = { room: 1, lamp: 1, street: 1, table: 1, wake: 0, charge: 98, screen: 0.5, reach: 0, touch: 0, pull: 0, hot: 0, mood: 0 };
   // 075's socket, every number at rest (no plug: its plug and cord are hidden by chambre.js)
   const SP = { pull: 0, explode: 0, half: 0, heat: 0, melt: 0, burst: 0, arc: 0, spray: 0, flick: 0, flow: 0, wear: 0, soot: 0, tug: 0, room: 1, mood: 0 };
   const CP = {
-    pull: 0, explode: 0, see: 0, flow: 0, chop: 0, gate: 0, burst: 0, ring: 0, whine: 0, buzz: 0, heart: 0, hot: 0, smoke: 0,
+    pull: 0, explode: 0, see: 0, flow: 0, chop: 0, gate: 0, burst: 0, ring: 0, whine: 0, buzz: 0, heart: 0, hot: 0, smoke: 0, dread: 0, shimmer: 0,
     cable: 1, unplug: 0, room: 1, mood: 0,
   };
+  // passe 6 (17/12, « tout est brun-beige » next to the 064): a real night — the house grade without its warm highlights, firmer
+  // blacks; the whites of the charger clear, the shadows cool. The lamp stays the one warm thing (chambre.js)
+  Object.assign(stage.grade, { contrast: 1.26, pivot: 0.34, saturation: 0.95, vignette: 0.26 });
+  stage.grade.highlights.setRGB(0, 0.002, 0.006);
+  stage.grade.shadows.setRGB(-0.012, -0.002, 0.016);
 
   return {
     chambre, chargeur,
     /** Every frame (and several times per frame: it depends on S and `time` only — nothing allocated). */
     apply(S, time) {
       const px = stage.pixelScale();
-      RP.room = S.room; RP.lamp = S.lamp; RP.street = S.street; RP.wake = S.wake; RP.charge = S.charge; RP.screen = S.screen;
+      RP.room = S.room; RP.lamp = S.lamp; RP.street = S.street; RP.table = S.table; RP.wake = S.wake; RP.charge = S.charge; RP.screen = S.screen;
       RP.reach = S.reach; RP.touch = S.touch; RP.pull = S.pull; RP.hot = S.hot; RP.mood = S.mood;
       chambre.update(RP, time, px);
       SP.room = S.room;
       chambre.prise.update(SP, time, px);
       CP.pull = S.pull; CP.explode = S.explode; CP.see = S.see; CP.flow = S.flow; CP.chop = S.chop; CP.gate = S.gate;
       CP.burst = S.burst; CP.ring = S.ring; CP.whine = S.whine; CP.buzz = S.buzz; CP.heart = S.heart; CP.hot = S.hot;
-      CP.smoke = S.smoke; CP.cable = S.cable; CP.unplug = S.unplug; CP.room = S.room; CP.mood = S.mood;
+      CP.smoke = S.smoke; CP.dread = S.dread; CP.shimmer = S.shimmer; CP.cable = S.cable; CP.unplug = S.unplug; CP.room = S.room; CP.mood = S.mood;
       chargeur.update(CP, time, px);
       Object.assign(stage.focus, { x: S.fx, y: S.fy, z: S.fz, scale: S.fs });
       stage.grade.gelAmount = S.gel;
       setMood(stage, S.mood, S.mood * 0.25);
-      // the night (to judge on the real sets): the key a soft warm-neutral on the hero (as if the lamp), a warm rim (the lamp
-      // behind), a cool low fill (the street); the hemisphere almost off — the room is lit by its lamp, never by the studio
-      stage.lights.rim.color.set(0xffc890); stage.lights.rim.intensity = 0.9;
-      stage.lights.fill.color.set(0xc8d4e0); stage.lights.fill.intensity = 0.12;
-      stage.lights.key.color.set(0xfff0e2); stage.lights.key.intensity = 2.2;
+      // the night: the key a clean white on the hero (passe 6: was warm 0xfff0e2 — the charger read cream), a cold rim (the
+      // street, behind; was the lamp's 0xffc890), a cool low fill; the hemisphere almost off — the room is lit by its lamp and
+      // the street, never by the studio
+      stage.lights.rim.color.set(0xc4d4ff); stage.lights.rim.intensity = 1.1;
+      stage.lights.fill.color.set(0xc0cee6); stage.lights.fill.intensity = 0.12;
+      stage.lights.key.color.set(0xf6f8ff); stage.lights.key.intensity = 2.1;
       stage.lights.hemi.intensity = 0.06;
       scene.fog.density = 0.00002;
     },
