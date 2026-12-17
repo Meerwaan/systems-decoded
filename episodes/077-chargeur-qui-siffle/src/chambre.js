@@ -39,8 +39,11 @@ const WZ0 = WINDOW.z[0], WZ1 = WINDOW.z[1], WY0 = WINDOW.sill, WY1 = WINDOW.sill
 const REV = 20; // the left wall's thickness: the window's reveal
 const SHADE_BOT = LAMP.at[1] + LAMP.h - LAMP.shade.h, SHADE_TOP = LAMP.at[1] + LAMP.h;
 const BULB = [LAMP.at[0], SHADE_BOT + 7, LAMP.at[2]];
-const STREET_DIR = new THREE.Vector3(...STREET.dir).normalize();
-const STREET_K = 1.5; // the street lamp through the slits (decay 0: irradiance = K × cos)
+// pass 4: the bands steered from the window onto the socket's wall (plan.js STREET.dir put them far right, behind the bed): the
+// close-ups of the hook read « a bedroom at night, a shutter » on the wall behind the charger
+const STREET_DIR = new THREE.Vector3(0.78, -0.5, -0.37).normalize();
+void STREET;
+const STREET_K = 2.5; // passe 6: was 2.1 — the street is now the cold light of the night (blue-white), it carries the room // the street lamp through the slits (decay 0: irradiance = K × cos)
 const LAMP_K = 46; // the lamp's cones (decay 1.2)
 const KEY_DIR = new THREE.Vector3(-30, 52, 38).normalize(); // kit/lib/stage.js: where the studio key stands
 const SLAT = { pitch: 7.2, gap: 1.5, bottomGap: 5 }; // the roller shutter: slats, the slits between them, the gap left at the sill
@@ -156,9 +159,9 @@ function oakTex(seed) {
 function paintTex(seed) {
   const r = rng(seed);
   return canvasTex(1024, 1024, (g, W, Hh) => {
-    g.fillStyle = "rgb(214,201,180)";
+    g.fillStyle = "rgb(170,176,186)"; // passe 6: a cool grey (was a warm linen 214,201,180: « tout est brun-beige »)
     g.fillRect(0, 0, W, Hh);
-    blots(g, W, Hh, r, 420, [30, 150], [0.02, 0.05], "236,226,208", "170,156,136");
+    blots(g, W, Hh, r, 420, [30, 150], [0.02, 0.05], "196,202,212", "128,134,146");
   });
 }
 /** The paint's relief (grey): the roller's stipple — what the raking lamp reads. */
@@ -220,8 +223,8 @@ function hairTex(seed) {
  *  the edges of the fingers), and the creases drawn in object space: the palm's lines (SK_PALM, palmGeo's frame) and the
  *  joints' folds (SK_FINGER, a phalanx's frame: its joint at z 0, its back +y). One uniform for all of them: x the edge
  *  scatter, y the lamp-through glow on the silhouette (follows the lamp), z the overall warm scatter. */
-const SKIN_U = { value: new THREE.Vector3(0.55, 0.05, 0.0) };
-const SKIN_COL = 0xd4aa9f; // pass 2 was 0xa98a80: under the warm lamp it went plastic brown
+const SKIN_U = { value: new THREE.Vector3(0.3, 0.05, 0.0) }; // pass 4: x 0.55 → 0.3 (the red scatter saturated the hand orange)
+const SKIN_COL = 0xc9a89e; // pass 2 was 0xa98a80: under the warm lamp it went plastic brown
 function skinMat(color, kind = "") {
   const m = new THREE.MeshPhysicalMaterial({
     color, roughness: 0.46, metalness: 0, sheen: 0.2, sheenRoughness: 0.55, sheenColor: new THREE.Color(0xf0c8bc), envMapIntensity: 0.4,
@@ -338,9 +341,9 @@ function chambreEnv() {
   for (let j = 0; j < Hh; j++) for (let i = 0; i < Wd; i++) {
     const phi = ((i + 0.5) / Wd - 0.5) * 2 * Math.PI, lat = ((j + 0.5) / Hh - 0.5) * Math.PI;
     d.set(Math.cos(phi) * Math.cos(lat), Math.sin(lat), Math.sin(phi) * Math.cos(lat));
-    let r = 0.022, g = 0.016, b = 0.011;
+    let r = 0.012, g = 0.015, b = 0.02; // passe 6: the dark is cool (was 0.022, 0.016, 0.011)
     if (d.y > 0.55) { r *= 0.45; g *= 0.45; b *= 0.45; }
-    else if (d.y < -0.2) { r = 0.03; g = 0.018; b = 0.009; }
+    else if (d.y < -0.2) { r = 0.014; g = 0.015; b = 0.018; }
     if (d.z > 0.6) { r *= 0.5; g *= 0.5; b *= 0.5; }
     const la = Math.max(0, d.dot(lampD)), po = Math.max(0, d.dot(poolD));
     const s3 = Math.pow(la, 260) * 2.6 + Math.pow(la, 14) * 0.1, s1 = Math.pow(po, 10) * 0.09;
@@ -350,7 +353,7 @@ function chambreEnv() {
       const m = smooth(-e, e, y - WY0) * smooth(-e, e, WY1 - y) * smooth(-e, e, z - WZ0) * smooth(-e, e, WZ1 - z);
       const f = (((y - WY0) / SLAT.pitch) % 1 + 1) % 1;
       const slit = f < SLAT.gap / SLAT.pitch || y < WY0 + SLAT.bottomGap ? 1 : 0.04;
-      r += m * slit * 0.9; g += m * slit * 0.8; b += m * slit * 0.62;
+      r += m * slit * 0.62; g += m * slit * 0.74; b += m * slit * 0.95; // passe 6: the street is cold
     }
     const o = (j * Wd + i) * 4;
     data[o] = h(r);
@@ -374,6 +377,44 @@ const LIGHTS = THREE.ShaderChunk.lights_fragment_begin.replace(
   "getDirectionalLightInfo( directionalLight, directLight );\n\t\tdirectLight.color *= uKey;",
 );
 const WORLD_POS = "#include <begin_vertex>\n  vSdW = (modelMatrix * vec4(transformed, 1.0)).xyz;";
+/* pass 4 (17/12, « on ne distingue rien, tout baigne dans du beige »): the night. Every material of the room but the hero takes
+   the studio's directional lights (key, rim, fill) cut to `k` — the room is lit by its lamp and the street, never by the studio;
+   the white charger (chargeur.js, full key) is the brightest thing in the frame. `rim`: a lit edge from a point light behind the
+   thing (the lamp, the lit wall above the bed) — the contre-jour that cuts a hand, a profile, hair out of the dark. */
+const LIGHTS_K = THREE.ShaderChunk.lights_fragment_begin.replace(
+  "getDirectionalLightInfo( directionalLight, directLight );",
+  "getDirectionalLightInfo( directionalLight, directLight );\n\t\tdirectLight.color *= uKeyK;",
+).replace("getPointLightInfo( pointLight, geometryPosition, directLight );", "getPointLightInfo( pointLight, geometryPosition, directLight );\n\t\tdirectLight.color *= uKeyP;")
+  .replace("getSpotLightInfo( spotLight, geometryPosition, directLight );", "getSpotLightInfo( spotLight, geometryPosition, directLight );\n\t\tdirectLight.color *= uKeyP;");
+const RIM_LAMP = { pos: { value: new THREE.Vector3() }, col: { value: new THREE.Vector4(0, 0, 0, 2.5) } };
+const RIM_BED = { pos: { value: new THREE.Vector3() }, col: { value: new THREE.Vector4(0, 0, 0, 3.2) } };
+function keyed(m, k, rim = null, kp = 1) {
+  const prev = m.onBeforeCompile;
+  const tag = prev === THREE.Material.prototype.onBeforeCompile ? "plain" : m.customProgramCacheKey();
+  m.userData.keyK = { value: k };
+  m.userData.keyP = { value: kp };
+  m.onBeforeCompile = (s, r) => {
+    if (prev !== THREE.Material.prototype.onBeforeCompile) prev.call(m, s, r);
+    s.uniforms.uKeyK = m.userData.keyK;
+    s.uniforms.uKeyP = m.userData.keyP;
+    let f = "uniform float uKeyK, uKeyP;\n" + s.fragmentShader.replace("#include <lights_fragment_begin>", LIGHTS_K);
+    if (rim) {
+      s.uniforms.uRimPos = rim.pos;
+      s.uniforms.uRimCol = rim.col;
+      f = "uniform vec3 uRimPos; uniform vec4 uRimCol;\n" + f.replace("#include <lights_fragment_end>", `#include <lights_fragment_end>
+  {
+    vec3 rV = normalize(vViewPosition);
+    vec3 rL = normalize((viewMatrix * vec4(uRimPos, 1.0)).xyz + vViewPosition);
+    float rF = pow(1.0 - clamp(dot(normal, rV), 0.0, 1.0), uRimCol.w);
+    float rD = smoothstep(-0.1, 0.6, dot(normal, rL)) * smoothstep(0.35, -0.35, dot(rL, rV));
+    reflectedLight.directDiffuse += uRimCol.rgb * rF * rD * (0.35 + 0.65 * diffuseColor.rgb);
+  }`);
+    }
+    s.fragmentShader = f;
+  };
+  m.customProgramCacheKey = () => tag + "-keyed" + (rim ? (rim === RIM_LAMP ? "-rimL" : "-rimB") : "");
+  return m;
+}
 const HOLE_R = SOCKET75.box.r;
 /**
  * A lit surface of the room (paint, skirting, linen, oak). `key`: how much of the studio's directional lights it takes (the lamp
@@ -417,7 +458,7 @@ function roomMat(map, o = {}) {
  *  figure, hair-wide joints (`fwidth`), a satin varnish. Sharp at 15 cm from the lens. */
 function parquetMat(grain) {
   const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4, metalness: 0, envMapIntensity: 0.8 });
-  const u = { uKey: { value: 0.3 }, uGrain: { value: grain }, uFade: { value: new THREE.Vector3(ZF + 20, FAR, 1) } };
+  const u = { uKey: { value: 0.13 }, uGrain: { value: grain }, uFade: { value: new THREE.Vector3(ZF + 20, FAR, 1) } };
   mat.userData.finish = false;
   mat.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, u, SHARED);
@@ -441,7 +482,8 @@ float sdJoint = 0.0, sdBoard = 0.5;
     float fz = fract(vSdW.z / B), fx = fract(ux / rl);
     vec2 gu = vec2(ux / 150.0 + h1 * 7.0, (0.04 + 0.92 * fz + floor(h2 * 4.0)) * 0.25);
     float gr = texture2D(uGrain, gu).r;
-    vec3 oak = vec3(0.50, 0.275, 0.11) * (0.8 + 0.34 * h1) * vec3(1.0, 0.97 + 0.06 * h3, 0.9 + 0.16 * h3);
+    vec3 oak = vec3(0.30, 0.255, 0.215) * // passe 6: a smoked oak, grey-brown (was 0.50, 0.275, 0.11: orange)
+      (0.8 + 0.34 * h1) * vec3(1.0, 0.97 + 0.06 * h3, 0.9 + 0.16 * h3);
     oak *= mix(0.7, 1.25, gr);
     float e = min(min(fz, 1.0 - fz) * B, min(fx, 1.0 - fx) * rl);
     float fw = max(fwidth(e), 1e-4);
@@ -657,29 +699,52 @@ function buildSleeper(M) {
   // (retouche 15/12: at 270 px the pink profile read as a mask. The head rolls ≈ 117° on its crown-chin axis: the face goes into
   // the pillow and away from the room (+x, down), the back of the head and its dark hair face the charger and the lamp — she is
   // seen from behind, three quarters; lifted 1.6 so the rolled egg rests on the pillow instead of sinking into it)
-  head.rotation.set(0, 0.12, 2.04);
+  // pass 4 (17/12, « un œuf marron »): the face sunk into the pillow (rolled ≈ 106°), THE EAR toward the charger and the camera
+  // (« tu tends l'oreille »): from the skirting one reads dark hair spread on the pillow, the ear shaped and lit at its rim, the
+  // shoulder under the duvet — a sleeper in silhouette, never a lit face (a profile egg read as a mask, then as an egg)
+  head.rotation.set(0, 0.1, 1.85);
   pivot.add(head);
   const add = (parent, geo, mat, cast = true) => { const m = mesh(geo, mat, { cast }); parent.add(m); return m; };
   // the skull and the face: an egg (lateral 7.4, front-back 9.6, crown-chin 10.8)
-  const skull = add(head, new THREE.SphereGeometry(1, 48, 32), M.skin);
+  const skull = add(head, new THREE.SphereGeometry(1, 48, 32), M.skinS);
   skull.scale.set(9.6, 7.4, 10.8);
   // the jaw and the cheek, narrower, toward the chin (+z) and the face (−x)
-  const jaw = add(head, new THREE.SphereGeometry(1, 32, 24), M.skin);
+  const jaw = add(head, new THREE.SphereGeometry(1, 32, 24), M.skinS);
   jaw.scale.set(5.4, 5.6, 5.6);
   jaw.position.set(-4.0, -0.6, 5.0);
   // the nose, the brow: soft bumps on the face's front (−x)
-  const nose = add(head, new THREE.SphereGeometry(1, 20, 14), M.skin);
-  nose.scale.set(1.2, 0.9, 1.7);
-  nose.position.set(-9.2, 0.2, 2.6);
+  const nose = add(head, new THREE.SphereGeometry(1, 20, 14), M.skinS);
+  nose.scale.set(2.1, 0.95, 2.0);
+  nose.position.set(-9.4, 0.0, 2.3);
+  nose.rotation.y = 0.35; // its tip lower than its root
+  const browR = add(head, new THREE.SphereGeometry(1, 24, 14), M.skinS);
+  browR.scale.set(1.5, 4.6, 1.5);
+  browR.position.set(-8.7, 0, -2.4);
+  const chin = add(head, new THREE.SphereGeometry(1, 24, 16), M.skinS);
+  chin.scale.set(1.6, 2.7, 1.6);
+  chin.position.set(-7.9, 0, 8.2);
   // the ear on the up side (+y), tucked behind the hair
-  const ear = add(head, new THREE.SphereGeometry(1, 20, 14), M.skin);
-  ear.scale.set(2.6, 0.9, 3.4);
-  ear.position.set(0.8, 7.2, 1.2);
-  ear.rotation.set(0, 0.25, 0);
+  // pass 4: « tu tends l'oreille » — THE EAR, shaped: the helix's outline (taller than wide, the lobe narrower), a bevelled plate
+  // flared off the skull, the concha a dark hollow in it; in contre-jour its rim glows (the skin's scatter)
+  const earS = new THREE.Shape();
+  const EO = [[-1.0, -2.6], [0.2, -3.3], [1.5, -3.0], [2.15, -1.8], [2.1, -0.1], [1.55, 1.5], [0.8, 2.6], [0.15, 3.3], [-0.6, 3.1], [-0.95, 2.1], [-0.95, 0.6], [-1.35, -0.8], [-1.5, -1.9]];
+  earS.moveTo(...EO[0]);
+  earS.splineThru(EO.slice(1).concat([EO[0]]).map(([a, b]) => new THREE.Vector2(a, b)));
+  const earG = new THREE.ExtrudeGeometry(earS, { depth: 0.3, bevelEnabled: true, bevelThickness: 0.3, bevelSize: 0.3, bevelSegments: 3, curveSegments: 24 });
+  earG.rotateX(Math.PI / 2); // the shape's plane → x (front-back) × z (crown-chin); its thickness along −y
+  const ear = add(head, earG, M.skinS);
+  ear.position.set(0.9, 8.0, 1.0);
+  ear.rotation.set(0, 0.2, -0.22); // tilted back, flared off the head
+  ear.scale.setScalar(0.9);
+  // the helix: a rolled rim along the top, the back and down to the lobe (a C that catches the edge light — never a ring: a ring
+  // with a dark centre read as an eye)
+  const hx = new THREE.CatmullRomCurve3(EO.slice(0, 8).map(([a, b]) => new THREE.Vector3(a * 0.86, 0.35, b * 0.86)));
+  const helix = add(ear, new THREE.TubeGeometry(hx, 40, 0.42, 10, false), M.skinS);
+  void helix;
   // the hair: a cap over the crown and the back (+x, −z), longer strands spread on the pillow behind
   const hair = add(head, new THREE.SphereGeometry(1, 48, 32), M.hair);
-  hair.scale.set(10.0, 7.9, 11.7);
-  hair.position.set(2.5, 0.15, -0.5);
+  hair.scale.set(10.0, 7.7, 11.7);
+  hair.position.set(3.0, 0.15, -0.5);
   for (const [x, z, sx, sz, ry] of [[6, -9, 5.5, 9, 0.5], [9, -4, 4.5, 10, -0.2], [3, -12, 6, 6, 1.1], [10.5, 3, 3.5, 8, -0.5]]) {
     const s = add(head, new THREE.SphereGeometry(1, 24, 12), M.hair);
     s.scale.set(sx, 1.4, sz);
@@ -731,7 +796,7 @@ function buildSleeper(M) {
   lock.rotation.set(0.3, 0, 0.2);
   // the neck, from under the jaw to the shoulder (the pivot), and the t-shirt's shoulder going under the duvet
   const nk = taper(4.6, 5.2, 13).rotateX(Math.PI / 2).rotateY(0.35);
-  add(pivot, nk.translate(-3.2, -1.5, -9.5), M.skin);
+  add(pivot, nk.translate(-3.2, -1.5, -9.5), M.skinS);
   const sh = add(pivot, new THREE.SphereGeometry(1, 32, 20), M.shirt);
   sh.scale.set(9, 9.5, 8);
   sh.position.set(1, 2.5, 2);
@@ -744,10 +809,10 @@ function buildSleeper(M) {
 // seen from its back). Here every phalanx hangs on its joint: `curl` folds them.
 const HAND = { thick: 2.6, outline: [[-3.0, -0.3], [3.2, -0.3], [4.3, 5.6], [3.9, 8.5], [1.0, 9.0], [-1.2, 8.8], [-3.9, 7.8], [-4.1, 5.0]] };
 const FINGERS = [
-  { x: 3.0, z: 8.9, bones: [3.9, 2.4, 2.0], r: 0.9, fan: 3 },
-  { x: 1.0, z: 9.3, bones: [4.3, 2.7, 2.1], r: 0.93, fan: 1 },
-  { x: -1.0, z: 9.0, bones: [4.0, 2.5, 2.0], r: 0.88, fan: -4 },
-  { x: -2.95, z: 8.2, bones: [3.1, 1.9, 1.8], r: 0.78, fan: -6 },
+  { x: 2.9, z: 8.9, bones: [4.0, 2.5, 2.0], r: 0.78, fan: 3 }, // pass 4: slimmer (0.9 → 0.78), a finger is never a sausage
+  { x: 0.95, z: 9.3, bones: [4.4, 2.8, 2.1], r: 0.8, fan: 1 },
+  { x: -1.0, z: 9.0, bones: [4.1, 2.6, 2.0], r: 0.76, fan: -4 },
+  { x: -2.85, z: 8.2, bones: [3.2, 2.0, 1.8], r: 0.66, fan: -7 },
 ];
 const CURL = [0.42, 0.58, 0.42];
 const sp = (v, e) => Math.sign(v) * Math.pow(Math.abs(v), e);
@@ -837,7 +902,7 @@ function buildHand(M) {
   hand.add(tb);
   const thumb = [];
   let parent = tb;
-  for (const [L, r] of [[3.4, 1.18], [3.0, 1.04], [2.5, 0.94]]) {
+  for (const [L, r] of [[3.4, 1.06], [3.0, 0.92], [2.5, 0.82]]) {
     const j = new THREE.Group();
     parent.add(j);
     thumb.push(j);
@@ -959,29 +1024,29 @@ function buildSleeperArm(M) {
     return m;
   };
   limb(...ARM.sleeve, M.shirt);
-  limb(...ARM.upper, M.skin);
-  limb(...ARM.fore, M.skin);
+  limb(...ARM.upper, M.skinS);
+  limb(...ARM.fore, M.skinS);
   // the wrist and the palm hanging (its back toward −x, the room), the knuckles at the bottom
   const [W, K] = ARM.palm;
   a.set(...W); b.set(...K); d.subVectors(b, a);
-  const palm = mesh(new THREE.SphereGeometry(1, 28, 18), M.skin, { cast: true });
+  const palm = mesh(new THREE.SphereGeometry(1, 28, 18), M.skinS, { cast: true });
   palm.scale.set(1.15, d.length() * 0.62, 2.2);
   palm.quaternion.setFromUnitVectors(UP, d.clone().normalize().negate());
   palm.position.addVectors(a, b).multiplyScalar(0.5);
   g.add(palm);
-  limb(W, [W[0] - 0.3, W[1] + 2.2, W[2] + 0.5], 1.9, 1.9, M.skin);
+  limb(W, [W[0] - 0.3, W[1] + 2.2, W[2] + 0.5], 1.9, 1.9, M.skinS);
   // the fingers, limp, slightly curled toward the bed (+x); the thumb along the mattress side
   const fz = [-1.65, -0.55, 0.55, 1.6], fl = [5.4, 6.6, 7.0, 6.0];
   for (let i = 0; i < 4; i++) {
     const k0 = [K[0] + 0.1, K[1] + 0.6, K[2] + fz[i] * 0.95];
     const k1 = [k0[0] + 0.5, k0[1] - fl[i] * 0.55, k0[2] + fz[i] * 0.12];
     const k2 = [k1[0] + 1.3, k1[1] - fl[i] * 0.42, k1[2] + fz[i] * 0.05];
-    limb(k0, k1, 0.78, 0.68, M.skin);
-    limb(k1, k2, 0.68, 0.58, M.skin);
+    limb(k0, k1, 0.78, 0.68, M.skinS);
+    limb(k1, k2, 0.68, 0.58, M.skinS);
   }
   const t0 = [W[0] - 0.2, W[1] - 2.2, W[2] - 2.1], t1 = [t0[0] + 0.9, t0[1] - 3.2, t0[2] - 1.3], t2 = [t1[0] + 1.2, t1[1] - 2.4, t1[2] - 0.2];
-  limb(t0, t1, 0.95, 0.8, M.skin);
-  limb(t1, t2, 0.8, 0.66, M.skin);
+  limb(t0, t1, 0.95, 0.8, M.skinS);
+  limb(t1, t2, 0.8, 0.66, M.skinS);
   return g;
 }
 
@@ -1036,12 +1101,12 @@ export function buildChambre() {
   const paint = paintTex(771), stipple = stippleTex(772), oakT = oakTex(773), weave = weaveTex(774), weaveH = weaveTex(775, { channels: 5, pitch: 3 }), hairT = hairTex(776);
   const nf = (m) => { m.userData.finish = false; return m; };
   const M = {
-    wall: roomMat(paint, { key: 0.26, bump: stipple, bumpScale: 1.3, top: [100, 245, 0.18], holes: true }),
-    side: roomMat(paint, { key: 0.26, bump: stipple, bumpScale: 1.3, top: [100, 245, 0.18], color: 0xece4d8 }),
-    ceil: roomMat(null, { key: 0.12, color: 0x4a4540, rough: 0.95 }),
-    reveal: roomMat(paint, { key: 0.26, color: 0xece4d8, top: [100, 245, 0.25] }),
-    skirt: roomMat(null, { key: 0.55, color: 0xeae6dd, rough: 0.42, env: 0.8 }),
-    sill: roomMat(null, { key: 0.4, color: 0xd9d3c8, rough: 0.5 }),
+    wall: roomMat(paint, { key: 0.07, bump: stipple, bumpScale: 1.3, top: [60, 215, 0.12], holes: true }),
+    side: roomMat(paint, { key: 0.05, bump: stipple, bumpScale: 1.3, top: [60, 215, 0.12], color: 0xdde2ea }),
+    ceil: roomMat(null, { key: 0.12, color: 0x3a3e46, rough: 0.95 }),
+    reveal: roomMat(paint, { key: 0.06, color: 0xdde2ea, top: [100, 245, 0.25] }),
+    skirt: roomMat(null, { key: 0.2, color: 0xe6e9ee, rough: 0.42, env: 0.6 }),
+    sill: roomMat(null, { key: 0.4, color: 0xd6dae0, rough: 0.5 }),
     oak: nf(solid(0xc8a27c, { rough: 0.52, coat: 0.25, coatRough: 0.5 })),
     oakDark: nf(solid(0x8c6a4a, { rough: 0.7 })),
     oakBed: nf(solid(0xa68562, { rough: 0.6 })),
@@ -1056,13 +1121,14 @@ export function buildChambre() {
     phoneBand: nf(solid(0x6a6c70, { rough: 0.3, metal: 0.5 })),
     hole: nf(solid(0x070708, { rough: 0.95 })),
     screen: glow(0xffffff, 1),
-    sheet: nf(solid(0xd6cdbf, { rough: 0.95 })),
-    pillow: nf(solid(0xe2dacd, { rough: 0.95 })),
-    duvet: nf(solid(0x8e8374, { rough: 0.95, double: true })),
-    headboard: nf(solid(0x7a6e62, { rough: 0.92 })),
+    sheet: nf(solid(0xcdd2da, { rough: 0.95 })),
+    pillow: nf(solid(0xe0e4ea, { rough: 0.95 })),
+    duvet: nf(solid(0xaab4c4, { rough: 0.95, double: true })), // passe 6: a grey-blue duvet under the cold light (was 0x8e8374, brown: the shape under it did not read)
+    headboard: nf(solid(0x9aa0aa, { rough: 0.92 })), // pass 4: paler linen — the lamp's glow on it is what the head stands against
     skin: skinMat(SKIN_COL),
     skinPalm: skinMat(SKIN_COL, "SK_PALM"),
     skinFinger: skinMat(SKIN_COL, "SK_FINGER"),
+    skinS: skinMat(SKIN_COL), // the sleeper's (pass 4: her own, in silhouette)
     nail: nf(solid(0xf3d6cc, { rough: 0.25, coat: 0.7, coatRough: 0.15 })),
     hair: nf(new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.46, sheen: 0.7, sheenRoughness: 0.35, sheenColor: new THREE.Color(0x7a5238), clearcoat: 0.25, clearcoatRoughness: 0.35, envMapIntensity: 0.5 })),
     lip: nf(solid(0xc47a6e, { rough: 0.4, coat: 0.3, coatRough: 0.3 })),
@@ -1071,15 +1137,26 @@ export function buildChambre() {
     shirt: nf(solid(0x4c4d52, { rough: 0.95 })),
     frame: nf(solid(0xe6e2da, { rough: 0.45 })),
     slat: nf(solid(0x5a564f, { rough: 0.6 })),
-    streetGlow: glow(0xf4dcb8, 0),
+    streetGlow: glow(0xd2defa, 0),
     pages: nf(solid(0xe4dccb, { rough: 0.9 })),
     lacquer: nf(solid(0x2a2725, { rough: 0.4, coat: 0.35, coatRough: 0.3 })),
-    bedSkirt: nf(solid(0xddd3c3, { rough: 0.95, double: true })),
+    bedSkirt: nf(solid(0xc6ccd6, { rough: 0.95, double: true })),
   };
   const covers = new Map();
-  M.bookCover = (col) => { if (!covers.has(col)) covers.set(col, nf(solid(col, { rough: 0.85 }))); return covers.get(col); };
+  M.bookCover = (col) => { if (!covers.has(col)) covers.set(col, keyed(nf(solid(col, { rough: 0.85 })), 0.16)); return covers.get(col); };
   M.sheet.map = weave; M.pillow.map = weave; M.bedSkirt.map = weave; M.duvet.map = weave; M.headboard.map = weaveH; M.hair.map = hairT; M.knit.map = weaveTex(777, { pitch: 2 });
   M.oak.map = oakT; M.oakDark.map = oakT; M.oakBed.map = oakT;
+  // pass 4: the night — the studio's key cut on everything of the room (the bed and its linen almost dark but for the lamp; the
+  // sleeper in silhouette, cut out by the lit wall behind her; the hand in contre-jour, its edge lit by the lamp)
+  for (const k of ["sheet", "headboard", "bedSkirt"]) keyed(M[k], 0.1);
+  keyed(M.duvet, 0.3, RIM_BED);
+  keyed(M.pillow, 0.4, RIM_BED); // passe 6: the pillow reads as a pillow in the foreground of « Tu tends l'oreille » // passe 6: a cold edge on the shoulder and the hip (the street behind): someone sleeps under it
+  for (const k of ["oak", "oakDark", "oakBed", "lacquer", "pages", "ceramic", "frame", "slat"]) keyed(M[k], 0.16);
+  keyed(M.skinS, 0.05, RIM_BED, 0.22); keyed(M.hair, 0.05, RIM_BED, 0.45); keyed(M.shirt, 0.05, RIM_BED, 0.45); keyed(M.lip, 0.05, null, 0.3); keyed(M.lash, 0.05, null, 0.3);
+  for (const k of ["skin", "skinPalm", "skinFinger", "nail"]) keyed(M[k], 0.48, RIM_LAMP);
+  keyed(M.knit, 0.3, RIM_LAMP);
+  RIM_LAMP.pos.value.set(...BULB);
+  RIM_BED.pos.value.set(250, 150, 30); // passe 6: behind the bed seen from the window side (the shoulder, the hip lined); was the lamp's scallop above the headboard
   M.screen.map = screenAtlas();
   M.screen.map.repeat.set(1, 1 / 3);
   M.screen.toneMapped = true;
@@ -1113,9 +1190,9 @@ export function buildChambre() {
   down.shadow.normalBias = 0.05;
   down.shadow.camera.near = 2;
   down.shadow.camera.far = 200;
-  const spill = new THREE.SpotLight(0xffc28a, 0, 0, 0.62, 0.85, 1.2);
+  const spill = new THREE.SpotLight(0xffdcb8, 0, 0, 0.42, 0.9, 1.2); // passe 6: tighter, paler (was 0xffc28a, 0.5, 1): the halo round the charger, dark beyond
   spill.position.set(BULB[0] - 6, BULB[1] - 4, BULB[2] + 2);
-  spill.target.position.set(-4, 16, 0);
+  spill.target.position.set(6, 20, 0);
   spill.castShadow = true;
   spill.shadow.mapSize.setScalar(1024);
   spill.shadow.bias = -0.0003;
@@ -1133,7 +1210,7 @@ export function buildChambre() {
   /* ── the street lamp ── */
   const winC = new THREE.Vector3(W0 - 10, (WY0 + WY1) / 2, WZC);
   const streetHome = winC.clone().addScaledVector(STREET_DIR, -700);
-  const street = new THREE.SpotLight(0xf2dcc0, 0, 0, 0.17, 0.1, 0);
+  const street = new THREE.SpotLight(0xc2d4ff, 0, 0, 0.17, 0.1, 0); // passe 6: cold (was 0xf2dcc0)
   street.position.copy(streetHome);
   street.target.position.copy(winC).addScaledVector(STREET_DIR, 200);
   street.castShadow = true;
@@ -1157,7 +1234,11 @@ export function buildChambre() {
   group.add(buildBed(M));
   const sleeper = buildSleeper(M);
   group.add(sleeper.pivot);
-  group.add(buildSleeperArm(M));
+  // passe 5 (17/12): no painted head on screen — the sleeper is the shape under the duvet (shoulder, hip), never a face or hair
+  sleeper.pivot.visible = false;
+  // pass 4: the arm hanging over the bed's edge is gone — from the skirting (1.5, 14.5) it read as a giant pale thumb in front
+  // of the head; the sleeper is hair, an ear, a shoulder under the duvet (buildSleeperArm kept for a later framing)
+  void buildSleeperArm;
 
   /* ── the hand ── */
   const hand = buildHand(M);
@@ -1177,6 +1258,11 @@ export function buildChambre() {
   prise.group.traverse((o) => {
     if (o.isMesh && o.material && o.material.color && !Array.isArray(o.material) && o.material.color.getHex() === 0x2b2d30) o.visible = false;
   });
+
+  // pass 4: the socket's plate is not the hero — at night it takes the studio key at 0.4 (the white charger stays the brightest)
+  const priseMats = new Set();
+  prise.group.traverse((o) => { if (o.isMesh && o.material && !Array.isArray(o.material)) priseMats.add(o.material); });
+  for (const m of priseMats) keyed(m, 0.4);
 
   const A = {
     socket: anchor(group, 0, CHARGER.axis[1], 1),
@@ -1207,14 +1293,18 @@ export function buildChambre() {
       SHARED.uDim.value = 0.3 + 0.7 * room;
       // the lamp: its shade, its bulb, its three cones (a warm point that stays when the room recedes)
       const lp = clamp01(P.lamp) * (0.45 + 0.55 * room);
-      M.shadeOut.emissiveIntensity = 1.1 * lp;
-      M.shadeIn.emissiveIntensity = 1.8 * lp;
+      M.shadeOut.emissiveIntensity = 0.45 * lp; // passe 5: 1.1 burnt the shade white under the title card (1.22–2.6 s)
+      M.shadeIn.emissiveIntensity = 1.1 * lp;
       setGlow(M.bulb, 2.0 * lp);
       SKIN_U.value.y = 0.05 + 0.07 * lp; // the lamp through the skin's edges
       down.intensity = 0.9 * LAMP_K * lp;
-      spill.intensity = LAMP_K * lp;
-      up.intensity = 0.55 * LAMP_K * lp;
-      glowL.intensity = 0.7 * LAMP_K * lp;
+      spill.intensity = 0.8 * LAMP_K * lp;
+      up.intensity = 0.7 * LAMP_K * lp;
+      glowL.intensity = 0.55 * LAMP_K * lp;
+      // pass 4: the contre-jour edges (the hand against the lamp; the sleeper against the lit wall above her bed)
+      RIM_LAMP.col.value.set(1.7 * lp, 1.08 * lp, 0.62 * lp, 2.4);
+      const stR = clamp01(P.street) * (0.35 + 0.65 * room);
+      RIM_BED.col.value.set(1.3 * stR, 1.5 * stR, 1.9 * stR, 2.2); // passe 6: cold, from the street (was the lamp's, warm)
       // the street lamp, through the slits; its edges softened with the studio key's softbox (075's sun)
       const st = clamp01(P.street) * (0.35 + 0.65 * room);
       street.intensity = STREET_K * st;
@@ -1227,6 +1317,9 @@ export function buildChambre() {
         street.position.addScaledVector(keyOff, 0.6);
       }
       setGlow(M.streetGlow, 1.3 * st);
+      // passe 6: the nightstand, the lamp and the phone out of the frame for the shot from the pillow (their lights stay)
+      const tb = P.table === undefined || P.table > 0.5;
+      table.visible = lamp.visible = phone.visible = tb;
       // the phone: its standby screen, its light on the table and the cable's end
       const sc = clamp01(P.screen);
       M.screen.color.setScalar(1.25 * sc);
@@ -1238,7 +1331,8 @@ export function buildChambre() {
       sleeper.pivot.rotation.set(0.3 * w, -0.22 * w, 0.12 * w);
       // THE HAND: off-frame at reach 0; at reach 1 by the charger — the three gestures blended by `touch`; it follows `pull`
       const r = clamp01(P.reach), tch = Math.max(0, Math.min(2, P.touch));
-      hand.root.visible = r > 0.001;
+      hand.root.visible = false; // passe 5 (17/12): no painted hand on screen, whatever `reach` says — the objects tell it
+      void r;
       if (!hand.root.visible) return;
       const i = tch < 1 ? 0 : 1, f = tch - i;
       const a = GEST[i], b = GEST[i + 1];

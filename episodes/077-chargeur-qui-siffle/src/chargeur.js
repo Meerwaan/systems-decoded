@@ -25,14 +25,29 @@
 //   group   plan.js coordinates (the charger at CHARGER.axis, its front face at chargerAt(pull)); world.js adds it to the scene
 //   A       charger, port, pins, back, usb, transformer, coils, core, transistor, capacitor, bridge, board, controller, track,
 //           cableMid, cableEnd   (they follow `pull` and the exploded view)
-//   P       pull explode see flow chop gate burst ring whine buzz heart hot smoke cable unplug room mood
+//   P       pull explode see flow chop gate burst ring whine buzz heart hot smoke cable unplug room mood dread
+//
+// PASS 4 (17/12, docs/journal/077-chargeur.md « Passe 4 »):
+//   · `whine` (0 … 1) now makes the charger LIVE, packet by packet (`ring`): the body JOLTS in its socket (a tilt of ≤ 2.3°
+//     about the socket's face, one kick and a small rebound per packet, its direction turning packet after packet — slow
+//     enough per frame to stay sharp), the light inside LEAKS through the parting line and the USB-C slot (mood colour,
+//     palpitating with each packet), and THE WAVES are no longer flat rings on the wall: thin spherical wavefronts that
+//     leave the shell into the air (a fresnel rim: a fine line at their silhouette, a faint body), one per packet.
+//   · `dread` (0 … 1, NEW): « tu penses au feu » — the threat IMAGINED, reversible at once: a signal glow rising from under
+//     and behind the charger (a light on the faceplate and the wall, a warm halo there), a thin wisp backlit orange off its
+//     top, an ember at the plug's lower edge. No pop, no arc (that is `smoke`, the incident).
+//   · « on l'ouvre »: every part leaves ALONG THE PINS' AXIS first (+z: it lifts straight off, in cascade), then slides to its
+//     place in the fan; the small parts swell more (EXPLODE `grow`, set below); THE TRANSISTOR turns as it leaves to show
+//     itself as a TO-220 should be seen: the black body facing the camera, the drilled metal tab above, three legs below.
+//   · `chop`: the pulses from the transistor's middle leg to the primary TRAVEL (blobs sliding toward the windings); in burst
+//     mode they go BY PACKETS — a group, a gap — on the `ring` clock (each point of the link shows the gate when its charge left).
 // Nothing allocated in update; nothing random outside kit/lib/rng.js; what beats with the packets reads `ring`, never `time`.
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { BRAND } from "@kit/brand.js";
 import { solid, glow, glass, asShell, anchor, box, cyl, lathe, plate, makePart, addMesh, mergeGeometries, placed } from "@kit/build3d.js";
 import { rng } from "@kit/rng.js";
-import { CHARGER, CABLE, PHONE, EXPLODE, explodeOf, awayOf, packetOf, RING } from "./plan.js";
+import { CHARGER, CABLE, PHONE, EXPLODE, explodeOf, awayOf, packetOf, PACKET, RING } from "./plan.js";
 
 // THE EXPLODED VIEW, re-set on the real parts (docs/journal/077-chargeur.md « À changer ailleurs »). Seen from VIEW.exploded
 // (az −20, el 40: the +z axis runs DOWN the tall frame), the charger opens as a fan below the socket: the board lifts just
@@ -133,10 +148,11 @@ export function buildChargeur() {
 
   const nofinish = (m) => ((m.userData.finish = false), m);
   const M = {
-    shellF: nofinish(solid(0xefece6, { rough: 0.42, coat: 0.3, coatRough: 0.35 })),
-    shellB: nofinish(solid(0xefece6, { rough: 0.42, coat: 0.3, coatRough: 0.35 })),
+    shellF: nofinish(solid(0xf7f7f6, { rough: 0.4, coat: 0.3, coatRough: 0.35 })), // passe 6: a frank white (was 0xefece6, cream)
+    shellB: nofinish(solid(0xf7f7f6, { rough: 0.4, coat: 0.3, coatRough: 0.35 })),
     inner: nofinish(solid(0x8a8780, { rough: 0.85 })),
-    sleeve: nofinish(solid(0xe9e6df, { rough: 0.5 })),
+    sleeve: nofinish(solid(0xf2f2f0, { rough: 0.5 })),
+    brass: solid(0xdcb768, { rough: 0.2, metal: 0.75 }), // passe 6: THE PINS, brass, catching the raking light when they come out
     nickel: solid(0xc3c6c9, { rough: 0.3, metal: 0.5 }),
     portDark: nofinish(solid(0x0e0f11, { rough: 0.8 })),
     portRim: solid(0xa9acb0, { rough: 0.35, metal: 0.5 }),
@@ -145,7 +161,7 @@ export function buildChargeur() {
     track: solid(0x9a6542, { rough: 0.55, metal: 0.35 }),
     pad: solid(0xb7b9bb, { rough: 0.35, metal: 0.45 }),
     black: nofinish(solid(0x1d1f22, { rough: 0.5 })),
-    bridgeBody: nofinish(solid(0x2c2f34, { rough: 0.36, coat: 0.55, coatRough: 0.25 })), // the bridge and the transistor: a moulded epoxy that catches a highlight
+    bridgeBody: nofinish(solid(0x2c2f34, { rough: 0.5, coat: 0.18, coatRough: 0.5 })), // passe 6: the coat bloomed white on the TO-220 top at 20.3 s // the bridge and the transistor: a moulded epoxy that catches a highlight
     capSleeve: nofinish(solid(0x2b2f35, { rough: 0.35, coat: 0.4 })),
     capStripe: nofinish(solid(0x6a6e75, { rough: 0.4, coat: 0.4 })),
     capTop: solid(0xb4b7ba, { rough: 0.35, metal: 0.45 }),
@@ -154,12 +170,12 @@ export function buildChargeur() {
     copper2: nofinish(solid(0xa8623a, { rough: 0.42, metal: 0.45 })),
     tape: nofinish(solid(0xd9cdb0, { rough: 0.7 })),
     bobbin: nofinish(solid(0x2a2c30, { rough: 0.6 })),
-    tab: solid(0xbfc2c5, { rough: 0.3, metal: 0.5 }),
-    cable: nofinish(solid(0xeeece7, { rough: 0.5 })),
+    tab: solid(0x5d6166, { rough: 0.7, metal: 0.3 }), // passe 6: satin, the key no longer blooms on it at 20.5 s
+    cable: nofinish(solid(0xf3f3f1, { rough: 0.5 })),
   };
   M.tab.emissive = new THREE.Color(0, 0, 0);
   const cVei = new THREE.Color(BRAND.veille), cSig = new THREE.Color(BRAND.signal), cMix = new THREE.Color();
-  const shellBase = new THREE.Color(0xefece6), hotTint = new THREE.Color(0xf0b49a);
+  const shellBase = new THREE.Color(0xf7f7f6), hotTint = new THREE.Color(0xf0b49a);
 
   /* ── the parts (plan.js EXPLODE names), each in its own group: the exploded view moves them ── */
   const parts = {};
@@ -203,14 +219,27 @@ export function buildChargeur() {
   twin(shellF, front);
   twin(bossGeo, front);
   twin(shellBk, back);
+  // (pass 4) THE LIGHT INSIDE, leaking through the parting line: a thin band in the seam, lit with each packet (`whine`)
+  const seamShape = rrect(B.w + 0.012, B.h + 0.012, B.r + 0.006);
+  seamShape.holes.push(rrect(B.w - 0.3, B.h - 0.3, B.r - 0.15));
+  const seamMat = glow(BRAND.signal, 0, { additive: true });
+  const seamMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(seamShape, { depth: 0.03, bevelEnabled: false, curveSegments: 12 }).translate(AX, AY, zMid - 0.015), seamMat);
+  seamMesh.visible = false;
+  seamMesh.renderOrder = 3;
+  front.add(seamMesh);
+  M.portDark.emissive = new THREE.Color(0, 0, 0);
 
   // THE PINS: an insulating sleeve at the root, a nickel tip; they stay in the socket with the front shell
   for (const s of [-1, 1]) {
     const x = AX + s * CHARGER.pin.dx, r = CHARGER.pin.r;
     addMesh(front, cyl(r, 1.0, 0.03, 32).rotateX(Math.PI / 2).translate(x, AY, CHARGER.boss.z[0] - 0.5), M.sleeve, { edges: false });
     const tip = lathe([[0, -0.9], [0.1, -0.895], [0.17, -0.86], [r, -0.78], [r, 0], [0, 0]], 40, { bevel: 0.012, round: 2 });
-    addMesh(front, tip.rotateX(Math.PI / 2).translate(x, AY, CHARGER.boss.z[0] - 1.0), M.nickel, { edges: false });
+    addMesh(front, tip.rotateX(Math.PI / 2).translate(x, AY, CHARGER.boss.z[0] - 1.0), M.brass, { edges: false });
   }
+  // passe 6: the pins catch the light once they are out (`pull` ≥ 2.2): their brass lifts a little (a point light there burnt
+  // the socket's plate white at 8.9 s)
+  M.brass.emissive = new THREE.Color(0, 0, 0);
+  const brassGlint = new THREE.Color(0xdcb768);
 
   /* ── THE BOARD: anthracite, copper tracks, pads, a few small SMD parts ── */
   addMesh(board, box(3.9, 3.9, 0.16, 0.05).translate(AX, AY, BZ), M.board, { edgeOpacity: 0.35, edgeWidth: 1.8 });
@@ -275,6 +304,9 @@ export function buildChargeur() {
   const qLegs = [];
   for (const dy of [-0.254, 0, 0.254]) qLegs.push(placed(box(0.07, 0.09, 0.32, 0.012), { pos: [QX, QY + dy, BF + 0.16] }));
   addMesh(transistor, mergeGeometries(qLegs), M.pad, { edges: false });
+  // (pass 4) its presentation in the fan: legs down, tab up (local +z → world +y), the black face toward az −35 (local −x)
+  const Q_ID = new THREE.Quaternion();
+  const Q_TO220 = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, (55 * Math.PI) / 180, 0, "YXZ"));
 
   /* ── THE TRANSFORMER: EE ferrite core, two copper windings and their tape, dark bobbin cheeks ── */
   const TX = 0.75, TY = 20.95, TZ = 2.25, TW = 2.2, TH = 1.7, TD = 0.9, LEG = 0.28, SLAB = 0.26;
@@ -333,9 +365,13 @@ export function buildChargeur() {
   const bLight = new THREE.PointLight(0xfff0dc, 0, 3.2, 2);
   bLight.position.set(BRX - 0.7, BRY + 0.9, BRZ + 1.2);
   bridge.add(bLight);
-  const qLight = new THREE.PointLight(0xfff0dc, 0, 3.6, 2);
+  const qLight = new THREE.PointLight(0xfff0dc, 0, 3.6, 2); // the trio's (act 3, the shell ajar)
   qLight.position.set(QX - 1.1, QY + 0.7, QZ0 + QH + 0.9);
   transistor.add(qLight);
+  const qKey = new THREE.PointLight(0xfff0dc, 0, 9, 2); // pass 4, the fan's: a soft key from the camera's side and above the turned TO-220, never a hot spot
+  // placed so that, once the part is turned and grown (1.8), it stands in front, a little left and above: (−2.2, 0.6, 2.6) cm
+  qKey.position.set(-2.2, 0.6, 2.6).multiplyScalar(1 / 1.8).applyQuaternion(Q_TO220.clone().invert()).add(new THREE.Vector3(QX, QY, QZ0 + QH / 2));
+  transistor.add(qKey);
 
   // (retouche 15/12) the centre each part swells about in the fan (plan.js EXPLODE `grow`): the part's own body
   const GROW_AT = {
@@ -355,7 +391,7 @@ export function buildChargeur() {
   const FP = [
     [front, -0.95, 20, -1.9], [front, -0.95, 20, 0.95], [board, -0.95, 20, BF + 0.03], [board, -0.95, 19.45, BF + 0.03], // 0-3
     [bridge, BRX, BRY, BRZ + 0.17], [board, -1.7, 18.85, BF + 0.03], [board, -1.7, 20.3, BF + 0.03], [capacitor, CX, CY - CR - 0.02, CZ0 + 0.3], // 4-7
-    [board, -0.45, 19.7, BF + 0.03], [board, 0.85, 19.7, BF + 0.03], [transistor, QX - QT / 2 - 0.03, QY + 0.2, QZ0 + QH - 0.15], // 8-10
+    [board, -0.45, 19.7, BF + 0.03], [board, 0.85, 19.7, BF + 0.03], [transistor, QX, QY, BF + 0.02], // 8-10 (10: the middle leg's foot)
     [transformer, 0.9, 19.75, 2.95], [transformer, TX + (wx0 + wmid) / 2, TY - 0.3, TZ + WR + 0.06], // 11-12
     [transformer, TX + (wmid + wx1) / 2, TY - 0.3, TZ + WR + 0.06], [transformer, TX + 0.45, 19.95, 2.9], [usb, 0.5, 19.72, 3.0], [usb, 0.0, 19.75, 3.74], // 13-16
     [controller, KX, KY, KZ + 0.09], [board, 0.75, 18.75, BF + 0.03], [transistor, QX - 0.03, QY - 0.25, BF + 0.2], // 17-19
@@ -370,7 +406,7 @@ export function buildChargeur() {
   const SEC = [
     [0, 1, 18, 0, 0, 1], [1, 2, 8, 0, 0, 1], [2, 3, 16, 0, 0, 1], [3, 4, 16, 0, 0, 1],
     [4, 5, 6, 1, 0, 1], [5, 6, 10, 1, 0, 1], [6, 7, 6, 1, 0, 1], [7, 8, 8, 1, 0, 0], [8, 9, 10, 1, 0, 0], [9, 10, 8, 1, 0, 0],
-    [10, 11, 10, 2, 0, 1], [11, 12, 10, 2, 0, 1],
+    [10, 11, 9, 2, 0, 1], [11, 12, 7, 2, 0, 1], // (pass 4) the chopped pulses: travelling blobs, one per instance
     [13, 14, 6, 3, 1, 0], [14, 15, 6, 3, 1, 0], [15, 16, 6, 3, 1, 0],
     [17, 18, 6, 4, 2, 0], [18, 19, 6, 4, 2, 0],
   ];
@@ -392,6 +428,7 @@ export function buildChargeur() {
   const VIEWISH = new THREE.Vector3(-0.6, 0.35, 0.72).normalize();
   const vA = new THREE.Vector3(), vB = new THREE.Vector3(), vD = new THREE.Vector3(), vPerp = new THREE.Vector3(), vMid = new THREE.Vector3();
   const qT = new THREE.Quaternion(), mT = new THREE.Matrix4(), sT = new THREE.Vector3(), UPY = new THREE.Vector3(0, 1, 0);
+  const eJolt = new THREE.Euler();
   const placeSeg = (im, i, a, b, r, lenScale = 1) => {
     vD.subVectors(b, a);
     const L = vD.length();
@@ -408,22 +445,24 @@ export function buildChargeur() {
   };
 
   /* ── THE RINGS of the whine: quads with a radial profile (a sharp core, a soft edge), in the wall's plane ── */
+  // (pass 4) no longer flat on the wall: THE WAVEFRONTS, spheres that leave the shell into the air. A fresnel rim: a fine line
+  // where the sphere turns away (its silhouette, whatever the camera), a faint body; the wall hides their back half. Seen from
+  // inside (the camera within a front), the front faces are culled: it simply passes the lens.
   const ringU = [], rings = [];
-  const ringGeo = new THREE.PlaneGeometry(2 * (RING.reach + 1.5), 2 * (RING.reach + 1.5));
+  const ringGeo = new THREE.SphereGeometry(1, 96, 48);
+  const WAVE_REACH = Math.min(RING.reach, 13);
   for (let i = 0; i < RING.keep; i++) {
     const u = { uColor: { value: new THREE.Color() }, uR: { value: 3 }, uA: { value: 0 } };
     const mat = new THREE.ShaderMaterial({
-      uniforms: u, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
-      vertexShader: /* glsl */ `varying vec2 vP; void main(){ vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      uniforms: u, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.FrontSide,
+      vertexShader: /* glsl */ `varying vec3 vN, vV; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`,
       fragmentShader: /* glsl */ `
-        uniform vec3 uColor; uniform float uR, uA; varying vec2 vP;
+        uniform vec3 uColor; uniform float uR, uA; varying vec3 vN, vV;
         void main(){
-          float r = length(vP);
-          float d = abs(r - uR);
-          float w = max(0.045, 1.4 * fwidth(r));
-          float core = exp(-(d * d) / (w * w));
-          float halo = 0.32 * exp(-(d * d) / (0.12 + 4.0 * w * w));
-          float a = (core + halo) * uA;
+          float g = clamp(1.0 - abs(dot(normalize(vN), normalize(vV))), 0.0, 1.0);
+          float line = smoothstep(0.80, 0.975, g);
+          float body = 0.10 * g * g;
+          float a = (line + body) * uA;
           if (a < 0.002) discard;
           gl_FragColor = vec4(uColor * a, 1.0);
         }`,
@@ -492,6 +531,30 @@ export function buildChargeur() {
   smokeMesh.frustumCulled = false;
   smokeMesh.visible = false;
   group.add(smokeMesh);
+  // passe 6, THE SHIMMER: the air above the shell trembles — a camera-facing sheet (the wisp's billboard) drawn as schlieren:
+  // thin bands, a touch lighter and a touch darker than what is behind, that waver and rise. Ink, never a glow
+  const shimU = { uAmt: { value: 0 }, uTime: { value: 0 } };
+  const shimMesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1, 1, 1).translate(0, 0.5, 0), new THREE.ShaderMaterial({
+    uniforms: shimU, transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: false,
+    vertexShader: smokeMesh.material.vertexShader,
+    fragmentShader: /* glsl */ `
+      uniform float uAmt, uTime; varying vec2 vUv;
+      void main(){
+        float x = vUv.x * 2.0 - 1.0, y = vUv.y;
+        float wob = 0.55 * sin(y * 9.0 - uTime * 3.4) + 0.3 * sin(y * 17.0 - uTime * 5.1 + 1.3);
+        float n = sin((x + wob * (0.06 + 0.18 * y)) * 30.0 + sin(y * 6.0 - uTime * 2.2) * 1.4);
+        float env = exp(-x * x / (0.28 + 0.5 * y)) * smoothstep(0.0, 0.1, y) * pow(1.0 - y, 1.2);
+        float band = smoothstep(0.55, 0.97, abs(n));
+        float a = band * env * uAmt * 0.34;
+        if (a < 0.004) discard;
+        gl_FragColor = vec4(n > 0.0 ? vec3(0.96, 0.96, 0.94) : vec3(0.02, 0.025, 0.035), a);
+      }`,
+  }));
+  shimMesh.scale.set(5.6, 9, 1);
+  shimMesh.renderOrder = 7;
+  shimMesh.frustumCulled = false;
+  shimMesh.visible = false;
+  group.add(shimMesh);
   const SPARK = [-2.5, 20.4, 1.35]; // in the gap between the charger and the socket's face, on its LEFT side (seen from az −40 … −80, above the subtitles)
   // the pop: a camera-facing quad (the wisp's billboard), a hot core and a soft halo, drawn over the frame (no depth test)
   const sparkU = { uCol: { value: new THREE.Color(1, 0.6, 0.3) }, uA: { value: 0 } };
@@ -530,7 +593,7 @@ export function buildChargeur() {
 
   // (retouche 15/12) THE ARC of the crackle: a jagged bolt jumping from the charger's left edge to the socket's face (≈ 3 cm,
   // two shapes that alternate pop after pop), signal orange; and THE FLASH it throws on the shell (a light always there, 0 off)
-  const arcMat = glow(BRAND.signal, 2.6, { opacity: 0 });
+  const arcMat = glow(BRAND.ink, 3.2, { opacity: 0 }); // passe 6: a white-hot thread, not a flat orange zigzag (the flash stays signal)
   arcMat.transparent = true;
   arcMat.depthTest = false;
   const arcs = [];
@@ -542,7 +605,7 @@ export function buildChargeur() {
       aA.set(...pts[i]);
       aB.set(...pts[i + 1]);
       const L = aA.distanceTo(aB);
-      const seg = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, L, 6), arcMat);
+      const seg = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, L, 6), arcMat);
       seg.position.copy(aA).add(aB).multiplyScalar(0.5);
       seg.quaternion.setFromUnitVectors(YAX, aB.sub(aA).normalize());
       seg.renderOrder = 9;
@@ -556,6 +619,45 @@ export function buildChargeur() {
   const sparkLight = new THREE.PointLight(BRAND.signal, 0, 9, 2);
   sparkLight.position.set(SPARK[0] - 0.6, SPARK[1] + 0.4, SPARK[2] + 1.2);
   group.add(sparkLight);
+
+  // (pass 4) THE DREAD (`dread`): « tu penses au feu » — a glow that rises from under and behind the charger, an ember at the
+  // plug's lower edge, the wisp backlit. All of it in proportion to `dread`: a thought, gone the instant it goes.
+  const EMBER = [-2.15, 17.75, 1.2]; // the lower left corner of the body, against the faceplate (seen from az −30 … −90)
+  const emberU = { uCol: { value: new THREE.Color(1, 0.42, 0.16) }, uA: { value: 0 } };
+  const ember = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({
+    uniforms: emberU, transparent: true, depthWrite: false, depthTest: false, side: THREE.DoubleSide, fog: false,
+    vertexShader: smokeMesh.material.vertexShader, fragmentShader: sparkCore.material.fragmentShader,
+  }));
+  ember.renderOrder = 8;
+  ember.frustumCulled = false;
+  ember.position.set(...EMBER);
+  ember.visible = false;
+  group.add(ember);
+  // the glow on the faceplate and the wall, under and behind the body: a warm halo, brighter low, that climbs and breathes
+  const dreadU = { uCol: { value: new THREE.Color(BRAND.signal) }, uA: { value: 0 }, uTime: { value: 0 } };
+  const dreadGlow = new THREE.Mesh(new THREE.PlaneGeometry(9, 12), new THREE.ShaderMaterial({
+    uniforms: dreadU, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false,
+    vertexShader: /* glsl */ `varying vec2 vP; void main(){ vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: /* glsl */ `
+      uniform vec3 uCol; uniform float uA, uTime; varying vec2 vP;
+      void main(){
+        vec2 q = vec2(vP.x / 3.6, (vP.y + 2.6) / 4.2);
+        float r2 = dot(q, q);
+        float heat = 0.75 + 0.25 * sin(vP.y * 2.1 - uTime * 3.3 + sin(vP.x * 1.7 + uTime * 1.3));
+        float a = uA * exp(-r2 * 1.6) * heat * (1.0 - 0.45 * smoothstep(-2.0, 4.0, vP.y));
+        if (a < 0.003) discard;
+        gl_FragColor = vec4(uCol * a, 1.0);
+      }`,
+  }));
+  dreadGlow.position.set(AX, AY, 1.25);
+  dreadGlow.renderOrder = 2;
+  dreadGlow.frustumCulled = false;
+  dreadGlow.visible = false;
+  group.add(dreadGlow);
+  const dreadLight = new THREE.PointLight(BRAND.signal, 0, 14, 2);
+  dreadLight.position.set(AX - 0.6, AY - 3.4, 1.6);
+  group.add(dreadLight);
+  const smokeLitBase = smokeU.uLit.value.clone(), smokeBack = new THREE.Color(1.0, 0.6, 0.42);
 
   /* ── THE CABLE: a tube rebuilt in place, its two overmoulds, its glass twin and its thread ── */
   // control points: plugged (S0), the end slid to the table's front edge (S1), fallen down the front (S2)
@@ -747,20 +849,34 @@ export function buildChargeur() {
 
   return {
     group, A,
-    /** P: pull explode see flow chop gate burst ring whine buzz heart hot smoke cable unplug room mood (world.js FIRST). */
+    /** P: pull explode see flow chop gate burst ring whine buzz heart hot smoke cable unplug room mood dread shimmer (world.js FIRST). */
     update(P, time, px) {
       void px;
       const pull = Math.max(0, P.pull);
-      body.position.z = pull;
       const ex = clamp01(P.explode), see = clamp01(P.see), room = clamp01(P.room);
+      // (pass 4) THE PACKET'S PULSE, read on `ring`: one kick per packet (0 → 1 → 0 over its « on » part), a small rebound after
+      const fr0 = P.ring - Math.floor(P.ring);
+      const kick = fr0 < PACKET.on ? Math.sin((Math.PI * fr0) / PACKET.on) : fr0 < PACKET.on + 0.3 ? -0.35 * Math.sin((Math.PI * (fr0 - PACKET.on)) / 0.3) : 0;
+      const beat = Math.max(0, kick);
+      const assembled = ex < 0.02 ? 1 : 0;
+      const whine = clamp01(P.whine) * assembled;
+      // THE JOLT: the body tilts about the socket's face, its direction turning packet after packet (≤ 2.3°: a few px at 270, no smear)
+      const th = 0.04 * whine * (pull < 0.05 ? 1 : 0) * kick, ang = Math.floor(P.ring) * 2.39996;
+      body.quaternion.setFromEuler(eJolt.set(th * Math.cos(ang), th * Math.sin(ang), 0));
+      vA.set(AX, AY, 1.0).applyQuaternion(body.quaternion);
+      body.position.set(AX - vA.x, AY - vA.y, 1.0 - vA.z + pull);
       const aw = awayOf(ex);
       for (const name in parts) {
         const e = EXPLODE.parts[name], o = e.off, k = explodeOf(ex, name), c = GROW_AT[name];
         const s = 1 + ((e.grow ?? 1) - 1) * k, w = e.away ? aw : 0, a = e.away ?? o;
-        // grown about its own centre c: position = off·k + c·(1 − s); the rear shell and the port then drop out (`away`)
-        parts[name].scale.setScalar(s);
-        parts[name].position.set(o[0] * k + a[0] * w, o[1] * k + a[1] * w, o[2] * k + a[2] * w);
-        if (c && s !== 1) parts[name].position.add(vA.set(c[0], c[1], c[2]).multiplyScalar(1 - s));
+        // (pass 4) along the pins' axis first (z runs with k), then out to its place in the fan (x, y a beat later)
+        const kxy = smooth(0.12, 0.95, k);
+        const part = parts[name];
+        if (name === "transistor") part.quaternion.slerpQuaternions(Q_ID, Q_TO220, smooth(0.2, 0.9, k));
+        // grown (and turned) about its own centre c: position = off + c − R·(s·c); the rear shell and the port then drop out
+        part.scale.setScalar(s);
+        part.position.set(o[0] * kxy + a[0] * w, o[1] * kxy + a[1] * w, o[2] * k + a[2] * w);
+        if (c) part.position.add(vA.set(c[0], c[1], c[2])).sub(vB.set(c[0], c[1], c[2]).multiplyScalar(s).applyQuaternion(part.quaternion));
       }
       // the controller's key keeps its reach on the swollen chip (it is the most lit thing of the fan)
       const sK = parts.controller.scale.x;
@@ -787,7 +903,7 @@ export function buildChargeur() {
       // the switching: in burst mode the gate follows the packets of `ring` (never `time`)
       const gate = clamp01(P.gate) * (1 - clamp01(P.burst) * (1 - packetOf(P.ring)));
       const chop = clamp01(P.chop);
-      M.tab.emissive.copy(cVei).multiplyScalar(0.26 * chop * gate * (open ? 1 : 0));
+      M.tab.emissive.copy(cVei).multiplyScalar(0.06 * chop * gate * (open ? 1 : 0)); // pass 4: a metal tab first, a hint of veille
       const heart = clamp01(P.heart);
       dieMat.color.copy(cVei).multiplyScalar(2.2 * heart);
       heartHalo.material.opacity = 0.55 * heart;
@@ -796,10 +912,11 @@ export function buildChargeur() {
       // the shell open, the inside still on its board (`explode` ≈ 0.35, act 3): THE TRIO lit where it sits
       const ajar = smooth(0.08, 0.3, ex) * (1 - smooth(0.36, 0.62, ex));
       const fanLit = 1.25 - 0.5 * room;
-      kLight.intensity = 5.5 * Math.max(kOut, 0.55 * ajar) * fanLit;
+      kLight.intensity = 3.6 *  Math.max(kOut, 0.55 * ajar) * fanLit;
       bLight.intensity = 2.4 * explodeOf(ex, "bridge") * fanLit;
-      qLight.intensity = 2.6 * Math.max(explodeOf(ex, "transistor"), 0.8 * ajar) * fanLit;
-      kLight.visible = bLight.visible = qLight.visible = ex > 0.02;
+      qLight.intensity = 2.6 * 0.8 * ajar * fanLit;
+      qKey.intensity = 0.18 * explodeOf(ex, "transistor") * fanLit; // 1.1 burned the tab white at 20.5 s (passe 4)
+      kLight.visible = bLight.visible = qLight.visible = qKey.visible = ex > 0.02;
 
       // the vibration (exaggerated): on each packet the two windings pull together, the tape gives, the core trembles
       const shake = clamp01(P.buzz) * gate;
@@ -815,7 +932,7 @@ export function buildChargeur() {
       if (vis > 0.004) {
         for (let i = 0; i < FP.length; i++) {
           const f = FP[i];
-          fpos[i].set(f[1], f[2], f[3]).multiplyScalar(f[0].scale.x).add(f[0].position); // a grown part (EXPLODE.grow) carries its points
+          fpos[i].set(f[1], f[2], f[3]).multiplyScalar(f[0].scale.x).applyQuaternion(f[0].quaternion).add(f[0].position); // a grown (turned) part carries its points
         }
         const kv = smooth(0.38, 0.8, ex); // the inside leaves from 0.36: until then the current follows the board's tracks
         // the AC, opened: straight out of the pins through the board, then ACROSS to the bridge at its own depth (seen broadside
@@ -835,6 +952,7 @@ export function buildChargeur() {
           if (sc[3] === 0) waveEnd.s = acc[0];
         }
         const linkFade = 1 - smooth(0.45, 0.85, ex);
+        const barLen = secLen[10] + secLen[11], barPh = (time * 3.0) % 1; // the chopped link (SEC 10, 11)
         const wAmp = 0.09 + 0.24 * kv, r = 0.022 + 0.06 * flow, k = 1.9 * (0.55 + 0.45 * flow) * vis, LAM = 0.7, V = 2.2, ph = (time * V) / LAM, LW = LAM + 0.35 * kv, phW = (time * V) / LW;
         let n = 0;
         for (let s = 0; s < SEC.length; s++) {
@@ -866,10 +984,15 @@ export function buildChargeur() {
             } else if (kind === 1) {
               b = 0.12 + 0.88 * Math.pow(0.5 + 0.5 * Math.cos(TAU * (sAbs / LAM - ph)), 2.5);
             } else if (kind === 2) {
-              // the chopped current: tight bars, steady to the eye, by packets
-              b = (i % 2 === 0 ? 1 : 0) * chop * gate;
-              rr = r * 2.1;
-              ls = 0.55;
+              // (pass 4) the chopped current: blobs that TRAVEL from the transistor's leg into the primary (≤ 1/10 of their spacing
+              // per frame); in burst mode each one carries the gate of the moment it left — packets and gaps that run to the windings
+              const uc = (i + barPh) / cnt, hw = 0.24 / cnt;
+              vA.lerpVectors(pa, pb, Math.max(0, uc - hw));
+              vB.lerpVectors(pa, pb, Math.min(1, uc + hw));
+              const sb = secS0[s] - secS0[10] + segL * uc;
+              const gAt = clamp01(P.gate) * (1 - clamp01(P.burst) * (1 - packetOf(P.ring - (sb * 1.3) / Math.max(0.5, barLen))));
+              b = 1.15 * chop * gAt * smooth(0, 0.05, sb) * (1 - smooth(barLen - 0.1, barLen, sb));
+              rr = r * 1.7;
             } else if (kind === 3) {
               b = gate * (0.12 + 0.88 * Math.pow(0.5 + 0.5 * Math.cos(TAU * (sAbs / LAM - ph)), 2.5));
             } else {
@@ -886,28 +1009,54 @@ export function buildChargeur() {
       }
 
       // THE RINGS: one per packet, born on the shell, growing to RING.reach and fading; a little forward as they grow
+      // (pass 4) the wavefronts: spheres from the body's middle, one per packet, out into the room as they fade
       cMix.copy(cVei).lerp(cSig, clamp01(P.mood));
       const cz = CHARGER.body.z[1] + pull, w = clamp01(P.whine);
       const fr = P.ring - Math.floor(P.ring);
       for (let i = 0; i < RING.keep; i++) {
         const age = fr + i;
         const u = clamp01(age / RING.keep);
-        const s = CHARGER.radius + (RING.reach - CHARGER.radius) * (1 - Math.pow(1 - u, 1.6));
-        rings[i].position.set(AX, AY, cz - 1.4 + 0.22 * (s - CHARGER.radius));
-        ringU[i].uR.value = s;
-        ringU[i].uColor.value.copy(cMix).multiplyScalar(2.2);
-        ringU[i].uA.value = w * smooth(0, 0.07, age) * (1 - u) * (1 - u) * (1 - 0.35 * u);
+        const s = CHARGER.radius + (WAVE_REACH - CHARGER.radius) * (1 - Math.pow(1 - u, 1.6));
+        rings[i].position.set(AX, AY, cz - 1.4 + 0.12 * (s - CHARGER.radius));
+        rings[i].scale.setScalar(s);
+        ringU[i].uColor.value.copy(cMix).multiplyScalar(2.0);
+        ringU[i].uA.value = w * smooth(0, 0.1, age) * (1 - u) * (1 - u) * (1 - 0.3 * u);
         rings[i].visible = w > 0.002;
       }
+      // the light inside, through the seam and the USB-C slot: with each packet, while it whines and the shell is painted
+      const leak = whine * (1 - see) * beat;
+      seamMat.color.copy(cMix).multiplyScalar(2.3 * leak);
+      seamMesh.visible = leak > 0.003;
+      M.portDark.emissive.copy(cMix).multiplyScalar(0.9 * leak);
+
+      // THE DREAD: the fire imagined — a glow from under and behind, an ember at the plug, the wisp backlit
+      const dread = clamp01(P.dread || 0) * assembled;
+      dreadGlow.visible = ember.visible = dread > 0.003;
+      dreadU.uA.value = 0.85 * dread;
+      dreadU.uTime.value = time;
+      dreadLight.intensity = 7 * dread * (0.85 + 0.15 * Math.sin(time * 9.1) * Math.sin(time * 5.3));
+      emberU.uA.value = Math.min(1, dread * (0.85 + 0.15 * Math.sin(time * 11.3 + 1.1)));
+      ember.scale.set(0.8 + 1.2 * dread, 0.8 + 1.2 * dread, 1);
+
+      // THE SHIMMER (passe 6): over the shell's top, following it out of the socket
+      const shim = clamp01(P.shimmer || 0) * assembled;
+      shimMesh.visible = shim > 0.003;
+      shimU.uAmt.value = shim;
+      shimU.uTime.value = time;
+      shimMesh.position.set(AX, AY + B.h / 2 + 0.15, ZS + pull);
+      // the brass pins lit, once they are out
+      M.brass.emissive.copy(brassGlint).multiplyScalar(0.45 * smooth(2.2, 3.4, pull) * assembled * (1 - see));
 
       // THE HEAT
       hotMesh.visible = hot > 0.003;
       hotU.uHot.value = 0.5 * hot;
       hotU.uTime.value = time;
       const sm = clamp01(P.smoke) * (ex < 0.02 ? 1 : 0);
-      smokeMesh.visible = sm > 0.003;
+      const wisp = Math.max(sm, 0.6 * dread);
+      smokeMesh.visible = wisp > 0.003;
       smokeMesh.position.z = 3.3 + pull; // retouche: off the faceplate's edge, against the dark room (seen from the window side)
-      smokeU.uAmt.value = sm;
+      smokeU.uAmt.value = wisp;
+      smokeU.uLit.value.copy(smokeLitBase).lerp(smokeBack, (0.6 * dread) / (wisp + 1e-4) * 0.8); // backlit by the dread's glow
       smokeU.uTime.value = time;
       // the spark: a short pop every ≈ 1.3 s (a crackle, not a blink), a few bits flung along the wall
       // a CRACKLE: three pops per 1.3 s (big, smaller, smallest) over an ember that glows in the gap as long as it smokes
