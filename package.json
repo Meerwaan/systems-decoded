@@ -34,7 +34,9 @@
     "srt": "node scripts/sd.mjs srt",
     "compil": "node scripts/sd.mjs compil",
     "catalogue": "node scripts/catalogue.mjs",
-    "coupe": "node scripts/sd.mjs coupe"
+    "coupe": "node scripts/sd.mjs coupe",
+    "reel-essai": "node scripts/sd.mjs reel-essai",
+    "eclate": "node scripts/eclate.mjs"
   },
   "repository": {
     "type": "git",

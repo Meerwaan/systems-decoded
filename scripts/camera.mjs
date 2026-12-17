@@ -72,7 +72,9 @@ export async function camera(dir) {
     const w = moving.filter((r) => r.t >= s && r.t < s + 1);
     per.push(w.length ? w.reduce((u, r) => u + r.v, 0) / w.length : 0);
   }
-  const mark = still > 0.12 || runs.length ? "·" : "✓"; // information while the pilot (038) is judged, not a verdict
+  // 17/12 (076 : 29 %, 0–8 s figé) : un verdict, plus une information. ✗ bloque le brouillon (docs/standard-064.md → « Jamais de recul »).
+  const longRun = runs.some(([x, y]) => y - x >= 1.5);
+  const mark = still > 0.10 || longRun ? "✗" : runs.length ? "·" : "✓";
   console.log(`  ${path.basename(dir)} · ${END.toFixed(1)} s · la caméra (plan-séquence : docs/recette-actes.md)`);
   console.log(`  ${mark} image quasi fixe (< ${STILL} °/s) : ${(still * 100).toFixed(0)} % du film   (pilote 038 : 3 % · 015, 037, 038 avant le 05/11 : 36 à 37 %)`);
   console.log(`    plages fixes ≥ 1 s : ${runs.length ? runs.map(([x, y]) => `${x.toFixed(1)}–${y.toFixed(1)} s`).join(", ") : "aucune"}`);
