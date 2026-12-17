@@ -350,6 +350,15 @@ try {
       coupe(resolveEpisode(args[0]), opts);
       break;
     }
+    case "reel-essai": {
+      const { reelEssai } = await import("./reel-essai.mjs");
+      const opts = {};
+      if (flags.titre && !flags["sans-titre"]) opts.titre = String(flags.titre);
+      if (flags.jusqua != null) opts.jusqua = Number(flags.jusqua);
+      if (flags.apres) opts.apres = String(flags.apres);
+      await reelEssai(resolveEpisode(args[0]), opts);
+      break;
+    }
     case "phone": {
       const { phone } = await import("./phone.mjs");
       phone(resolveEpisode(args[0]));
