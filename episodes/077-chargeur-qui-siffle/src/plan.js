@@ -77,17 +77,17 @@ export const CABLE = { r: 0.175, overmould: 2.0, low: [6, 9, 16], corner: [14, 5
 // about its own centre as it leaves (an exploded view, not a parts list: none reads minuscule at 270 px); `away`: once the inside
 // leaves (explode > 0.36, so act 3's 0.35 is untouched) the rear shell and the port drop on out of the frame — the fan alone.)
 export const EXPLODE = {
-  run: 0.42,
+  run: 0.36, // (passe 4: a tighter cascade, 0.06 apart — the fan is out before the cut to the bridge; act 3's 0.35 untouched)
   parts: {
     front: { off: [0, 0, 0], at: 0 },
     back: { off: [-2.05, -4.0, 7.75], at: 0, away: [0.5, -9.0, -1.0] },
     usb: { off: [-6.2, 0.15, 7.7], at: 0.1, away: [-1.0, -8.0, -2.0] },
-    transformer: { off: [-2.15, 0.25, 4.95], at: 0.36, grow: 1.1 },
-    transistor: { off: [0.7, 5.2, 3.2], at: 0.41, grow: 1.45 },
-    capacitor: { off: [-3.85, -1.75, 3.95], at: 0.46, grow: 1.45 },
-    bridge: { off: [-3.65, 3.45, 3.35], at: 0.5, grow: 1.7 },
-    board: { off: [0, 0, 1.3], at: 0.53 },
-    controller: { off: [-2.9, -0.6, 3.95], at: 0.58, grow: 1.9 },
+    transformer: { off: [-2.15, 0.25, 4.95], at: 0.36, grow: 1.3 },
+    transistor: { off: [1.0, 3.9, 3.2], at: 0.42, grow: 1.8 },
+    capacitor: { off: [-3.85, -1.75, 3.95], at: 0.48, grow: 1.75 },
+    bridge: { off: [-3.45, 3.45, 3.35], at: 0.53, grow: 2.1 },
+    board: { off: [0, 0, 1.3], at: 0.57 },
+    controller: { off: [-1.9, -0.6, 3.95], at: 0.62, grow: 2.5 },
   },
 };
 /** The drop of the rear shell and the port out of the fan (0 up to explode 0.36: act 3's ajar shell never moves). */

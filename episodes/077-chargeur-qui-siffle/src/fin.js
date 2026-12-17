@@ -30,22 +30,31 @@ const VERD_D = { d: 23, az: 28, el: 25 };
 // front as the hand grips (touch 2 wraps the −x flank: from the left the fingers would hide the charger). Never closer than d 44
 // (retouche 15/12: a longer lens from further — fov 34 → 22, d ×1.55: the charger keeps its size, the hand, nearer the lens,
 // shrinks to ≤ 1/3 of the frame and its forearm leaves it sooner; it read « pâte à modeler » on half the frame)
-const HAND_A = { ...VIEW.hand, ...T(1, 22.5, 4), d: 77, az: -50, el: 6, fov: 22, shift: -20 };
-const HAND_B = { d: 74, az: -40, el: 8 };
-const HAND_C = { d: 72, az: -26, el: 10 };
-const HAND_D = { d: 71, az: -12, el: 12 };
+// (passe 4: fov 32 — the hand ≤ 1/4 of the frame, the lamp behind; the picture pushed right (side −240) so the forearm leaves
+// by the right edge, the bed's side, its end never in the frame)
+// (passe 5: NO HAND on screen — the charger alone tells it: « tiède, normal » the white shell and its label, « trop chaud » the
+// shell turns signal (`hot`), « débranche-le » it slides one notch out of its socket (`pull` 1.6, the pins show))
+const HAND_A = { ...VIEW.hand, ...T(1, 21, 3), d: 32, az: -76, el: 6, fov: 34, shift: -40, side: 0 };
+const HAND_B = { d: 30, az: -65, el: 8 };
+// (passe 6: « tiède, normal… trop chaud »: a cut to a PLUNGING view on the top of the shell, the air above it trembling
+// (`shimmer`), the wall behind; one slow turn as it heats)
+const TOP_A = { ...VIEW.hand, ...T(0.6, 22.2, 2.8), d: 21, az: -36, el: 50, fov: 34, shift: -110, side: 0 };
+const TOP_B = { d: 20, az: -31, el: 52 };
+const TOP_C = { d: 19, az: -26, el: 54 };
 // the socket's face, the spark in the left slit at mid-height: VIEW.hand pushed up (maj 5), no hand
 // (retouche 15/12: d 23 → 17 → 12.5, pushing in on the slit: the spark was too small for « crépitement »)
 // (retouche 2, 15/12: grazing the wall from the window side, az −84 → −76, the bedside table and the lamp BEHIND the charger:
 // the wisp climbs against the dark room in the lamp's contre-jour, the bolt jumps in the left slit, facing us)
-const SPARK_A = { ...VIEW.hand, ...T(-1.2, 20.6, 2.4), d: 24, az: -84, el: 4, shift: 60 }; // the bolt and the shell above the captions
-const SPARK_B = { d: 19, az: -76, el: 7 };
+// (passe 6: tight on the plug — the shell's flank, the gap and the plate — the ember of `dread` with the crackle)
+const SPARK_A = { ...VIEW.hand, ...T(-2.2, 20.4, 1.4), d: 12.5, az: -86, el: 5, shift: 60 }; // the bolt and the shell above the captions
+const SPARK_B = { d: 11, az: -80, el: 7 };
 // the hand holding the unplugged charger, from the front-left as the pull ended (the fingers on the far flank, the face and
 // its port toward us, the socket's empty holes behind): the same turn goes on
 // (retouche 15/12: from the right, az 4 → 40 — the grip wraps the −x flank, so from +x the fingers fall behind the shell and its
 // face and port stay in sight; the same longer lens as the hand)
-const GRIP_A = { ...VIEW.hand, ...T(2, 22, 9), d: 70, az: 40, el: 12, fov: 22, shift: -20 };
-const GRIP_B = { d: 67, az: 48, el: 15 };
+// (passe 5: no hand — « pareil »: the same notch out, seen from the side, the pins between the shell and the plate)
+const GRIP_A = { ...VIEW.hand, ...T(0.5, 20.5, 2.8), d: 28, az: -75, el: 6, fov: 34, shift: -30, side: 0 };
+const GRIP_B = { d: 27, az: -70, el: 7 };
 // the charger alone in its socket, no cable, LOW in the frame (the duel holds the top slot), one slow orbit
 const DUEL_A = { ...VIEW.alone, d: 30, az: -54, el: 9, shift: -170 };
 const DUEL_B = { d: 29, az: -45, el: 11 };
@@ -59,7 +68,7 @@ const DUEL_D = { d: 28, az: -27, el: 14 };
 // the charger held in y ≈ 1000–1150 under the panels)
 const WIDE_A = { ...VIEW.wide, ...T(4, 26, 6), d: 62, az: -79, el: 8, fov: 44, shift: 150 };
 // the way back: close to the charger, lower and further round than POSE0, gliding into it at the speed acte1 leaves it
-const BACK = { ...POSE0, d: 30, az: -56, el: -5 };
+const BACK = { ...POSE0, d: 30, az: -58.7, el: -11.3 }; // passe 5: POSE0 + what acte1's first 1.2 s move (d −1.5, az +5, el +1), backward over the loop's 1.6 s
 
 export default function fin({ D }) {
   const { tl, st, now, cut, path } = D;
@@ -103,20 +112,19 @@ export default function fin({ D }) {
   cut(t.tocta, SET.SCENE, HAND_A, { ...STAGED, mood: 0, charge: 100, screen: 0.5, wake: 0, cable: 0, unplug: 0, whine: 0, reach: 0, touch: 0, pull: 0, hot: 0, smoke: 0 });
   path([
     [t.tocta, HAND_A],
-    [t.dos, HAND_B],
-    [t.trop, HAND_C],
-    [toSpark, HAND_D],
+    [t.tiede - 0.14, HAND_B],
   ], { from: "go", to: "go" });
+  cut(t.tiede - 0.12, SET.SCENE, TOP_A, {});
+  path([[t.tiede - 0.12, TOP_A], [t.trop, TOP_B], [toSpark, TOP_C]], { from: "go", to: "go" });
+  st(t.tiede - 0.1, 0.5, { shimmer: 0.5 }, "sine.out"); // the air above trembles a little: warm, normal
+  st(t.chaud - 0.08, 0.3, { shimmer: 1 }, "sine.out");
+  st(t.debranche + 0.1, 0.5, { shimmer: 0.4 }, "sine.inOut");
   runRing(t.tocta, toSpark);
-  st(t.chaleur + 0.1, 1.0, { reach: 1 }, "sine.inOut"); // the hand comes in from up and right
-  st(t.dos - 0.22, 0.3, { touch: 1 }, "sine.inOut"); // the back of the fingers on the shell, on « dos »
   D.chip("chip-tiede", null, 96, 450, t.tiede - 0.05, t.normal + 0.36);
-  st(t.trop - 0.2, 0.25, { touch: 0, reach: 0.8 }, "sine.inOut"); // the hand lifts off before the heat
   st(t.chaud - 0.08, 0.3, { hot: 1 }, "sine.out");
   D.chip("chip-chaud", null, 96, 450, t.chaud - 0.06, toSpark - 0.22);
-  st(t.debranche, 0.2, { hot: 0.2 }, "sine.in"); // (the grip passes touch 1 only once hot is down to 0.2)
-  st(t.debranche + 0.1, 0.32, { touch: 2, reach: 1 }, "sine.inOut");
-  st(t.debranche + 0.42, toSpark - 0.04 - (t.debranche + 0.42), { pull: 8 }, "power2.in"); // …and pulls it out
+  st(t.debranche, 0.2, { hot: 0.2 }, "sine.in");
+  st(t.debranche + 0.05, 0.4, { pull: 1.6 }, "power2.out"); // passe 5: « débranche-le »: one notch out, by itself, no hand
 
   /* ── COMMENT 2 « Odeur, crépitement : pareil. » ── */
   const toGrip = t.pareil - 0.12; // 61.62
@@ -124,10 +132,11 @@ export default function fin({ D }) {
   path([[toSpark, SPARK_A], [toGrip, SPARK_B]], { from: "go", to: "go" });
   runRing(toSpark, toGrip);
   st(t.odeur - 0.05, 0.4, { smoke: 1 }, "sine.out"); // the wisp; the crackle pops on « crépitement » (chargeur.js: time-driven)
-  cut(toGrip, SET.SCENE, GRIP_A, { ...STAGED, mood: 0, charge: 100, screen: 0.5, wake: 0, cable: 0, unplug: 0, whine: 0, reach: 1, touch: 2, pull: 5, hot: 0, smoke: 0 });
+  st(t.odeur - 0.05, 0.4, { dread: 0.7 }, "sine.out"); // passe 6: the ember at the plug, the glow behind
+  cut(toGrip, SET.SCENE, GRIP_A, { ...STAGED, mood: 0, charge: 100, screen: 0.5, wake: 0, cable: 0, unplug: 0, whine: 0, reach: 0, touch: 0, pull: 0, hot: 0, smoke: 0, dread: 0 });
   const toDuel = t.en - 0.14; // 62.30
   path([[toGrip, GRIP_A], [toDuel, GRIP_B]], { from: "go", to: "go" });
-  st(toGrip, 0.4, { pull: 8 }, "sine.out"); // the charger leaves the socket in the hand
+  st(toGrip + 0.05, 0.4, { pull: 1.6 }, "power2.out"); // passe 5: « pareil »: the same notch out, no hand
 
   /* ── COMMENT 3 « En commentaire : seul dans la prise, le tien siffle… ou rien ? » ── */
   cut(toDuel, SET.SCENE, DUEL_A, { ...STAGED, mood: 0, charge: 100, screen: 0.5, wake: 0, cable: 0, unplug: 0, whine: 0, reach: 0, touch: 0, pull: 0, hot: 0, smoke: 0 });
