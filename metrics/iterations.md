@@ -33,6 +33,7 @@ Règle de Merwan (06/12/2026) : « chaque itération, on scale ». Chaque film p
 
 - Poser la question du commentaire avant 45 s (aujourd'hui vers 65-70 s, quand il reste ≈ 18 % des spectateurs).
 - Un « envoie-le à quelqu'un qui… » honnête dans le like.
+- ~~Nouveau format « l'éclaté »~~ → sorti de la liste le 17/12 au soir : Merwan le veut tout de suite (« j'en ai besoin », TikTok et YouTube Shorts, chaque jour, en plus du film de 20 h). Pilote E01 (le groupe de sécurité) fabriqué dans la nuit du 17 au 18/12 ; recette `docs/recette-eclate.md`. Pari à relever à 3 jours : vues, partages, temps moyen par rapport à la durée (revisionnage), abonnés pour 1 000 vues — contre le film de 20 h du même jour.
 
 > **069 → 072, relevé TikTok Studio du 14/12 (≈ 17 h, lu dans le Chrome de Merwan)** : tenue à 3 s / 10 s, heure de mise en ligne, vues.
 > 069 coup de bélier : 62 % / 40 %, 10/12 17 h 48, 13 k · 070 obus : 67 % / 43 %, 11/12 20 h 07, 18 k (25,5 s de moyenne) · 071 bouilloire : **45 %** / 30 %, 12/12 **23 h 00**, 224 · 072 feu rouge : **56 %** / 41 %, 14/12 **1 h 25**, 279 (21,3 s de moyenne). 98 % des vues viennent de « Pour toi » sur les quatre.

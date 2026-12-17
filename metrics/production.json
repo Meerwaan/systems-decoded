@@ -16803,6 +16803,26 @@
           "nom": "rendu",
           "debut": "2026-12-15T09:05:59.331Z",
           "fin": "2026-12-15T09:11:12.416Z"
+        },
+        {
+          "nom": "decors",
+          "debut": "2026-12-17T20:49:52.843Z",
+          "fin": "2026-12-17T21:08:27.203Z"
+        },
+        {
+          "nom": "actes",
+          "debut": "2026-12-17T21:08:27.203Z",
+          "fin": "2026-12-17T22:05:33.980Z"
+        },
+        {
+          "nom": "brouillon",
+          "debut": "2026-12-17T22:05:33.980Z",
+          "fin": "2026-12-17T22:09:17.080Z"
+        },
+        {
+          "nom": "rendu",
+          "debut": "2026-12-17T22:09:17.080Z",
+          "fin": "2026-12-17T22:14:57.918Z"
         }
       ],
       "agents": [
@@ -16951,6 +16971,18 @@
           "minutes": 17,
           "outils": 47,
           "images": 11
+        },
+        {
+          "nom": "decor-chambre-p4",
+          "genre": "autre"
+        },
+        {
+          "nom": "decor-chargeur-p4",
+          "genre": "autre"
+        },
+        {
+          "nom": "retoucheur-p4",
+          "genre": "autre"
         }
       ],
       "jauges": [
