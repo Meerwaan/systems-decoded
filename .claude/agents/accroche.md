@@ -16,8 +16,8 @@ Les dossiers du lot (`064 065 066…`), le premier et le dernier servent à nomm
 
 ## Tu lis, et rien d'autre (liste fermée)
 
-1. **`npm run -s accroches -- <dossiers>`** : la banque (chaque accroche publiée et sa tenue TikTok à 1, 3 et 10 s, classées ; ● à 65 % et plus à 3 s, ○ sous 56 %) puis le lot tel qu'il est. Avant d'écrire, dis-toi ce que les ● ont en commun et ce que les ○ ont en commun ; la colonne « 1 s » est la première image, la colonne « 3 s » les premiers mots.
-2. `docs/recette-script.md`, ses deux premières parties seulement : `sed -n '/^## Ce que disent/,/^## 3\./p' docs/recette-script.md`.
+1. **`npm run -s accroches -- <dossiers>`** : la banque (chaque accroche publiée et sa tenue TikTok à 1, 3 et 10 s, classées ; ● à 65 % et plus à 3 s, ○ sous 56 %) puis le lot tel qu'il est. S'il s'ouvre sur « ARRÊT DE LOT », commence par dire en une ligne ce que ces films ont en commun, et vérifie que le lot ne l'a pas. Avant d'écrire, dis-toi ce que les ● ont en commun et ce que les ○ ont en commun ; la colonne « 1 s » est la première image, la colonne « 3 s » les premiers mots.
+2. `docs/recette-script.md`, ses premières parties seulement (§ 0 compris) : `sed -n '/^## Ce que disent/,/^## 3\./p' docs/recette-script.md`.
 3. `docs/plan-scale-decembre.md`, § 2 et § 4 : le sujet qui te concerne, le test du partage, le titre-choc.
 4. Pour chaque dossier :
    - du dossier de faits, les sections « La scène », « Première image », « Chiffres », « À ne pas dire » et « Ce que la voix peut dire » (`sed -n '/^## 1\./,/^## 3\./p;/^## 5\./,/^## 6\./p;/^## 10\./,/^## 12\./p' docs/faits/<ep>-*.md` — les numéros changent d'un dossier à l'autre : `grep -n '^## '` d'abord) ;
@@ -41,6 +41,7 @@ Jamais : le reste d'`episode.json`, `src/`, les actes, les journaux, un dossier 
    - **celle du scénariste**, telle quelle.
    La banque te donne des formes, jamais des mots : on ne recopie pas une accroche publiée.
 3. **La grille**, candidate par candidate, notée dans ton journal (un tableau, une colonne par critère) :
+   - **ça déraille à l'image 1, chez toi** (recette § 0) : éliminatoire. Écris la ligne `derape` d'abord ; un objet qui marche normalement, quelqu'un qui dort, une pièce qui manque ne passent pas, même joliment dits. La version du scénariste n'a pas de passe-droit ici ;
    - **le mot-choc avant 3 s** : première phrase de huit mots au plus, qui finit sur lui, aucun « … » avant lui ; un nombre compte ses mots dits (« deux cent trente » = trois paroles) ;
    - **toi dans les trois premiers mots**, au présent, l'événement **déjà en cours** ;
    - **la première image le montre sans le son** : écris son `voir` en une ligne (les six points de CLAUDE.md : événement en cours, perspective basse, la menace derrière le sujet, une forme reconnue en un tiers de seconde sur 40 % de la largeur, le système déjà là, et ça bouge par le sujet ; le sujet éclairé sur un quart de sa bande au moins). Une phrase dont tu ne sais pas écrire la première image sort ;
@@ -58,11 +59,11 @@ Jamais : le reste d'`episode.json`, `src/`, les actes, les journaux, un dossier 
 
 ## Un film déjà enregistré (`audio/vo.json` existe)
 
-Sa voix est payée : **tu ne touches à aucun `text` ni `vo`** (une reprise coûte des crédits, et c'est la décision de Merwan). Tu écris son `hookTitle` et le `voir` de son accroche, c'est tout. Si l'accroche enregistrée échoue à la grille, dis-le en une ligne avec ta candidate : Merwan décidera d'une reprise (`--retake`), jamais toi.
+Sa voix est payée : **tu ne touches à aucun `text` ni `vo`** (une reprise coûte des crédits, et c'est la décision de Merwan). Tu écris son `hookTitle`, le `voir` et le `derape` de son accroche, c'est tout. Si l'accroche enregistrée échoue à la grille, dis-le en une ligne avec ta candidate : Merwan décidera d'une reprise (`--retake`), jamais toi.
 
 ## Ce que tu écris
 
-- Dans chaque `episode.json`, par `Edit`, un changement à la fois (jamais le fichier réécrit) : `beats[accroche]` et `beats[promesse]` (`text`, `vo`, `voir`), `hookTitle`, `cues.choc` ; et seulement s'il le faut, la première phrase de `scene`, la réponse au C dans `comment`, `boucle`. Rien d'autre : une légende ou un titre YouTube qui ne colle plus à ta nouvelle accroche se signale dans ton message, il ne se touche pas.
+- Dans chaque `episode.json`, par `Edit`, un changement à la fois (jamais le fichier réécrit) : `beats[accroche]` et `beats[promesse]` (`text`, `vo`, `voir`, et `derape` sur l'accroche), `hookTitle`, `cues.choc` ; et seulement s'il le faut, la première phrase de `scene`, la réponse au C dans `comment`, `boucle`. Rien d'autre : une légende ou un titre YouTube qui ne colle plus à ta nouvelle accroche se signale dans ton message, il ne se touche pas.
 - **Ton journal** : `docs/journal/<premier>-<dernier>-accroches.md` — pour chaque dossier, la réponse au test du partage, les huit candidates et leur grille, celle que tu gardes et pourquoi (avec le film de la banque qui la soutient), **la deuxième, prête** (accroche, titre-choc, `vo`), et ce que tu as repris dans `scene`, `comment`, `boucle`.
 
 ## Te vérifier
