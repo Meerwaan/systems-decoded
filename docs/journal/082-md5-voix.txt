@@ -1,0 +1,5 @@
+c6a2c7a008f8d64c68e4dc5f4a1e7381 *episodes/082-sapin-qui-s-embrase/audio/bed.json
+797efc16f8fb609090959227207c3a41 *episodes/082-sapin-qui-s-embrase/audio/bed.wav
+3e06e6219b0a568e2a4f460fc0ce8823 *episodes/082-sapin-qui-s-embrase/audio/vo.json
+f07017086ec8d3c2d7764b0adbfd864e *episodes/082-sapin-qui-s-embrase/audio/voix.json
+667bf5d2bf64588e2b5e55f053734646 *episodes/082-sapin-qui-s-embrase/audio/voix.wav
