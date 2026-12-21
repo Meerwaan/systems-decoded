@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Système Décodé · Présentation pour RTE</title>
+<style>
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url("../../../kit/fonts/barlow-condensed-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url("../../../kit/fonts/barlow-condensed-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 800; src: url("../../../kit/fonts/barlow-condensed-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400; src: url("../../../kit/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 500; src: url("../../../kit/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); }
+@page { size: A4; margin: 0; }
+:root { --ink: #E9E4D8; --veille: #5CFFB0; --bg: #08090A; --card: #0F1112; --line: #22262A; --dim: #9A978F; --txt: #C6C2B7; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); }
+body { color: var(--ink); font-family: "JetBrains Mono", monospace; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+a { color: inherit; text-decoration: none; }
+.page { width: 210mm; height: 297mm; position: relative; overflow: hidden; display: flex; flex-direction: column; padding-bottom: 8mm; }
+.page > *:not(.hero) { margin-left: 14mm; margin-right: 14mm; }
+.big { font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; line-height: .95; font-weight: 700; }
+.hero { height: 66mm; flex-shrink: 0; background: #000 url("img/hero.jpg") center 30%/cover no-repeat; position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 10mm 14mm 2mm; }
+.hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,9,10,.94) 0%, rgba(8,9,10,.7) 17%, rgba(8,9,10,0) 34%, rgba(8,9,10,.1) 48%, rgba(8,9,10,.8) 84%, #08090A 100%); }
+.hero > * { position: relative; }
+.top { display: flex; justify-content: space-between; font-size: 8.5pt; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); }
+.top b { color: var(--veille); font-weight: 500; text-transform: none; letter-spacing: .04em; }
+.kicker { font-size: 8.5pt; letter-spacing: .16em; text-transform: uppercase; color: var(--veille); }
+h1 { font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; font-weight: 800; font-size: 60pt; line-height: .88; margin-top: 2mm; }
+h1 em { font-style: normal; color: var(--veille); }
+.lead { font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 15.5pt; line-height: 1.18; margin-top: 3.5mm; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin-top: 4.5mm; padding: 3.5mm 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.stats .big { font-size: 27pt; }
+.stats .g { color: var(--veille); }
+.stats p { margin-top: 1.2mm; font-size: 7.6pt; line-height: 1.4; color: var(--txt); }
+.sec { margin-top: 5mm; }
+.nc { text-transform: none; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin-top: 3mm; }
+.tile { display: block; }
+.tile .img { aspect-ratio: 3 / 2; border-radius: 2mm; border: 1px solid var(--line); background: #000 center/cover no-repeat; }
+.tile .big { font-size: 13.5pt; margin-top: 2mm; }
+.tile p { font-size: 7.6pt; line-height: 1.4; margin-top: .8mm; color: var(--txt); }
+.tile .v { color: var(--veille); }
+.ideas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-top: 3mm; }
+.idea { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 2mm; padding: 4mm; }
+.idea.on { border-color: var(--veille); }
+.idea .tag { margin-top: auto; padding-top: 2mm; font-size: 7.8pt; }
+.idea.on .tag { color: var(--veille); }
+.idea .big { font-size: 18pt; }
+.idea p { margin-top: 2mm; font-size: 7.8pt; line-height: 1.48; color: var(--txt); }
+.how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-top: 3mm; }
+.how .big { font-size: 13.5pt; }
+.how p { margin-top: 1.2mm; font-size: 7.8pt; line-height: 1.48; color: var(--txt); }
+.contact { margin-top: auto; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: 4mm; }
+.contact .who { font-size: 8.4pt; line-height: 1.6; color: var(--txt); }
+.contact .who b { color: var(--ink); font-weight: 500; }
+.btn { background: var(--veille); color: #08090A; border-radius: 2mm; padding: 3mm 5mm; font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 15pt; text-transform: uppercase; line-height: 1; }
+.foot { margin-top: 3mm; font-size: 6.6pt; line-height: 1.4; color: var(--dim); }
+</style>
+</head>
+<body>
+<section class="page">
+  <div class="hero">
+    <div class="top"><span>Système Décodé</span><span>Présentation pour RTE</span></div>
+    <div>
+      <h1>On ouvre<br><em>votre réseau</em></h1>
+    </div>
+  </div>
+
+  <p class="lead">Tout le monde allume la lumière. Presque personne ne sait ce qu'il y a derrière. Nous, on le montre en 3D, en une minute, avec des faits vérifiés à la source.</p>
+
+  <div class="stats">
+    <div><div class="big">43 000</div><p>abonnés sur Instagram</p></div>
+    <div><div class="big">7 millions</div><p>de vues Instagram, du 28 septembre au 26 novembre</p></div>
+    <div><div class="big">970 000</div><p>vues sur Instagram pour un seul film</p></div>
+    <div><div class="big">64 %</div><p>ont entre 25 et 44 ans, et 73 % sont en France</p></div>
+  </div>
+
+  <div class="sec">
+    <div class="kicker">L'électricité, on l'a déjà ouverte</div>
+    <div class="tiles">
+      <a class="tile" href="https://www.youtube.com/shorts/5ZSFZlTInac"><div class="img" style="background-image:url('img/differentiel.jpg')"></div><div class="big">Le différentiel</div><p>Notre film le plus vu<br><span class="v">Voir le film ›</span></p></a>
+      <a class="tile" href="https://www.youtube.com/shorts/sJg-uhMvbQ0"><div class="img" style="background-image:url('img/disjoncteur.jpg')"></div><div class="big">Le disjoncteur</div><p>330 000 vues Instagram<br><span class="v">Voir le film ›</span></p></a>
+      <a class="tile" href="https://www.youtube.com/watch?v=lreAaSUvnb4"><div class="img" style="background-image:url('img/poste.jpg')"></div><div class="big">Le poste 400 <span class="nc">kV</span></div><p>Film YouTube, 9 min<br><span class="v">Voir le film ›</span></p></a>
+      <a class="tile" href="https://www.youtube.com/watch?v=tLA7nMfdnLY"><div class="img" style="background-image:url('img/blackout.jpg')"></div><div class="big">Le blackout de 2006</div><p>Film YouTube, 12 min<br><span class="v">Voir le film ›</span></p></a>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="kicker">Votre sujet, et deux idées pour la suite</div>
+    <div class="ideas">
+      <div class="idea on"><div class="big">Le poste caché en pleine ville</div><p>225 000 volts dans un bâtiment que personne ne remarque. On ouvre l'enveloppe en 3D, et on montre comment tout y tient.</p><div class="tag">Votre sujet : les PSEM</div></div>
+      <div class="idea"><div class="big">Pourquoi ne pas tout enterrer ?</div><p>La réponse tient à la physique, au prix et à la réparation. On la donne sans cacher ce qu'un pylône change à un paysage.</p></div>
+      <div class="idea"><div class="big">L'éolien en mer</div><p>Une ancre traîne vers le câble qui ramène le courant des éoliennes. Ce qu'il y a dedans, et ce qui limite sa longueur. Script déjà écrit.</p></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="how">
+      <div><div class="big">Vos experts valident les faits</div><p>Ils les relisent avant l'enregistrement de la voix. Le récit reste le nôtre : c'est ce qui le rend crédible.</p></div>
+      <div><div class="big">Rien à filmer sur site</div><p>Tout est en 3D. Des photos ou des schémas du matériel nous suffisent.</p></div>
+      <div><div class="big">Publié chez vous et chez nous</div><p>En collaboration sur Instagram, puis sur TikTok, YouTube et Facebook.</p></div>
+    </div>
+  </div>
+
+  <div class="contact">
+    <div class="who"><b>Merwan, créateur de Système Décodé</b><br><a href="mailto:systemesdecodes@gmail.com">systemesdecodes@gmail.com</a><br><a href="https://www.instagram.com/systemesdecodes/">instagram.com/systemesdecodes</a></div>
+    <a class="btn" href="https://www.youtube.com/shorts/5ZSFZlTInac">Voir notre film le plus vu ›</a>
+  </div>
+  <div class="foot">Abonnés au 22/12/2026. Vues par film : relevés de décembre (différentiel) et d'octobre 2026 (disjoncteur). Public Instagram : novembre 2026.</div>
+</section>
+</body>
+</html>

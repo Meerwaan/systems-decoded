@@ -10,6 +10,17 @@
 - **Qui arrive à l'acte 3 reste** : l'acte 3 ne perd presque rien (0,2 point par seconde sur les deux courbes). L'effort se met avant.
 - **Les commentaires** (TikTok, pour 1 000 vues) : « Sur ton tableau, tu lis 30 mA… ou rien ? » 3,5 ‰ · « tu sauterais au dernier moment ? » 2,0 · « il chauffe encore combien de temps ? » 1,7 · « pour ou contre ? » 1,1 — contre « tu le tentes ? » 0,03 · « ta pédale a déjà tremblé ? » 0,06 · « il a quel âge ? » 0,3 · « tu y vas ? » 0,7. Les premiers films avaient peu de vues : le taux baisse quand les vues montent. Mais le partage est net : une lecture à faire chez soi ou un camp à choisir fait écrire ; une expérience passée ou un « tu le ferais ? » sans enjeu, non. Et une question à laquelle le film répond lui-même (008) ne fait rien.
 
+## 0. Avant d'écrire : qu'est-ce qui déraille à l'image 1 ? (depuis le 086)
+
+L'étude du 22/12 (`docs/etude-2026-12-22.md`) : les 071 à 079 font 403 vues de médiane sur TikTok, la pire série du compte. Presque tous ouvrent sur **un objet posé qui marche bien** (la bouilloire s'éteint, le feu passe au vert, l'égout ne sent rien). Les 069 et 070, juste avant, ouvraient sur une chose qui casse le calme (« Ton mur cogne », « Ta charrue heurte un obus ») : 14 k et 19 k.
+
+- **Écris `derape` avant l'accroche**, dans le beat `accroche` : une ligne, jamais affichée, qui dit **ce qui déraille à l'image 1, et chez qui**. « Le courant saute, son poêle reste en feu dans le noir » passe. « Quelqu'un dort devant son poêle » ne passe pas : rien n'arrive. Si tu ne sais pas l'écrire, c'est l'angle qui est à changer, pas les mots. `npm run script` le réclame.
+- **L'objet du quotidien reste bon**, à condition qu'il se comporte mal : la machine avance, le mur cogne, la chaise descend toute seule. « Pourquoi ton objet marche si bien » se garde pour la chute.
+- **Loin de toi, le spectacle ne suffit pas** : le Concorde en feu (53 % à 3 s), la fusée qui se déchire (52 %), la tour qui plie (52 %), le faisceau du CERN (53 %) sont en bas de la banque. Ce qui déraille touche ta main, ta maison, ta voiture, ou te met à la place de celui qui conduit.
+- **Le repère** : sous 56 % à 3 s, aucun film sur 9 n'a passé 2 000 vues ; à 65 % et plus, 11 sur 18 ont passé 4 000 (53 films, `npm run accroches`).
+- C'est une **piste solide, pas une loi** : elle vient de films déjà sortis, et quelques accroches calmes ont marché (012, 018, 050). Elle se juge sur les 080 à 086, écrits ou montrés avec un événement dès l'image 1.
+- **Un lot s'arrête quand il coule** : si 3 des 4 derniers dossiers restent sous 1 000 vues après deux jours, `npm run releve`, `accroches` et `salle` affichent « ARRÊT DE LOT ». On n'enregistre plus de voix avant d'avoir dit ce que ces films ont en commun.
+
 ## 1. Les trois premières secondes, mot à mot
 
 | Instant | Ce qui est dit | A marché | À ne pas faire |
@@ -50,10 +61,11 @@ Chaque phrase ouvre une question ou en paie une en ouvrant la suivante. Le parco
 | 21-30 | éclaté | Qu'y a-t-il dedans ? (on suit la pièce qui agit, jusqu'au cœur) |
 | 30-38 | principe | Pourquoi ça marche ? (la loi, montrée sur la pièce, et un chiffre qu'on retient) |
 | 38-45 | repos | Et ça va marcher ? (la dernière phrase retend) |
+| 44-48 | seuil (depuis le 080) : né de la phrase d'avant, « abonne-toi » au milieu, une relance au bout | Je vais voir le moment ? |
 | 45-62 | zéro, réponse | À temps ? |
 | 60-67 | chute | Alors c'est l'inverse de ce que je croyais ? |
 | 67-80 | ce qui est dû + commentaire | La réponse au C… et toi ? |
-| 80-98 | like, abonne-toi + prochain dossier, boucle | Et le prochain ? (la boucle relance le film) |
+| 80-98 | like, prochain dossier (sans redemander l'abonnement depuis le 080), boucle | Et le prochain ? (la boucle relance le film) |
 
 **Les portes d'acte finissent sur une question** : la scène sur l'objet qu'on ouvre ; l'autopsie sur une phrase qui retend (de préférence avec les mots de l'accroche : « Et ta fusée lâche… pile dans cette fenêtre. ») ; la réponse sur la victoire, que la chute retourne ; la chute sur le retour du C. **L'éclaté suit un chemin** — la pièce qui agit, d'un bout à l'autre (015 : « Sur le pont… Dessous, il continue… et au bout… ») — il n'énumère pas (« Un capteur… Un capteur… Un capteur… »).
 
@@ -90,7 +102,8 @@ Avant le 14/12 (films de 66 à 100 s, jusqu'au 079) : 265 à 280 mots, puis 175 
 | scène | 22-30 | chute | 17-23 |
 | « Alors… on l'ouvre. » | 3 | ce qui est dû + commentaire | 25-35 |
 | éclaté | 20-28 | like | 7-12 |
-| repos | 20-28 | abonne-toi + prochain dossier | 14-19 |
+| repos | 20-28 | prochain dossier | 10-15 |
+| seuil (depuis le 080) | 8-18 | | |
 | principe | 18-32 | boucle | 4-6 (2 s au plus) |
 
 ## 7. La voix : la direction par défaut
@@ -104,7 +117,8 @@ La recette des 17 premiers films, confirmée : **le film d'une seule requête**,
 | « Alors… on l'ouvre. » | `[calm]` (`voAlt` : avec `[short pause]`, si la pause n'est pas jouée) | — |
 | éclaté, principe, commentaire | `[conversational, curious]` | `[curious]` |
 | repos, like | `[warm, conversational]` ; `[amused]` une fois par film au plus, sur un paradoxe mécanique de l'autopsie | `[curious]`, `[firm, matter-of-fact]` |
-| abonne-toi + prochain dossier | `[serious]` | — |
+| seuil (« Si tu veux voir… abonne-toi, on y arrive. ») | `[conversational, curious]`, sans pause | — |
+| prochain dossier | `[serious]` | — |
 | boucle | `[calm]`, une virgule au bout du `vo` | — |
 
 - **Le banc du 21/10 (025, scène → « on l'ouvre » → éclaté → repos, deux requêtes courtes, 228 crédits)** : la direction du long (B) relève l'autopsie (éclaté +1,4 dt contre −0,2 pour celle du film) mais **aplatit la menace** (`[serious]` sur la scène : −0,5 dt contre +1,8 pour `[tense]`, mêmes mots) — `[serious]` n'est donc pas `[tense]` ; et **« on l'ouvre » traîne dans les deux** (1,47 et 1,39 s, 8,9 et 9,4 l/s, −36 % de débit, au-delà du seuil de `npm run voice`), alors que la reprise que garde le film, enregistrée elle aussi en requête courte, tient 1,31 s, et que les prises entières des 021 à 025 le donnent entre 1,07 et 1,31 s. Une requête courte ne le garantit pas : la prise du film entier reste sa source, une reprise se juge à la mesure. D'où le tableau : la conversation pour l'autopsie et les appels à l'action, la menace et l'acte 3 comme avant. Le verdict de Merwan sur B tranche la colonne de droite (le modèle porte les deux : `vo` et `voAlt`).

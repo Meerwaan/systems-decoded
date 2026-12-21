@@ -70,3 +70,15 @@ Chaque son du film a sa ligne dans le journal du monteur son : **l'instant · ce
 - `npm run sons` : ce qui manque à la banque et le devis ; `--budget N` fabrique (plafond sur ce qui est facturé) ; `--only a,b --force` refait des sons. Rien sans l'accord de Merwan sur le devis du jour.
 - `npm run sfx -- <ep>` : refait `audio/bed.wav` seul.
 - `npm run script -- <ep>` : compte les sons ponctuels, signale un synthé de l'ancienne recette.
+
+## Le modèle doux, aussi pour les courts (18/12, sur le 077 : « le son derrière la voix est vraiment éclaté au sol »)
+
+Mesure du 18/12 : sur les fonds des 064, 075 et 079, les aigus au-dessus de 4 kHz étaient à 2 à 5 LU seulement sous le fond entier, alors que le modèle doux du format éclaté (`docs/recette-eclate.md` → « Le son doit être doux ») en demande 12. Le sifflement du 077 (−8 LUFS, tout entre 4 et 8 kHz), la fiche, le crépitement, les paquets et `sig-ouverture` sont presque entièrement au-dessus de 4 kHz. C'est ce qui « détruit les oreilles ».
+
+La règle, pour tout court à partir du 077 :
+- **`episode.json → ton`** : la sortie chaude du fond entier, `lowshelf=f=160:g=2:t=s:w=0.7,highshelf=f=3000:g=-7:t=s:w=0.7,lowpass=f=8500:p=2` (la voix n'y passe pas).
+- **Chaque son de la banque a son filtre** : `passe_bas` 3 500 à 4 500 Hz pour un clic, une fiche, un crépitement, une signature ; 2 500 Hz pour une ambiance ; `demi_tons` de −3 à +2 ; `passe_haut` si un son tenu bourdonne. `npm run sfx` les prépare dans `.cache/sons-filtres/`, la banque ne change pas.
+- **Un geste, un petit son doux** : la famille `doux-*` (`node scripts/sons-doux.mjs`), comme dans l'éclaté — `doux-whoosh` qui s'envole, `doux-tic` qui se pose (en cascade sur l'éclaté), `doux-toc` / `doux-toc-grave` une butée ou un battement, `doux-souffle` une menace ou de la chaleur, `doux-aspire` le souffle avant « on l'ouvre ».
+- **Aucun bourdon de tension continu, aucun bip** ; un son tenu (sifflement) est transposé, filtré, et son volume ne suit jamais une vibration.
+- **La mesure avant le rendu** : les aigus au-dessus de 4 kHz du fond (`audio/bed.wav`) au moins 12 LU sous son total (077 : 13 LU).
+- **Le son se refait quand l'image change** : une reprise d'actes rend le son du monteur caduc.

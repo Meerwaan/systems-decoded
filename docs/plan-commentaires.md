@@ -32,6 +32,8 @@ Depuis les reprises du 09/12, la question du film est aussi dans la légende et 
 | 070 obus | 11/12 | Tu en as déjà vu un en vrai : dans un champ… ou dans une maison ? |
 | 071 bouilloire | 12/12 | Et toi, tu la remplis à ras bord… ou juste pour ta tasse ? |
 | 072 feu rouge | 13/12 | Cyclistes : la nuit, ton feu te sent… ou il t'oublie ? Et s'il t'oublie, le rouge reste le rouge : le passer reste une infraction. |
+| 080 porte du lave-linge | 22/12, 20 h | Réparateurs : la dernière sécurité de porte que vous avez changée, elle était morte… ou juste coincée ? |
+| E03 chasse d'eau | 22/12, 22 h | Plombiers : une fuite que le client n'entendait pas, ça lui coûtait combien : 100 €… ou 1 000 € par an ? |
 
 ### B. La question elle-même (dans le film)
 
