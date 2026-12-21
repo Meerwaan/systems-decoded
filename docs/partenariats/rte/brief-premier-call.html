@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Ton premier call, pas à pas · RTE</title>
+<style>
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url("../../../kit/fonts/barlow-condensed-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url("../../../kit/fonts/barlow-condensed-latin-700-normal.woff2") format("woff2"); }
+@page { size: A4; margin: 0; }
+:root { --ink: #14181A; --dim: #5B6468; --line: #D9DEDF; --g: #0B7A4B; --gbg: #E9F6EF; --r: #B93A16; --rbg: #FBEDE8; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { color: var(--ink); background: #fff; font-family: "Segoe UI", Arial, sans-serif; font-size: 10.4pt; line-height: 1.42; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; padding: 13mm 15mm 11mm; position: relative; overflow: hidden; break-after: page; }
+.page:last-child { break-after: auto; }
+.tag { font-size: 8.6pt; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); display: flex; justify-content: space-between; }
+h1 { font-family: "Barlow Condensed"; font-weight: 700; font-size: 31pt; line-height: 1; margin: 2mm 0 1.5mm; }
+h2 { font-family: "Barlow Condensed"; font-weight: 700; font-size: 16pt; line-height: 1.1; margin: 5mm 0 2mm; }
+.sub { font-size: 11pt; color: var(--dim); margin-bottom: 4mm; }
+.say { background: var(--gbg); border-left: 1.2mm solid var(--g); padding: 2mm 3mm; margin-top: 1.2mm; font-size: 11pt; line-height: 1.4; }
+.no { background: var(--rbg); border-left: 1.2mm solid var(--r); padding: 2.4mm 3mm; }
+.step { display: grid; grid-template-columns: 21mm 1fr; gap: 3mm; padding: 2.5mm 0; border-top: 1px solid var(--line); }
+.step .t { font-family: "Barlow Condensed"; font-weight: 700; font-size: 14pt; line-height: 1.05; color: var(--g); }
+.step .t small { display: block; font-family: "Segoe UI"; font-weight: 400; font-size: 8.4pt; color: var(--dim); margin-top: .6mm; }
+.step b.h { font-size: 11pt; }
+ul { padding-left: 4.5mm; } li { margin: .7mm 0; }
+.qa { padding: 1.5mm 0; border-top: 1px solid var(--line); }
+.qa .q { font-weight: 600; }
+.qa .say { font-size: 10.2pt; line-height: 1.34; padding: 1.1mm 3mm; margin-top: .8mm; }
+.qa .n { font-size: 9pt; line-height: 1.32; color: var(--dim); margin-top: .6mm; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+table { width: 100%; border-collapse: collapse; }
+td, th { text-align: left; vertical-align: top; padding: 1.5mm 2.5mm 1.5mm 0; border-top: 1px solid var(--line); }
+th { font-weight: 600; white-space: nowrap; }
+.chk td:first-child { width: 30mm; font-weight: 600; color: var(--g); white-space: nowrap; }
+.mail { white-space: pre-line; border: 1px solid var(--line); border-radius: 1.5mm; padding: 2mm 4mm; font-size: 9.6pt; line-height: 1.32; }
+.src { position: absolute; left: 15mm; right: 15mm; bottom: 8mm; font-size: 7.6pt; line-height: 1.35; color: var(--dim); }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <div class="tag"><span>Page 1 · à garder sous les yeux pendant le call</span><span>Pour toi seul</span></div>
+  <h1>Jeudi 7 janvier, 11 h : le déroulé</h1>
+  <p class="sub">Ce n'est pas un examen. Ce sont eux qui ont choisi la date et le sujet. Ton travail : les faire parler, puis leur proposer un film.</p>
+
+  <div class="step"><div class="t">11 h 00<small>2 min</small></div><div><b class="h">Tu ouvres</b>
+    <div class="say">« Bonjour Lou, bonjour Monsieur Lopez, merci d'avoir pris ce temps. On a bien trente minutes ? Je vous propose de me présenter en deux mots, puis vous me dites ce que vous attendez, et on voit la suite ensemble. »</div></div></div>
+
+  <div class="step"><div class="t">11 h 02<small>30 secondes</small></div><div><b class="h">Tu te présentes, puis tu poses ta question et tu te tais</b>
+    <div class="say">« Système Décodé, c'est une minute de 3D pour comprendre un système que tout le monde utilise sans le voir. On a 43 000 abonnés sur Instagram, et notre film sur l'interrupteur différentiel a fait 970 000 vues. Avec vous, j'aimerais ouvrir un PSEM : un poste entier caché dans un immeuble, que le public ne verra jamais ouvert. Mais d'abord, dites-moi : quand un riverain découvre un poste à côté de chez lui, qu'est-ce qui l'inquiète ? »</div></div></div>
+
+  <div class="step"><div class="t">11 h 03<small>12 min</small></div><div><b class="h">Tu écoutes et tu notes leurs mots exacts</b> (une question à la fois)
+    <ul>
+      <li>« Pourquoi les PSEM, et pourquoi maintenant ? »</li>
+      <li>« Vous aimeriez que les gens retiennent quoi, à la fin du film ? »</li>
+      <li>« Vous avez déjà travaillé avec des créateurs ? Qu'est-ce qui a bien marché ? »</li>
+      <li>« Il y a des choses qu'on ne peut pas montrer ? » <b>(« Tout est en 3D, donc rien à filmer sur site. »)</b></li>
+      <li>« Qui valide ce type de projet chez vous, et vous avez une enveloppe en tête ? »</li>
+    </ul></div></div>
+
+  <div class="step"><div class="t">11 h 15<small>5 min</small></div><div><b class="h">Tu reformules, puis tu proposes UN film</b>
+    <div class="say">« Si je comprends bien, ce que vous voulez, c'est [leurs mots]. Ce que je vous propose, c'est un film d'une minute : on part de la rue, on ouvre l'enveloppe, et on montre comment 225 000 volts tiennent dans un immeuble. »</div></div></div>
+
+  <div class="step"><div class="t">11 h 20<small>6 min</small></div><div><b class="h">Ce qu'il te faut, et le prix s'ils le demandent</b>
+    <div class="say">« De votre côté, il me faut trois choses : une coupe ou des photos d'un PSEM, un expert qui relit les faits, et votre accord pour publier ensemble sur Instagram. »</div></div></div>
+
+  <div class="step"><div class="t">11 h 26<small>3 min</small></div><div><b class="h">Tu ne raccroches pas sans une date</b>
+    <div class="say">« Je vous envoie demain un résumé et une proposition d'une page. Qui d'autre doit la recevoir ? Et on se redonne un point quand ? »</div></div></div>
+
+  <div class="no" style="margin-top:3mm"><b>Si tu bloques :</b> « Je regarde mes notes une seconde. » &nbsp;·&nbsp; <b>Si tu ne sais pas :</b> « Je préfère vérifier plutôt que vous dire une bêtise, je vous réponds demain par écrit. » &nbsp;·&nbsp; <b>S'ils te pressent :</b> « Je le note et je vous le confirme par écrit. »</div>
+</section>
+
+<section class="page">
+  <div class="tag"><span>Page 2 · s'ils te demandent…</span><span>Pour toi seul</span></div>
+  <h1>Les questions qui font peur</h1>
+  <p class="sub">Une réponse courte, puis tu t'arrêtes. Le silence n'est pas un problème.</p>
+
+  <div class="qa"><div class="q">« Vous avez déjà fait des partenariats ? »</div><div class="say">« Vous seriez le premier sur Système Décodé. C'est pour ça que je propose un cadre simple : un film, un prix fixe, et vos experts relisent les faits. »</div></div>
+
+  <div class="qa"><div class="q">« Combien ça coûte ? »</div><div class="say">« Un film dédié, c'est 1 200 euros : l'écriture, la 3D, la relecture avec vous et la publication sur nos quatre comptes. »</div><div class="n">Puis tu te tais. Ne justifie pas, ne baisse pas. Pour diffuser le film sur leurs propres canaux : 500 € de plus par an. La publication commune sur Instagram est comprise.</div></div>
+
+  <div class="qa"><div class="q">« C'est trop cher. » / « On a peu de budget. »</div><div class="say">« Je comprends. Je préfère réduire le format plutôt que la qualité : une pièce qui s'ouvre en vingt secondes, c'est 500 euros. »</div><div class="n">Jamais gratuit. Jamais un film complet sous 750 €.</div></div>
+
+  <div class="qa"><div class="q">« Combien de vues vous nous garantissez ? »</div><div class="say">« Aucune, et je me méfierais de quelqu'un qui en promet. Je vous garantis le film, les faits et la publication sur nos quatre comptes. »</div></div>
+
+  <div class="qa"><div class="q">« On pourra relire et modifier ? »</div><div class="say">« Vous relisez tous les faits avant l'enregistrement, et je corrige toute erreur. Le récit reste le mien : c'est ce qui fait que les gens y croient. »</div></div>
+
+  <div class="qa"><div class="q">« Pourquoi vous, et pas une agence ? »</div><div class="say">« Quand RTE explique RTE, c'est de la communication. Quand un créateur indépendant l'explique, les gens écoutent autrement. »</div></div>
+
+  <div class="qa"><div class="q">« Vous utilisez l'IA ? »</div><div class="say">« Oui, comme outil : la voix est une voix de synthèse, et l'IA m'aide à écrire et à fabriquer. Mais les pièces sont modélisées en 3D, et chaque fait est vérifié à la source, puis relu par vous. »</div><div class="n">Ne le cache pas s'ils posent la question.</div></div>
+
+  <div class="qa"><div class="q">« On préférerait ne pas parler du gaz SF6. »</div><div class="say">« Je comprends. Mais les gens le diront en commentaire, et votre réponse ne sera pas dans le film. Une phrase suffit : vous êtes en train de le remplacer. »</div><div class="n">S'ils insistent : « Je vous propose une phrase par écrit. » Tu ne te bats pas en direct.</div></div>
+
+  <div class="qa"><div class="q">« Il vous faut combien de temps ? »</div><div class="say">« Environ trois semaines après votre accord écrit, relecture comprise. »</div></div>
+
+  <div class="no" style="margin-top:3mm"><b>Ne dis jamais oui en direct à :</b> une remise, une exclusivité (« ne plus parler d'Enedis »), des droits illimités, un droit de réécrire le film, ou enlever la mention « Collaboration commerciale ». Tu réponds : « Je le note, et je reviens vers vous par écrit. »</div>
+</section>
+
+<section class="page">
+  <div class="tag"><span>Page 3 · ce qu'il faut savoir</span><span>Pour toi seul</span></div>
+  <h1>Le sujet en cinq minutes</h1>
+  <p class="sub">Tu n'as pas à être électricien. Eux connaissent le réseau, toi tu sais le faire comprendre.</p>
+
+  <h2>Qui fait quoi (l'erreur à ne pas faire devant eux)</h2>
+  <table>
+    <tr><th>EDF et les autres</th><td>produisent l'électricité, ou la vendent. C'est eux, la facture.</td></tr>
+    <tr><th>RTE</th><td><b>transporte</b> l'électricité sur les grandes lignes, jusqu'à 400 000 volts. C'est à eux que tu parles.</td></tr>
+    <tr><th>Enedis</th><td>la <b>distribue</b> ensuite jusque chez toi. C'est eux, le compteur Linky.</td></tr>
+  </table>
+
+  <h2>Un PSEM, en quatre idées</h2>
+  <ul>
+    <li><b>Un poste électrique, c'est un carrefour.</b> Les lignes s'y rejoignent, on y change la tension, et on peut y couper le courant.</li>
+    <li><b>Dehors, il lui faut beaucoup de place.</b> À 225 000 volts, le courant peut sauter dans l'air. On écarte donc tout de plusieurs mètres.</li>
+    <li><b>Dans un PSEM, chaque conducteur est enfermé</b> dans un tube de métal relié à la terre, rempli d'un gaz sous pression qui isole bien mieux que l'air.</li>
+    <li><b>Résultat : tout se resserre</b>, et le poste rentre dans un bâtiment, en pleine ville. À Saint-Ouen, le projet libère 9 hectares, environ 12 terrains de foot.</li>
+  </ul>
+
+  <h2>Le gaz, en trois phrases</h2>
+  <p>Jusqu'ici, c'est le <b>SF6</b> (« S-F-six »). À poids égal, il réchauffe le climat 24 300 fois plus que le CO2. En juin 2026, RTE a signé pour un gaz de remplacement, le <b>g³</b>, qui réduit cet effet de 99 %, avec de premiers postes dès 2028. <b>Ne dis pas que Saint-Ouen ou Tolbiac sont au SF6 : on ne le sait pas, demande-leur.</b></p>
+
+  <h2>Quand ils parlent technique et que tu es perdu</h2>
+  <div class="say">« Vous pouvez me l'expliquer comme à quelqu'un qui passe dans la rue ? C'est exactement ce que le film devra faire. »</div>
+  <p style="margin-top:1.5mm">Ta question naïve est ton métier : c'est la question que se posera le public.</p>
+
+  <div class="two">
+    <div><h2>Dis plutôt</h2><ul><li>« faire comprendre »</li><li>« le différentiel » (le film à 970 000 vues)</li><li>« votre réseau », « vos postes »</li><li>« je vérifie et je vous réponds »</li></ul></div>
+    <div><h2>Ne dis pas</h2><ul><li>« redorer votre image »</li><li>« contrer les critiques », « les écolos »</li><li>« le disjoncteur » pour ce film : ils vont tiquer</li><li>« je débute », « désolé », « c'est pas grand-chose »</li></ul></div>
+  </div>
+
+  <h2>Pendant qu'ils parlent</h2>
+  <p>Regarde la caméra quand tu parles, pas ton image. Laisse deux secondes avant de répondre. S'ils parlent plus que toi, le call se passe bien.</p>
+  <p class="src">Sources : rte-france.com (pages Tolbiac et Saint-Ouen ; communiqué RTE et GE Vernova du 11/06/2026) ; règlement (UE) 2024/573, annexe I ; Techniques de l'ingénieur, D4590.</p>
+</section>
+
+<section class="page">
+  <div class="tag"><span>Page 4 · avant et après</span><span>Pour toi seul</span></div>
+  <h1>Avant le call, puis juste après</h1>
+
+  <h2>Avant</h2>
+  <table class="chk">
+    <tr><td>22 ou 23 déc.</td><td>Envoyer la réponse à Lou, avec la présentation en pièce jointe.</td></tr>
+    <tr><td>Avant le 31 déc.</td><td>Si tu n'as pas de SIRET : créer ta micro-entreprise sur le guichet unique de l'INPI. Compte 8 à 15 jours, jusqu'à un mois. Tu peux faire le call sans.</td></tr>
+    <tr><td>D'ici le 6 janv.</td><td>Dire ta présentation à voix haute, dix fois. Puis répéter le call entier, deux fois.</td></tr>
+    <tr><td>5 janv.</td><td>Revoir notre film sur le poste 400 kV et relire la page 3. Vérifier sur Instagram tes abonnés et les vues du différentiel.</td></tr>
+    <tr><td>6 janv.</td><td>Si Lou n'a pas envoyé le lien, le lui demander. Tester caméra, micro et lumière avec quelqu'un.</td></tr>
+    <tr><td>7 janv., 10 h 45</td><td>Au calme, téléphone en silencieux, de l'eau, de quoi écrire, la page 1 sous les yeux, le film du différentiel ouvert dans un onglet. Tu te connectes à 10 h 57.</td></tr>
+  </table>
+
+  <h2>Le mail à envoyer le lendemain</h2>
+  <div class="mail">Bonjour Lou, bonjour Monsieur Lopez,
+
+Merci pour cet échange. J'ai retenu que vous voulez [leurs mots exacts].
+
+Je vous propose un film d'une minute sur les PSEM, à partir de [Saint-Ouen / Tolbiac]. La proposition d'une page est en pièce jointe.
+
+Pour commencer, il me faudrait [la coupe d'un PSEM, le nom de l'expert]. Est-ce qu'on se redonne un point le [date] ?
+
+Merwan
+Système Décodé</div>
+
+  <h2>S'ils disent oui</h2>
+  <ul>
+    <li><b>Rien ne commence sans accord écrit</b> : bon de commande ou contrat signé.</li>
+    <li><b>À 1 200 €, le contrat écrit est obligatoire</b> (dès 1 000 € hors taxes sur l'année). Il dit qui vous êtes, ce que tu fais, le prix, les droits de chacun, et que le droit français s'applique.</li>
+    <li><b>Le film porte la mention « Collaboration commerciale ».</b></li>
+    <li><b>L'argent arrive après</b> : les conditions d'achat de RTE parlent de 49 jours après la facture. Demande-leur la marche à suivre pour facturer.</li>
+  </ul>
+
+  <h2 style="margin-top:3.5mm">S'ils disent « on en parle en interne »</h2>
+  <p>C'est normal, et ce n'est pas un non. Tu réponds : « Bien sûr. Il vous faut quoi pour en parler ? Je vous l'envoie demain. » Et tu relances une fois, une semaine plus tard.</p>
+  <h2 style="margin-top:3.5mm">Un call réussi, c'est quoi ?</h2>
+  <p>Pas une signature. C'est <b>trois choses notées</b> : ce qu'ils veulent, qui décide, et la date du prochain échange.</p>
+  <p class="src">Sources : service-public.gouv.fr, « Les contrats entre marques et influenceurs plus encadrés dès 2026 » (décret du 28/11/2025) ; conditions générales d'achat simplifiées de RTE, 2025 (extrait lu, à vérifier sur leur document) ; délais du SIRET : guides en ligne de 2026.</p>
+</section>
+</body>
+</html>
