@@ -1,0 +1,13 @@
+# 081 — état
+- 21/12 19 h 53 : départ, fenêtre 5 %, hebdo 16 %. Voix figée (somme de contrôle : docs/journal/081-md5-voix.txt). JAMAIS `npm run voice -- 081`.
+- 19 h 55 : architecte lancé.
+- 20 h 12 : architecte rendu (ab6762d55c786dfca, 0,32 M). Repères : tobench 13,26 (« Alors »), explode 14,37 (« l'ouvre »). 4 décors lancés : tourelle, voie, voitures, interieurs. Ensuite : intégration, première image (docs/081-actes.md → Les candidates), docs/081-actes-maj.md, 5 fichiers d'actes.
+- 20 h 36 : 4 décors rendus (tourelle, voie, voitures, interieurs ; 0,87 M), lignes appliquées dans world.js / plan.js. Première image B5 (éclairé 52 %), au-dessus du 064. docs/081-actes-maj.md écrit. Pas de décorateur (voie déjà habillée).
+- Actes lancés : acte1, acte2, acte2b, acte3. Puis fin.js (seul) + relecture.
+- 20 h 48 : actes 1, 2, 2b, 3 rendus (0,66 M), camera 0 %. fin.js lancé ; relecture des 47 premières secondes (planches .cache/planches/081/r1…r5).
+- 21 h 00 : fin.js rendu (0,16 M), CLOCK corrigée. Relecture faite (r1–r9, ouv) : au niveau du 064 ou au-dessus. Défauts → retoucheur : ondes 16,0–16,7 (tache blanche), 11,5–12,2 flou/sombre, 20,75 flou, 26,3 nez coupé/ondes floues, 34–36,6 seuil sombre et tourelle petite, 38,8 cadre vert au lieu de signal, 39,6 pivot sur « vite », 45,6 étiquette coupée, 46,9 plaque petite, 49,7 voiture au bord, 52 table vide.
+- retoucheur + monteur-son lancés ensemble. Ensuite : camera, sfx (oreille), check, brouillon, qa, review, RENDRE LA MAIN AVANT LE RENDU FINAL.
+- 21 h 25 : retouches (10/10) et son rendus, champ ton ajouté ; sfx oreille ✓, camera ✓ 0 %, check ✓. Relecture s1–s3 puis brouillon.
+- 21 h 40 : brouillon 1 qa ✓ (0 parasite, voix calée, −14,02 LUFS, oreille ✓). Chef : 0–0,9 s accéléré (acte1), échos 17,6 plus lents, chip-points/retenue inutilisées retirées, « Vitesse retenue 115 » à 38,6. Consigne reçue : aller jusqu'au film final ; 3 reprises (ouverture plus grande et halo, seuil tourelle ≥ 35 % et tête qui pivote, trace dans l'écran 41,2–42) → retoucheur 2 lancé. Puis look, rendu final (écrire « 3D FIGÉE »), qa, review, cover, phone. posts.mjs = la conversation principale.
+- 21:38 : 3 reprises faites et vues (r1–r3 au niveau ou au-dessus du 064), couverture choisie (première image, « Radar tourelle : flashé sans éclair », à tirer avec --gpu : le mode logiciel dépasse 30 s). **3D FIGÉE** — rendu final lancé.
+- 21:50 : TERMINÉ. Film final, qa ✓ (0 parasite, voix calée, −14,02 LUFS, oreille ✓), couverture (--gpu), copie téléphone. Planche contre 064 : .cache/planches/081/contre-064.jpg. Reste : posts.mjs (conversation principale), écoute de Merwan.
