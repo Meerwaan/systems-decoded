@@ -73,8 +73,8 @@ export default function acte1({ D }) {
   setAct(tl, 1, 0);
   D.captionStyle({ hit: 0.25 });
 
-  const tBed = 1.22, tNear = 2.8, tHand = 6.62, tHand2 = 8.92, tPhone = t.scene - 0.12, tPlinthe = 11.86;
-  const tPillow = 13.48, tCable = 14.6;
+  const tBed = 1.171, tNear = 2.558, tHand = 5.746, tHand2 = 7.869, tPhone = t.scene - 0.12, tPlinthe = 10.226; // débit 18/12 (était 1.22, 2.8, 6.62, 8.92, 11.86)
+  const tPillow = 11.769, tCable = 12.686; // débit 18/12 (était 13.48, 14.6)
 
   /* ── the whine's clock: one ring per packet, never a jump back ── */
   const r1 = 2.0 * tPlinthe; // 23.72

@@ -140,7 +140,7 @@ export default function fin({ D }) {
 
   /* ── COMMENT 3 « En commentaire : seul dans la prise, le tien siffle… ou rien ? » ── */
   cut(toDuel, SET.SCENE, DUEL_A, { ...STAGED, mood: 0, charge: 100, screen: 0.5, wake: 0, cable: 0, unplug: 0, whine: 0, reach: 0, touch: 0, pull: 0, hot: 0, smoke: 0 });
-  const toLike = t.like - 0.12; // 66.48
+  const toLike = t.like - 0.12; // 57.41 (débit 18/12 ; les clés de l'orbite sont en fractions de like → boucle)
   path([
     [toDuel, DUEL_A],
     [t.commentaire + 0.9, DUEL_B],
@@ -157,9 +157,9 @@ export default function fin({ D }) {
   cut(toLike, SET.SCENE, WIDE_A, { ...STAGED, mood: 0, charge: 100, screen: 0.5, wake: 0, cable: 1, unplug: 0, whine: 0.6, reach: 0, touch: 0, pull: 0, hot: 0, smoke: 0 });
   path([
     [toLike, WIDE_A],
-    [68.5, { az: -73, el: 9, d: 60 }],
-    [70.5, { az: -68, el: 10, d: 58.5, shift: 145 }],
-    [72.5, { az: -60, el: 11, d: 57, shift: 140 }],
+    [toLike + 0.256 * (t.toloop - toLike), { az: -73, el: 9, d: 60 }],
+    [toLike + 0.51 * (t.toloop - toLike), { az: -68, el: 10, d: 58.5, shift: 145 }],
+    [toLike + 0.764 * (t.toloop - toLike), { az: -60, el: 11, d: 57, shift: 140 }],
     [t.toloop, { az: -52, el: 12, d: 56, shift: 135 }],
   ], { from: "go", to: "go" });
   runRing(toLike, t.toloop);

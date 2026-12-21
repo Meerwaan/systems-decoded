@@ -1060,7 +1060,7 @@ export function buildChargeur() {
       smokeU.uTime.value = time;
       // the spark: a short pop every ≈ 1.3 s (a crackle, not a blink), a few bits flung along the wall
       // a CRACKLE: three pops per 1.3 s (big, smaller, smallest) over an ember that glows in the gap as long as it smokes
-      const sph = (time / 1.3 + 0.2308) % 1; // retouche: the big pop lands on « crépitement » (60.80)
+      const sph = (time / 1.3 + 0.3646) % 1; // retouche: the big pop lands on « crépitement » (60.80)
       const p1 = sph < 0.09 ? Math.sin((Math.PI * sph) / 0.09) : 0;
       const p2 = sph > 0.33 && sph < 0.39 ? 0.7 * Math.sin((Math.PI * (sph - 0.33)) / 0.06) : 0;
       const p3 = sph > 0.58 && sph < 0.63 ? 0.5 * Math.sin((Math.PI * (sph - 0.58)) / 0.05) : 0;
@@ -1071,7 +1071,7 @@ export function buildChargeur() {
       sparkU.uCol.value.setRGB(1, 0.5 + 0.25 * pop, 0.2 + 0.3 * pop);
       sparkCore.scale.set(1.1 + 2.2 * pop, 1.1 + 2.2 * pop, 1);
       sparkMat.opacity = pop;
-      const big = Math.floor(time / 1.3 + 0.2308) % 2, arcOn = pop > 0.08 && sph < 0.4; // the bolt on the two bigger pops
+      const big = Math.floor(time / 1.3 + 0.3646) % 2, arcOn = pop > 0.08 && sph < 0.4; // the bolt on the two bigger pops
       arcMat.opacity = Math.min(1, 1.3 * pop);
       arcs[0].visible = arcOn && big === 0;
       arcs[1].visible = arcOn && big === 1;

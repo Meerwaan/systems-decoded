@@ -101,7 +101,7 @@
     },
     {
       "id": "promesse",
-      "hold": 0.3,
+      "hold": 0.12,
       "text": "Mais un signe, lui, doit te le faire *débrancher*. Lequel ?",
       "vo": "[firm, matter-of-fact] Mais un signe, lui, doit te le faire débrancher. [short pause] Lequel ?",
       "voir": "Même plan bas : une main entre dans le cadre et s'arrête à un centimètre de la fiche sur « débrancher », liseré signal ; elle hésite sur « lequel », les ondes battent toujours derrière elle."
@@ -125,7 +125,7 @@
     },
     {
       "id": "eclate",
-      "hold": 0.2,
+      "hold": 0.08,
       "text": "Le secteur est redressé. Un transistor le découpe, des dizaines de milliers de fois par seconde, vers un transformateur. Et aux commandes… le cœur : le +contrôleur+.",
       "vo": "[conversational, curious] Le secteur est redressé. Un transistor le découpe, des dizaines de milliers de fois par seconde, vers un transformateur. Et aux commandes... le cœur : le contrôleur.",
       "voAlt": [
@@ -150,28 +150,28 @@
     },
     {
       "id": "zero",
-      "hold": 0.2,
+      "hold": 0.08,
       "text": "*Zéro*. Batterie pleine. Seul dans la prise, la loi ne lui laisse qu'un +dixième de watt+.",
       "vo": "[firm, matter-of-fact] Zéro. Batterie pleine. Seul dans la prise, la loi ne lui laisse qu'un dixième de watt.",
       "voir": "Chrono de charge à zéro, 100 % sur l'écran ; le câble se détache du téléphone, le chargeur reste seul dans la prise ; dans la coque, le filet vers la sortie n'est plus qu'un fil ; chiffre géant « un dixième de watt » dans la zone haute."
     },
     {
       "id": "reponse",
-      "hold": 0.3,
+      "hold": 0.12,
       "text": "Alors il change de rythme. Un paquet. Une pause. Un paquet. Cette cadence, tu l'entends. Les bobines tirent, poussent. Le noyau +vibre+.",
       "vo": "[tense] Alors il change de rythme. Un paquet. Une pause. Un paquet. Cette cadence, tu l'entends. Les bobines tirent, poussent. Le noyau vibre.",
       "voir": "Climax, le mécanisme en grand : la puce du contrôleur s'allume ; le transistor lâche ses impulsions en paquets de barres vertes serrées, puis le vide, puis un paquet, mot pour mot avec la voix ; la cadence glisse dans la bande « ton oreille » et s'y allume ; le transformateur en très gros plan de trois quarts : à chaque paquet, les deux bobines se rapprochent d'un coup, le noyau de ferrite tremble (exagéré) et des ondes concentriques sortent de la pièce à ce rythme ; sur « vibre », la caméra recule d'un cran et l'onde traverse la coque jusqu'à la chambre."
     },
     {
       "id": "chute",
-      "hold": 0.4,
+      "hold": 0.16,
       "text": "Il ne siffle *pas* parce qu'il force. Il siffle parce qu'il fait des +pauses+.",
       "vo": "[firm, matter-of-fact] Il ne siffle pas parce qu'il force. Il siffle parce qu'il fait des pauses.",
       "voir": "Les paquets et leurs pauses alignés en grand comme une partition au-dessus du transformateur, la caméra glisse le long ; sur « force », les paquets s'éteignent ; sur « pauses », les blancs entre eux s'allument en vert ; le nom du compte s'allume."
     },
     {
       "id": "comment",
-      "hold": 0.3,
+      "hold": 0.12,
       "text": "La chaleur. Effleure-le du dos de la main : tiède, normal ; trop chaud, débranche-le. Odeur, crépitement : pareil. En +commentaire+ : seul dans la prise, le tien siffle… ou *rien* ?",
       "vo": "[conversational, curious] La chaleur. [short pause] Effleure-le du dos de la main : tiède, normal ; trop chaud, débranche-le. Odeur, crépitement : pareil. [short pause] En commentaire : seul dans la prise, le tien siffle... ou rien ?",
       "voAlt": [
@@ -190,7 +190,7 @@
     },
     {
       "id": "abo",
-      "hold": 0.2,
+      "hold": 0.08,
       "text": "+Abonne-toi+ : prochain dossier, tes essuie-glaces démarrent parfois en plein *lavage*… personne n'a touché.",
       "vo": "[serious] Abonne-toi : [short pause] prochain dossier, tes essuie-glaces démarrent parfois en plein lavage... personne n'a touché.",
       "voir": "Panneau du prochain dossier : un pare-brise vu de l'intérieur sous les jets d'un lavage, la manette d'essuie-glace sur Auto, personne au volant ne la touche ; les balais partent d'un coup ; chevrons « S'abonner pour l'ouvrir »."
@@ -242,31 +242,628 @@
     }
   ],
   "sfx": [
-    {"type":"space","mix":0.18},
-    {"type":"sample","file":"amb-interieur-nuit.wav","loop":true,"from":0,"gain":-32,"curve":[[0,1],["toopen",1],["explode",0.35],["repos",0.6],["tozero",0.9],[41.7,0.35],["tocta",1],["toloop",1]]},
-    {"type":"sample","file":"amb-tension.wav","loop":true,"from":0,"gain":-25,"curve":[[0,0.6],["promesse",0.75],["scene",0.85],["toopen",1],["explode",0.3],["principe",0.35],["repos",0.5],["tozero",0.85],[41.7,0.9],["trigger",1],["toverdict",0.2],["tocta",0.15],["abo",0.12],["toloop",0.7]]},
-    {"type":"sample","file":"sig-dossier.wav","at":0.02,"dur":1.2,"fade":0.7,"gain":-12,"bus":"main"},
-    {"type":"sample","file":"077-sifflement.wav","loop":true,"offset":1,"from":0,"to":"ouvre","fade":0.12,"gain":-18,"bus":"fx","curve":[[0,1],[0.1,1],[0.24,0.1],[2.44,0.1],[2.54,0.8],[2.82,0.8],[2.92,0.1],[3.64,0.1],[3.74,0.8],[4.0200000000000005,0.8],[4.12,0.1],[4.68,0.1],[4.779999999999999,0.9],[5.03,0.9],[5.13,0.1],[6.28,0.1],[6.38,0.8],[6.65,0.8],[6.75,0.1],[8.84,0.1],[8.94,0.8],[9.200000000000001,0.8],[9.3,0.1],[9.56,0.1],[9.66,0.9],[10.24,0.9],[10.34,0.1],[11.94,0.1],[12.4,0.16000000000000003],[13.46,0.16000000000000003],[14.18,0.16000000000000003],[14.28,1],[14.64,1],[14.74,0.16000000000000003],[15.3,0.16000000000000003],[15.42,1],[15.55,1],[15.9,0.15]]},
-    {"type":"sample","file":"aspiration.wav","at":"ouvre-0.7","to":"ouvre-0.04","offset":0.6,"gain":-18},
-    {"type":"hush","from":"ouvre","to":"ouvre$+0.02","depth":-90},
-    {"type":"sample","file":"sig-ouverture.wav","at":"ouvre$+0.16","dur":0.3,"gain":-5,"bus":"main"},
-    {"type":"sample","file":"sig-ouverture.wav","at":"ouvre$+0.38","offset":1.75,"dur":0.55,"fade":0.2,"gain":-2,"bus":"main"},
-    {"type":"sample","file":"bip.wav","at":25.94,"dur":0.3,"fade":0.15,"gain":-24,"bus":"fx"},
-    {"type":"hush","from":33,"to":33.95,"depth":-18},
-    {"type":"sample","file":"bip.wav","at":37.18,"dur":0.32,"fade":0.15,"gain":-19,"bus":"fx"},
-    {"type":"sample","file":"077-fiche.wav","at":38.4,"dur":0.26,"fade":0.1,"gain":-14,"bus":"fx"},
-    {"type":"sample","file":"reverse-swell.wav","at":41.24,"to":41.7,"offset":2.02,"fade":0.03,"gain":-20,"bus":"fx"},
-    {"type":"sample","file":"bip.wav","at":42.82,"dur":0.3,"fade":0.15,"gain":-22,"bus":"fx"},
-    {"type":"sample","file":"077-paquets.wav","at":43.66,"dur":0.36,"fade":0.06,"gain":-2,"bus":"fx"},
-    {"type":"sample","file":"077-paquets.wav","at":45.38,"dur":0.46,"fade":0.06,"gain":-2,"bus":"fx"},
-    {"type":"sample","file":"077-paquets.wav","loop":true,"from":45.84,"to":52.02,"fade":0.04,"gain":-4,"bus":"fx","curve":[[45.88,0.08],[45.91,0.5],[46.07,0.5],[46.12,0.08],[46.28,0.08],[46.31,0.5],[46.47,0.5],[46.52,0.08],[46.68,0.08],[46.71,0.5],[46.87,0.5],[46.92,0.08],[47.08,0.08],[47.11,1],[47.27,1],[47.32,0.08],[47.48,0.08],[47.51,0.5],[47.67,0.5],[47.72,0.08],[47.88,0.08],[47.91,0.5],[48.07,0.5],[48.12,0.08],[48.28,0.08],[48.31,0.5],[48.47,0.5],[48.52,0.08],[48.68,0.08],[48.71,0.5],[48.87,0.5],[48.92,0.08],[49.08,0.08],[49.11,0.5],[49.27,0.5],[49.32,0.08],[49.48,0.08],[49.51,0.5],[49.67,0.5],[49.72,0.08],[49.88,0.08],[49.91,0.5],[50.07,0.5],[50.12,0.08],[50.28,0.08],[50.31,1],[50.47,1],[50.52,0.08],[50.68,0.08],[50.71,0.5],[50.87,0.5],[50.92,0.08],[51.08,0.08],[51.11,0.5],[51.27,0.5],[51.32,0.08],[51.48,0.08],[51.51,0.5],[51.67,0.5],[51.72,0.08],[51.88,0.08],[51.91,1],[52.07,1],[52.12,0.08]]},
-    {"type":"sample","file":"077-sifflement.wav","loop":true,"offset":1,"from":45.84,"to":52.02,"fade":0.06,"gain":-18,"bus":"fx","curve":[[45.84,0],[46.1,0.08000000000000002],[46.96,0.08000000000000002],[47.06,0.5],[47.26,0.5],[47.36,0.08000000000000002],[49.59,0.1],[50,0.1],[50.12,1],[50.4,1],[50.55,0.1],[51.82,0.1],[51.9,0.6],[52.02,0.6]]},
-    {"type":"hush","from":52.04,"to":52.5,"depth":-14},
-    {"type":"sample","file":"bip.wav","at":54.26,"dur":0.3,"fade":0.15,"gain":-20,"bus":"fx"},
-    {"type":"sample","file":"077-crepitement.wav","at":61.02,"dur":0.46,"fade":0.04,"gain":-10,"bus":"fx"},
-    {"type":"sample","file":"077-fiche.wav","at":62,"dur":0.3,"fade":0.1,"gain":-8,"bus":"fx"},
-    {"type":"sample","file":"077-sifflement.wav","loop":true,"offset":1.2,"from":65.24,"to":65.6,"fade":0.1,"gain":-16,"bus":"fx"},
-    {"type":"sample","file":"077-sifflement.wav","loop":true,"offset":1,"from":"toloop","fade":0.08,"gain":-18,"bus":"fx","curve":[[74.36,0.6],[74.48,0.1],[75.3,0.1],[75.45,1]]},
-    {"type":"sample","file":"sig-boucle.wav","at":"boucle$+0.04","offset":1.3,"gain":-8,"bus":"main"}
-  ]
+    {
+      "type": "space",
+      "mix": 0.14
+    },
+    {
+      "type": "sample",
+      "file": "amb-interieur-nuit.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -30,
+      "passe_bas": 2500,
+      "curve": [
+        [
+          0,
+          1
+        ],
+        [
+          "toopen",
+          1
+        ],
+        [
+          "explode",
+          0.4
+        ],
+        [
+          "repos",
+          0.6
+        ],
+        [
+          "tozero",
+          0.9
+        ],
+        [
+          36.624,
+          0.4
+        ],
+        [
+          "tocta",
+          1
+        ],
+        [
+          "toloop",
+          1
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "bus": "main",
+      "file": "sig-dossier.wav",
+      "at": 0.02,
+      "dur": 1.2,
+      "fade": 0.7,
+      "gain": -16,
+      "passe_bas": 3500
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "077-sifflement.wav",
+      "loop": true,
+      "offset": 1,
+      "demi_tons": -3,
+      "passe_bas": 5000,
+      "passe_haut": 900,
+      "from": 0,
+      "to": "promesse:débrancher",
+      "fade": 0.15,
+      "gain": -24,
+      "curve": [
+        [
+          0,
+          0.7
+        ],
+        [
+          "accroche:feu",
+          1
+        ],
+        [
+          "accroche:économie",
+          0.8
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "doux-souffle.wav",
+      "at": "accroche:feu-0.12",
+      "gain": -20,
+      "demi_tons": -3,
+      "passe_bas": 1800
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "doux-whoosh.wav",
+      "at": "promesse:débrancher-0.32",
+      "gain": -24
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "077-fiche.wav",
+      "at": "promesse:débrancher-0.05",
+      "dur": 0.26,
+      "fade": 0.1,
+      "gain": -18,
+      "passe_bas": 4000
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "077-sifflement.wav",
+      "loop": true,
+      "offset": 1,
+      "demi_tons": -3,
+      "passe_bas": 5000,
+      "passe_haut": 900,
+      "from": "scene",
+      "to": "toopen",
+      "fade": 0.3,
+      "gain": -21,
+      "curve": [
+        [
+          "scene",
+          0.6
+        ],
+        [
+          "toopen",
+          1
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "doux-aspire.wav",
+      "at": "ouvre-0.55",
+      "gain": -22
+    },
+    {
+      "type": "hush",
+      "from": "ouvre",
+      "to": "ouvre$+0.02",
+      "depth": -90
+    },
+    {
+      "type": "sample",
+      "bus": "main",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.16",
+      "dur": 0.3,
+      "gain": -9,
+      "passe_bas": 4500
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "doux-whoosh-long.wav",
+      "at": "explode",
+      "gain": -16
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "doux-tic.wav",
+      "at": "explode+0.62",
+      "gain": -19,
+      "demi_tons": 2
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "doux-tic.wav",
+      "at": "explode+0.68",
+      "gain": -19,
+      "demi_tons": 1
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "doux-tic.wav",
+      "at": "explode+0.74",
+      "gain": -19,
+      "demi_tons": 0
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "doux-tic.wav",
+      "at": "explode+0.79",
+      "gain": -19,
+      "demi_tons": -1
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "doux-tic.wav",
+      "at": "explode+0.83",
+      "gain": -19,
+      "demi_tons": 1
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "doux-tic.wav",
+      "at": "explode+0.88",
+      "gain": -19,
+      "demi_tons": -2
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "doux-cliquet.wav",
+      "at": "eclate:découpe",
+      "gain": -22,
+      "passe_bas": 3500
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "doux-toc.wav",
+      "at": "eclate:cœur",
+      "gain": -17
+    },
+    {
+      "type": "hush",
+      "from": 29.318,
+      "to": 30.028,
+      "depth": -18
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "077-fiche.wav",
+      "at": "zero:seul-0.05",
+      "dur": 0.26,
+      "fade": 0.1,
+      "gain": -19,
+      "passe_bas": 4000
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "doux-souffle.wav",
+      "at": 36.128,
+      "gain": -22,
+      "demi_tons": -2,
+      "passe_bas": 1800
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "doux-toc-grave.wav",
+      "at": "reponse:paquet-0.04",
+      "gain": -15
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "doux-toc-grave.wav",
+      "at": 39.393,
+      "gain": -15
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "doux-tic.wav",
+      "at": 40.085,
+      "gain": -22
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "doux-tic.wav",
+      "at": 40.485,
+      "gain": -22
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "doux-tic.wav",
+      "at": 40.885,
+      "gain": -22
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "doux-tic.wav",
+      "at": 41.285,
+      "gain": -17
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "doux-tic.wav",
+      "at": 41.685,
+      "gain": -22
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "doux-tic.wav",
+      "at": 42.085,
+      "gain": -22
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "doux-tic.wav",
+      "at": 42.485,
+      "gain": -22
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "doux-tic.wav",
+      "at": 42.885,
+      "gain": -22
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "doux-tic.wav",
+      "at": 43.285,
+      "gain": -22
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "doux-tic.wav",
+      "at": 43.685,
+      "gain": -22
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "077-paquets.wav",
+      "loop": true,
+      "from": 40.015,
+      "to": 44.09,
+      "fade": 0.04,
+      "gain": -16,
+      "demi_tons": -2,
+      "passe_bas": 5000,
+      "curve": [
+        [
+          40.054,
+          0.08
+        ],
+        [
+          40.084,
+          0.5
+        ],
+        [
+          40.244,
+          0.5
+        ],
+        [
+          40.294,
+          0.08
+        ],
+        [
+          40.454,
+          0.08
+        ],
+        [
+          40.484,
+          0.5
+        ],
+        [
+          40.644,
+          0.5
+        ],
+        [
+          40.694,
+          0.08
+        ],
+        [
+          40.854,
+          0.08
+        ],
+        [
+          40.884,
+          0.5
+        ],
+        [
+          41.044,
+          0.5
+        ],
+        [
+          41.094,
+          0.08
+        ],
+        [
+          41.254,
+          0.08
+        ],
+        [
+          41.284,
+          1
+        ],
+        [
+          41.444,
+          1
+        ],
+        [
+          41.494,
+          0.08
+        ],
+        [
+          41.654,
+          0.08
+        ],
+        [
+          41.684,
+          0.5
+        ],
+        [
+          41.844,
+          0.5
+        ],
+        [
+          41.894,
+          0.08
+        ],
+        [
+          42.054,
+          0.08
+        ],
+        [
+          42.084,
+          0.5
+        ],
+        [
+          42.244,
+          0.5
+        ],
+        [
+          42.294,
+          0.08
+        ],
+        [
+          42.454,
+          0.08
+        ],
+        [
+          42.484,
+          0.5
+        ],
+        [
+          42.644,
+          0.5
+        ],
+        [
+          42.694,
+          0.08
+        ],
+        [
+          42.854,
+          0.08
+        ],
+        [
+          42.884,
+          0.5
+        ],
+        [
+          43.044,
+          0.5
+        ],
+        [
+          43.094,
+          0.08
+        ],
+        [
+          43.254,
+          0.08
+        ],
+        [
+          43.284,
+          0.5
+        ],
+        [
+          43.444,
+          0.5
+        ],
+        [
+          43.494,
+          0.08
+        ],
+        [
+          43.654,
+          0.08
+        ],
+        [
+          43.684,
+          0.5
+        ],
+        [
+          43.844,
+          0.5
+        ],
+        [
+          43.894,
+          0.08
+        ],
+        [
+          44.054,
+          0.08
+        ],
+        [
+          44.084,
+          0.5
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "doux-toc.wav",
+      "at": "reponse:tirent-0.02",
+      "gain": -16
+    },
+    {
+      "type": "hush",
+      "from": 45.518,
+      "to": 45.903,
+      "depth": -14
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "doux-souffle.wav",
+      "at": "comment:normal-0.4",
+      "gain": -24,
+      "passe_bas": 1800
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "077-fiche.wav",
+      "at": "comment:débranche+0.05",
+      "dur": 0.26,
+      "fade": 0.1,
+      "gain": -18,
+      "passe_bas": 4000
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "077-crepitement.wav",
+      "at": 53.036,
+      "dur": 0.46,
+      "fade": 0.04,
+      "gain": -20,
+      "passe_bas": 4000
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "077-fiche.wav",
+      "at": "comment:pareil-0.2",
+      "dur": 0.26,
+      "fade": 0.1,
+      "gain": -19,
+      "passe_bas": 4000
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "077-sifflement.wav",
+      "loop": true,
+      "offset": 1,
+      "demi_tons": -3,
+      "passe_bas": 5000,
+      "passe_haut": 900,
+      "from": "comment:siffle-0.1",
+      "to": "comment:rien-0.15",
+      "fade": 0.1,
+      "gain": -26
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "077-sifflement.wav",
+      "loop": true,
+      "offset": 1,
+      "demi_tons": -3,
+      "passe_bas": 5000,
+      "passe_haut": 900,
+      "from": "toloop",
+      "fade": 0.08,
+      "gain": -28,
+      "curve": [
+        [
+          64.175,
+          0.6
+        ],
+        [
+          64.247,
+          0.3
+        ],
+        [
+          65.028,
+          0.3
+        ],
+        [
+          65.179,
+          0.7
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "bus": "main",
+      "file": "sig-boucle.wav",
+      "at": "boucle$+0.04",
+      "offset": 1.3,
+      "gain": -12,
+      "passe_bas": 3500
+    }
+  ],
+  "ton": "lowshelf=f=160:g=2:t=s:w=0.7,highshelf=f=3000:g=-7:t=s:w=0.7,lowpass=f=8500:p=2"
 }
