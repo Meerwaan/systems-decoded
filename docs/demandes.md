@@ -11,5 +11,6 @@ Où les trouver : les commentaires des films sortis (TikTok d'abord : seule une 
 | 13/10 | Instagram | — | 015 | « à quand un épisode sur les prétensionneurs de ceinture de sécurité ? » | 44 | « c'est noté… ça va arriver » | fait : 019 |
 | 13/10 | Instagram | — | 015 | « un épisode sur l'ESP bientôt ? » | 5 | — | fait : 025 |
 | 13/10 | Instagram | — | 017 | « Tyranos » (mot non identifié) | — | — | à redemander |
+| ≈ 16/12 | à demander | à demander | — | l'intérieur du grille-pain | — | « cette semaine » (Merwan) : promesse publique | court 087, visé le 27/12 à 22 h |
 
 **État** : `à faire` · `au lot NNN` · `fait : NNN` · `écarté` (et pourquoi : déjà fait, vu et revu, rien à ouvrir).
