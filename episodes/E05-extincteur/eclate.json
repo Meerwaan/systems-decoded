@@ -1,0 +1,506 @@
+{
+ "id": "E05",
+ "slug": "extincteur",
+ "serie": "eclate",
+ "title": "L'extincteur",
+ "fps": 30,
+ "duration": 22,
+ "//": "MODÈLE (kit/template-eclate, 18/12) — tout ce qui est écrit ici décrit la petite vanne de démonstration et se remplace. Le pas à pas : docs/chaine-eclate.md ; les règles : docs/recette-eclate.md. Les instants sont en secondes ; le film est une boucle (l'image N est l'image 0). Un instant peut aussi se lire sur un événement de l'animation (« nom[.fin|.debut][:pièce][±s] », la liste : son/plan-son.md après un premier montage) ou, une fois la voix enregistrée, sur la voix (« voix:<premiers mots>[#n][±s] »).",
+ "textes": {
+  "//": "La légende du schéma. Avant la voix, les instants se lisent sur l'animation ; après, chaque `at` / `from` / `in` passe en « voix:<premiers mots> ». *mot* = signal (feu, pression) ; +mot+ = veille (ce qui sauve).",
+  "hook": {
+   "kicker": "Devant un feu",
+   "lines": [
+    "Tu tires la",
+    "goupille."
+   ],
+   "sub": {
+    "at": "voix:et après",
+    "text": "Et après ?"
+   },
+   "out": 3.05,
+   "in": "voix:Devant un feu"
+  },
+  "blocs": [
+   {
+    "id": "carte",
+    "titre": "L'extincteur à eau",
+    "from": 3.1,
+    "to": 5.6,
+    "liste": [
+     {
+      "n": 1,
+      "nom": "Goupille",
+      "at": "voix:Goupille, cadran",
+      "ancre": "goupille",
+      "decal": [
+       -110,
+       140
+      ]
+     },
+     {
+      "n": 2,
+      "nom": "Cadran",
+      "at": "voix:cadran, poignée",
+      "ancre": "cadran",
+      "decal": [
+       185,
+       25
+      ]
+     },
+     {
+      "n": 3,
+      "nom": "Poignée",
+      "at": "voix:poignée#1",
+      "ancre": "levier",
+      "decal": [
+       60,
+       -95
+      ]
+     }
+    ]
+   },
+   {
+    "id": "goupille",
+    "n": 1,
+    "kicker": "La goupille",
+    "from": "coupe+0.25",
+    "to": 9.05,
+    "repere": {
+     "ancre": "trou",
+     "decal": [
+      -90,
+      -200
+     ]
+    },
+    "phrases": [
+     {
+      "at": "voix:Elle bloque",
+      "text": "Elle bloque la poignée."
+     },
+     {
+      "at": "voix:Tirée",
+      "text": "Tirée, elle ne lance *rien*."
+     }
+    ]
+   },
+   {
+    "id": "cadran",
+    "n": 2,
+    "kicker": "Le cadran",
+    "from": "voix:Le gaz-0.1",
+    "to": "voix:Tu serres-0.15",
+    "repere": {
+     "ancre": "cadran",
+     "decal": [
+      -230,
+      60
+     ]
+    },
+    "phrases": [
+     {
+      "at": "voix:Le gaz",
+      "text": "Le gaz pousse : *11 bars*."
+     },
+     {
+      "at": "voix:Depuis le premier",
+      "text": "Depuis le premier jour."
+     }
+    ]
+   },
+   {
+    "id": "poignee",
+    "n": 3,
+    "kicker": "La poignée",
+    "from": "voix:Tu serres-0.1",
+    "to": 13.85,
+    "repere": {
+     "ancre": "levier",
+     "decal": [
+      70,
+      -60
+     ]
+    },
+    "phrases": [
+     {
+      "at": "voix:Tu serres",
+      "text": "Tu serres : ça s'ouvre."
+     }
+    ]
+   },
+   {
+    "id": "tube",
+    "n": "↑",
+    "kicker": "Le tube",
+    "from": "voix:L'eau remonte-0.1",
+    "to": "voix:C'est juste-0.12",
+    "phrases": [
+     {
+      "at": "voix:L'eau remonte",
+      "text": "L'eau remonte du +fond+…"
+     },
+     {
+      "at": "voix:et sort",
+      "text": "…et sort en +pluie+."
+     }
+    ]
+   },
+   {
+    "id": "reponse",
+    "reponse": true,
+    "kicker": "La goupille ?",
+    "lines": [
+     "C'est juste",
+     "un +verrou+."
+    ],
+    "sub": {
+     "at": "voix:C'est ta main",
+     "text": "C'est ta main qui libère l'eau."
+    },
+    "from": "voix:C'est juste",
+    "to": 20.2
+   }
+  ]
+ },
+ "voix": {
+  "//": "Eric dit les lignes de l'écran, en UNE requête. Rien ne s'enregistre sans --budget, après le oui de Merwan (`eclate -- lot`). « La goupille ? » (la réponse) reste seulement écrit : la ligne ne tiendrait pas avant le retour du lieu.",
+  "eric": {
+   "voiceId": "9osbeK6KzhDRV0yX4rTq",
+   "model": "eleven_v4_turbo",
+   "stability": 0.4,
+   "similarity": 0.8,
+   "speed": 1,
+   "seed": 21,
+   "language": "fr"
+  },
+  "texte": [
+   "[curious] Tu tires la goupille... et après ?",
+   "[conversational, curious] Goupille, cadran, poignée.",
+   "[conversational, curious] Elle bloque la poignée. Tirée, elle ne lance rien.",
+   "[tense] Le gaz pousse : onze bars. Depuis le premier jour.",
+   "[conversational, curious] Tu serres : ça s'ouvre. L'eau remonte du fond... et sort en pluie.",
+   "[firm, matter-of-fact] C'est juste un verrou. C'est ta main qui libère l'eau.",
+   "[calm] Devant un feu,"
+  ],
+  "prise": "audio/voix.mp3",
+  "alignement": "audio/voix.json",
+  "tranches": [
+   {
+    "dit": "Tu tires la goupille... et après ?",
+    "pose": 0.2
+   },
+   {
+    "dit": "Goupille, cadran, poignée.",
+    "pose": 3.2
+   },
+   {
+    "dit": "Elle bloque la poignée.",
+    "pose": "coupe+0.35"
+   },
+   {
+    "dit": "Tirée, elle ne lance rien.",
+    "mot": "Tirée",
+    "sur": "goupille_sort"
+   },
+   {
+    "dit": "Le gaz pousse : onze bars.",
+    "pose": 9.3
+   },
+   {
+    "dit": "Depuis le premier jour.",
+    "pose": 11.2
+   },
+   {
+    "dit": "Tu serres : ça s'ouvre.",
+    "mot": "serres",
+    "sur": "levier_serre"
+   },
+   {
+    "dit": "L'eau remonte du fond...",
+    "pose": 14.4
+   },
+   {
+    "dit": "et sort en pluie.",
+    "mot": "sort",
+    "sur": "jet"
+   },
+   {
+    "dit": "C'est juste un verrou. C'est ta main qui libère l'eau.",
+    "pose": 16.95
+   },
+   {
+    "dit": "Devant un feu,",
+    "pose": 20.55
+   }
+  ],
+  "mix": {
+   "sons_db": -4,
+   "seuil": 0.03,
+   "ratio": 3,
+   "attaque": 15,
+   "relache": 300,
+   "lufs": -14,
+   "crete": -1.8
+  }
+ },
+ "t": {
+  "//": "cut et uncut : la coupe ; une fenêtre [début, fin] par organe nommé (pendant ce temps, le reste passe en bronze).",
+  "cut": 5.55,
+  "uncut": 19.35,
+  "goupille": [
+   5.9,
+   8.7
+  ],
+  "cadran": [
+   9,
+   12.2
+  ],
+  "poignee": [
+   12.4,
+   13.7
+  ]
+ },
+ "coupe": {
+  "//": "On retire toute la moitié avant (y < 0) : x > −9 couvre l'objet entier ; z > 3 coupe aussi la robinetterie, dont le bas avant (dos_bossage) reste et porte le cadran.",
+  "z": 3,
+  "x": -9,
+  "taille": 130,
+  "coques": [
+   "cuve",
+   "doublure",
+   "tete",
+   "tube_plongeur"
+  ]
+ },
+ "sources": [
+  "« Tu tires la goupille… et après ? / Elle bloque la poignée » : INRS ED 6054, § 2.2 : la goupille, munie d'un scellé, « prévient l'utilisation accidentelle » ; elle ne libère rien (docs/faits/E05-extincteur.md, § 4).",
+  "« Le gaz pousse : 11 bars » : fiche Gefix R151061 (extincteur 6 L à pression permanente) : 11 bar à 20 °C (9 à 0 °C, 13 à 60 °C).",
+  "« Depuis le premier jour » : INRS ED 6054, § 2.3 : pression permanente = « constamment sous pression, la seule action sur la poignée permet la projection ».",
+  "« Tu serres : ça s'ouvre / C'est ta main qui libère l'eau » : INRS ED 6054, § 2.3 (même phrase) ; Chubb, notice PP E6 AFFF (tirer la goupille, presser la poignée).",
+  "« L'eau remonte du fond… et sort en pluie » : INRS ED 6054, fig. 1 (chambre sous pression, tube plongeur, agent) ; Chubb MAT TOP 2.0 (tube plongeur et son filtre, diffuseur) ; eau pulvérisée avec additif, NF EN 3-7.",
+  "Le type montré : eau pulvérisée avec additif, 6 L, pression permanente (cadran à aiguille, ni cartouche ni percuteur) ; H ≈ 55 cm, Ø 16 cm (Gefix : 545 × 160 mm). Un seul type, jamais dit « le plus courant ».",
+  "RECONSTITUÉ : l'intérieur de la robinetterie (soupape, siège, ressort, bouchon) — aucune source ne décrit ce détail ; l'image le montre, la voix dit seulement « ça s'ouvre ». Robinetterie couleur laiton : choix d'image (Gefix : aluminium).",
+  "AGRANDI : robinetterie et cadran (Ø 3,8 cm pour ≈ 3), paroi de la cuve, course de la soupape (4 mm).",
+  "ACCÉLÉRÉ / RALENTI : l'ouverture, la montée et le jet se suivent presque aussitôt en vrai ; ici étalés sur 3 s pour se lire. Le niveau baisse de moitié en 6 s à l'image ; un 6 L se vide en une demi-minute à une minute (INRS 51 s, Que Choisir ≈ 40 s). Les points orange (gaz) et verts (eau) sont des repères de schéma.",
+  "Le feu : une corbeille à papier (classe A). Ni huile, ni appareil électrique. Appareil debout, tenu à la verticale.",
+  "REPÈRE DE SCHÉMA : les vagues orange qui descendent sur l'eau (9,3 → 11,1 s) figurent la poussée du gaz ; en vrai, la pression est constante et rien ne bouge tant que la poignée n'est pas serrée."
+ ],
+ "//sources": "Une ligne par fait que dit l'écran ou la voix, avec sa source (docs/faits/E05-*.md), et ce que l'image agrandit ou reconstitue. `check` en demande trois au moins.",
+ "post": {
+  "keyword": "extincteur",
+  "caption": "Extincteur : tu tires la goupille… et après ? Dedans, tout attend déjà. On l'ouvre pour voir ce qui part, et d'où.\n\nSur le tien, l'aiguille est dans le vert… ou ailleurs ?",
+  "hashtags": [
+   "#extincteur",
+   "#securiteincendie",
+   "#sapeurspompiers",
+   "#preventionincendie",
+   "#mecanisme"
+  ],
+  "pinned": "Ce soir : l'aiguille dans le vert, la date, le scellé intact. Sans toucher à la poignée. Le tien, il est dans le vert… ou ailleurs ?",
+  "youtubeTitle": "Extincteur : tu tires la goupille… et après ? (ouvert en 3D) #shorts",
+  "instagram": {
+   "caption": "Extincteur : tu tires la goupille… et après ? Dedans, tout attend déjà. On l'ouvre pour voir ce qui part, et d'où.\n\nOn l'ouvre · n°05 : l'extincteur.\n\nSur le tien, l'aiguille est dans le vert… ou ailleurs ?",
+   "hashtags": [
+    "#extincteur",
+    "#securiteincendie",
+    "#sapeurspompiers",
+    "#preventionincendie",
+    "#mecanisme"
+   ]
+  },
+  "youtube": {
+   "title": "Extincteur : tu tires la goupille… et après ? (ouvert en 3D) #shorts",
+   "description": "Extincteur : tu tires la goupille… et après ? Dedans, tout attend déjà. On l'ouvre pour voir ce qui part, et d'où.\n\nOn l'ouvre · n°05 : l'extincteur.\n\nSur le tien, l'aiguille est dans le vert… ou ailleurs ?",
+   "hashtags": [
+    "#shorts",
+    "#extincteur",
+    "#securiteincendie",
+    "#sapeurspompiers",
+    "#preventionincendie"
+   ]
+  }
+ },
+ "loudness": -27.2,
+ "habillage": "textes",
+ "crete_vraie": -3,
+ "ton": "lowshelf=f=160:g=2:t=s:w=0.7,highshelf=f=3000:g=-7:t=s:w=0.7,lowpass=f=8500:p=2",
+ "//son": "18/12 : son simple et agréable — un petit son par geste (famille « doux »), pas de souffle (« on dirait du souffle dans le micro »), rien de plus que ce qu'il faut ; un fond musical très bas. Chaque son se pose sur un événement de l'animation (ev), jamais à l'oreille : recette → « Le son d'un éclaté ».",
+ "fond": {
+  "id": "fond-doux-22s",
+  "db": -31,
+  "raison": "notre musique (scripts/musique-fond.mjs) : très bas, pour que le film ne sonne pas vide entre les gestes"
+ },
+ "sons": [
+  {
+   "ev": "devissage",
+   "id": "doux-cliquet",
+   "db": -16,
+   "piece": "bouchon",
+   "cale": "debut",
+   "demi_tons": -2,
+   "raison": "le bouchon et le cadran se dévissent : un petit cliquetis"
+  },
+  {
+   "ev": "ressort_libere",
+   "id": "doux-ressort",
+   "db": -17,
+   "piece": "ressort_soupape",
+   "raison": "le ressort, libéré, rebondit"
+  },
+  {
+   "ev": "pose",
+   "id": "doux-tic",
+   "db": -18,
+   "piece": [
+    "soupape",
+    "siege",
+    "poignee",
+    "levier",
+    "goupille"
+   ],
+   "raison": "chaque pièce du cœur se pose à sa place"
+  },
+  {
+   "ev": "serre",
+   "id": "doux-toc",
+   "db": -14,
+   "piece": "bouchon",
+   "raison": "le bouchon vissé à fond : toc"
+  },
+  {
+   "ev": "coupe",
+   "id": "doux-decoupe",
+   "db": -10,
+   "raison": "la coupe s'ouvre"
+  },
+  {
+   "ev": "goupille_tourne",
+   "id": "doux-cliquet",
+   "db": -19,
+   "cale": "debut",
+   "jusqua": "scelle_casse",
+   "fondu_ms": 60,
+   "raison": "l'anneau fait un quart de tour"
+  },
+  {
+   "ev": "scelle_casse",
+   "id": "doux-tic",
+   "db": -13,
+   "raison": "le scellé cède"
+  },
+  {
+   "ev": "goupille_sort",
+   "id": "doux-tic",
+   "db": -15,
+   "demi_tons": 3,
+   "at": "fin",
+   "raison": "la goupille quitte ses trous"
+  },
+  {
+   "ev": "levier_serre",
+   "id": "doux-toc",
+   "db": -12,
+   "at": "fin",
+   "raison": "le levier arrive en bout de course : la voie s'ouvre"
+  },
+  {
+   "ev": "eau_monte",
+   "id": "doux-bulles",
+   "db": -17,
+   "cale": "debut",
+   "jusqua": "levier_relache",
+   "enveloppe": [
+    [
+     ".",
+     -18
+    ],
+    [
+     "+0.5",
+     0
+    ],
+    [
+     "jet",
+     0
+    ],
+    [
+     "jet+0.6",
+     -4
+    ],
+    [
+     "levier_relache",
+     -8
+    ]
+   ],
+   "fondu_ms": 160,
+   "raison": "l'eau court dans le tube, comme à l'image, puis sort"
+  },
+  {
+   "ev": "jet",
+   "id": "doux-plic",
+   "db": -18,
+   "raison": "les premières gouttes sortent"
+  },
+  {
+   "ev": "levier_relache",
+   "id": "doux-toc",
+   "db": -15,
+   "at": "fin",
+   "demi_tons": -2,
+   "raison": "le levier remonte, la voie se referme"
+  },
+  {
+   "ev": "coupe_refermee",
+   "id": "doux-toc",
+   "db": -13,
+   "at": "fin",
+   "demi_tons": -3,
+   "raison": "la cuve se referme"
+  },
+  {
+   "ev": "scelle_revient",
+   "id": "doux-tic",
+   "db": -16,
+   "raison": "la goupille et son scellé sont de nouveau en place"
+  },
+  {
+   "ev": "lieu_revient",
+   "id": "amb-interieur-nuit",
+   "extrait": [
+    1,
+    5
+   ],
+   "cale": "debut",
+   "jusqua": "lieu_s_efface.fin+D",
+   "enveloppe": [
+    [
+     ".",
+     -40
+    ],
+    [
+     ".fin",
+     0
+    ],
+    [
+     "lieu_s_efface+D",
+     0
+    ],
+    [
+     "lieu_s_efface.fin+D",
+     -40
+    ]
+   ],
+   "db": -18,
+   "passe_haut": 150,
+   "fondu_ms": 40,
+   "raison": "la pièce : son air monte et retombe avec elle, à travers la boucle"
+  }
+ ],
+ "cover": {
+  "at": 0,
+  "title": [
+   "Ton extincteur",
+   "face au *feu* ?"
+  ],
+  "//": "L'image 0 (le salon, la corbeille en feu) en plein cadre : overlay/etiquettes.html, copie de la page du kit, seule la couverture y change. Quatre titres rendus (docs/journal/E05-eclate.md)."
+ }
+}
