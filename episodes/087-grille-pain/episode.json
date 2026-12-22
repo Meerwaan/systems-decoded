@@ -1,0 +1,367 @@
+{
+  "id": "087",
+  "serie": "dossier",
+  "slug": "grille-pain",
+  "title": "Le grille-pain",
+  "fps": 30,
+  "lead": 0.2,
+  "tail": 0.45,
+  "voice": {
+    "name": "Eric",
+    "voiceId": "9osbeK6KzhDRV0yX4rTq",
+    "model": "eleven_v4_turbo",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "speed": 1,
+    "seed": 21,
+    "language": "fr"
+  },
+  "cover": {
+    "at": "eclate$",
+    "title": [
+      "Ton grille-pain",
+      "fume ?"
+    ],
+    "cam": {
+      "tx": 0,
+      "ty": 8,
+      "tz": 0,
+      "d": 120,
+      "az": -40,
+      "el": 14,
+      "shift": -430,
+      "side": 0,
+      "fov": 28,
+      "roll": 0
+    }
+  },
+  "post": {
+    "keyword": "Grille-pain",
+    "caption": "Grille-pain qui fume, toaster bloqué : ta tartine est coincée et la minuterie a fini son travail. Reste une question : le courant est-il coupé ? Dans le doute, tu débranches. Et le tien, là : débranché… ou branché ?",
+    "hashtags": [
+      "#grillepain",
+      "#petitdejeuner",
+      "#electromenager",
+      "#electricien",
+      "#reparation"
+    ],
+    "pinned": "Au fond, les miettes sèches peuvent aussi prendre feu : vide le tiroir, prise retirée, à froid. Et le tien, là : débranché… ou branché ?",
+    "instagram": {
+      "caption": "Ton grille-pain fume, ta tartine est coincée. Et le courant, lui, est-il coupé ?\n\nDossier 087 : le grille-pain, ouvert. Le levier descend un chariot et ferme des contacts : le courant chauffe les fils. Sur beaucoup de modèles, une bobine devient un aimant et retient le chariot en bas. Quand le temps est écoulé, elle lâche, et c'est un ressort qui remonte ton pain.\n\nSi la tranche coince, certains montages coupent quand même le courant. D'autres peuvent continuer de chauffer, et tu ne sais pas forcément lequel tu as. Donc jamais de couteau ni de fourchette dedans : tu débranches, tu laisses refroidir, puis une pince en bois.\n\nEnvoie-le à celui qui pêche sa tartine au couteau.\n\nEt le tien, là : débranché… ou branché ?",
+      "hashtags": [
+        "#grillepain",
+        "#petitdejeuner",
+        "#electromenager",
+        "#electricien",
+        "#reparation"
+      ]
+    },
+    "youtube": {
+      "title": "Tartine coincée, ton grille-pain fume : est-ce que le courant est coupé ?",
+      "description": "Dossier 087 — le grille-pain ouvert : ta tartine est coincée, elle fume, le temps est écoulé… et le courant ? Le levier descend le chariot qui porte le pain et ferme des contacts, qui alimentent les fils chauffants. Sur beaucoup de modèles électroniques, un électroaimant retient le chariot en bas. À la fin du temps, la carte coupe l'électroaimant et un ressort remonte le tout : le grille-pain ne lance pas le pain, il le lâche.\n\nEt si la tranche bloque le chariot ? Dans le montage du brevet US6429407, la commande garde un peu de jeu : elle remonte seule et ouvre les contacts. Ce n'est pas vrai de tous les appareils : un autre brevet, US5385082, décrit des grille-pain où, pain coincé, les résistances restent alimentées. Les éléments chauffants peuvent dépasser 600 °C et rester sous tension.\n\nLe bon geste : jamais de métal dedans. Débranche, laisse refroidir, puis sors la tranche avec une pince en bois. Vide aussi souvent le tiroir à miettes, et débranche l'appareil quand il ne sert pas. La scène est un scénario reconstitué. Sources : brevet US6429407, Electrical Safety First, iFixit, brevet US5385082.\n\nRéparateurs, électriciens : qu'est-ce qu'on a simplifié ? Et le tien, là : débranché… ou branché ?",
+      "hashtags": [
+        "#shorts",
+        "#grillepain",
+        "#electromenager",
+        "#electricien",
+        "#reparation"
+      ]
+    }
+  },
+  "sources": [
+    "La scène (tartine trop épaisse, fumée sous le placard) est un scénario reconstitué, aucun cas réel daté ; tailles et disposition des pièces estimées d'après les photos iFixit et les figures du brevet [O]",
+    "Des fils peuvent dépasser 600 degrés et rester sous tension — Electrical Safety First, Toasters [P]",
+    "Levier, chariot porte-pain, ressort de rappel, électroaimant, contacts qui alimentent les résistances — brevet US6429407 (Hamilton Beach/Proctor-Silex) ; iFixit, démontage Finelife NV-023172 [P]",
+    "« Souvent, un aimant » : vrai des modèles électroniques courants ; d'anciens modèles ont un verrou mécanique [P pour le montage, O pour les anciens]",
+    "Bobine alimentée = aimant ; courant coupé, le ressort remonte la commande — brevet US6429407 (Hamilton Beach/Proctor-Silex) [P] ; bobine de cuivre : dossier de faits, tableau des pièces [P]",
+    "Le bouton de dorure règle un temps, pas une température : potentiomètre de durée, modèle du brevet — brevet US6429407 (Hamilton Beach/Proctor-Silex) [P]",
+    "Ordre de fin : l'aimant lâche, les contacts s'ouvrent, le pain monte — brevet US6429407 (Hamilton Beach/Proctor-Silex) [P]",
+    "« Ici, les contacts s'ouvrent quand même » : chariot coincé, la commande garde une course libre et ouvre les contacts ; vrai de ce montage, pas de tous — brevet US6429407 (Hamilton Beach/Proctor-Silex) [P]",
+    "Certains modèles peuvent continuer de chauffer — brevet US5385082 (Toastmaster), section contexte : pain coincé en bas, les résistances restent alimentées [P]",
+    "Débrancher, laisser refroidir, jamais de métal, pince en bois (légendes) — Electrical Safety First [P]",
+    "Le grille-pain ne lance pas le pain : son aimant le lâche, un ressort pousse — brevet US6429407 (Hamilton Beach/Proctor-Silex) [P]",
+    "Épinglé : les miettes sèches du fond peuvent s'enflammer au contact des éléments chauds — London Fire Brigade, Avery Hill 2023, résumé [S] ; vider souvent le tiroir — Electrical Safety First [P]",
+    "Annonce : poêle à granulés, réservoir et feu dans la même enveloppe — ADEME, « Installer et utiliser un poêle à granulés », mars 2023, schéma p. 2 [P] (docs/faits/086-poele-a-granules.md)"
+  ],
+  "beats": [
+    {
+      "id": "accroche",
+      "derape": "chez toi, au petit-déjeuner, ta tranche trop épaisse est coincée dans le grille-pain : elle noircit et fume sous le placard, et rien ne sort",
+      "text": "Ton grille-pain *fume*. Ta tartine est coincée. Temps écoulé… elle fume *encore*.",
+      "vo": "[tense] Ton grille-pain fume. Ta tartine est coincée. Temps écoulé... elle fume encore.",
+      "voAlt": [
+        "[firm, matter-of-fact] Ton grille-pain fume. Ta tartine est coincée. Temps écoulé... elle fume encore."
+      ],
+      "voir": "Au ras du plan de travail, trois quarts bas : le grille-pain plein, en métal peint, énorme (la moitié de la largeur), éclairé de côté par la fenêtre du matin ; une tranche trop épaisse dépasse de travers de la fente, son bord noircit et la fumée monte déjà vers le placard, juste au-dessus. Dans la fente, une lueur mourante des fils (la réponse dira que les contacts se sont ouverts : jamais de fils vifs ici). En façade, le levier et le cordon qui file vers la prise murale, petite mais lisible. Dès l'image 1, la fumée s'épaissit et la tranche tremble sous la poussée du ressort sans sortir."
+    },
+    {
+      "id": "promesse",
+      "hold": 0.3,
+      "text": "Dedans, des fils peuvent dépasser [600|six cents] degrés. Tu cherches un *couteau*. Le courant est *coupé* ?",
+      "vo": "[firm, matter-of-fact] Dedans, des fils peuvent dépasser six cents degrés. Tu cherches un couteau. Le courant est coupé ?",
+      "voir": "La caméra plonge par le dessus dans la fente : la tranche serrée entre ses grilles, les fils plats de chaque côté, chiffre géant 600 ; sur « couteau », on recule : la personne, entière, tend le bras vers le tiroir à couverts, à l'autre bout du plan (aucun couteau visible, jamais près de la fente) ; sur « courant », la caméra suit le cordon depuis l'appareil jusqu'à la fiche, toujours dans le mur."
+    },
+    {
+      "id": "scene",
+      "hold": 0.3,
+      "text": "*Stop*. N'y mets rien. La fumée touche le placard. Ces fils sont peut-être sous *tension*.",
+      "vo": "[tense] Stop. N'y mets rien. La fumée touche le placard. Ces fils sont peut-être sous tension.",
+      "voir": "Même cuisine, même seconde : sur « Stop », la main s'arrête net au-dessus du tiroir à couverts, tiroir fermé (aucun couteau près de la fente, jamais) ; la fumée s'étale sous le meuble haut ; retour sur le grille-pain, coque aux rayons X, les fils en signal de chaque côté de la tartine. Le chrono compte les secondes depuis la fin du temps."
+    },
+    {
+      "id": "ouvre",
+      "hold": 0.4,
+      "text": "Alors… on l'ouvre.",
+      "vo": "[calm] Alors... on l'ouvre.",
+      "voAlt": [
+        "[calm] Alors... [short pause] on l'ouvre."
+      ],
+      "voir": "Sur « on », la tranche fumante reste au centre, immobile, et le grille-pain s'éclate autour d'elle : la coque monte, les plaques de fils et les grilles s'écartent de part et d'autre, le tiroir à miettes glisse dessous, puis le bloc avant sort en cascade : levier, chariot, ressort, aimant, contacts. Lisible à 270 px, une pièce après l'autre."
+    },
+    {
+      "id": "eclate",
+      "hold": 0.2,
+      "text": "Ton levier descend le chariot du pain. Souvent, un +aimant+ le retient, contre un ressort. Des contacts allument les *fils*.",
+      "vo": "[conversational, curious] Ton levier descend le chariot du pain. Souvent, un aimant le retient, contre un ressort. Des contacts allument les fils.",
+      "voAlt": [
+        "[curious] Ton levier descend le chariot du pain. Souvent, un aimant le retient, contre un ressort. Des contacts allument les fils."
+      ],
+      "voir": "On suit le geste, d'une pièce à la suivante, étiquettes XL : LEVIER qui descend, CHARIOT qui emporte la tranche, AIMANT qui attrape la plaque d'acier, RESSORT comprimé autour de sa tige, CONTACTS dont les deux lames se touchent ; de là, le courant file dans les FILS, qui rougissent de chaque côté de la même tartine."
+    },
+    {
+      "id": "principe",
+      "text": "Du courant dans une bobine : c'est un +aimant+. Sans courant, elle *lâche*. Et ton bouton de dorure décide *quand*.",
+      "vo": "[curious] Du courant dans une bobine : c'est un aimant. [short pause] Sans courant, elle lâche. Et ton bouton de dorure décide quand.",
+      "voir": "Gros plan de trois quarts sur la bobine de cuivre et sa plaque d'acier : le courant circule en vert, la plaque se colle ; le courant s'éteint, la plaque se décolle et le ressort se détend en grand ; puis le bouton de dorure tourne et l'arc de temps s'allonge."
+    },
+    {
+      "id": "repos",
+      "text": "Normalement, les contacts s'ouvrent, ton pain monte. Le tien *coince*.",
+      "vo": "[warm, conversational] Normalement, les contacts s'ouvrent, ton pain monte. Le tien coince.",
+      "voAlt": [
+        "[curious] Normalement, les contacts s'ouvrent, ton pain monte. Le tien coince."
+      ],
+      "voir": "En coupe, un cycle normal avec une tranche fine en verre : les lames s'écartent, puis la tranche monte ; sur « le tien », la tranche fine s'efface et la nôtre, épaisse et noircie, reprend sa place, mordue par les grilles."
+    },
+    {
+      "id": "seuil",
+      "act": "autopsie",
+      "text": "Si tu veux voir ce qui coupe… +abonne-toi+, on y retourne.",
+      "vo": "[conversational, curious] Si tu veux voir ce qui coupe... abonne-toi, on y retourne.",
+      "voir": "Sans arrêt ni panneau : la caméra descend le long de la tranche coincée jusqu'aux contacts encore fermés, le ressort vibre, la fumée monte, le chrono reste ; sur « abonne-toi », le nom du compte et les chevrons #rail-seuil s'allument ; sur « retourne », la coque se referme aux rayons X."
+    },
+    {
+      "id": "zero",
+      "hold": 0.2,
+      "text": "*Zéro*. L'aimant lâche. Le ressort pousse. Ta tartine *résiste*.",
+      "vo": "[firm, matter-of-fact] Zéro. L'aimant lâche. Le ressort pousse. Ta tartine résiste.",
+      "voir": "On rejoue la seconde de l'accroche, vue de l'intérieur : chrono à zéro, la bobine s'éteint, la plaque se décolle, le ressort pousse, la tranche se tord contre les grilles et le chariot s'arrête net."
+    },
+    {
+      "id": "reponse",
+      "hold": 0.3,
+      "text": "Ici, les contacts +s'ouvrent+ quand même. Certains modèles peuvent chauffer *encore*. Alors tu +débranches+.",
+      "vo": "[tense] Ici, les contacts s'ouvrent quand même. Certains modèles peuvent chauffer encore. Alors tu débranches.",
+      "voir": "Climax en grand et en coupe : le chariot reste coincé, mais la pièce du levier a un peu de jeu, elle remonte seule et les deux lames des contacts s'écartent plein cadre ; les fils passent du rouge au gris. Sur « certains modèles », un second grille-pain de verre, contacts restés collés, fils rouges. Sur « débranches », la main et son bras entier tirent la fiche de ce second appareil : le courant se retire du cordon et ses fils s'éteignent à leur tour."
+    },
+    {
+      "id": "chute",
+      "hold": 0.4,
+      "text": "Ton grille-pain ne lance *pas* ton pain. Son +aimant+ le lâche.",
+      "vo": "[firm, matter-of-fact] Ton grille-pain ne lance pas ton pain. Son aimant le lâche.",
+      "voir": "Appareil débranché et refroidi, notre tartine noire sortie, posée à côté ; aux rayons X, le mécanisme rejoue à vide : la plaque se décolle, le ressort se détend, le chariot monte. Le nom du compte s'allume."
+    },
+    {
+      "id": "comment",
+      "hold": 0.3,
+      "text": "Le courant ? Selon le modèle. Laisse refroidir. En +commentaire+ : le tien, débranché… ou *branché* ?",
+      "vo": "[conversational, curious] Le courant ? [short pause] Selon le modèle. Laisse refroidir. [short pause] En commentaire : le tien, débranché... ou branché ?",
+      "voAlt": [
+        "[curious] Le courant ? [short pause] Selon le modèle. Laisse refroidir. [short pause] En commentaire : le tien, débranché... ou branché ?"
+      ],
+      "voir": "Les deux grille-pain de la réponse côte à côte, l'un aux fils gris, l'autre aux fils rouges, de l'extérieur identiques ; les deux fiches sont sorties, les deux s'éteignent ; puis la prise murale seule, la fiche à côté, puis dedans."
+    },
+    {
+      "id": "like",
+      "text": "+Like+, et envoie ça à celui qui pêche sa tartine au *couteau*.",
+      "vo": "[warm, conversational] Like, et envoie ça à celui qui pêche sa tartine au couteau.",
+      "voAlt": [
+        "[firm, matter-of-fact] Like, et envoie ça à celui qui pêche sa tartine au couteau."
+      ],
+      "voir": "Quelqu'un, entier, à la table du petit-déjeuner, repose son couteau dans le tiroir et le referme ; loin de là, le grille-pain froid, fiche posée sur le plan de travail, bien visible."
+    },
+    {
+      "id": "abo",
+      "hold": 0.2,
+      "text": "Prochain dossier : le poêle à granulés. Feu et bois, enfermés *ensemble*.",
+      "vo": "[serious] Prochain dossier : [short pause] le poêle à granulés. Feu et bois, enfermés ensemble.",
+      "voir": "Un poêle à granulés allumé dans un salon sombre, coque aux rayons X : la flamme et le réservoir plein dans la même enveloppe, sans montrer ce qui les sépare ; panneau « S'abonner pour l'ouvrir » et ses chevrons."
+    },
+    {
+      "id": "boucle",
+      "text": "Et ce matin, dans ta cuisine…",
+      "vo": "[calm] Et ce matin, dans ta cuisine,",
+      "voir": "La lueur du poêle devient celle des fils dans la fente, on recule : la cuisine du matin, la tranche coincée, la fumée ; dernière image = première image."
+    }
+  ],
+  "cues": {
+    "choc": "accroche:fume",
+    "tobench": "ouvre:on-0.14",
+    "explode": "ouvre:on",
+    "suis": "seuil:abonne",
+    "tozero": "zero-0.12",
+    "trigger": "reponse:ouvrent-0.05",
+    "toverdict": "chute-0.12",
+    "verdict": "chute:pas",
+    "tocta": "comment-0.12",
+    "toloop": "boucle-0.12",
+    "rewind": "boucle:cuisine"
+  },
+  "bedVolume": 0.8,
+  "sons": [
+    {
+      "id": "087-tartine-fume",
+      "image": "la tartine coincée noircit et fume dans la fente (accroche, scène, boucle)",
+      "duree": 4,
+      "prompt": "Thick slice of bread slowly scorching inside a kitchen toaster: very soft dry sizzle and a few faint tiny crackles of toasting crumbs, gentle and low, close-mic, quiet kitchen, isolated, no music"
+    },
+    {
+      "id": "087-levier-baisse",
+      "image": "le levier descend le chariot et l'aimant l'attrape (éclaté)",
+      "duree": 1.5,
+      "prompt": "Toaster lever pushed down by hand: short metal carriage slide with light spring tension, ending in one soft catch click at the bottom, close-mic, quiet kitchen, isolated, no music"
+    },
+    {
+      "id": "087-pain-monte",
+      "image": "cycle normal : le ressort remonte le chariot et le pain (repos, chute)",
+      "duree": 1.5,
+      "prompt": "Kitchen toaster popping up: soft release click, quick spring-driven metal carriage rise and a small muffled clunk at the top with a light spring rattle, close-mic, isolated, no music"
+    },
+    {
+      "id": "080-fiche-debranche",
+      "reprend": "080-fiche-debranche",
+      "image": "la main tire la fiche de la prise (réponse « débranches », comment)"
+    }
+  ],
+  "sfx": [
+    {
+      "type": "space",
+      "mix": 0.18
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -16,
+      "curve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          "explode",
+          0.5
+        ],
+        [
+          "tozero",
+          0.9
+        ],
+        [
+          "trigger",
+          1
+        ],
+        [
+          "toverdict",
+          0.45
+        ],
+        [
+          "tocta",
+          0.4
+        ],
+        [
+          "rewind",
+          0.8
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "sig-dossier.wav",
+      "at": 0.02,
+      "gain": -8,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "aspiration.wav",
+      "at": "ouvre-0.7",
+      "to": "ouvre-0.04",
+      "offset": 0.6,
+      "gain": -18
+    },
+    {
+      "type": "hush",
+      "from": "ouvre",
+      "to": "ouvre$+0.02",
+      "depth": -90
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.16",
+      "dur": 0.3,
+      "gain": -5,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.38",
+      "offset": 1.75,
+      "gain": -2,
+      "bus": "main",
+      "dur": 0.55,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "riser.wav",
+      "at": "tozero-2",
+      "to": "tozero",
+      "offset": 1.5,
+      "gain": -22
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "tozero",
+      "gain": -17,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "trigger",
+      "gain": -15,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "impact-sec.wav",
+      "at": "verdict",
+      "gain": -15
+    },
+    {
+      "type": "sample",
+      "file": "sig-boucle.wav",
+      "at": "rewind",
+      "gain": -8,
+      "offset": 0.6
+    }
+  ],
+  "hookTitle": [
+    "Ton grille-pain",
+    "*sous tension* ?"
+  ]
+}
