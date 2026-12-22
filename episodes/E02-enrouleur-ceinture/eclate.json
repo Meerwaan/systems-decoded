@@ -1,0 +1,412 @@
+{
+  "id": "E02",
+  "slug": "enrouleur-ceinture",
+  "serie": "eclate",
+  "title": "L'enrouleur de ceinture",
+  "fps": 30,
+  "duration": 22,
+  "//": "E02 — l'enrouleur de ta ceinture de sécurité : tu tires doucement, elle te suit ; d'un coup, elle se bloque. Le pas à pas : docs/chaine-eclate.md ; les règles : docs/recette-eclate.md. Les instants sont en secondes ; le film est une boucle (l'image N est l'image 0).",
+  "textes": {
+    "//": "La légende du schéma (recette → « Les textes »). Avant la voix, les instants se lisent sur l'animation (secondes ou événements) ; après, chaque `at`, `from`, `in` passe en « voix:<premiers mots> » : la ligne arrive quand Eric la dit. *mot* = signal (chaud, pression, ce qui inquiète) ; +mot+ = veille (froid, ce qui passe, ce qui est normal) ; un mot en couleur par ligne au plus. Une ligne = 790 px au plus, cinq ou six mots, 1 s à l'écran au moins (la réponse 2 s).",
+    "hook": {
+      "kicker": "Au premier choc",
+      "lines": [
+        "Tu pars vers",
+        "le *pare-brise*."
+      ],
+      "sub": {
+        "at": "voix:Sauf si ta",
+        "text": "Sauf si ta ceinture bloque."
+      },
+      "out": 3.05,
+      "in": 20.65
+    },
+    "blocs": [
+      {
+        "id": "carte",
+        "titre": "L'enrouleur de ceinture",
+        "from": 3.08,
+        "to": 5.4,
+        "liste": [
+          {
+            "n": 1,
+            "nom": "Ressort",
+            "at": "voix:Ressort",
+            "ancre": "ressort",
+            "decal": [
+              -10,
+              -150
+            ]
+          },
+          {
+            "n": 2,
+            "nom": "Disque",
+            "at": "voix:disque",
+            "ancre": "disque",
+            "decal": [
+              -55,
+              185
+            ]
+          },
+          {
+            "n": 3,
+            "nom": "Verrou",
+            "at": "voix:verrou#1-0.25",
+            "ancre": "verrou",
+            "decal": [
+              -150,
+              -90
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ressort",
+        "n": 1,
+        "kicker": "Le ressort",
+        "from": "voix:Tu tires-0.1",
+        "to": 8.85,
+        "repere": {
+          "ancre": "ressort",
+          "decal": [
+            -250,
+            -330
+          ]
+        },
+        "phrases": [
+          {
+            "at": "voix:Tu tires",
+            "text": "Tu tires : il se tend."
+          },
+          {
+            "at": "voix:Tu lâches",
+            "text": "Tu lâches : il la +ramène+."
+          }
+        ]
+      },
+      {
+        "id": "disque",
+        "n": 2,
+        "kicker": "Le disque",
+        "from": "voix:Doucement, il suit-0.05",
+        "to": 12.2,
+        "repere": {
+          "ancre": "disque",
+          "decal": [
+            -215,
+            -345
+          ]
+        },
+        "phrases": [
+          {
+            "at": "voix:Doucement, il suit",
+            "text": "Doucement, il +suit+."
+          },
+          {
+            "at": "voix:D'un coup#1",
+            "text": "D'un coup : *en retard*."
+          }
+        ]
+      },
+      {
+        "id": "verrou",
+        "n": 3,
+        "kicker": "Le verrou",
+        "from": "voix:Un cliquet sort-0.05",
+        "to": 17.4,
+        "repere": {
+          "ancre": "axe_verrou",
+          "decal": [
+            165,
+            -45
+          ]
+        },
+        "phrases": [
+          {
+            "at": "voix:Un cliquet sort",
+            "text": "Un *cliquet* sort."
+          },
+          {
+            "at": "voix:Le verrou tombe",
+            "text": "Le verrou tombe : +figé+."
+          },
+          {
+            "at": "voix:En moins de",
+            "text": "En moins de *5 cm*."
+          }
+        ]
+      },
+      {
+        "id": "reponse",
+        "reponse": true,
+        "kicker": "Doucement, elle te suit",
+        "lines": [
+          "D'un coup,",
+          "elle te +retient+."
+        ],
+        "sub": {
+          "at": 18.4,
+          "text": "Essaie, voiture à l'arrêt."
+        },
+        "from": "voix:Doucement, elle te suit-0.05",
+        "to": 20.6
+      }
+    ]
+  },
+  "voix": {
+    "//": "Eric dit les lignes de l'écran, en UNE requête ; rien ne s'enregistre sans --budget (après le oui de Merwan). Créneaux (≈ 3 mots/s) : accroche 10 mots / 0,12-3,0 s · carte 3 / 3,15-4,7 · ① 11 / 5,8-8,7 · ② 8 / 9,0-12,2 · ③ 13 / 12,4-17,2 · réponse 9 / 17,4-20,2 · boucle 3 / 20,75-21,8. Restent seulement écrits : « Au premier choc » au début (dit à la fin : la boucle), « L'enrouleur de ceinture », les noms des étapes, « Essaie, voiture à l'arrêt. ».",
+    "eric": {
+      "voiceId": "9osbeK6KzhDRV0yX4rTq",
+      "model": "eleven_v4_turbo",
+      "stability": 0.4,
+      "similarity": 0.8,
+      "speed": 1,
+      "seed": 21,
+      "language": "fr"
+    },
+    "texte": [
+      "[tense] Tu pars vers le pare-brise. Sauf si ta ceinture bloque.",
+      "[conversational, curious] Ressort, disque, verrou.",
+      "Tu tires : il se tend. Tu lâches : il la ramène.",
+      "[curious] Doucement, il suit. D'un coup... en retard.",
+      "[conversational, curious] Un cliquet sort. Le verrou tombe... figé.",
+      "En moins de cinq centimètres : c'est la règle.",
+      "[firm, matter-of-fact] Doucement, elle te suit. D'un coup, elle te retient.",
+      "[calm] Au premier choc,"
+    ],
+    "prise": "audio/voix.mp3",
+    "alignement": "audio/voix.json",
+    "tranches": [
+      {
+        "de": 0,
+        "a": 21.78,
+        "pose": 0.1
+      }
+    ],
+    "mix": {
+      "sons_db": -4,
+      "seuil": 0.03,
+      "ratio": 3,
+      "attaque": 15,
+      "relache": 300,
+      "lufs": -14,
+      "crete": -1.8
+    }
+  },
+  "t": {
+    "//": "cut : fin de la fermeture (il n'y a pas de coupe en quart : le capot reste ouvert) ; uncut : le capot revient ; une fenêtre par organe (les autres pièces passent en bronze) ; regle : la mesure des 5 cm.",
+    "cut": 5.75,
+    "ressort": [
+      5.75,
+      8.7
+    ],
+    "disque": [
+      9,
+      12.3
+    ],
+    "verrou": [
+      12.3,
+      17
+    ],
+    "regle": [
+      15,
+      17.2
+    ],
+    "uncut": 19.95
+  },
+  "coupe": {
+    "//": "Pas de coupe en quart dans ce film : le capot s'envole à l'ouverture et le mécanisme reste nu (blender/eclate.py n'appelle pas E.cut). La commande `coupe` demande une coque : c'est le capot, dont les deux morceaux restent cachés.",
+    "z": 0,
+    "x": null,
+    "taille": 14,
+    "coques": [
+      "capot"
+    ]
+  },
+  "sources": [
+    "Pièces et ordre des gestes : chaîne « sangle seule » du brevet US 4 135 682 (Tokai Rika) — ressort spiral 9, plaque d'inertie 16, cliquet 22 qui coulisse dans un guide, couronne 10 à dents intérieures 11, verrou 7 pivotant sur le bâti qui tombe dans les dents 5 des disques de la bobine [P] (docs/faits/E02-enrouleur-ceinture.md).",
+    "« Tu tires : il se tend. Tu lâches : il la ramène. » : le ressort de rappel enroule la sangle en continu (brevets US 4 135 682 et US 4 522 350) [P].",
+    "« Doucement, il suit. D'un coup : en retard. » : le disque d'inertie, libre sur l'axe, prend du retard quand la bobine accélère (US 4 522 350, US 4 135 682) [P] ; sous 0,8 g d'accélération de sangle, le règlement interdit le blocage (R16 repris par l'ADR 4/06) [P] : jamais dit en g.",
+    "« Un cliquet sort. Le verrou tombe : figé. » : le retard pousse le cliquet pilote dans la couronne, qui tourne et jette le verrou (US 4 135 682 ; même séquence dans US 4 522 350) [P].",
+    "« En moins de 5 cm : c'est la règle » : règlement ONU n° 16, 50 mm de sangle au plus avant blocage, à l'essai (§ 6.2.5.3.3, lu dans l'Appendice A de l'ADR 4/06 australien) [P] — une règle d'essai, pas une mesure de chaque ceinture ; à l'image, la bande rouge montre ce que notre modèle a laissé sortir (1,9 cm).",
+    "« Au premier choc, tu pars vers le pare-brise. Sauf si ta ceinture bloque. » : l'enrouleur se bloque lors d'un arrêt brusque ou d'un choc (notice Kia FR) [P] ; l'occupant que rien ne retient continue sur sa lancée (raisonnement physique [O], dit comme la menace, sans chiffre).",
+    "« Essaie, voiture à l'arrêt » : tirer la languette d'un coup sec, le mécanisme doit se bloquer (Land Rover, procédure d'atelier FR) [P].",
+    "Sangle de 47 mm : 46 à 48 mm (GRSP-2007-21, Wikipédia) [S].",
+    "CHOIX DE MODÉLISATION (aucune source ne les donne, jamais dits ni écrits) : diamètres, nombres de dents (16 et 18), angles, longueurs ; une seule roue à rochet (le brevet en a une à chaque bout) ; les ressorts de rappel du cliquet, de la couronne et du verrou ne sont pas montrés.",
+    "AGRANDI : le retard du disque (38°) et le cran de la couronne (16°) ; RALENTI : l'à-coup des étapes ② et ③ (il dure une fraction de seconde ; il est montré à sa vitesse dans la réponse et à l'image 0). Les repères verts et orange, le secteur orange et la règle à la craie sont des annotations.",
+    "RECONSTITUÉ : la commande du verrou par une fente dans le bras de la couronne (principe de l'ergot 82 et de la fente 80 du brevet US 4 522 350, transposé) ; la fenêtre du disque, ouverte pour voir le cliquet ; l'habitacle (montant central, garniture basse déposée, vitre au soir, renvoi, languette, boucle), aux distances raccourcies ; la sangle tirée sans main.",
+    "Le second déclencheur, la bille qui réagit au freinage, n'est ni montré ni dit ; l'épinglé le rappelle."
+  ],
+  "//sources": "Une ligne par fait que dit l'écran ou la voix, avec sa source (docs/faits/E02-*.md), et ce que l'image agrandit ou reconstitue. `check` en demande trois au moins.",
+  "post": {
+    "keyword": "ceinture",
+    "caption": "Ceinture de sécurité : tire doucement, elle te suit ; tire d'un coup, elle se fige. L'enrouleur caché au pied du montant, ouvert en 3D.\n\nQuand tu te penches vite, ta ceinture bloque : ça te rassure… ou ça t'énerve ?",
+    "hashtags": [
+      "#ceinturedesecurite",
+      "#mecanique",
+      "#automobile",
+      "#voiture",
+      "#securiteroutiere"
+    ],
+    "pinned": "Voiture à l'arrêt, tire ta ceinture d'un coup sec : elle doit se bloquer. Au freinage, c'est une bille qui la déclenche. La tienne bloque ?",
+    "youtubeTitle": "Ceinture de sécurité : comment elle sait qu'il faut bloquer, ouverte en 3D #shorts",
+    "instagram": {
+      "caption": "Ceinture de sécurité : tire doucement, elle te suit ; tire d'un coup, elle se fige. L'enrouleur caché au pied du montant, ouvert en 3D.\n\nOn l'ouvre · n°02 : l'enrouleur de ceinture.\n\nQuand tu te penches vite, ta ceinture bloque : ça te rassure… ou ça t'énerve ?",
+      "hashtags": [
+        "#ceinturedesecurite",
+        "#mecanique",
+        "#automobile",
+        "#voiture",
+        "#securiteroutiere"
+      ]
+    },
+    "youtube": {
+      "title": "Ceinture de sécurité : comment elle sait qu'il faut bloquer, ouverte en 3D #shorts",
+      "description": "Ceinture de sécurité : tire doucement, elle te suit ; tire d'un coup, elle se fige. L'enrouleur caché au pied du montant, ouvert en 3D.\n\nOn l'ouvre · n°02 : l'enrouleur de ceinture.\n\nQuand tu te penches vite, ta ceinture bloque : ça te rassure… ou ça t'énerve ?",
+      "hashtags": [
+        "#shorts",
+        "#ceinturedesecurite",
+        "#mecanique",
+        "#automobile",
+        "#voiture"
+      ]
+    }
+  },
+  "loudness": -27.2,
+  "habillage": "textes",
+  "crete_vraie": -3,
+  "ton": "lowshelf=f=160:g=2:t=s:w=0.7,highshelf=f=3000:g=-7:t=s:w=0.7,lowpass=f=8500:p=2",
+  "//son": "Son simple et doux (recette → « Le son d'un éclaté ») : un petit son par geste, sur son événement (ev). Le blocage est un toc mat et grave, le même aux trois à-coups.",
+  "fond": {
+    "id": "fond-doux-22s",
+    "db": -31,
+    "raison": "notre musique (scripts/musique-fond.mjs) : très bas, pour que le film ne sonne pas vide entre les gestes"
+  },
+  "sons": [
+    {
+      "ev": "sangle_figee",
+      "id": "doux-toc-grave",
+      "db": -12,
+      "raison": "image 0 : la sangle se fige, un clac mat"
+    },
+    {
+      "ev": "envol",
+      "id": "doux-toc",
+      "db": -16,
+      "piece": "capot",
+      "raison": "le capot se déclipse"
+    },
+    {
+      "ev": "envol",
+      "id": "doux-ressort",
+      "db": -19,
+      "piece": "ressort",
+      "raison": "le ressort sort de sa cage"
+    },
+    {
+      "ev": "pose",
+      "id": "doux-tic",
+      "db": -17,
+      "piece": [
+        "verrou",
+        "couronne",
+        "cliquet",
+        "disque",
+        "moyeu"
+      ],
+      "raison": "chaque pièce se repose sur l'axe, une à une"
+    },
+    {
+      "ev": "tire",
+      "id": "doux-ressort",
+      "db": -17,
+      "raison": "tu tires : le ressort se tend"
+    },
+    {
+      "ev": "ramene",
+      "id": "doux-ressort",
+      "db": -18,
+      "demi_tons": -2,
+      "raison": "tu lâches : il ramène la sangle"
+    },
+    {
+      "ev": "retard",
+      "id": "doux-toc",
+      "db": -12,
+      "raison": "l'à-coup : la bobine part sans le disque"
+    },
+    {
+      "ev": "cliquet_sort",
+      "id": "doux-tic",
+      "db": -13,
+      "at": "fin",
+      "raison": "le petit cliquet prend une dent"
+    },
+    {
+      "ev": "couronne_tourne",
+      "id": "doux-cliquet",
+      "db": -17,
+      "cale": "debut",
+      "raison": "la couronne tourne d'un cran"
+    },
+    {
+      "ev": "verrou_tombe",
+      "id": "doux-toc-grave",
+      "db": -9,
+      "raison": "le verrou tombe dans les dents : clac mat"
+    },
+    {
+      "ev": "bloque",
+      "id": "doux-toc-grave",
+      "db": -9,
+      "raison": "à sa vraie vitesse : tout claque d'un coup"
+    },
+    {
+      "ev": "capot_pose",
+      "id": "doux-toc",
+      "db": -14,
+      "demi_tons": -1,
+      "raison": "le capot se clipse"
+    },
+    {
+      "ev": "lieu_revient",
+      "id": "amb-interieur-nuit",
+      "extrait": [
+        1,
+        5
+      ],
+      "cale": "debut",
+      "jusqua": "lieu_s_efface.fin+D",
+      "enveloppe": [
+        [
+          ".",
+          -40
+        ],
+        [
+          ".fin",
+          0
+        ],
+        [
+          "lieu_s_efface+D",
+          0
+        ],
+        [
+          "lieu_s_efface.fin+D",
+          -40
+        ]
+      ],
+      "db": -18,
+      "passe_haut": 150,
+      "fondu_ms": 40,
+      "raison": "l'habitacle revient puis s'efface : son air monte et retombe avec lui, à travers la boucle"
+    }
+  ],
+  "cover": {
+    "//": "Le titre se choisit sur quatre candidates lues à 170 px : voir docs/journal/E02-eclate.md.",
+    "at": 3.7,
+    "title": [
+      "Ta ceinture",
+      "*bloque* à temps ?"
+    ]
+  }
+}
