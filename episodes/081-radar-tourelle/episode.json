@@ -1,0 +1,536 @@
+{
+  "id": "081",
+  "serie": "dossier",
+  "slug": "radar-tourelle",
+  "title": "Radar tourelle",
+  "fps": 30,
+  "lead": 0.2,
+  "tail": 0.45,
+  "voice": {
+    "name": "Eric",
+    "voiceId": "9osbeK6KzhDRV0yX4rTq",
+    "model": "eleven_v4_turbo",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "speed": 1,
+    "seed": 21,
+    "language": "fr"
+  },
+  "cover": {
+    "at": 0.02,
+    "title": [
+      "Radar tourelle :",
+      "flashé sans éclair"
+    ],
+    "cam": {
+      "tx": -72,
+      "ty": 42,
+      "tz": -3620,
+      "d": 960,
+      "az": -171,
+      "el": 0.5,
+      "shift": -430,
+      "side": 0,
+      "fov": 51,
+      "roll": 0
+    }
+  },
+  "post": {
+    "keyword": "Radar tourelle",
+    "caption": "Radar tourelle, le radar sur son mât gris : la plupart du temps, tu ne vois aucun flash. Et quand deux voitures passent côte à côte, il n'en retient qu'une. On a ouvert la tourelle pour voir comment il fait la différence. Toi, l'avis arrive : tu demandes la photo… ou tu paies ?",
+    "hashtags": [
+      "#radartourelle",
+      "#radar",
+      "#codedelaroute",
+      "#permisdeconduire",
+      "#automobiliste"
+    ],
+    "pinned": "1 417 tourelles de vitesse en France début 2026 : environ un radar sur trois. Toi, l'avis arrive : tu demandes la photo, ou tu paies ?",
+    "instagram": {
+      "caption": "Tu viens de te faire flasher, et tu n'as rien vu.\n\nDossier 081 : le radar tourelle, ouvert. Une antenne envoie des ondes vers la route, chaque voiture renvoie un écho. Plus elle arrive vite, plus cet écho revient aigu : c'est l'effet Doppler, celui de la sirène qui approche. Un calculateur suit chaque voiture à la trace, sur sa voie, et lit sa vitesse au passage d'une ligne virtuelle. Une photo est prise, en général sous une lumière infrarouge que ton œil ne perçoit pas (des flashs visibles ont été testés en 2026). Puis le cliché part, chiffré, vers Rennes, où des agents constatent l'infraction avant l'envoi de l'avis.\n\nTu connais quelqu'un qui prend la route ? Envoie-lui, et qu'il lève le pied.\n\nToi, l'avis arrive : tu demandes la photo… ou tu paies ?",
+      "hashtags": [
+        "#radartourelle",
+        "#radar",
+        "#codedelaroute",
+        "#permisdeconduire",
+        "#automobiliste"
+      ]
+    },
+    "youtube": {
+      "title": "Radar tourelle : deux voitures côte à côte, comment sait-il laquelle flasher ?",
+      "description": "Dossier 081 — le radar tourelle, ouvert : comment il mesure la vitesse de plusieurs voitures à la fois, et comment il sait laquelle roulait trop vite. L'antenne envoie des ondes vers la route ; l'écho d'une voiture qui approche revient plus aigu, d'autant plus qu'elle va vite (effet Doppler). À 90 km/h, sur un radar à 24 GHz pris en exemple, l'écart est d'environ 4 000 vibrations par seconde ; la fréquence exacte de la tourelle n'est pas publiée. L'appareil suit la trajectoire de chaque véhicule et détermine la vitesse, voie par voie, sur une ligne virtuelle en travers de la route ; l'homologation exige que chaque vitesse soit rattachée sans ambiguïté à son véhicule. La photo se fait en général en infrarouge ; des flashs visibles ont été expérimentés en 2026. Le cliché part ensuite, chiffré, au centre national de traitement de Rennes, où des agents constatent l'infraction avant tout avis. Pour un excès retenu de 20 à 29 km/h : 135 € et 2 points. La scène est un scénario et l'intérieur de l'appareil est reconstitué. Sources : décision DGE 16.00.251.001.1 (2016), ANTAI, ONISR, service-public.gouv.fr, Actiroute, Clubic.\n\nToi, l'avis arrive : tu demandes la photo… ou tu paies ?",
+      "hashtags": [
+        "#shorts",
+        "#radartourelle",
+        "#radar",
+        "#codedelaroute",
+        "#permisdeconduire"
+      ]
+    }
+  },
+  "sources": [
+    "Scène : scénario type (voie rapide à 2 × 2 voies limitée à 90, vitesse retenue 115), aucun cas réel. Image reconstituée : aucune fiche technique de l'appareil n'a été lue ; la place des pièces, le cadre de suivi, les rubans, la ligne allumée, l'infrarouge en fausse couleur, l'écran de l'agent et la plaque (fictive) sont un schéma.",
+    "135 € et 2 points pour un excès de 20 à 29 km/h, quelle que soit la limite ; « vingt-cinq de trop » s'entend en vitesse retenue (étiquette à l'écran) — service-public.gouv.fr F19460 [P]",
+    "« En jeu » : l'infraction est constatée par des agents (CACIR, Rennes) avant l'envoi de l'avis ; le cliché part chiffré au CNT de Rennes — ANTAI, chaîne de traitement [P] ; ONISR p. 42 [P]",
+    "Doppler, faisceau large, multi-cibles, suivi de trajectoires ; vitesse déterminée pour chaque voie sur une ligne virtuelle perpendiculaire à la circulation ; identification non ambiguë du véhicule pour chaque vitesse — décision DGE 16.00.251.001.1 du 13/07/2016 [P]",
+    "Antenne radar, caméra, projecteur infrarouge, calculateur sur un mât d'environ 4 m — Actiroute, Clubic [S]",
+    "Écho plus aigu quand la voiture approche, d'autant plus qu'elle va vite : effet Doppler, Δf = 2·v·f₀/c [O] ; environ 4 000 Hz à 90 km/h pour f₀ = 24,125 GHz, exemple de calcul (4 023 Hz) ; la fréquence de la tourelle n'est pas publiée [O]",
+    "Flash infrarouge, que l'œil ne voit pas (ou à peine) — Actiroute, Clubic [S] ; éclairage infrarouge, Axis et Hikvision, résumés [O]. Flash visible expérimenté début 2026 (Gard, Yvelines, Marne) — roole.fr, résumé [S] : la voix ne parle que de cette scène.",
+    "Image reconstituée, suite : la tourelle est à 24 m derrière la ligne et la ligne à cet endroit pour le cadre seulement (aucune distance affichée) ; l'ordre des pièces dans la cabine, leur forme et leur taille sont un schéma ; les fronts d'onde, leur nombre et leur espacement ne sont pas à l'échelle ; l'écran partagé montre la même scène éclairée en infrarouge, en gris, telle qu'une caméra pourrait la voir ; à l'accroche, tu viens de passer la tourelle (T+1,2 s), le flash a eu lieu.",
+    "Épinglé : 1 417 tourelles de vitesse au 01/01/2026 sur 4 075 radars, soit environ 35 % — ONISR, bilan 2025, p. 42 [P], part calculée [O]",
+    "Annonce du 082 : phrase fournie par le dossier 082 (sapin sec, trente secondes), à sourcer dans docs/faits/082-sapin-qui-s-embrase.md"
+  ],
+  "beats": [
+    {
+      "id": "accroche",
+      "text": "Tu te fais *flasher*. Aucun éclair. [135|cent trente-cinq] euros, deux points en *jeu*.",
+      "vo": "[tense] Tu te fais flasher. Aucun éclair. Cent trente-cinq euros, deux points en jeu.",
+      "voAlt": [
+        "[firm, matter-of-fact] Tu te fais flasher. Aucun éclair. Cent trente-cinq euros, deux points en jeu."
+      ],
+      "voir": "Ras du bitume, dernier soleil rasant sur les capots, au bord d'une voie rapide : deux voitures chargées foncent vers nous côte à côte, la tienne peinte et pleine, éclairée, sur 40 % de la largeur, coffre plein et skis sur le toit ; derrière elle, le mât gris de la tourelle, petit mais lisible, à contre-jour. Dès l'image 1 elles roulent, roues et reflets en mouvement, et un cadre signal cherche déjà ta voiture ; sur « flasher », il claque et se verrouille sur elle. Sur « aucun éclair », rien ne s'allume là-haut : la tête du mât reste noire. Zone haute : le titre-choc seul, jusqu'à la fin du beat ; sur « deux points », « −2 points » en étiquette XL accrochée à ta voiture, pas en haut."
+    },
+    {
+      "id": "promesse",
+      "hold": 0.18,
+      "text": "Deux voitures. Le radar +tourelle+ n'en retient qu'une : la *tienne*. Comment il sait ?",
+      "vo": "[firm, matter-of-fact] Deux voitures. Le radar tourelle n'en retient qu'une : la tienne. [short pause] Comment il sait ?",
+      "voir": "Même plan, la caméra monte le long du mât et regarde par-dessus la tourelle : les deux voitures en plongée, un cadre sur chacune ; sur « une », les deux cadres hésitent ; sur « tienne », celui du voisin s'éteint et le tien claque ; sur « il sait », la caméra se tourne vers la tête noire de la tourelle."
+    },
+    {
+      "id": "scene",
+      "hold": 0.3,
+      "text": "Tu doubles, vingt-cinq de trop. Ton voisin respecte la limite. La tourelle doit *trancher*.",
+      "vo": "[tense] Tu doubles, vingt-cinq de trop. Ton voisin respecte la limite. La tourelle doit trancher.",
+      "voir": "Juste avant, même route : à hauteur de roue, ta voiture remonte celle du voisin sur la voie de gauche, étiquettes « limite 90 » et « vitesse retenue 115 » ; le voisin, cadre vert, 90 ; le chrono court vers la ligne ; sur « trancher », la caméra file devant les capots jusqu'à la tête de la tourelle, plein cadre : ce qu'on va ouvrir."
+    },
+    {
+      "id": "ouvre",
+      "hold": 0.4,
+      "text": "Alors… on l'ouvre.",
+      "vo": "[calm] Alors... on l'ouvre.",
+      "voAlt": [
+        "[calm] Alors... [short pause] on l'ouvre."
+      ],
+      "voir": "Sur « on », la tête de la tourelle s'ouvre en cascade sur son axe, de la vitre avant vers le dos : capot, antenne plate, caméra, projecteur, calculateur ; la route et ses phares restent flous dessous."
+    },
+    {
+      "id": "eclate",
+      "hold": 0.12,
+      "text": "Une antenne lance ses ondes. Chaque voiture renvoie son écho. Une caméra, un projecteur. Au cœur : le +calculateur+.",
+      "vo": "[conversational, curious] Une antenne lance ses ondes. Chaque voiture renvoie son écho. Une caméra, un projecteur. Au cœur : le calculateur.",
+      "voAlt": [
+        "[curious] Une antenne lance ses ondes. Chaque voiture renvoie son écho. Une caméra, un projecteur. Au cœur : le calculateur."
+      ],
+      "voir": "L'éclaté de trois quarts, en suivant l'onde : l'antenne s'allume et lâche ses fronts d'onde vers la route ; deux échos reviennent, un par voiture ; la caméra puis le projecteur avancent d'un cran à leur nom ; les deux échos entrent dans le calculateur, isolé en grand sur son halo. Étiquettes XL : antenne, caméra, projecteur, calculateur."
+    },
+    {
+      "id": "principe",
+      "text": "Plus tu files, plus ton écho revient +aigu+, comme une sirène qui approche. Radar courant, à [90|quatre-vingt-dix] : environ [4 000|quatre mille] vibrations de plus par seconde.",
+      "vo": "[curious] Plus tu files, plus ton écho revient aigu, comme une sirène qui approche. Radar courant, à quatre-vingt-dix : environ quatre mille vibrations de plus par seconde.",
+      "voir": "Ta voiture de profil roule dans les fronts d'onde : ils rebondissent sur la calandre et repartent tassés, plus serrés à mesure qu'elle accélère ; dessous, l'onde partie (large) et l'écho (serré) l'un sur l'autre ; sur « 90 », chiffre géant « + 4 000 », petite mention « exemple : radar à 24 GHz »."
+    },
+    {
+      "id": "repos",
+      "text": "Il suit chaque voiture à la trace, jusqu'à une ligne *invisible*.",
+      "vo": "[warm, conversational] Il suit chaque voiture à la trace, jusqu'à une ligne invisible.",
+      "voAlt": [
+        "[curious] Il suit chaque voiture à la trace, jusqu'à une ligne invisible."
+      ],
+      "voir": "Vue plongeante depuis la tourelle : chaque voiture tire derrière elle un ruban lumineux sur sa propre voie ; la caméra glisse avec elles et découvre, en travers de la route, une ligne fine qui s'allume sur « invisible »."
+    },
+    {
+      "id": "seuil",
+      "act": "autopsie",
+      "text": "Et ce flash que personne n'a vu… +abonne-toi+, et regarde.",
+      "vo": "[conversational, curious] Et ce flash que personne n'a vu... abonne-toi, et regarde.",
+      "voir": "Sans coupe ni panneau : la caméra descend vers la ligne pendant que les deux rubans s'en approchent, le chrono court ; en haut du cadre, la vitre du projecteur, noire, grandit. Sur le mot, le nom du compte s'allume et les chevrons #rail-seuil montrent le bouton."
+    },
+    {
+      "id": "zero",
+      "hold": 0.12,
+      "text": "*Zéro*. Vous passez ensemble. Toi : trop *vite*. Lui : rien.",
+      "vo": "[firm, matter-of-fact] Zéro. Vous passez ensemble. Toi : trop vite. Lui : rien.",
+      "voir": "Au ras de la ligne, de trois quarts : les deux roues avant la franchissent à la même image, chrono à zéro ; ton ruban vire au signal (115), celui du voisin reste vert (90) et s'efface sur « rien »."
+    },
+    {
+      "id": "reponse",
+      "hold": 0.18,
+      "text": "Il garde ta +trace+. Flash +infrarouge+ : ton œil ne voit rien. La caméra, +si+. À Rennes, un agent vérifie.",
+      "vo": "[tense] Il garde ta trace. Flash infrarouge : ton œil ne voit rien. La caméra, si. À Rennes, un agent vérifie.",
+      "voir": "Climax, en grand : dans le calculateur, ton ruban reste seul et file vers la caméra ; la vitre du projecteur, de trois quarts, s'embrase en fausse couleur (étiquette « infrarouge, invisible pour toi ») et une nappe de lumière balaie la route jusqu'à ta plaque ; sur « ton œil », écran partagé dans la même route : à gauche la nuit telle que tu la vois, sans rien ; sur « la caméra, si », la vue de la caméra gagne tout le cadre, ta plaque nette et claire (plaque fictive). Puis le cliché part en filet vert jusqu'à un écran devant une silhouette assise."
+    },
+    {
+      "id": "chute",
+      "hold": 0.24,
+      "text": "Il ne t'a *pas* flashé par surprise. Il te +suivait+ déjà.",
+      "vo": "[firm, matter-of-fact] Il ne t'a pas flashé par surprise. Il te suivait déjà.",
+      "voir": "La scène se rembobine depuis le flash : ta voiture recule le long de son ruban, loin avant la ligne, et le cadre est déjà sur elle ; sur « suivait », tout le ruban s'allume d'un bout à l'autre et le nom du compte passe au vert."
+    },
+    {
+      "id": "comment",
+      "hold": 0.18,
+      "text": "Comment il sait ? Une trace +chacun+. En +commentaire+ : l'avis arrive, tu demandes la *photo*… ou tu +paies+ ?",
+      "vo": "[conversational, curious] Comment il sait ? Une trace chacun. [short pause] En commentaire : l'avis arrive, tu demandes la photo... ou tu paies ?",
+      "voAlt": [
+        "[curious] Comment il sait ? Une trace chacun. [short pause] En commentaire : l'avis arrive, tu demandes la photo... ou tu paies ?"
+      ],
+      "voir": "Vue plongeante : les deux rubans côte à côte, chacun fini par sa voiture, jamais croisés ; raccord du ruban sur le bord d'une enveloppe posée sur la table d'entrée ; une photo d'un côté, une carte bancaire de l'autre, à égalité (duelCall)."
+    },
+    {
+      "id": "like",
+      "text": "+Like+ : pour qu'un proche lève le *pied*.",
+      "vo": "[warm, conversational] Like : [short pause] pour qu'un proche lève le pied.",
+      "voAlt": [
+        "[firm, matter-of-fact] Like : [short pause] pour qu'un proche lève le pied."
+      ],
+      "voir": "Plan bas derrière une voiture chargée qui s'éloigne sur la voie rapide : ses feux s'allument, elle ralentit et se range derrière une autre ; chevrons vers le bouton like."
+    },
+    {
+      "id": "abo",
+      "hold": 0.12,
+      "text": "Prochain dossier : ton *sapin*. Sec, il s'embrase en trente secondes.",
+      "vo": "[serious] Prochain dossier : [short pause] ton sapin. Sec, il s'embrase en trente secondes.",
+      "voir": "Panneau du prochain dossier : un sapin décoré, éclairé par ses guirlandes ; une lueur signal naît dans les branches basses et monte d'un coup jusqu'à l'étoile ; « S'abonner pour l'ouvrir » et ses chevrons."
+    },
+    {
+      "id": "boucle",
+      "text": "Tu fonces vérifier, et là…",
+      "vo": "[calm] Tu fonces vérifier, et là,",
+      "voir": "La lueur du sapin devient deux phares : retour au ras du bitume, les deux voitures côte à côte, le mât derrière. Dernière image = première image."
+    }
+  ],
+  "hookTitle": [
+    "Radar tourelle",
+    "flashé : *135 €*"
+  ],
+  "cues": {
+    "choc": "accroche:flasher",
+    "tobench": "ouvre-0.2",
+    "explode": "ouvre:ouvre",
+    "suis": "seuil:abonne",
+    "tozero": "zero-0.21",
+    "trigger": "reponse:infrarouge-0.05",
+    "toverdict": "chute-0.12",
+    "verdict": "chute:pas",
+    "tocta": "comment-0.12",
+    "toloop": "boucle-0.2",
+    "rewind": "boucle:vérifier"
+  },
+  "bedVolume": 0.8,
+  "sons": [
+    {
+      "id": "081-deux-voitures",
+      "image": "les deux voitures passent côte à côte sur la voie rapide (accroche, scène « doubles », zéro « ensemble », boucle)",
+      "duree": 4,
+      "prompt": "two passenger cars driving past side by side on dry asphalt at highway speed, soft tyre roar rising then fading, recorded from the roadside at a few metres, dusk, no horn, isolated, no music"
+    },
+    {
+      "id": "081-clignotant",
+      "image": "le clignotant de ta voiture qui déboîte (scène « Tu doubles »)",
+      "duree": 2,
+      "prompt": "car turn signal relay ticking inside a cabin, four soft regular clicks, close, dry, isolated, no music"
+    },
+    {
+      "id": "081-obturateur",
+      "image": "la caméra de la tourelle prend la photo (réponse « La caméra, si »)",
+      "duree": 1,
+      "prompt": "single industrial camera shutter actuation inside a metal housing, short soft mechanical click, close, isolated, no music"
+    },
+    {
+      "id": "081-enveloppe",
+      "image": "l'enveloppe de l'avis qu'on pose et qu'on ouvre (commentaire « l'avis arrive »)",
+      "duree": 2,
+      "prompt": "paper envelope dropped on a wooden table then torn open by hand, close, soft paper texture, isolated, no music"
+    }
+  ],
+  "sfx": [
+    {
+      "type": "space",
+      "mix": 0.14
+    },
+    {
+      "type": "sample",
+      "file": "amb-vent.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -25,
+      "passe_bas": 1800,
+      "curve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          "promesse",
+          1
+        ],
+        [
+          "tobench",
+          1
+        ],
+        [
+          "explode",
+          0.5
+        ],
+        [
+          "principe",
+          0.6
+        ],
+        [
+          "seuil",
+          0.7
+        ],
+        [
+          "tozero",
+          1
+        ],
+        [
+          "trigger",
+          0.7
+        ],
+        [
+          "reponse:rennes-0.1",
+          0.3
+        ],
+        [
+          "toverdict",
+          0.7
+        ],
+        [
+          "comment:en-0.3",
+          0.6
+        ],
+        [
+          "comment:en",
+          0.1
+        ],
+        [
+          "like-0.3",
+          0.1
+        ],
+        [
+          "like",
+          0.7
+        ],
+        [
+          "abo-0.3",
+          0.7
+        ],
+        [
+          "abo",
+          0.1
+        ],
+        [
+          "toloop-0.1",
+          0.1
+        ],
+        [
+          "toloop",
+          0.8
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "amb-interieur-nuit.wav",
+      "loop": true,
+      "from": "comment:en-0.14",
+      "to": "like-0.16",
+      "fade": 0.4,
+      "gain": -26,
+      "passe_bas": 2000
+    },
+    {
+      "type": "sample",
+      "file": "amb-interieur-nuit.wav",
+      "loop": true,
+      "from": "abo-0.14",
+      "to": "toloop",
+      "fade": 0.3,
+      "gain": -26,
+      "passe_bas": 2000
+    },
+    {
+      "type": "sample",
+      "bus": "main",
+      "file": "sig-dossier.wav",
+      "at": 0.02,
+      "dur": 1.2,
+      "fade": 0.7,
+      "gain": -16,
+      "passe_bas": 3500
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "081-deux-voitures.wav",
+      "passe_bas": 3000,
+      "at": 0,
+      "offset": 0.35,
+      "dur": 2.9,
+      "fade": 0.9,
+      "gain": -12,
+      "pan": 0.1
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "081-clignotant.wav",
+      "at": 8.42,
+      "dur": 0.3,
+      "fade": 0.12,
+      "gain": -17,
+      "passe_bas": 3500
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "081-clignotant.wav",
+      "at": 10,
+      "dur": 0.3,
+      "fade": 0.12,
+      "gain": -17,
+      "passe_bas": 3500
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "doux-aspire.wav",
+      "at": "tobench-0.6",
+      "gain": -22
+    },
+    {
+      "type": "hush",
+      "from": "tobench",
+      "to": "ouvre",
+      "depth": -90
+    },
+    {
+      "type": "hush",
+      "from": "ouvre",
+      "to": "ouvre$+0.02",
+      "depth": -90
+    },
+    {
+      "type": "sample",
+      "bus": "main",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.12",
+      "dur": 0.3,
+      "gain": -8,
+      "passe_bas": 3000
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "doux-whoosh-long.wav",
+      "at": "ouvre$+0.06",
+      "gain": -16
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "doux-tic.wav",
+      "at": "ouvre$+0.2",
+      "gain": -18,
+      "demi_tons": 1
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "doux-tic.wav",
+      "at": "ouvre$+0.32",
+      "gain": -18,
+      "demi_tons": -2
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "doux-toc.wav",
+      "at": "eclate:cœur+0.05",
+      "gain": -17
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "doux-whoosh.wav",
+      "at": "repos:ligne",
+      "gain": -23
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "081-deux-voitures.wav",
+      "passe_bas": 3000,
+      "at": "tozero-0.76",
+      "offset": 0.75,
+      "dur": 2.6,
+      "fade": 1,
+      "gain": -15
+    },
+    {
+      "type": "hush",
+      "from": "trigger",
+      "to": "reponse:rennes-0.5",
+      "depth": -14
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "081-obturateur.wav",
+      "at": 45.08,
+      "offset": 0.12,
+      "dur": 0.19,
+      "fade": 0.04,
+      "gain": -2,
+      "passe_bas": 4000
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "doux-aspire.wav",
+      "at": "toverdict-0.2",
+      "gain": -20
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "081-enveloppe.wav",
+      "at": 52.05,
+      "gain": -3,
+      "passe_bas": 4000
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "feu.wav",
+      "at": "abo:embrase-0.1",
+      "to": "toloop",
+      "fade": 0.05,
+      "gain": -22,
+      "passe_bas": 2800
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "081-deux-voitures.wav",
+      "passe_bas": 3000,
+      "at": "toloop",
+      "offset": 1.4,
+      "dur": 2.38,
+      "fade": 1.2,
+      "gain": -20
+    },
+    {
+      "type": "sample",
+      "bus": "main",
+      "file": "sig-boucle.wav",
+      "at": "boucle$+0.05",
+      "offset": 1.3,
+      "gain": -19,
+      "passe_bas": 2000
+    }
+  ],
+  "ton": "lowshelf=f=160:g=2:t=s:w=0.7,highshelf=f=3000:g=-7:t=s:w=0.7,lowpass=f=8500:p=2"
+}
