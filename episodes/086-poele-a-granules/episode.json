@@ -1,0 +1,362 @@
+{
+  "id": "086",
+  "serie": "dossier",
+  "slug": "poele-a-granules",
+  "title": "Le poêle à granulés",
+  "fps": 30,
+  "lead": 0.2,
+  "tail": 0.45,
+  "voice": {
+    "name": "Eric",
+    "voiceId": "9osbeK6KzhDRV0yX4rTq",
+    "model": "eleven_v4_turbo",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "speed": 1,
+    "seed": 21,
+    "language": "fr"
+  },
+  "cover": {
+    "at": "eclate$",
+    "title": [
+      "Poêle à granulés :",
+      "et si ça remonte ?"
+    ],
+    "cam": {
+      "tx": 0,
+      "ty": 8,
+      "tz": 0,
+      "d": 120,
+      "az": -40,
+      "el": 14,
+      "shift": -430,
+      "side": 0,
+      "fov": 28,
+      "roll": 0
+    }
+  },
+  "post": {
+    "keyword": "Poêle à granulés",
+    "caption": "Poêle à granulés, ou poêle à pellets : la réserve de bois est dans le même meuble que le feu, et un passage les relie. Ce qui se joue dedans quand le courant saute en pleine nuit. Poêle allumé, tu dors… ou tu l'éteins ?",
+    "hashtags": [
+      "#poeleagranules",
+      "#granules",
+      "#pellets",
+      "#chauffagiste",
+      "#chauffageaubois"
+    ],
+    "pinned": "Un poêle à granulés en chauffage principal avale une à deux tonnes de granulés par an (ADEME). Poêle allumé, tu dors… ou tu l'éteins ?",
+    "instagram": {
+      "caption": "Un feu, et juste derrière, jusqu'à cinquante kilos de bois.\n\nDossier 086 : le poêle à granulés, ouvert. Un réservoir, une vis qui monte les granulés, un creuset où ils brûlent, un ventilateur qui tire les fumées. Et un passage entre la réserve et le feu.\n\nÀ retenir : la visite d'entretien se fait chaque année. Si le courant saute, laisse la porte et le réservoir fermés, et suis la notice de ton poêle : un peu de fumée peut sortir, alors aère.\n\nPoêle allumé, tu dors… ou tu l'éteins ?",
+      "hashtags": [
+        "#poeleagranules",
+        "#granules",
+        "#pellets",
+        "#chauffagiste",
+        "#chauffageaubois"
+      ]
+    },
+    "youtube": {
+      "title": "Poêle à granulés : qu'est-ce qui empêche le feu de remonter dans la réserve de bois ?",
+      "description": "Dossier 086 — le poêle à granulés (ou poêle à pellets) ouvert : jusqu'à 50 kilos de bois dans le même meuble que le feu, et un passage qui relie les deux. Dedans : un réservoir de 15 à 50 kilos selon les modèles, une vis sans fin qui monte les granulés, une entrée au-dessus du creuset où ils brûlent, un ventilateur qui extrait les fumées et aspire l'air. Que se passe-t-il quand le courant saute en pleine nuit ?\n\nLes bons gestes : faire faire la visite d'entretien chaque année ; en cas de coupure, laisser la porte et le réservoir fermés et suivre la notice. Sans ventilateur, un peu de fumée peut entrer dans la pièce : ouvre une fenêtre. Un feu qui remonte vers la réserve reste possible sur un appareil encrassé, quand les granulés s'entassent : c'est l'une des raisons de l'entretien.\n\nLa scène est un scénario reconstitué, sur un poêle type alimenté par le haut ; le débit d'environ un kilo par heure est celui d'un poêle de salon et varie avec la puissance. Sources : ADEME (Installer et utiliser un poêle à granulés, 2023), notices Invicta, Englander et Lopi, Que Choisir, Selectra.\n\nChauffagistes : qu'est-ce qu'on a simplifié ? Et toi : poêle allumé, tu dors… ou tu l'éteins ?",
+      "hashtags": [
+        "#shorts",
+        "#poeleagranules",
+        "#granules",
+        "#pellets",
+        "#chauffagiste"
+      ]
+    }
+  },
+  "sources": [
+    "jusqu'à 50 kilos de bois : réservoirs de 15 à 50 kg selon les modèles — ADEME, Installer et utiliser un poêle à granulés, mars 2023, p. 6 [P]",
+    "la réserve dans le même corps que le feu, derrière lui — schéma ADEME p. 2 [P] ; « derrière » est la disposition de l'image, un poêle type",
+    "un passage ouvert relie les deux : « le tube qui relie la trémie à la chambre de combustion » — notice Invicta OVE Plug-in, p. 26 [P]",
+    "la vis monte les granulés et s'arrête au-dessus du vide : « Une vis sans fin achemine la juste quantité de granulés […] jusqu'à l'entrée située au-dessus du creuset. Ainsi, le retour de flamme dans la trémie est impossible » ; « la chute des granulés dans le creuset » — ADEME 2023 [P], relu le 21/12. Le film ne reprend pas « impossible ». La hauteur du vide n'est dans aucune source : l'image la reconstitue",
+    "un feu avance de proche en proche ; le vide coupe le chemin — explication en mots simples [O], déduite de la phrase ADEME [P] et du fil Hearth.com sur le burn back [praticiens US]",
+    "environ un kilo par heure : 0,8 à 1,5 kg/h — notice Invicta OVE Plug-in, p. 3 [P, un modèle de 3,5 à 6 kW]",
+    "si les granulés s'entassent, ils refont un pont : débordement du creuset jusqu'à obturer le tube trémie-chambre — notice Invicta p. 26 [P] ; retour de feu par empilement — Hearth.com [praticiens US]. Aucun cas français documenté trouvé : la voix dit « si », jamais que c'est fréquent",
+    "coupure de courant : la vis et le ventilateur s'arrêtent, le feu s'éteint faute de granulés — Selectra (citant Piazzetta et ETNA) [S] ; une notice Englander dit que l'alimentation du creuset cesse puis que l'appareil s'arrête (vu en extrait de recherche, page non retrouvée)",
+    "fumée pendant une coupure (dit dans les légendes, pas dans la voix) : « some smoke may enter the home during a power outage. To keep to a minimum, leave the door closed » — notice Lopi Yankee PS, p. 26 [P] ; ne pas ouvrir le réservoir ni la porte, ouvrir une fenêtre — notice Englander 25-PDV [P]. L'image montre un filet de fumée",
+    "ce qui protège d'abord la réserve est ce vide — lecture de l'ADEME [P/O] ; le poêle a aussi un thermostat de sécurité, un pressostat et des joints (Habitatpresto [S]), d'où « d'abord »",
+    "faire réviser son poêle : visite annuelle d'entretien — ADEME [P]",
+    "épinglé : 1 à 2 tonnes de granulés par an en chauffage principal — ADEME [P]",
+    "la scène (3 h du matin, quelqu'un dort) est un scénario reconstitué, pas un cas réel"
+  ],
+  "hookTitle": [
+    "Courant *coupé*,",
+    "poêle allumé"
+  ],
+  "beats": [
+    {
+      "id": "accroche",
+      "derape": "le courant saute d'un coup dans son salon, la nuit : tout s'éteint sauf le feu, qui brûle contre la réserve de bois",
+      "text": "Ton courant *saute*. Ton feu, lui, brûle +encore+. Derrière, jusqu'à [50|cinquante] kilos de *bois*.",
+      "vo": "[tense] Ton courant saute. Ton feu, lui, brûle encore. Derrière, jusqu'à cinquante kilos de bois.",
+      "voAlt": [
+        "[firm, matter-of-fact] Ton courant saute. Ton feu, lui, brûle encore. Derrière, jusqu'à cinquante kilos de bois."
+      ],
+      "voir": "Salon la nuit, caméra au ras du parquet, de trois quarts. IMAGE 1 : la coupure est en cours — la guirlande, la lampe, la box et l'afficheur du poêle s'éteignent l'un après l'autre en moins d'une demi-seconde, et il ne reste que le poêle, plein et peint, sur 40 % de la largeur, sa flamme vive et mouvante qui éclaire seule la pièce (sujet éclairé sur plus d'un quart de sa bande). Au premier plan, bas dans le cadre, quelqu'un dort sur le canapé, entier sous un plaid. Sur « derrière », le flanc passe aux rayons X : le réservoir plein de granulés clairs apparaît derrière la flamme, et le tas s'affaisse un peu. Aucune flamme hors du poêle."
+    },
+    {
+      "id": "promesse",
+      "hold": 0.3,
+      "text": "Un passage +ouvert+ relie les deux, c'est voulu. Qu'est-ce qui empêche la flamme d'y *remonter* ?",
+      "vo": "[firm, matter-of-fact] Un passage ouvert relie les deux, c'est voulu. [short pause] Qu'est-ce qui empêche la flamme d'y remonter ?",
+      "voir": "La caméra glisse le long du flanc aux rayons X, du tas de granulés au feu : un conduit incliné s'éclaire entre les deux. Sur « remonter », la flamme se dresse et lèche vers la bouche du conduit, sans y entrer. On ne montre pas encore l'écart en gros plan."
+    },
+    {
+      "id": "scene",
+      "hold": 0.3,
+      "text": "[3|Trois] heures du matin, tu +dors+. Ton poêle à granulés s'arrête. Pas ses *braises*.",
+      "vo": "[tense] Trois heures du matin, tu dors. Ton poêle à granulés s'arrête. Pas ses braises.",
+      "voir": "Même salon, même coupure, le chrono se cale sur 03:00:00. Il ne reste que la lueur orange du poêle sur le dormeur, qui n'a pas bougé. On avance vers la vitre : les pales du ventilateur s'arrêtent, les braises rougeoient, le réservoir plein se devine juste derrière."
+    },
+    {
+      "id": "ouvre",
+      "hold": 0.4,
+      "text": "Alors… on l'ouvre.",
+      "vo": "[calm] Alors... on l'ouvre.",
+      "voAlt": [
+        "[calm] Alors... [short pause] on l'ouvre."
+      ],
+      "voir": "Le poêle, de trois quarts sur son halo. Sur « ouvre », l'habillage s'écarte et les pièces s'étagent en cascade sur l'axe de montage : porte vitrée, creuset, conduit de chute, vis et son moteur, réservoir, ventilateur des fumées."
+    },
+    {
+      "id": "eclate",
+      "hold": 0.2,
+      "text": "Au fond du réservoir, une vis monte les granulés. Et au bout, le cœur : elle s'arrête au-dessus du *vide*.",
+      "vo": "[conversational, curious] Au fond du réservoir, une vis monte les granulés. Et au bout, le cœur : elle s'arrête au-dessus du vide.",
+      "voAlt": [
+        "[curious] Au fond du réservoir, une vis monte les granulés. Et au bout, le cœur : elle s'arrête au-dessus du vide."
+      ],
+      "voir": "On suit un granulé clair, un seul : il descend dans le réservoir, entre dans le filet de la vis, monte en tournant avec elle, arrive au bord. La caméra arrive avec lui et découvre l'écart en grand, le creuset plus bas. Étiquettes une à une : RÉSERVOIR, VIS, VIDE."
+    },
+    {
+      "id": "principe",
+      "text": "Un feu avance de proche en proche. Ici, le granulé tombe : derrière lui, plus de +chemin+. Environ [1|un] kilo par heure.",
+      "vo": "[curious] Un feu avance de proche en proche. [short pause] Ici, le granulé tombe : derrière lui, plus de chemin. Environ un kilo par heure.",
+      "voir": "Gros plan sur une file de granulés qui se touchent : la braise passe de l'un à l'autre. Raccord sur le même cadrage au bout de la vis : le granulé bascule, tombe au ralenti dans le creuset, la lueur s'arrête au bord de l'écart. Puis la chute continue, grain après grain ; chiffre géant 1 KILO PAR HEURE."
+    },
+    {
+      "id": "repos",
+      "text": "Dessous, le creuset brûle tout. Mais si les granulés s'entassent, ils refont un *pont*.",
+      "vo": "[warm, conversational] Dessous, le creuset brûle tout. Mais si les granulés s'entassent, ils refont un pont.",
+      "voAlt": [
+        "[curious] Dessous, le creuset brûle tout. Mais si les granulés s'entassent, ils refont un pont."
+      ],
+      "voir": "Le creuset percé, vu de trois quarts : les granulés y tombent et s'y consument, étiquette CREUSET. Puis, en hypothèse (tracé signal), le tas monte grain par grain jusqu'à la bouche du conduit : sur « pont », il comble l'écart. Le tas s'efface, le vide revient."
+    },
+    {
+      "id": "seuil",
+      "act": "autopsie",
+      "text": "Et en pleine coupure… +abonne-toi+, on retourne dans le noir.",
+      "vo": "[conversational, curious] Et en pleine coupure... abonne-toi, on retourne dans le noir.",
+      "voir": "Sans coupe ni panneau : la vis tourne encore, un granulé tombe, les pièces se referment autour d'elle pendant que la caméra file vers le bord du vide et que le salon s'assombrit derrière ; le chrono reste. Sur le mot, le nom du compte s'allume et les chevrons #rail-seuil montrent le bouton."
+    },
+    {
+      "id": "zero",
+      "hold": 0.2,
+      "text": "*Zéro*. La vis se fige. Plus un granulé ne tombe.",
+      "vo": "[firm, matter-of-fact] Zéro. La vis se fige. Plus un granulé ne tombe.",
+      "voir": "Coupe du poêle dans le noir, chrono à 03:00:00 : le filet de la vis s'arrête net, un granulé reste en équilibre au bord ; le dernier parti touche le creuset. L'écart, vide, est au centre du cadre."
+    },
+    {
+      "id": "reponse",
+      "hold": 0.3,
+      "text": "Le ventilateur s'arrête. La flamme mange ce qui lui reste. Elle a *faim*… elle +s'éteint+.",
+      "vo": "[tense] Le ventilateur s'arrête. La flamme mange ce qui lui reste. Elle a faim... elle s'éteint.",
+      "voir": "CLIMAX, un seul cadre en grand : en haut la réserve pleine et immobile, au milieu le vide, en bas le feu. Les pales du ventilateur ralentissent, les derniers granulés se creusent et s'affaissent, la flamme baisse, se dresse une dernière fois vers la vis sans l'atteindre, retombe ; un filet de fumée, les braises passent de l'orange au gris. Le granulé du bord n'a pas bougé."
+    },
+    {
+      "id": "chute",
+      "hold": 0.4,
+      "text": "Tu imaginais une paroi, une alarme. Ce qui protège d'abord ta réserve… c'est un +trou+.",
+      "vo": "[firm, matter-of-fact] Tu imaginais une paroi, une alarme. Ce qui protège d'abord ta réserve... c'est un trou.",
+      "voir": "Une paroi pleine puis un voyant d'alarme se dessinent dans l'écart, en traits de verre, et s'effacent l'un après l'autre. Il ne reste que l'écart, cerné de vert, entre la réserve et le creuset éteint."
+    },
+    {
+      "id": "comment",
+      "hold": 0.3,
+      "text": "Qui retient la flamme ? Ce +vide+, s'il reste libre. En +commentaire+ : poêle allumé, tu dors… ou tu *l'éteins* ?",
+      "vo": "[conversational, curious] Qui retient la flamme ? Ce vide, s'il reste libre. [short pause] En commentaire : poêle allumé, tu dors... ou tu l'éteins ?",
+      "voAlt": [
+        "[curious] Qui retient la flamme ? Ce vide, s'il reste libre. [short pause] En commentaire : poêle allumé, tu dors... ou tu l'éteins ?"
+      ],
+      "voir": "Le vide en grand, propre, un granulé le traverse. Puis on recule dans le salon : le dormeur devant le poêle allumé d'un côté, le même salon poêle éteint de l'autre, même cadrage."
+    },
+    {
+      "id": "like",
+      "text": "+Like+ : quelqu'un fera réviser son poêle.",
+      "vo": "[warm, conversational] Like : [short pause] quelqu'un fera réviser son poêle.",
+      "voAlt": [
+        "[firm, matter-of-fact] Like : [short pause] quelqu'un fera réviser son poêle."
+      ],
+      "voir": "La rue de nuit en hiver, vue de haut : dans les maisons, les lueurs de poêle passent l'une après l'autre au vert."
+    },
+    {
+      "id": "abo",
+      "hold": 0.2,
+      "text": "Prochain dossier : *À FAIRE*.",
+      "vo": "[serious] Prochain dossier : [short pause] À FAIRE.",
+      "voir": "À FAIRE : le sujet du 087 n'est pas choisi. Dix mots au plus après « Prochain dossier : », un seul fait."
+    },
+    {
+      "id": "boucle",
+      "text": "Et le soir où…",
+      "vo": "[calm] Et le soir où,",
+      "voir": "Retour dans le salon encore éclairé, au ras du parquet, une seconde avant la coupure : la première lampe s'éteint, dernière image identique à la première. (Boucle provisoire : à raccorder à l'annonce du 087.)"
+    }
+  ],
+  "cues": {
+    "choc": "accroche:saute",
+    "tobench": "ouvre:on-0.14",
+    "explode": "ouvre:on",
+    "suis": "seuil:abonne",
+    "tozero": "zero-0.12",
+    "trigger": "reponse:éteint-0.05",
+    "toverdict": "chute-0.12",
+    "verdict": "chute:trou",
+    "tocta": "comment-0.12",
+    "toloop": "boucle-0.12",
+    "rewind": "boucle:soir"
+  },
+  "bedVolume": 0.8,
+  "sons": [
+    {
+      "id": "086-granules-tombent",
+      "image": "les granulés tombent un par un dans le creuset (éclaté « vide », principe « tombe », repos ; le dernier sur zéro)",
+      "duree": 3,
+      "prompt": "A few small compressed wood pellets dropping one by one from a short height into a thin cast-iron cup, soft dry wooden ticks with a faint muffled metal tap, irregular spacing, close-mic, quiet living room, gentle, isolated, no fire, no music"
+    },
+    {
+      "id": "086-vis-tourne",
+      "image": "la vis sans fin tourne et monte les granulés, puis se fige (éclaté « vis », seuil, zéro « se fige »)",
+      "duree": 4,
+      "prompt": "Small slow auger screw turning inside a metal tube full of wood pellets: low quiet gear-motor hum, soft dry rustle of pellets rubbing, then the motor stops and everything settles, close distance, gentle, no squeal, isolated, no music"
+    },
+    {
+      "id": "086-ventilateur-ralentit",
+      "image": "le ventilateur des fumées privé de courant ralentit jusqu'au silence (scène « s'arrête », réponse « ralentit »)",
+      "duree": 4,
+      "prompt": "Small household stove exhaust fan losing power: soft low airflow hum slowing down smoothly to silence over three seconds, light bearing whisper at the end, one metre away, night interior, no whine, isolated, no music"
+    }
+  ],
+  "sfx": [
+    {
+      "type": "space",
+      "mix": 0.18
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -16,
+      "curve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          "explode",
+          0.5
+        ],
+        [
+          "tozero",
+          0.9
+        ],
+        [
+          "trigger",
+          1
+        ],
+        [
+          "toverdict",
+          0.45
+        ],
+        [
+          "tocta",
+          0.4
+        ],
+        [
+          "rewind",
+          0.8
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "sig-dossier.wav",
+      "at": 0.02,
+      "gain": -8,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "aspiration.wav",
+      "at": "ouvre-0.7",
+      "to": "ouvre-0.04",
+      "offset": 0.6,
+      "gain": -18
+    },
+    {
+      "type": "hush",
+      "from": "ouvre",
+      "to": "ouvre$+0.02",
+      "depth": -90
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.16",
+      "dur": 0.3,
+      "gain": -5,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.38",
+      "offset": 1.75,
+      "gain": -2,
+      "bus": "main",
+      "dur": 0.55,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "riser.wav",
+      "at": "tozero-2",
+      "to": "tozero",
+      "offset": 1.5,
+      "gain": -22
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "tozero",
+      "gain": -17,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "trigger",
+      "gain": -15,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "impact-sec.wav",
+      "at": "verdict",
+      "gain": -15
+    },
+    {
+      "type": "sample",
+      "file": "sig-boucle.wav",
+      "at": "rewind",
+      "gain": -8,
+      "offset": 0.6
+    }
+  ]
+}
