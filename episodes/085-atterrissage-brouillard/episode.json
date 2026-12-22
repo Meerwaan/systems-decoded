@@ -1,0 +1,375 @@
+{
+  "id": "085",
+  "serie": "dossier",
+  "slug": "atterrissage-brouillard",
+  "title": "L'avion dans le brouillard",
+  "fps": 30,
+  "lead": 0.2,
+  "tail": 0.45,
+  "voice": {
+    "name": "Eric",
+    "voiceId": "9osbeK6KzhDRV0yX4rTq",
+    "model": "eleven_v4_turbo",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "speed": 1,
+    "seed": 21,
+    "language": "fr"
+  },
+  "cover": {
+    "at": "eclate$",
+    "title": [
+      "Piste invisible,",
+      "il atterrit"
+    ],
+    "cam": {
+      "tx": 0,
+      "ty": 8,
+      "tz": 0,
+      "d": 120,
+      "az": -40,
+      "el": 14,
+      "shift": -430,
+      "side": 0,
+      "fov": 28,
+      "roll": 0
+    }
+  },
+  "post": {
+    "keyword": "Atterrissage dans le brouillard",
+    "caption": "Atterrissage dans le brouillard, l'autoland des pilotes de ligne : le pare-brise est blanc, et l'avion continue de descendre. Quelque chose, au bout de la piste, lui parle. Toi, dans ce siège : plutôt pilote… ou machine ?",
+    "hashtags": [
+      "#atterrissage",
+      "#avgeek",
+      "#pilotedeligne",
+      "#brouillard",
+      "#aeroport"
+    ],
+    "pinned": "Le signal qui centre ton avion sur la piste vit juste au-dessus de la radio FM : 108 à 112 MHz. Toi : plutôt pilote… ou machine ?",
+    "instagram": {
+      "caption": "Ton pilote ne voit pas la piste. Ton avion descend quand même.\n\nDossier 085 : l'atterrissage automatique, ouvert. En bout de piste, une rangée d'antennes émet deux signaux radio mélangés. L'avion compare leur dosage : si l'un domine, il est trop à gauche ; si c'est l'autre, trop à droite. À égalité, il est dans l'axe. Une deuxième antenne, à côté de la piste, fait la même chose pour la pente : environ trois degrés. Tout en bas, un radar mesure la hauteur et le pilote automatique relève le nez. Les pilotes, eux, surveillent tout et peuvent remettre les gaz.\n\nIl faut un avion, un équipage et un aéroport certifiés pour ça ; la plupart des atterrissages se font à la main.\n\nToi, dans le brouillard : plutôt pilote… ou machine ?",
+      "hashtags": [
+        "#atterrissage",
+        "#avgeek",
+        "#pilotedeligne",
+        "#brouillard",
+        "#aeroport"
+      ]
+    },
+    "youtube": {
+      "title": "Ton pilote ne voit pas la piste… et l'avion se pose : l'atterrissage dans le brouillard",
+      "description": "Dossier 085 — atterrissage dans le brouillard : comment un avion de ligne se pose quand ses pilotes ne voient pas la piste. Le guidage s'appelle l'ILS, le système d'atterrissage aux instruments. En bout de piste, un réseau d'antennes (le localizer) émet deux tons, 90 et 150 hertz, présents dans tout le faisceau : c'est leur dosage qui change selon le côté. Le récepteur de l'avion les compare ; à égalité, il est dans l'axe. À côté de la piste, une deuxième antenne (le glide) fait la même chose pour la pente, environ 3 degrés. Près du sol, le radioaltimètre mesure la hauteur, et le pilote automatique relève le nez : c'est l'arrondi, vers 9 mètres sur un A320. L'équipage surveille du début à la fin et peut remettre les gaz. En Europe, la règle descend jusqu'à 75 mètres de portée visuelle de piste, à condition que l'avion, l'équipage et l'aéroport soient certifiés, avec un système qui continue de fonctionner après une panne. La plupart des atterrissages restent manuels. Et si le brouillard met ton vol en retard, c'est en partie pour protéger ce signal : un véhicule ou un avion trop près des antennes peut le déformer, alors on espace les avions et on les fait attendre plus loin. La scène est un scénario reconstitué ; le chrono est calculé pour une approche à 140 nœuds. Sources : EASA (Easy Access Rules, SPA.LVO.100), CS-AWO, SKYbrary, OACI Annexe 10, DSNA.\n\nPilotes, contrôleurs, électroniciens de la navigation aérienne : qu'est-ce qu'on a simplifié ? Et toi : plutôt pilote… ou machine ?",
+      "hashtags": [
+        "#shorts",
+        "#atterrissage",
+        "#avgeek",
+        "#pilotedeligne",
+        "#aeroport"
+      ]
+    }
+  },
+  "sources": [
+    "La scène est un scénario reconstitué d'une approche automatique dans le brouillard, aucun vol précis ; l'intérieur du nez (place de l'antenne, des boîtiers) est une reconstitution : le dossier de faits ne le décrit pas",
+    "Le pilote ne voit pas la piste jusqu'au dernier moment et l'avion continue de descendre : approche de catégorie III — SKYbrary ILS et Autoland [S]",
+    "75 mètres de visibilité (portée visuelle de piste) : plancher européen, système fail-operational, avion, équipage et aéroport certifiés — EASA, Easy Access Rules Air Operations, SPA.LVO.100, tableau 5 [P]",
+    "40 secondes avant le sol ≈ 500 pieds ≈ 150 mètres ; 8 secondes ≈ 100 pieds ≈ 30 mètres — calcul à 140 nœuds, pente de 3 degrés [C, ordre de grandeur]",
+    "Le récepteur compare les deux tons, le pilote automatique corrige pour garder l'écart à zéro — OACI Annexe 10 (résumé), Wikipedia ILS [P partiel, S]",
+    "Deux notes (90 et 150 Hz) émises dans tout le faisceau, leur dosage change selon le côté ; égales = dans l'axe ; antenne au-delà du bout de piste — OACI Annexe 10 (résumé), Wikipedia ILS [P partiel, S]",
+    "Une autre antenne, à côté de la piste, donne la pente (environ 3 degrés) — SKYbrary ILS, DSNA [S, P]",
+    "Le radioaltimètre, un radar, mesure la hauteur au-dessus du sol et commande l'arrondi — SKYbrary Autoland et Landing Flare [S]",
+    "Dix mètres : arrondi vers 30 pieds (9 mètres) sur A320, 40 pieds (12 mètres) sur A330 et A350 — Airbus Safety First, résumé de recherche [S, ordre de grandeur]",
+    "Les pilotes surveillent et peuvent remettre les gaz — SKYbrary, Cathay Pacific [S]",
+    "Un véhicule ou un avion trop près des antennes peut déformer le faisceau ; par faible visibilité les avions sont espacés et attendent derrière des lignes d'arrêt, d'où une part des retards — SKYbrary, Cathay Pacific [S]",
+    "« Une seconde de vol » : 140 nœuds ≈ 72 mètres par seconde, donc 75 mètres ≈ une seconde — calcul [C]",
+    "« Les roues touchent. La piste surgit » : la portée visuelle de piste (75 m) est, par définition, la distance à laquelle le pilote sur l'axe voit les marques ou les feux ; une fois au sol, il en voit donc 75 m [P, définition OACI]",
+    "Épinglé : localizer de 108 à 112 MHz, juste au-dessus de la bande FM — docs/faits/085-contre-verification.md",
+    "Légendes : la plupart des atterrissages restent manuels — Cathay Pacific, extrait [S]",
+    "Annonce : poêle à granulés, réservoirs de 15 à 50 kg — ADEME, « Installer et utiliser un poêle à granulés », mars 2023 (docs/faits/086-poele-a-granules.md)"
+  ],
+  "hookTitle": [
+    "Ton atterrissage",
+    "à *l'aveugle*"
+  ],
+  "beats": [
+    {
+      "id": "accroche",
+      "text": "Ton pilote ne voit pas la *piste*. Ton avion descend +quand même+.",
+      "vo": "[tense] Ton pilote ne voit pas la piste. Ton avion descend quand même.",
+      "voAlt": [
+        "[firm, matter-of-fact] Ton pilote ne voit pas la piste. Ton avion descend quand même."
+      ],
+      "voir": "Au ras du béton de la piste, net au premier plan (le sol que lui ne voit pas), dans le brouillard du petit matin, contre-jour des feux de seuil : ton avion de ligne, plein et peint, vu de trois quarts bas, énorme (40 % de la largeur), éclairé sur son nez et son flanc, perce la nappe vers nous, train sorti, phares en halo, et il avance dès l'image 1. Pare-brise bouché de blanc ; à un hublot allumé juste derrière, toi, en silhouette. Au bord du cadre, petite mais allumée en vert, la rangée d'antennes de bout de piste. Sur « piste », un trait signal court du pare-brise au blanc et se perd ; sur « descend », ses roues passent sous le bord de la nappe."
+    },
+    {
+      "id": "promesse",
+      "hold": 0.3,
+      "text": "Il voit à [75|soixante-quinze] mètres. Une *seconde* de vol. Un *camion* garé peut fausser ton guide.",
+      "vo": "[firm, matter-of-fact] Il voit à soixante-quinze mètres. Une seconde de vol. Un camion garé peut fausser ton guide.",
+      "voir": "On passe derrière le pare-brise, par-dessus l'épaule des pilotes : du blanc, quelques feux au sol qui se perdent à 75 mètres (chiffre géant) ; sur « seconde », l'avion avale ces 75 mètres d'un coup, et d'autres feux sortent du blanc ; sur « camion », au sol dans la même brume, un camion de piste arrêté devant la rangée d'antennes, gyrophare en signal ; sur « fausser », la ligne verte qui mène à ton avion se tord derrière lui."
+    },
+    {
+      "id": "scene",
+      "hold": 0.3,
+      "text": "Ton hublot est blanc. [40|Quarante] secondes avant le *béton*. Ton avion écoute, avec son +nez+.",
+      "vo": "[tense] Ton hublot est blanc. Quarante secondes avant le béton. Ton avion écoute, avec son nez.",
+      "voir": "Depuis ton siège, le hublot blanc et le bout de l'aile avalé par la brume ; le chrono démarre à 40 s, la hauteur à 150 m ; dehors, de trois quarts bas, l'avion descend dans la nappe, le béton visible juste dessous en coupe ; la caméra remonte le fuselage et finit collée au nez, dans le cadre."
+    },
+    {
+      "id": "ouvre",
+      "hold": 0.4,
+      "text": "Alors… on l'ouvre.",
+      "vo": "[calm] Alors... on l'ouvre.",
+      "voAlt": [
+        "[calm] Alors... [short pause] on l'ouvre."
+      ],
+      "voir": "Sur « on », le nez de l'avion de ligne s'éclate en cascade sur l'axe du fuselage : le cône part devant, puis les antennes, la cloison ronde, la peau du fuselage qui s'écarte en deux coques, et les boîtiers électroniques qui coulissent hors de leur baie ; le récepteur sort en dernier, seul, clair sur son halo."
+    },
+    {
+      "id": "eclate",
+      "hold": 0.2,
+      "text": "Une oreille : cette +antenne+ écoute la piste. Un pilote automatique corrige. Sous le ventre, un radar mesure la *hauteur*.",
+      "vo": "[conversational, curious] Une oreille : cette antenne écoute la piste. Un pilote automatique corrige. Sous le ventre, un radar mesure la hauteur.",
+      "voAlt": [
+        "[curious] Une oreille : cette antenne écoute la piste. Un pilote automatique corrige. Sous le ventre, un radar mesure la hauteur."
+      ],
+      "voir": "Dans le nez ouvert, on suit le signal : il entre par l'antenne du nez (étiquette ANTENNE), traverse le récepteur, file dans le boîtier (PILOTE AUTOMATIQUE) qui fait bouger les gouvernes de l'avion de verre derrière ; puis la caméra passe sous le ventre, où un cône de radar touche le sol et en revient (RADAR DE HAUTEUR)."
+    },
+    {
+      "id": "principe",
+      "text": "En bout de piste, une antenne émet [2|deux] notes, mélangées. À gauche, l'une *domine*. À droite, l'autre. À égalité, tu es dans +l'axe+.",
+      "vo": "[curious] En bout de piste, une antenne émet deux notes, mélangées. [short pause] À gauche, l'une domine. À droite, l'autre. À égalité, tu es dans l'axe.",
+      "voir": "Vue haute de trois quarts, la piste et sa rangée d'antennes pleine ; deux ondes, l'une serrée, l'autre large, partent ensemble dans tout le faisceau et c'est leur dosage qui change d'un bord à l'autre ; l'avion glisse à gauche, une des deux barres jumelles du récepteur gonfle ; à droite, l'autre ; il revient au milieu, les barres s'égalisent et passent au vert avec l'axe."
+    },
+    {
+      "id": "repos",
+      "text": "Une autre donne la pente. Reste à relever le *nez*.",
+      "vo": "[warm, conversational] Une autre donne la pente. Reste à relever le nez.",
+      "voAlt": [
+        "[curious] Une autre donne la pente. Reste à relever le nez."
+      ],
+      "voir": "De profil trois quarts : le mât à côté de la piste, sa pente verte à trois degrés, l'avion posé dessus comme sur un rail ; la pente continue droit dans le béton, le point de contact pulse en signal ; la nappe blanche recouvre tout."
+    },
+    {
+      "id": "seuil",
+      "act": "autopsie",
+      "text": "Si tu veux voir la piste apparaître… +abonne-toi+, on descend.",
+      "vo": "[conversational, curious] Si tu veux voir la piste apparaître... abonne-toi, on descend.",
+      "voir": "Sans arrêt ni panneau : la caméra plonge avec l'avion dans la nappe, la hauteur défile, le chrono reste ; sur « abonne-toi » le nom du compte s'allume et les chevrons #rail-seuil montrent le bouton ; sur « descend », on file sous le ventre, au ras des roues."
+    },
+    {
+      "id": "zero",
+      "hold": 0.2,
+      "text": "*Trente* mètres. Huit secondes. Tes pilotes +surveillent+.",
+      "vo": "[firm, matter-of-fact] Trente mètres. Huit secondes. Tes pilotes surveillent.",
+      "voir": "Le chrono tombe à 8 s, la hauteur à 30 m ; dans le cockpit, les deux pilotes entiers, assis, éclairés par les écrans, une main sur les manettes, le pare-brise toujours blanc."
+    },
+    {
+      "id": "reponse",
+      "hold": 0.3,
+      "text": "Dix mètres. Le nez se +relève+, tout seul. Les roues touchent. La piste *surgit*.",
+      "vo": "[tense] Dix mètres. Le nez se relève, tout seul. Les roues touchent. La piste surgit.",
+      "voir": "Climax en grand : sous le ventre, le cône du radar se raccourcit jusqu'à 10 m et bat ; de trois quarts bas, les gouvernes arrière pivotent, l'avion entier cabre, le nez monte ; les pneus touchent dans le blanc, deux panaches de gomme, chrono à zéro ; ALORS SEULEMENT, sur « surgit », la brume se déchire devant et la piste et ses feux jaillissent (jamais la piste visible avant le toucher côté cockpit ; le cône du radar part du ventre, pas du nez)."
+    },
+    {
+      "id": "chute",
+      "hold": 0.4,
+      "text": "Ton avion n'a *pas* vu la piste. C'est elle qui l'a +guidé+.",
+      "vo": "[firm, matter-of-fact] Ton avion n'a pas vu la piste. C'est elle qui l'a guidé.",
+      "voir": "L'avion roule vers la rangée d'antennes, dans l'axe, le faisceau vert qui le relie encore à elle ; la caméra passe derrière les antennes, face à lui : même cadre que l'accroche, tout est vert ; le nom du compte s'allume."
+    },
+    {
+      "id": "comment",
+      "hold": 0.3,
+      "text": "Et le camion ? Il *déforme* le signal. On écarte tout : certains retards te +protègent+. En +commentaire+ : plutôt pilote… ou *machine* ?",
+      "vo": "[conversational, curious] Et le camion ? [short pause] Il déforme le signal. On écarte tout : certains retards te protègent. [short pause] En commentaire : plutôt pilote... ou machine ?",
+      "voAlt": [
+        "[curious] Et le camion ? [short pause] Il déforme le signal. On écarte tout : certains retards te protègent. [short pause] En commentaire : plutôt pilote... ou machine ?"
+      ],
+      "voir": "Vue haute : le camion devant les antennes tord les deux faisceaux et l'axe se courbe en signal ; il recule derrière la ligne d'arrêt, les avions en attente s'espacent derrière elle, l'axe redevient droit et vert ; puis le cockpit, la main du pilote d'un côté, le boîtier allumé de l'autre."
+    },
+    {
+      "id": "like",
+      "text": "+Like+ : pour celui qui serre l'accoudoir.",
+      "vo": "[warm, conversational] Like : [short pause] pour celui qui serre l'accoudoir.",
+      "voAlt": [
+        "[firm, matter-of-fact] Like : [short pause] pour celui qui serre l'accoudoir."
+      ],
+      "voir": "La cabine, un passager entier dans son siège, la main crispée sur l'accoudoir, qui se desserre quand le hublot blanc laisse voir la piste."
+    },
+    {
+      "id": "abo",
+      "hold": 0.2,
+      "text": "Prochain dossier : le poêle à granulés. Jusqu'à *cinquante* kilos de bois, près du feu.",
+      "vo": "[serious] Prochain dossier : [short pause] le poêle à granulés. Jusqu'à cinquante kilos de bois, près du feu.",
+      "voir": "Un poêle à granulés allumé dans un salon sombre, coque aux rayons X : le réservoir plein de granulés au-dessus ou derrière, la flamme dans le même corps (sans montrer ce qui l'empêche de remonter) ; panneau « S'abonner pour l'ouvrir » et ses chevrons."
+    },
+    {
+      "id": "boucle",
+      "text": "Et pendant qu'il chauffe…",
+      "vo": "[calm] Et pendant qu'il chauffe,",
+      "voir": "La vitre du poêle se couvre de buée blanche, le blanc remplit l'image et devient la nappe de brouillard ; l'avion la perce droit sur nous : dernière image = première image."
+    }
+  ],
+  "cues": {
+    "choc": "accroche:piste",
+    "tobench": "ouvre:on-0.14",
+    "explode": "ouvre:on",
+    "suis": "seuil:abonne",
+    "tozero": "zero-0.12",
+    "trigger": "reponse:relève-0.05",
+    "toverdict": "chute-0.12",
+    "verdict": "chute:pas",
+    "tocta": "comment-0.12",
+    "toloop": "boucle-0.12",
+    "rewind": "boucle:chauffe"
+  },
+  "bedVolume": 0.8,
+  "sons": [
+    {
+      "id": "085-avion-approche",
+      "image": "l'avion de ligne perce la brume, train sorti, réacteurs presque au ralenti (accroche, boucle)",
+      "duree": 5,
+      "prompt": "Twin-engine airliner on final approach passing low overhead in thick fog: soft muffled turbofan whistle at low thrust and rushing air over the extended landing gear, slowly growing, outdoors, isolated, no music"
+    },
+    {
+      "id": "amb-cabine-avion",
+      "reprend": "amb-cabine-avion",
+      "image": "ton siège, le hublot blanc (scène, like)"
+    },
+    {
+      "id": "085-nez-ouvre",
+      "image": "les attaches du cône lâchent, le nez s'ouvre et les boîtiers coulissent (ouvre)",
+      "duree": 2.5,
+      "prompt": "Aircraft nose radome being opened in a quiet hangar: a few metal latches released one after another, then a large light composite cone swinging away and an electronics box sliding out on metal rails, close-mic, soft, isolated, no music"
+    },
+    {
+      "id": "085-deux-notes",
+      "image": "les deux notes mélangées de l'antenne, l'une domine, puis l'autre, puis l'égalité (principe)",
+      "duree": 4,
+      "prompt": "Two steady low electronic hum tones, one at 90 hertz and one at 150 hertz, heard together through an aviation radio headset: first one louder, then the other, then both perfectly balanced, soft, clean, isolated, no music"
+    },
+    {
+      "id": "085-roues-touchent",
+      "image": "les roues touchent le béton (réponse « touchent »)",
+      "duree": 2,
+      "prompt": "Airliner main wheels touching down gently on a wet concrete runway: two short soft tyre chirps, then a low steady rolling rumble, medium distance, outdoors, isolated, no music"
+    }
+  ],
+  "sfx": [
+    {
+      "type": "space",
+      "mix": 0.18
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -16,
+      "curve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          "explode",
+          0.5
+        ],
+        [
+          "tozero",
+          0.9
+        ],
+        [
+          "trigger",
+          1
+        ],
+        [
+          "toverdict",
+          0.45
+        ],
+        [
+          "tocta",
+          0.4
+        ],
+        [
+          "rewind",
+          0.8
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "sig-dossier.wav",
+      "at": 0.02,
+      "gain": -8,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "aspiration.wav",
+      "at": "ouvre-0.7",
+      "to": "ouvre-0.04",
+      "offset": 0.6,
+      "gain": -18
+    },
+    {
+      "type": "hush",
+      "from": "ouvre",
+      "to": "ouvre$+0.02",
+      "depth": -90
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.16",
+      "dur": 0.3,
+      "gain": -5,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.38",
+      "offset": 1.75,
+      "gain": -2,
+      "bus": "main",
+      "dur": 0.55,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "riser.wav",
+      "at": "tozero-2",
+      "to": "tozero",
+      "offset": 1.5,
+      "gain": -22
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "tozero",
+      "gain": -17,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "trigger",
+      "gain": -15,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "impact-sec.wav",
+      "at": "verdict",
+      "gain": -15
+    },
+    {
+      "type": "sample",
+      "file": "sig-boucle.wav",
+      "at": "rewind",
+      "gain": -8,
+      "offset": 0.6
+    }
+  ]
+}
