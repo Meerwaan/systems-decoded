@@ -1,0 +1,368 @@
+{
+  "id": "084",
+  "serie": "dossier",
+  "slug": "vol-de-voiture-sans-cle",
+  "title": "Le vol de voiture sans clé",
+  "fps": 30,
+  "lead": 0.2,
+  "tail": 0.45,
+  "voice": {
+    "name": "Eric",
+    "voiceId": "9osbeK6KzhDRV0yX4rTq",
+    "model": "eleven_v4_turbo",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "speed": 1,
+    "seed": 21,
+    "language": "fr"
+  },
+  "cover": {
+    "at": "eclate$",
+    "title": [
+      "Voiture volée,",
+      "clé à la maison"
+    ],
+    "cam": {
+      "tx": 0,
+      "ty": 8,
+      "tz": 0,
+      "d": 120,
+      "az": -40,
+      "el": 14,
+      "shift": -430,
+      "side": 0,
+      "fov": 28,
+      "roll": 0
+    }
+  },
+  "post": {
+    "keyword": "Vol de voiture sans clé",
+    "caption": "Vol de voiture sans clé, le vol « mains libres » : aucune vitre cassée, et ta clé n'a pas quitté la maison. Ce que ta voiture demande à ta clé, et ce qu'elle oublie souvent de vérifier. La tienne dort dans l'entrée… ou plus loin ?",
+    "hashtags": [
+      "#volvoiture",
+      "#cledevoiture",
+      "#mainslibres",
+      "#antivol",
+      "#securiteauto"
+    ],
+    "pinned": "Selon l'ADAC, l'alu ne protège ta clé que s'il bloque tout. Ça se teste près de ta voiture. La tienne dort dans l'entrée… ou plus loin ?",
+    "instagram": {
+      "caption": "Ta voiture démarre. Ta clé, elle, n'a pas quitté la maison.\n\nDossier 084 : la clé mains libres, ouverte. Dedans, une pile, une puce qui calcule un code et une antenne qui écoute. Quand ta voiture appelle, ta clé répond sans que tu la touches.\n\nÀ faire ce soir : range-la loin de la porte et des murs de la rue. Si tu as une pochette anti-ondes, teste-la : clé dedans, bien fermée, main sur la poignée de ta voiture. Si elle s'ouvre, change de pochette. Et regarde dans ton manuel si le mains libres se désactive.\n\nLa tienne dort dans l'entrée… ou plus loin ?",
+      "hashtags": [
+        "#volvoiture",
+        "#cledevoiture",
+        "#mainslibres",
+        "#antivol",
+        "#securiteauto"
+      ]
+    },
+    "youtube": {
+      "title": "Vol de voiture sans clé : ta voiture démarre, ta clé n'a pas quitté l'entrée",
+      "description": "Dossier 084 — vol de voiture sans clé : comment une voiture mains libres peut démarrer alors que sa clé est restée dans la maison, sans aucune trace d'effraction. On ouvre la clé : une pile, une puce qui calcule un code, une antenne qui écoute l'appel de la voiture et y répond sans qu'on la touche. Certaines clés récentes ajoutent une mesure : elles chronomètrent l'onde, qui parcourt environ 30 centimètres par milliardième de seconde. Cela rend ce vol bien plus difficile, pas impossible.\n\nLes bons gestes : ranger la clé loin de la porte et des murs de la rue ; utiliser une pochette ou une boîte métallique bien fermée, et la tester à côté de sa voiture ; désactiver le mains libres si le manuel le permet ; ajouter une canne antivol, qui ralentit. Selon l'ADAC, le papier d'aluminium ne protège que s'il bloque tout le signal : à tester ; le micro-ondes est à éviter (risque d'incendie). Côté assurance, la prise en charge d'un vol sans effraction dépend du contrat : relis le tien.\n\nLa scène est un scénario reconstitué. Sources : France Assureurs, MAIF, L'argus, ADAC, arXiv 2305.09433.\n\nPros de l'auto : qu'est-ce qu'on a simplifié ? Et toi : la tienne dort dans l'entrée… ou plus loin ?",
+      "hashtags": [
+        "#shorts",
+        "#volvoiture",
+        "#cledevoiture",
+        "#mainslibres",
+        "#antivol"
+      ]
+    }
+  },
+  "sources": [
+    "La scène est un scénario reconstitué : la clé dans l'entrée, les dix secondes, la rue et le départ ne décrivent aucun vol réel. L'image ne montre ni appareil ni personne ; le pont de lumière est une abstraction.",
+    "Vol possible sans trace d'effraction visible, clé restée à la maison — MAIF, page lue [P]",
+    "La voiture reconnaît la vraie clé : le code est vérifié, il n'est pas cassé, c'est la proximité qui est trompée — sources secondaires, pages non ouvertes [S]",
+    "Dans la clé : pile bouton [S] ; puce qui calcule le code et antenne qui reçoit l'appel [O, générique, à confirmer]",
+    "La voiture appelle, la clé répond sans qu'on la touche ; la voiture qui l'entend la croit proche — L'argus et description générale [S]",
+    "Une onde radio parcourt environ 30 centimètres par milliardième de seconde — vitesse de la lumière, 299 792 458 m/s, calcul [P]",
+    "Beaucoup de voitures ne mesurent pas la distance : environ 30 % des 850 véhicules testés par l'ADAC en dix ans ont encore une faille, la distance par le temps (UWB) étant la meilleure parade — ADAC, 18/08/2026 [P, page lue]",
+    "Même immobile, une clé peut répondre : certaines s'endorment, pas toutes — TCS, extrait seulement [S]",
+    "D'autres clés chronomètrent : le signal détourné arrive en retard et la mesure le détecte ; bien plus difficile à tromper, pas inviolable — arXiv 2305.09433, début lu [P]",
+    "Ranger la clé loin de la porte et des murs de la rue — L'argus, MAIF [S]",
+    "Épinglé : selon l'ADAC, le papier d'aluminium ou une boîte métallique ne marche que si tout le signal est bloqué [P, page lue] ; le test près de la portière est un conseil de police (test.de) [S]",
+    "Annonce du 085 : l'avion descend vers une piste que le pilote ne voit pas — docs/faits/085-atterrissage-brouillard.md"
+  ],
+  "beats": [
+    {
+      "id": "accroche",
+      "text": "Ta voiture démarre *sans toi*. Ta clé dort dans +l'entrée+.",
+      "vo": "[tense] Ta voiture démarre sans toi. Ta clé dort dans l'entrée.",
+      "voAlt": [
+        "[firm, matter-of-fact] Ta voiture démarre sans toi. Ta clé dort dans l'entrée."
+      ],
+      "voir": "Rue de nuit, caméra au ras du bitume, de trois quarts avant : dès l'image 1 le moteur tourne, la voiture tremble, feux de jour et tableau de bord allumés, siège conducteur vide ; peinte et éclairée par un lampadaire en contre-jour, sur 40 % de la largeur au moins, personne autour. Ses pleins phares sont gardés pour la scène. Derrière elle, la maison éteinte, et déjà un petit point vert dans le mur de l'entrée ; sur « clé », ce mur passe en rayons X et le point devient la clé, pleine, immobile sur son crochet. Zone haute laissée au titre-choc."
+    },
+    {
+      "id": "promesse",
+      "hold": 0.3,
+      "text": "Rien de forcé : elle a reconnu ta *vraie* clé. Alors, ce soir… tu la poses *où* ?",
+      "vo": "[firm, matter-of-fact] Rien de forcé : elle a reconnu ta vraie clé. [short pause] Alors, ce soir... tu la poses où ?",
+      "voir": "On longe la portière et la vitre, intactes, puis on suit une ligne de lumière de la voiture à la clé, à travers le mur. Sur « où », la clé seule sur son crochet, l'entrée sombre autour d'elle."
+    },
+    {
+      "id": "scene",
+      "hold": 0.3,
+      "text": "Ses phares s'allument. Dans [10|dix] secondes, elle est *partie*. Ta clé n'a pas bougé.",
+      "vo": "[tense] Ses phares s'allument. Dans dix secondes, elle est partie. Ta clé n'a pas bougé.",
+      "voir": "Même rue, même instant : les phares balaient la façade et la fenêtre éteinte de la chambre ; les roues braquent, la voiture commence à quitter sa place, conducteur hors champ (vitres sombres et reflets, jamais un siège vide qui roule, jamais une silhouette), chrono à dix secondes. Puis, par la fenêtre de l'entrée, on finit en gros plan sur la clé, immobile."
+    },
+    {
+      "id": "ouvre",
+      "hold": 0.4,
+      "text": "Alors… on l'ouvre.",
+      "vo": "[calm] Alors... on l'ouvre.",
+      "voAlt": [
+        "[calm] Alors... [short pause] on l'ouvre."
+      ],
+      "voir": "La clé quitte son crochet et vient de trois quarts sur le halo ; sur « ouvre », ses deux demi-coques s'écartent et les pièces s'étagent en cascade sur l'axe de montage : coque, pile, carte et puce, antenne, lame de secours."
+    },
+    {
+      "id": "eclate",
+      "hold": 0.2,
+      "text": "Une pile nourrit une puce, qui calcule un code. Et au bout, le cœur : l'+antenne+, son oreille.",
+      "vo": "[conversational, curious] Une pile nourrit une puce, qui calcule un code. Et au bout, le cœur : l'antenne, son oreille.",
+      "voAlt": [
+        "[curious] Une pile nourrit une puce, qui calcule un code. Et au bout, le cœur : l'antenne, son oreille."
+      ],
+      "voir": "On suit le courant dans la clé ouverte : la pile bouton s'éclaire, une trace claire court sur la carte jusqu'à la puce, puis jusqu'à la petite bobine de cuivre, isolée en grand. Une étiquette par pièce : PILE, PUCE, ANTENNE."
+    },
+    {
+      "id": "principe",
+      "text": "Ta voiture appelle, ta clé répond. Si elle l'entend, elle la croit +proche+. Une onde se chronomètre : [30|trente] centimètres par milliardième de seconde.",
+      "vo": "[curious] Ta voiture appelle, ta clé répond. Si elle l'entend, elle la croit proche. [short pause] Une onde se chronomètre : trente centimètres par milliardième de seconde.",
+      "voir": "Voiture aux rayons X et clé pleine, côte à côte : un cercle d'onde part de la portière, touche l'antenne, un autre revient et la voiture passe au vert. Puis le front d'onde au grand ralenti avance le long d'une règle de trente centimètres ; chiffre géant 30 CENTIMÈTRES."
+    },
+    {
+      "id": "repos",
+      "text": "Même immobile, ta clé peut répondre. Beaucoup de voitures ne *chronomètrent* pas.",
+      "vo": "[warm, conversational] Même immobile, ta clé peut répondre. Beaucoup de voitures ne chronomètrent pas.",
+      "voAlt": [
+        "[curious] Même immobile, ta clé peut répondre. Beaucoup de voitures ne chronomètrent pas."
+      ],
+      "voir": "La clé revient sur son crochet, refermée ; dans sa coque de verre, l'antenne pulse doucement. On traverse le mur jusqu'à la voiture garée : elle s'éclaire à la réponse, à côté d'elle un chronomètre reste à zéro."
+    },
+    {
+      "id": "seuil",
+      "act": "autopsie",
+      "text": "Si la tienne s'ouvre clé en poche… +abonne-toi+, la suite te concerne.",
+      "vo": "[conversational, curious] Si la tienne s'ouvre clé en poche... abonne-toi, la suite te concerne.",
+      "voir": "Sans coupe ni panneau : la caméra glisse au ras de la portière vers la poignée, qui s'éclaire, pendant que les cercles d'onde commencent à en sortir ; le chrono reste. Sur le mot, le nom du compte s'allume et les chevrons #rail-seuil montrent le bouton."
+    },
+    {
+      "id": "zero",
+      "hold": 0.2,
+      "text": "*Zéro*. L'appel est relayé jusqu'à l'entrée. Ta clé répond.",
+      "vo": "[firm, matter-of-fact] Zéro. L'appel est relayé jusqu'à l'entrée. Ta clé répond.",
+      "voir": "Coupe verticale rue, mur, entrée aux rayons X : l'onde quitte la voiture, un pont de lumière abstrait la prolonge (aucun objet, aucune silhouette), elle traverse le mur et frappe l'antenne de la clé, qui s'éclaire et renvoie la sienne."
+    },
+    {
+      "id": "reponse",
+      "hold": 0.3,
+      "text": "Code bon : elle *démarre*. D'autres clés +chronomètrent+. Le détour prend du temps… +refusé+.",
+      "vo": "[tense] Code bon : elle démarre. D'autres clés chronomètrent. Le détour prend du temps... refusé.",
+      "voir": "CLIMAX. La réponse rentre dans la voiture, les phares s'allument. Raccord sur la même scène, même cadrage, avec une clé qui mesure : deux fronts d'onde courent ensemble, le trajet direct et le trajet détourné ; le direct arrive, le détourné est encore dans la rue, le chrono dépasse sa limite. Sur « refusé », l'onde se brise sur la portière, les phares s'éteignent, les verrous restent baissés."
+    },
+    {
+      "id": "chute",
+      "hold": 0.4,
+      "text": "Ta voiture reconnaît ta clé. Sans chrono, elle ne mesure *pas* la +distance+.",
+      "vo": "[firm, matter-of-fact] Ta voiture reconnaît ta clé. Sans chrono, elle ne mesure pas la distance.",
+      "voir": "Vue haute de la maison ouverte en rayons X et de la voiture : la clé s'allume en vert, reconnue ; puis elle apparaît en plusieurs reflets, près de la portière puis dans l'entrée, et la voiture s'éclaire pareil pour les deux : aucune distance ne s'affiche. Rien au fond de la maison (sinon l'image contredit « loin de la rue »)."
+    },
+    {
+      "id": "comment",
+      "hold": 0.3,
+      "text": "Tu la poses où ? Loin de la +rue+. En +commentaire+ : la tienne dort dans l'entrée… ou plus loin ?",
+      "vo": "[conversational, curious] Tu la poses où ? [short pause] Loin de la rue. [short pause] En commentaire : la tienne dort dans l'entrée... ou plus loin ?",
+      "voAlt": [
+        "[curious] Tu la poses où ? [short pause] Loin de la rue. [short pause] En commentaire : la tienne dort dans l'entrée... ou plus loin ?"
+      ],
+      "voir": "La clé quitte le crochet de l'entrée et file jusqu'au fond de la maison, dans une pochette qui se ferme ; l'onde de la rue faiblit avant elle, sans s'effacer net. Puis les deux places côte à côte : le crochet vide de l'entrée, le tiroir du fond."
+    },
+    {
+      "id": "like",
+      "text": "+Like+ : quelqu'un déplacera sa clé ce soir.",
+      "vo": "[warm, conversational] Like : [short pause] quelqu'un déplacera sa clé ce soir.",
+      "voAlt": [
+        "[firm, matter-of-fact] Like : [short pause] quelqu'un déplacera sa clé ce soir."
+      ],
+      "voir": "La rue de nuit vue d'en haut : dans les maisons voisines, un point vert quitte l'entrée et recule vers le fond, l'un après l'autre."
+    },
+    {
+      "id": "abo",
+      "hold": 0.2,
+      "text": "Prochain dossier : ton avion descend. Ton pilote ne voit *pas* la piste.",
+      "vo": "[serious] Prochain dossier : [short pause] ton avion descend. Ton pilote ne voit pas la piste.",
+      "voir": "La brume monte dans la rue et devient un brouillard plein cadre : les deux phares d'un avion de ligne y descendent vers nous, aucune piste visible."
+    },
+    {
+      "id": "boucle",
+      "text": "Et pendant qu'il descend…",
+      "vo": "[calm] Et pendant qu'il descend,",
+      "voir": "Les deux phares de l'avion dans le brouillard deviennent ceux de la voiture : la brume se retire, dernière image identique à la première."
+    }
+  ],
+  "hookTitle": ["Voiture *volée*", "clé chez toi"],
+  "cues": {
+    "choc": "accroche:sans",
+    "tobench": "ouvre:on-0.14",
+    "explode": "ouvre:on",
+    "suis": "seuil:abonne",
+    "tozero": "zero-0.12",
+    "trigger": "reponse:refusé-0.05",
+    "toverdict": "chute-0.12",
+    "verdict": "chute:pas",
+    "tocta": "comment-0.12",
+    "toloop": "boucle-0.12",
+    "rewind": "boucle:descend"
+  },
+  "bedVolume": 0.8,
+  "sons": [
+    {
+      "id": "B01-moteur-prend",
+      "reprend": "B01-moteur-prend",
+      "image": "la voiture qui démarre seule dans la rue (accroche « démarre », réponse « démarre »)"
+    },
+    {
+      "id": "084-voiture-part",
+      "image": "la voiture quitte sa place dans la rue silencieuse (scène « partie »)",
+      "duree": 4,
+      "prompt": "Modern petrol car pulling away gently from a kerb on a quiet residential street at night: soft engine, tyres rolling on dry asphalt, passing and fading into the distance, medium distance, no screech, isolated, no music"
+    },
+    {
+      "id": "084-coque-ouvre",
+      "image": "les deux demi-coques de la clé se déclipsent et s'écartent (« on l'ouvre »)",
+      "duree": 1,
+      "prompt": "Small plastic car key fob shell being unclipped: two light plastic snaps, then the halves separating softly, close-mic, dry, quiet room, isolated, no music"
+    },
+    {
+      "id": "084-verrous-portes",
+      "image": "les verrous de la voiture se lèvent quand le code est accepté (principe « proche », réponse « bon »)",
+      "duree": 1,
+      "prompt": "Car central locking unlocking all doors: one soft muffled double clunk of door lock actuators, heard from just outside a parked car at night, isolated, no beep, no music"
+    },
+    {
+      "id": "084-pochette-ferme",
+      "image": "la clé glissée dans sa pochette, le rabat se ferme (commentaire « loin de la rue »)",
+      "duree": 2,
+      "prompt": "Car key slid into a small fabric-lined pouch, light plastic rustle against cloth, then the flap pressed shut with a soft velcro touch, close-mic, quiet room, isolated, no music"
+    }
+  ],
+  "sfx": [
+    {
+      "type": "space",
+      "mix": 0.18
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -16,
+      "curve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          "explode",
+          0.5
+        ],
+        [
+          "tozero",
+          0.9
+        ],
+        [
+          "trigger",
+          1
+        ],
+        [
+          "toverdict",
+          0.45
+        ],
+        [
+          "tocta",
+          0.4
+        ],
+        [
+          "rewind",
+          0.8
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "sig-dossier.wav",
+      "at": 0.02,
+      "gain": -8,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "aspiration.wav",
+      "at": "ouvre-0.7",
+      "to": "ouvre-0.04",
+      "offset": 0.6,
+      "gain": -18
+    },
+    {
+      "type": "hush",
+      "from": "ouvre",
+      "to": "ouvre$+0.02",
+      "depth": -90
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.16",
+      "dur": 0.3,
+      "gain": -5,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.38",
+      "offset": 1.75,
+      "gain": -2,
+      "bus": "main",
+      "dur": 0.55,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "riser.wav",
+      "at": "tozero-2",
+      "to": "tozero",
+      "offset": 1.5,
+      "gain": -22
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "tozero",
+      "gain": -17,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "trigger",
+      "gain": -15,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "impact-sec.wav",
+      "at": "verdict",
+      "gain": -15
+    },
+    {
+      "type": "sample",
+      "file": "sig-boucle.wav",
+      "at": "rewind",
+      "gain": -8,
+      "offset": 0.6
+    }
+  ]
+}
