@@ -1,0 +1,505 @@
+{
+  "id": "E04",
+  "slug": "cafetiere-italienne",
+  "serie": "eclate",
+  "title": "La cafetière italienne",
+  "fps": 30,
+  "duration": 22,
+  "//": "La cafetière italienne et sa valve de sécurité (docs/faits/E04-cafetiere-italienne.md). Les instants sont en secondes ; le film est une boucle (l'image N est l'image 0).",
+  "textes": {
+    "//": "La légende du schéma (recette → « Les textes »). Avant la voix, les instants se lisent sur l'animation (secondes ou événements) ; après, chaque `at`, `from`, `in` passe en « voix:<premiers mots> » : la ligne arrive quand Eric la dit. *mot* = signal (chaud, pression, ce qui inquiète) ; +mot+ = veille (froid, ce qui passe, ce qui est normal) ; un mot en couleur par ligne au plus. Une ligne = 790 px au plus, cinq ou six mots, 1 s à l'écran au moins (la réponse 2 s).",
+    "hook": {
+      "kicker": "Sur ta cafetière italienne",
+      "lines": [
+        "Ce bouton est",
+        "*coincé* ?"
+      ],
+      "sub": {
+        "at": "voix:Voilà ce",
+        "text": "Voilà ce qu'il retient."
+      },
+      "out": 2.8,
+      "in": "voix:Sur ta cafetière"
+    },
+    "blocs": [
+      {
+        "id": "carte",
+        "titre": "La cafetière italienne",
+        "from": 2.9,
+        "to": 5.45,
+        "liste": [
+          {
+            "n": 1,
+            "nom": "Chaudière",
+            "at": 3,
+            "ancre": "chaudiere",
+            "decal": [
+              -190,
+              170
+            ]
+          },
+          {
+            "n": 2,
+            "nom": "Café",
+            "at": 3.35,
+            "ancre": "cafe",
+            "decal": [
+              210,
+              -60
+            ]
+          },
+          {
+            "n": 3,
+            "nom": "Valve de sécurité",
+            "at": 3.75,
+            "ancre": "valve",
+            "decal": [
+              30,
+              -200
+            ]
+          }
+        ]
+      },
+      {
+        "id": "chaudiere",
+        "n": 1,
+        "kicker": "La chaudière",
+        "from": "voix:Air chaud et-0.1",
+        "to": "voix:Café trop",
+        "repere": {
+          "ancre": "chaudiere",
+          "decal": [
+            230,
+            150
+          ]
+        },
+        "phrases": [
+          {
+            "at": "voix:Air chaud et",
+            "text": "*Air chaud* et vapeur…"
+          },
+          {
+            "at": "voix:poussent+0.2",
+            "text": "…+poussent+ l'eau"
+          },
+          {
+            "at": "voix:à travers le+0.36",
+            "text": "à travers le café."
+          }
+        ]
+      },
+      {
+        "id": "cafe",
+        "n": 2,
+        "kicker": "Le café",
+        "from": "voix:Café trop",
+        "to": "voix:La bille",
+        "repere": {
+          "ancre": "cafe_coupe",
+          "decal": [
+            230,
+            -180
+          ]
+        },
+        "phrases": [
+          {
+            "at": "voix:Café trop",
+            "text": "Café trop tassé :"
+          },
+          {
+            "at": "voix:la sortie",
+            "text": "la sortie se *bouche*."
+          },
+          {
+            "at": "voix:La pression-0.05",
+            "text": "La pression *monte*."
+          }
+        ]
+      },
+      {
+        "id": "valve",
+        "n": 3,
+        "kicker": "La valve",
+        "from": "voix:La bille",
+        "to": "voix:À froid",
+        "repere": {
+          "ancre": "bille",
+          "decal": [
+            60,
+            -250
+          ]
+        },
+        "phrases": [
+          {
+            "at": "voix:La bille",
+            "text": "La bille recule :"
+          },
+          {
+            "at": "voix:la vapeur-0.05",
+            "text": "la vapeur +sort+."
+          },
+          {
+            "at": "voix:Coincée",
+            "text": "*Coincée* aussi ?"
+          },
+          {
+            "at": "voix:Ta moka+0.1",
+            "text": "Ta moka peut *exploser*."
+          }
+        ]
+      },
+      {
+        "id": "reponse",
+        "reponse": true,
+        "kicker": "À froid, doucement",
+        "lines": [
+          "Teste ce bouton :",
+          "il doit +bouger+."
+        ],
+        "sub": {
+          "at": "voix:il doit bouger-0.5",
+          "text": "L'eau en dessous, café non tassé."
+        },
+        "from": "voix:À froid",
+        "to": 20.35
+      }
+    ]
+  },
+  "voix": {
+    "//": "Eric dit les lignes de l'écran, en UNE requête (recette → « La voix »). `npm run eclate -- E04 voix` chiffre ; rien ne s'enregistre sans --budget, et --budget seulement après le oui de Merwan (un lot : `eclate -- lot E02 E03…`, un seul message). Une balise par ligne, jamais au milieu. La dernière ligne redit le début de l'accroche et finit par une virgule : la boucle. tranches : { dit } suffit (la tranche est trouvée dans la prise, coupée dans le silence le plus calme, et posée à la suite de la précédente) ; + pose (secondes ou événement) pour la poser ailleurs ; + mot + sur pour qu'un mot tombe sur un événement ; tempo ≤ 1,12 pour la resserrer. `eclate -- E04 tranches` montre où tombe chacune.",
+    "eric": {
+      "voiceId": "9osbeK6KzhDRV0yX4rTq",
+      "model": "eleven_v4_turbo",
+      "stability": 0.4,
+      "similarity": 0.8,
+      "speed": 1,
+      "seed": 21,
+      "language": "fr"
+    },
+    "texte": [
+      "[curious] Ce bouton est coincé ? Voilà ce qu'il retient.",
+      "[conversational, curious] Air chaud et vapeur poussent l'eau... à travers le café, jusqu'en haut.",
+      "[tense] Café trop tassé : la sortie se bouche. La pression monte.",
+      "[conversational, curious] La bille recule : la vapeur sort.",
+      "[tense] Coincée aussi ? Ta moka peut exploser.",
+      "[firm, matter-of-fact] À froid, teste ce bouton : il doit bouger.",
+      "[calm] Sur ta cafetière italienne,"
+    ],
+    "prise": "audio/voix.mp3",
+    "alignement": "audio/voix.json",
+    "tranches": [
+      {
+        "dit": "Ce bouton est coincé ? Voilà ce qu'il retient."
+      },
+      {
+        "dit": "Air chaud et vapeur poussent l'eau...",
+        "pose": 6
+      },
+      {
+        "dit": "à travers le café, jusqu'en haut.",
+        "pose": "eau_cafe+0.2"
+      },
+      {
+        "dit": "Café trop tassé : la sortie se bouche.",
+        "pose": 9.72,
+        "tempo": 1.04
+      },
+      {
+        "dit": "La pression monte.",
+        "pose": 12.12,
+        "tempo": 1.04
+      },
+      {
+        "dit": "La bille recule : la vapeur sort.",
+        "mot": "recule",
+        "sur": "valve_s_ouvre",
+        "tempo": 1.05
+      },
+      {
+        "dit": "Coincée aussi ? Ta moka peut exploser.",
+        "pose": 15.3,
+        "tempo": 1.04
+      },
+      {
+        "dit": "À froid, teste ce bouton : il doit bouger.",
+        "pose": 17.6,
+        "tempo": 1.04
+      },
+      {
+        "dit": "Sur ta cafetière italienne,",
+        "pose": 20.3
+      }
+    ],
+    "mix": {
+      "sons_db": -4,
+      "seuil": 0.03,
+      "ratio": 3,
+      "attaque": 15,
+      "relache": 300,
+      "lufs": -14,
+      "crete": -1.8
+    }
+  },
+  "t": {
+    "//": "cut / uncut : la coupe ; une fenêtre par organe nommé",
+    "cut": 5.9,
+    "chaudiere": [
+      6.1,
+      10.4
+    ],
+    "cafe": [
+      10.4,
+      13.35
+    ],
+    "valve": [
+      13.35,
+      17.55
+    ],
+    "uncut": 19.9
+  },
+  "coupe": {
+    "//": "y < 0 et z > 1,5 s enlève : le socle avant reste, avec la marque coulée",
+    "z": 1.5,
+    "x": null,
+    "taille": 34,
+    "coques": [
+      "chaudiere",
+      "valve_corps",
+      "entonnoir",
+      "cafe",
+      "filtre",
+      "joint",
+      "carafe",
+      "couvercle"
+    ]
+  },
+  "sources": [
+    "« Ce bouton » : la valve de sécurité, petite pièce de laiton vissée dans la paroi de la chaudière, au-dessus du niveau d'eau ; bille et ressort à l'intérieur — en.wikipedia.org/wiki/Moka_pot et honestcoffeeguide.com (docs/faits/E04, § 3)",
+    "« Air chaud et vapeur poussent l'eau » : l'air enfermé se dilate, la vapeur s'ajoute, l'eau remonte par le tube, traverse le café puis la colonne — physicsworld.com/a/brewing-coffee, honestcoffeeguide.com (§ 4)",
+    "« Café trop tassé : la sortie se bouche. La pression monte. » : café trop fin ou tassé, filtre obstrué ; la valve s'ouvre alors — honestcoffeeguide.com et guides (§ 5)",
+    "« Coincée aussi ? Ta moka peut exploser. » : deux conditions cumulées, sortie bouchée ET valve grippée ou entartrée (§ 5). Rare : aucune statistique trouvée ; les cas documentés sont des rappels de produit, dont une valve défectueuse (Santé Canada, 02/12/2022). D'où « peut ».",
+    "« À froid, teste ce bouton : il doit bouger. » : notices Bialetti (extraits lus par recherche le 21/12, pas le PDF entier) : actionner le petit piston de la soupape contre le calcaire, contrôle périodique — m.media-amazon.com/images/I/91ddsXsSuPL.pdf, bialetti.co.nz ; le ressort qui revient : guide (§ 6)",
+    "« L'eau en dessous, café non tassé. » : consigne des fabricants, remplir jusque sous la soupape ; ne pas tasser (§ 5 et 6) ; dite comme une consigne, sans cause",
+    "RECONSTITUÉ, aucune cote trouvée à la source : dimensions et dessin intérieur de la valve (bille, ressort, bouton creux), tube de l'entonnoir, filetages, colonne ; hauteur ≈ 15,5 cm et largeur ≈ 8,5 cm d'après des fiches de revendeurs",
+    "AGRANDI ou ACCÉLÉRÉ : la valve d'environ un tiers, la course de la bille et du bouton, le tartre, le tremblement ; les minutes de chauffe tiennent en quelques secondes ; le rouge du gaz et les flèches sont des annotations"
+  ],
+  "//sources": "Une ligne par fait que dit l'écran ou la voix, avec sa source (docs/faits/E04-*.md), et ce que l'image agrandit ou reconstitue. `check` en demande trois au moins.",
+  "post": {
+    "keyword": "cafetière italienne",
+    "caption": "Cafetière italienne : ce petit bouton sur le côté, c'est sa valve de sécurité. Sortie bouchée et valve coincée en même temps : là, elle peut exploser. C'est rare, et ça se vérifie en deux secondes, à froid.\n\nTon café dans la moka : tassé ou pas tassé ?",
+    "hashtags": [
+      "#cafetiereitalienne",
+      "#moka",
+      "#cafe",
+      "#barista",
+      "#cuisine"
+    ],
+    "pinned": "Remplis l'eau jusque sous la valve, jamais au-dessus, et ne l'ouvre jamais à chaud. Ton café : tassé ou pas tassé ?",
+    "youtubeTitle": "Cafetière italienne : à quoi sert ce petit bouton ? Ouverte en 3D #shorts",
+    "instagram": {
+      "caption": "Cafetière italienne : ce petit bouton sur le côté, c'est sa valve de sécurité. Sortie bouchée et valve coincée en même temps : là, elle peut exploser. C'est rare, et ça se vérifie en deux secondes, à froid.\n\nOn l'ouvre · n°04 : la cafetière italienne.\n\nTon café dans la moka : tassé ou pas tassé ?",
+      "hashtags": [
+        "#cafetiereitalienne",
+        "#moka",
+        "#cafe",
+        "#barista",
+        "#cuisine"
+      ]
+    },
+    "youtube": {
+      "title": "Cafetière italienne : à quoi sert ce petit bouton ? Ouverte en 3D #shorts",
+      "description": "Cafetière italienne : ce petit bouton sur le côté, c'est sa valve de sécurité. Sortie bouchée et valve coincée en même temps : là, elle peut exploser. C'est rare, et ça se vérifie en deux secondes, à froid.\n\nOn l'ouvre · n°04 : la cafetière italienne.\n\nTon café dans la moka : tassé ou pas tassé ?",
+      "hashtags": [
+        "#shorts",
+        "#cafetiereitalienne",
+        "#moka",
+        "#cafe",
+        "#barista"
+      ]
+    }
+  },
+  "loudness": -27.2,
+  "habillage": "textes",
+  "crete_vraie": -3,
+  "ton": "lowshelf=f=160:g=2:t=s:w=0.7,highshelf=f=3000:g=-7:t=s:w=0.7,lowpass=f=8500:p=2",
+  "//son": "18/12 : son simple et agréable — un petit son par geste (famille « doux »), pas de souffle (« on dirait du souffle dans le micro »), rien de plus que ce qu'il faut ; un fond musical très bas. Chaque son se pose sur un événement de l'animation (ev), jamais à l'oreille : recette → « Le son d'un éclaté ».",
+  "fond": {
+    "id": "fond-doux-22s",
+    "db": -31,
+    "raison": "notre musique (scripts/musique-fond.mjs) : très bas, pour que le film ne sonne pas vide entre les gestes"
+  },
+  "sons": [
+    {
+      "ev": "devissage",
+      "id": "doux-cliquet",
+      "db": -15,
+      "cale": "debut",
+      "piece": [
+        "carafe",
+        "valve_corps"
+      ],
+      "par_piece": {
+        "carafe": {
+          "demi_tons": -2
+        },
+        "valve_corps": {
+          "demi_tons": 1
+        }
+      },
+      "raison": "le haut se dévisse, puis la valve, plus petite",
+      "passe_bas": 4500
+    },
+    {
+      "ev": "ressort_libere",
+      "id": "doux-ressort",
+      "db": -17,
+      "piece": "valve_ressort",
+      "raison": "le ressort de la valve, libéré, rebondit"
+    },
+    {
+      "ev": "pose",
+      "id": "doux-tic",
+      "db": -17,
+      "piece": [
+        "entonnoir",
+        "cafe",
+        "joint",
+        "valve_bille",
+        "valve_bouton"
+      ],
+      "raison": "chaque pièce se repose à sa place",
+      "passe_bas": 4500
+    },
+    {
+      "ev": "filet_reprend",
+      "id": "doux-cliquet",
+      "db": -18,
+      "cale": "debut",
+      "piece": "carafe",
+      "demi_tons": -1,
+      "raison": "le haut se revisse",
+      "passe_bas": 4500
+    },
+    {
+      "ev": "serre",
+      "id": "doux-toc",
+      "db": -13,
+      "piece": "carafe",
+      "raison": "vissé à fond : toc"
+    },
+    {
+      "ev": "coupe",
+      "id": "doux-decoupe",
+      "db": -9,
+      "raison": "la coupe s'ouvre"
+    },
+    {
+      "ev": "eau_monte",
+      "id": "doux-bulles",
+      "db": -17,
+      "cale": "debut",
+      "jusqua": "sortie_bouchee",
+      "enveloppe": [
+        [
+          ".",
+          -18
+        ],
+        [
+          "+0.35",
+          0
+        ]
+      ],
+      "fondu_ms": 160,
+      "raison": "l'eau monte dans le tube et le café coule, jusqu'à la sortie bouchée"
+    },
+    {
+      "ev": "sortie_bouchee",
+      "id": "doux-toc-grave",
+      "db": -14,
+      "raison": "plus rien ne passe : un arrêt sourd"
+    },
+    {
+      "ev": "valve_s_ouvre",
+      "id": "doux-tic",
+      "db": -15,
+      "demi_tons": -2,
+      "raison": "la bille recule contre son ressort",
+      "passe_bas": 4500
+    },
+    {
+      "ev": "valve_se_ferme",
+      "id": "doux-toc",
+      "db": -13,
+      "demi_tons": 1,
+      "at": "fin",
+      "raison": "la bille revient sur son siège : contact"
+    },
+    {
+      "ev": "valve_coincee",
+      "id": "doux-toc-grave",
+      "db": -15,
+      "at": "fin",
+      "raison": "le tartre la bloque"
+    },
+    {
+      "ev": "bouton_appuye",
+      "id": "doux-tic",
+      "db": -15,
+      "raison": "le bouton s'enfonce et revient",
+      "passe_bas": 4500
+    },
+    {
+      "ev": "coupe_refermee",
+      "at": "fin",
+      "id": "063-cassette",
+      "extrait": [
+        1.106,
+        1.31
+      ],
+      "demi_tons": -2,
+      "db": -12,
+      "raison": "le quart avant se pose : la cafetière est de nouveau entière",
+      "passe_bas": 2800
+    },
+    {
+      "ev": "lieu_revient",
+      "id": "amb-interieur-nuit",
+      "extrait": [
+        1,
+        5
+      ],
+      "cale": "debut",
+      "jusqua": "lieu_s_efface.fin+D",
+      "enveloppe": [
+        [
+          ".",
+          -40
+        ],
+        [
+          ".fin",
+          0
+        ],
+        [
+          "lieu_s_efface+D",
+          0
+        ],
+        [
+          "lieu_s_efface.fin+D",
+          -40
+        ]
+      ],
+      "db": -18,
+      "passe_haut": 150,
+      "fondu_ms": 40,
+      "raison": "la cuisine revient puis s'efface : son air monte et retombe avec elle, à travers la boucle"
+    }
+  ],
+  "cover": {
+    "//": "choisie sur quatre titres et trois instants, lue à 170 px : la coupe, la chambre rouge, la valve à gauche",
+    "at": 16.9,
+    "title": [
+      "Ta cafetière italienne",
+      "peut *exploser* ?"
+    ]
+  }
+}
