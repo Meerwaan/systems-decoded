@@ -1,0 +1,489 @@
+{
+  "id": "E07",
+  "slug": "machine-a-capsules",
+  "serie": "eclate",
+  "title": "La machine à capsules",
+  "fps": 30,
+  "duration": 22,
+  "//": "La machine à capsules (docs/faits/E07-machine-a-capsules.md). Les instants sont en secondes ou sur un événement de l'animation ; le film est une boucle (l'image N est l'image 0).",
+  "textes": {
+    "//": "La légende du schéma (recette → « Les textes »). Avant la voix, les instants se lisent sur l'animation (secondes ou événements) ; après, chaque `at`, `from`, `in` passe en « voix:<premiers mots> » : la ligne arrive quand Eric la dit. *mot* = signal (chaud, pression, ce qui inquiète) ; +mot+ = veille (froid, ce qui passe, ce qui est normal) ; un mot en couleur par ligne au plus. Une ligne = 790 px au plus, cinq ou six mots, 1 s à l'écran au moins (la réponse 2 s).",
+    "hook": {
+      "kicker": "Dans ta machine à café",
+      "lines": [
+        "Ta capsule",
+        "est *fermée*."
+      ],
+      "sub": {
+        "at": 1.35,
+        "text": "Par où passe l'eau ?"
+      },
+      "out": 2.95,
+      "in": 20.75
+    },
+    "blocs": [
+      {
+        "id": "carte",
+        "titre": "La machine à capsules",
+        "from": 3,
+        "to": 4.95,
+        "liste": [
+          {
+            "n": 1,
+            "nom": "Lames",
+            "at": 3.1,
+            "ancre": "cage",
+            "decal": [
+              -40,
+              -230
+            ]
+          },
+          {
+            "n": 2,
+            "nom": "Pompe",
+            "at": 3.35,
+            "ancre": "pompe",
+            "decal": [
+              120,
+              170
+            ]
+          },
+          {
+            "n": 3,
+            "nom": "Plaque",
+            "at": 3.6,
+            "ancre": "plaque",
+            "decal": [
+              60,
+              -240
+            ]
+          }
+        ]
+      },
+      {
+        "id": "lames",
+        "n": 1,
+        "kicker": "Les lames",
+        "from": 5.1,
+        "to": 8.15,
+        "repere": {
+          "ancre": "lames",
+          "decal": [
+            -110,
+            -190
+          ]
+        },
+        "phrases": [
+          {
+            "at": 5.2,
+            "text": "Le levier se ferme :"
+          },
+          {
+            "at": "lames_percent-0.25",
+            "text": "elles *percent* le fond."
+          }
+        ]
+      },
+      {
+        "id": "pompe",
+        "n": 2,
+        "kicker": "La pompe",
+        "from": 8.25,
+        "to": 11.85,
+        "repere": {
+          "ancre": "pompe",
+          "decal": [
+            -60,
+            -260
+          ],
+          "to": 10
+        },
+        "phrases": [
+          {
+            "at": 8.35,
+            "text": "Elle +pousse+ l'eau…"
+          },
+          {
+            "at": 9.4,
+            "text": "C'est elle que tu entends."
+          },
+          {
+            "at": 10.85,
+            "text": "L'eau *chauffe* au passage."
+          }
+        ]
+      },
+      {
+        "id": "plaque",
+        "n": 3,
+        "kicker": "La plaque",
+        "from": 11.95,
+        "to": 17.15,
+        "repere": {
+          "ancre": "plaque",
+          "decal": [
+            190,
+            -330
+          ],
+          "to": 14.7
+        },
+        "phrases": [
+          {
+            "at": 12,
+            "text": "Environ *30 microns* d'alu."
+          },
+          {
+            "at": "alu_gonfle+0.55",
+            "text": "L'alu *gonfle*…"
+          },
+          {
+            "at": "alu_dechire",
+            "text": "…et se *déchire* dessus."
+          },
+          {
+            "at": 15.98,
+            "text": "Le café +sort+."
+          }
+        ]
+      },
+      {
+        "id": "reponse",
+        "reponse": true,
+        "kicker": "Capsule en alu, côté café",
+        "lines": [
+          "C'est +l'eau+",
+          "qui l'a ouverte."
+        ],
+        "sub": {
+          "at": 19.15,
+          "text": "La machine, elle, perce le fond."
+        },
+        "from": 17.75,
+        "to": 20.45
+      }
+    ]
+  },
+  "voix": {
+    "//": "Eric dit les lignes de l'écran, en UNE requête (recette → « La voix »). `npm run eclate -- E07 voix` chiffre ; rien ne s'enregistre sans --budget, et --budget seulement après le oui de Merwan (un lot : `eclate -- lot E02 E03…`, un seul message). Une balise par ligne, jamais au milieu. La dernière ligne redit le début de l'accroche et finit par une virgule : la boucle. tranches : { dit } suffit (la tranche est trouvée dans la prise, coupée dans le silence le plus calme, et posée à la suite de la précédente) ; + pose (secondes ou événement) pour la poser ailleurs ; + mot + sur pour qu'un mot tombe sur un événement ; tempo ≤ 1,12 pour la resserrer. `eclate -- E07 tranches` montre où tombe chacune.",
+    "eric": {
+      "voiceId": "9osbeK6KzhDRV0yX4rTq",
+      "model": "eleven_v4_turbo",
+      "stability": 0.4,
+      "similarity": 0.8,
+      "speed": 1,
+      "seed": 21,
+      "language": "fr"
+    },
+    "texte": [
+      "[curious] Ta capsule est fermée. Par où passe l'eau ?",
+      "[conversational, curious] Le levier se ferme : des lames percent le fond.",
+      "La pompe pousse l'eau... c'est elle que tu entends.",
+      "[curious] Environ trente microns d'alu.",
+      "[tense] L'alu gonfle... et se déchire sur les reliefs.",
+      "[firm, matter-of-fact] C'est l'eau qui l'a ouverte. Pas la machine.",
+      "[calm] Dans ta machine à café,"
+    ],
+    "prise": "audio/voix.mp3",
+    "alignement": "audio/voix.json",
+    "tranches": [
+      {
+        "dit": "Ta capsule est fermée. Par où passe l'eau ?"
+      },
+      {
+        "dit": "Le levier se ferme : des lames percent le fond.",
+        "mot": "percent",
+        "sur": "lames_percent"
+      },
+      {
+        "dit": "La pompe pousse l'eau...",
+        "pose": 8.3
+      },
+      {
+        "dit": "c'est elle que tu entends.",
+        "pose": 9.4
+      },
+      {
+        "dit": "Environ trente microns d'alu.",
+        "pose": 12
+      },
+      {
+        "dit": "L'alu gonfle...",
+        "mot": "gonfle",
+        "sur": "alu_gonfle+0.75"
+      },
+      {
+        "dit": "et se déchire sur les reliefs.",
+        "mot": "déchire",
+        "sur": "alu_dechire"
+      },
+      {
+        "dit": "C'est l'eau qui l'a ouverte. Pas la machine.",
+        "pose": 17.65
+      },
+      {
+        "dit": "Dans ta machine à café,",
+        "pose": 20.3
+      }
+    ],
+    "mix": {
+      "sons_db": -4,
+      "seuil": 0.03,
+      "ratio": 3,
+      "attaque": 15,
+      "relache": 300,
+      "lufs": -14,
+      "crete": -1.8
+    }
+  },
+  "t": {
+    "//": "cut/uncut : la coupe ; une fenêtre [début, fin] par organe nommé, les autres passent en bronze",
+    "cut": 5.35,
+    "lames": [
+      6,
+      8.2
+    ],
+    "pompe": [
+      8.3,
+      10.1
+    ],
+    "chauffe": [
+      10.1,
+      11.5
+    ],
+    "plaque": [
+      12.4,
+      17
+    ],
+    "sortie": [
+      17.75,
+      20.5
+    ],
+    "uncut": 17.3
+  },
+  "coupe": {
+    "//": "y < 0 et z > −2,4 s'enlève : tout le groupe est ouvert en demi ; le socle reste, avec la marque coulée",
+    "z": -2.4,
+    "x": null,
+    "taille": 60,
+    "coques": [
+      "capsule",
+      "cafe",
+      "cage",
+      "plaque",
+      "bec",
+      "pompe",
+      "bobine",
+      "piston",
+      "chauffe"
+    ]
+  },
+  "sources": [
+    "Le film est vrai des capsules en ALUMINIUM à opercule, pas de toutes : certains systèmes (capsules plastique, dosettes) sont percés des deux côtés (US5840189, US9902556) — docs/faits/E07-machine-a-capsules.md, « Variantes ». La réponse le dit à l'écran : « Capsule en alu, côté café »",
+    "« Le levier se ferme : des lames percent le fond » : les lames de la cage d'injection percent le fond à la fermeture, l'opercule n'est pas encore ouvert — brevet US8734881 (docs/faits/E07-machine-a-capsules.md, « Fonctionnement », 1)",
+    "« La pompe pousse l'eau… c'est elle que tu entends » : pompe vibrante, un électroaimant et un ressort font aller et venir un piston creux ; son bourdonnement — brevet US8850957, glossaire coffeeparts.com.au (docs/faits/E07-machine-a-capsules.md, « La pompe vibrante »)",
+    "« L'eau chauffe au passage » : chauffe-eau en ligne (thermobloc) entre la pompe et le groupe — brevet US8850957 (docs/faits/E07-machine-a-capsules.md, « Pièces et cotes »)",
+    "« Environ 30 microns d'alu » : épaisseur de l'opercule d'une conception de capsule décrite par le brevet US8734881 ; d'où « environ » (docs/faits/E07-machine-a-capsules.md, « Pièces et cotes »)",
+    "« L'alu gonfle et se déchire dessus / sur les reliefs » : l'eau remplit la capsule fermée, la pression monte, l'opercule se déforme et se déchire contre les reliefs de la plaque (20 à 50 reliefs à sommet plat ; ici 21) — brevets US8088423 et US8734881 (docs/faits/E07-machine-a-capsules.md, « Fonctionnement », 3 et 4)",
+    "« C'est l'eau qui l'a ouverte. Pas la machine : elle perce le fond. » : conséquence des deux brevets, pour une capsule en aluminium ; la plaque ne bouge pas, c'est l'eau qui pousse l'alu contre elle. Aucune pression n'est chiffrée : aucune mesure dans la capsule n'a été trouvée",
+    "RECONSTITUÉ : la cote entière de la capsule, la forme et la place des lames, le levier et sa bielle, le dessin intérieur de la pompe, du chauffe-eau et du bec. Machine et capsule génériques, aucune marque",
+    "RAPPROCHÉ : le réservoir, la pompe et le chauffe-eau sont réduits et posés en ligne contre le groupe ; dans une vraie machine ils sont ailleurs dans la carcasse, reliés par des tuyaux ; le débitmètre n'est pas montré",
+    "AGRANDI ou RALENTI : l'épaisseur de l'opercule et des tôles, la taille des reliefs, le gonflement ; le piston bat environ 3 fois par seconde à l'image, bien plus vite en vrai ; la montée en pression et l'écoulement tiennent en quelques secondes. Vert (eau froide), orange (eau chaude, pression) : annotations"
+  ],
+  "//sources": "Une ligne par fait que dit l'écran ou la voix, avec sa source (docs/faits/E07-*.md), et ce que l'image agrandit ou reconstitue. `check` en demande trois au moins.",
+  "post": {
+    "keyword": "capsule de café",
+    "caption": "Capsule de café : elle est fermée des deux côtés quand tu la poses dans la machine. Alors comment le café en sort ? On ouvre la machine, et on regarde.\n\nTa machine à café réveille la maison le matin : oui ou non ?",
+    "hashtags": [
+      "#capsulecafe",
+      "#machineacafe",
+      "#cafe",
+      "#espresso",
+      "#barista"
+    ],
+    "pinned": "Regarde ta capsule usagée, bien refroidie : les deux faces ne sont pas ouvertes pareil. Tu avais déjà remarqué : oui ou non ?",
+    "youtubeTitle": "Capsule de café : elle est fermée, comment le café en sort ? Ouverte en 3D #shorts",
+    "instagram": {
+      "caption": "Capsule de café : elle est fermée des deux côtés quand tu la poses dans la machine. Alors comment le café en sort ? On ouvre la machine, et on regarde.\n\nOn l'ouvre · n°07 : la machine à capsules.\n\nTa machine à café réveille la maison le matin : oui ou non ?",
+      "hashtags": [
+        "#capsulecafe",
+        "#machineacafe",
+        "#cafe",
+        "#espresso",
+        "#barista"
+      ]
+    },
+    "youtube": {
+      "title": "Capsule de café : elle est fermée, comment le café en sort ? Ouverte en 3D #shorts",
+      "description": "Capsule de café : elle est fermée des deux côtés quand tu la poses dans la machine. Alors comment le café en sort ? On ouvre la machine, et on regarde.\n\nOn l'ouvre · n°07 : la machine à capsules.\n\nTa machine à café réveille la maison le matin : oui ou non ?",
+      "hashtags": [
+        "#shorts",
+        "#capsulecafe",
+        "#machineacafe",
+        "#cafe",
+        "#espresso"
+      ]
+    }
+  },
+  "loudness": -27.2,
+  "habillage": "textes",
+  "crete_vraie": -3,
+  "ton": "lowshelf=f=160:g=2:t=s:w=0.7,highshelf=f=3000:g=-7:t=s:w=0.7,lowpass=f=8500:p=2",
+  "//son": "18/12 : son simple et agréable — un petit son par geste (famille « doux »), pas de souffle (« on dirait du souffle dans le micro »), rien de plus que ce qu'il faut ; un fond musical très bas. Chaque son se pose sur un événement de l'animation (ev), jamais à l'oreille : recette → « Le son d'un éclaté ».",
+  "fond": {
+    "id": "fond-doux-22s",
+    "db": -31,
+    "raison": "notre musique (scripts/musique-fond.mjs) : très bas, pour que le film ne sonne pas vide entre les gestes"
+  },
+  "sons": [
+    {
+      "ev": "capsule_tombe",
+      "id": "doux-toc",
+      "db": -13,
+      "raison": "la capsule tombe dans la fente"
+    },
+    {
+      "ev": "pose",
+      "piece": [
+        "capsule",
+        "opercule",
+        "plaque",
+        "bec"
+      ],
+      "id": "doux-tic",
+      "db": -17,
+      "passe_bas": 4500,
+      "raison": "chaque pièce se repose à sa place"
+    },
+    {
+      "ev": "coupe",
+      "id": "doux-decoupe",
+      "db": -9,
+      "raison": "la coupe s'ouvre"
+    },
+    {
+      "ev": "levier_ferme",
+      "at": "fin",
+      "id": "doux-toc",
+      "db": -12,
+      "demi_tons": -2,
+      "raison": "le levier est fermé : butée"
+    },
+    {
+      "ev": "lames_percent",
+      "id": "doux-tic",
+      "db": -13,
+      "demi_tons": -2,
+      "passe_bas": 4500,
+      "raison": "les lames traversent l'alu"
+    },
+    {
+      "ev": "coup",
+      "id": "doux-toc-grave",
+      "db": -20,
+      "raison": "un coup de piston : le battement de la pompe"
+    },
+    {
+      "ev": "eau_part",
+      "id": "doux-bulles",
+      "db": -18,
+      "cale": "debut",
+      "jusqua": "eau_entre.fin",
+      "enveloppe": [
+        [
+          ".",
+          -18
+        ],
+        [
+          "+0.35",
+          0
+        ]
+      ],
+      "fondu_ms": 200,
+      "raison": "l'eau court dans le circuit, comme à l'image"
+    },
+    {
+      "ev": "alu_dechire",
+      "id": "doux-tic",
+      "db": -11,
+      "demi_tons": 2,
+      "passe_bas": 4500,
+      "raison": "l'alu cède sur le premier relief"
+    },
+    {
+      "ev": "alu_dechire",
+      "at": "fin",
+      "id": "doux-tic",
+      "db": -14,
+      "demi_tons": 4,
+      "passe_bas": 4500,
+      "raison": "puis sur les derniers, au bord"
+    },
+    {
+      "ev": "cafe_tasse",
+      "id": "doux-plic",
+      "db": -14,
+      "raison": "le café touche la tasse"
+    },
+    {
+      "ev": "coupe_refermee",
+      "at": "fin",
+      "id": "063-cassette",
+      "extrait": [
+        1.106,
+        1.31
+      ],
+      "demi_tons": -2,
+      "db": -12,
+      "passe_bas": 2800,
+      "raison": "le quart avant se pose : la machine est de nouveau entière"
+    },
+    {
+      "ev": "capsule_sort",
+      "at": "fin",
+      "id": "doux-tic",
+      "db": -15,
+      "passe_bas": 4500,
+      "raison": "la capsule s'arrête devant nous"
+    },
+    {
+      "ev": "lieu_revient",
+      "id": "amb-interieur-nuit",
+      "extrait": [
+        1,
+        5
+      ],
+      "cale": "debut",
+      "jusqua": "lieu_s_efface.fin+D",
+      "enveloppe": [
+        [
+          ".",
+          -40
+        ],
+        [
+          ".fin",
+          0
+        ],
+        [
+          "lieu_s_efface+D",
+          0
+        ],
+        [
+          "lieu_s_efface.fin+D",
+          -40
+        ]
+      ],
+      "db": -18,
+      "passe_haut": 150,
+      "fondu_ms": 40,
+      "raison": "la cuisine revient puis s'efface : son air monte et retombe avec elle, à travers la boucle"
+    }
+  ],
+  "cover": {
+    "//": "le paradoxe, lu à la taille de la grille",
+    "at": 3.9,
+    "title": [
+      "Ta capsule à café",
+      "n'a *aucun trou*"
+    ]
+  }
+}
