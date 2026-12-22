@@ -1,0 +1,459 @@
+{
+  "id": "E06",
+  "slug": "ferme-porte",
+  "serie": "eclate",
+  "title": "Le ferme-porte",
+  "fps": 30,
+  "duration": 22,
+  "//": "MODÈLE (kit/template-eclate, 18/12) — tout ce qui est écrit ici décrit la petite vanne de démonstration et se remplace. Le pas à pas : docs/chaine-eclate.md ; les règles : docs/recette-eclate.md. Les instants sont en secondes ; le film est une boucle (l'image N est l'image 0). Un instant peut aussi se lire sur un événement de l'animation (« nom[.fin|.debut][:pièce][±s] », la liste : son/plan-son.md après un premier montage) ou, une fois la voix enregistrée, sur la voix (« voix:<premiers mots>[#n][±s] »).",
+  "textes": {
+    "//": "La légende du schéma (recette → « Les textes »). Avant la voix, les instants se lisent sur l'animation (secondes ou événements) ; après, chaque `at`, `from`, `in` passe en « voix:<premiers mots> » : la ligne arrive quand Eric la dit. *mot* = signal (chaud, pression, ce qui inquiète) ; +mot+ = veille (froid, ce qui passe, ce qui est normal) ; un mot en couleur par ligne au plus. Une ligne = 790 px au plus, cinq ou six mots, 1 s à l'écran au moins (la réponse 2 s).",
+    "hook": {
+      "kicker": "La porte de ton immeuble",
+      "lines": [
+        "Elle devrait te",
+        "*claquer* dessus."
+      ],
+      "sub": {
+        "at": 1.9,
+        "text": "Qui la retient ?"
+      },
+      "out": 2.88,
+      "in": 20.9
+    },
+    "blocs": [
+      {
+        "id": "carte",
+        "titre": "Le ferme-porte",
+        "from": 2.93,
+        "to": 4.95,
+        "liste": [
+          {
+            "n": 1,
+            "nom": "Ressort",
+            "at": 3,
+            "ancre": "ressort",
+            "decal": [
+              70,
+              -72
+            ]
+          },
+          {
+            "n": 2,
+            "nom": "Piston",
+            "at": 3.3,
+            "ancre": "piston",
+            "decal": [
+              -170,
+              -90
+            ]
+          },
+          {
+            "n": 3,
+            "nom": "Vis de réglage",
+            "at": 3.6,
+            "ancre": "vis",
+            "decal": [
+              15,
+              140
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ressort",
+        "n": 1,
+        "kicker": "Le ressort",
+        "from": 5.2,
+        "to": 8.55,
+        "repere": {
+          "ancre": "ressort_pt",
+          "decal": [
+            60,
+            -190
+          ]
+        },
+        "phrases": [
+          {
+            "at": 5.3,
+            "text": "Tu ouvres, il se *comprime*."
+          }
+        ]
+      },
+      {
+        "id": "piston",
+        "n": 2,
+        "kicker": "Le piston",
+        "from": 8.65,
+        "to": 11.3,
+        "repere": {
+          "ancre": "piston_pt",
+          "decal": [
+            -130,
+            190
+          ]
+        },
+        "phrases": [
+          {
+            "at": 8.75,
+            "text": "Tu lâches : il *revient*."
+          }
+        ]
+      },
+      {
+        "id": "vis",
+        "n": 3,
+        "kicker": "La vis de réglage",
+        "from": 11.45,
+        "to": 13.85,
+        "repere": {
+          "ancre": "vis_pt",
+          "decal": [
+            -60,
+            190
+          ]
+        },
+        "phrases": [
+          {
+            "at": 11.55,
+            "text": "L'huile n'a que +ce trou+."
+          }
+        ]
+      },
+      {
+        "id": "serre",
+        "n": 3,
+        "kicker": "On serre la vis",
+        "from": 13.9,
+        "to": 15.95,
+        "repere": {
+          "ancre": "vis_pt",
+          "decal": [
+            -60,
+            190
+          ]
+        },
+        "phrases": [
+          {
+            "at": 14.5,
+            "text": "La porte +ralentit+."
+          }
+        ]
+      },
+      {
+        "id": "reponse",
+        "reponse": true,
+        "kicker": "La porte de ton immeuble",
+        "lines": [
+          "Le ressort pousse",
+          "l'huile la +retient+."
+        ],
+        "sub": {
+          "at": 18.5,
+          "text": "Côté charnières, gare aux doigts."
+        },
+        "from": 16.6,
+        "to": 20.75
+      }
+    ]
+  },
+  "voix": {
+    "//": "Eric dit les lignes de l'écran, en UNE requête (recette → « La voix »). `npm run eclate -- E06 voix` chiffre ; rien ne s'enregistre sans --budget, et --budget seulement après le oui de Merwan (un lot : `eclate -- lot E02 E03…`, un seul message). Une balise par ligne, jamais au milieu. La dernière ligne redit le début de l'accroche et finit par une virgule : la boucle. tranches : { dit } suffit (la tranche est trouvée dans la prise, coupée dans le silence le plus calme, et posée à la suite de la précédente) ; + pose (secondes ou événement) pour la poser ailleurs ; + mot + sur pour qu'un mot tombe sur un événement ; tempo ≤ 1,12 pour la resserrer. `eclate -- E06 tranches` montre où tombe chacune.",
+    "eric": {
+      "voiceId": "9osbeK6KzhDRV0yX4rTq",
+      "model": "eleven_v4_turbo",
+      "stability": 0.4,
+      "similarity": 0.8,
+      "speed": 1,
+      "seed": 21,
+      "language": "fr"
+    },
+    "texte": [
+      "[tense] Elle devrait te claquer dessus.",
+      "[curious] Qui la retient ?",
+      "[conversational, curious] Ressort, piston, vis.",
+      "Tu ouvres, il se comprime.",
+      "[tense] Tu lâches : il revient.",
+      "[conversational, curious] L'huile n'a que ce trou.",
+      "On serre la vis : la porte ralentit.",
+      "[firm, matter-of-fact] Le ressort pousse, l'huile la retient.",
+      "[conversational, curious] Côté charnières, gare aux doigts.",
+      "[calm] La porte de ton immeuble,"
+    ],
+    "prise": "audio/voix.mp3",
+    "alignement": "audio/voix.json",
+    "tranches": [
+      {
+        "dit": "Elle devrait te claquer dessus.",
+        "pose": 0.08
+      },
+      {
+        "dit": "Qui la retient ?",
+        "pose": 1.95
+      },
+      {
+        "dit": "Ressort, piston, vis.",
+        "pose": 3
+      },
+      {
+        "dit": "Tu ouvres, il se comprime.",
+        "mot": "ouvres",
+        "sur": "tu_ouvres"
+      },
+      {
+        "dit": "Tu lâches : il revient.",
+        "mot": "lâches",
+        "sur": "tu_laches"
+      },
+      {
+        "dit": "L'huile n'a que ce trou.",
+        "mot": "trou",
+        "sur": "trou_cercle+0.5"
+      },
+      {
+        "dit": "On serre la vis : la porte ralentit.",
+        "mot": "serre",
+        "sur": "on_serre"
+      },
+      {
+        "dit": "Le ressort pousse, l'huile la retient.",
+        "pose": 16.65
+      },
+      {
+        "dit": "Côté charnières, gare aux doigts.",
+        "pose": 19
+      },
+      {
+        "dit": "La porte de ton immeuble,",
+        "pose": 20.9
+      }
+    ],
+    "mix": {
+      "sons_db": -4,
+      "seuil": 0.03,
+      "ratio": 3,
+      "attaque": 15,
+      "relache": 300,
+      "lufs": -14,
+      "crete": -1.8
+    }
+  },
+  "t": {
+    "//": "cut : les organes coupés ; uncut : tout se referme. Le reste de l'horloge est en tête de blender/eclate.py.",
+    "cut": 5,
+    "uncut": 19.85
+  },
+  "coupe": {
+    "//": "TOUTE la moitié haute s'enlève (une vue de dessus) : detail.sculta est décalé de 6 cm vers −y, donc « y < 0 et z > 0 » prend tout ; blender/eclate.py ramène l'ensemble en place.",
+    "z": 0,
+    "x": null,
+    "taille": 60,
+    "coques": [
+      "corps",
+      "bouchon_g",
+      "bouchon_d",
+      "joint_g",
+      "joint_d",
+      "piston",
+      "joint_piston",
+      "pignon"
+    ]
+  },
+  "sources": [
+    "« Le ressort pousse, l'huile retient » : brevet US 3 220 047 (Schlage, 1965), texte lu : le ressort fournit l'énergie de fermeture, l'huile règle la vitesse ; confirmé par Locksmith Ledger, « Door closers 101 ».",
+    "« Tu ouvres, il se comprime » / « Tu lâches : il revient » : même brevet : la porte fait tourner le pignon, le piston à crémaillère comprime le ressort et un clapet laisse passer l'huile ; à la fermeture le ressort repousse le piston et le clapet se ferme.",
+    "« L'huile n'a que ce trou », « On serre la vis : la porte ralentit » : même brevet (orifices réglables par pointeau) ; brochure dormakaba TS 83 (valves de vitesse de fermeture) ; TESA CT1800 (vitesse réglable par vis). Pendant la fermeture seulement ; la plupart des modèles ont une deuxième vis pour les derniers degrés : on n'en montre qu'une.",
+    "« Côté charnières, gare aux doigts » : le ferme-porte n'y protège rien, une protection de doigts se pose sur le chant (guide de Southampton, BS 7036-4, lu en résumé) ; docs/faits/E06-ferme-porte.md, § 6.",
+    "Cotes : corps 245 × 46 × 60 mm (brochure dormakaba TS 83). Piston montré à 32 mm (Yale : 32 à 38 mm, LCN 4020 : 38 mm) : le TS 83 ne publie pas le sien.",
+    "Agrandi : le canal de l'huile, le petit trou et la course de la vis (≈ 3 fois, un tour visible de 2,5 mm). La course du piston, elle, est vraie : le rayon du pignon (1 cm) × l'angle du bras.",
+    "Reconstitué : le corps est en réalité d'une seule pièce, on le montre scié en deux dans l'axe du piston ; la bille du clapet, la forme du canal et le nombre de dents sont dessinés (aucun fabricant ne les publie) ; un seul clapet montré ; huile teintée en vert, ressort en orange quand il travaille ; les perles vont plus vite que la vraie huile ; le bras s'efface à partir de 9 cm pour dégager le texte ; au total la porte s'ouvre deux fois et se ferme en quelques secondes : aucun temps n'est une norme.",
+    "Le lieu : montage sur le dormant, côté opposé aux charnières, un des montages courants d'un ferme-porte à bras ; l'autocollant « doigts pincés » est dessiné d'après les pictogrammes du commerce."
+  ],
+  "//sources": "Une ligne par fait que dit l'écran ou la voix, avec sa source (docs/faits/E06-*.md), et ce que l'image agrandit ou reconstitue. `check` en demande trois au moins.",
+  "post": {
+    "keyword": "ferme-porte",
+    "caption": "Ferme-porte : le boîtier au-dessus de la porte de ton immeuble. Dedans, deux forces se battent à chaque passage.\n\nElle claque ? Il y a une vis de réglage pour ça. Mais côté charnières, il ne protège pas tes doigts.\n\nLa porte de ton immeuble : elle claque, ou elle se ferme en douceur ?",
+    "hashtags": [
+      "#fermeporte",
+      "#porte",
+      "#serrurerie",
+      "#menuiserie",
+      "#immeuble"
+    ],
+    "pinned": "Ne dévisse jamais la vis à fond : l'huile peut sortir. Chez toi, la porte claque ou prend son temps ?",
+    "youtubeTitle": "Ferme-porte : ce qui empêche la porte de claquer, ouvert en 3D #shorts",
+    "instagram": {
+      "caption": "Ferme-porte : le boîtier au-dessus de la porte de ton immeuble. Dedans, deux forces se battent à chaque passage.\n\nElle claque ? Il y a une vis de réglage pour ça. Mais côté charnières, il ne protège pas tes doigts.\n\nOn l'ouvre · n°06 : le ferme-porte.\n\nLa porte de ton immeuble : elle claque, ou elle se ferme en douceur ?",
+      "hashtags": [
+        "#fermeporte",
+        "#porte",
+        "#serrurerie",
+        "#menuiserie",
+        "#immeuble"
+      ]
+    },
+    "youtube": {
+      "title": "Ferme-porte : ce qui empêche la porte de claquer, ouvert en 3D #shorts",
+      "description": "Ferme-porte : le boîtier au-dessus de la porte de ton immeuble. Dedans, deux forces se battent à chaque passage.\n\nElle claque ? Il y a une vis de réglage pour ça. Mais côté charnières, il ne protège pas tes doigts.\n\nOn l'ouvre · n°06 : le ferme-porte.\n\nLa porte de ton immeuble : elle claque, ou elle se ferme en douceur ?",
+      "hashtags": [
+        "#shorts",
+        "#fermeporte",
+        "#porte",
+        "#serrurerie",
+        "#menuiserie"
+      ]
+    }
+  },
+  "loudness": -27.2,
+  "habillage": "textes",
+  "crete_vraie": -3,
+  "ton": "lowshelf=f=160:g=2:t=s:w=0.7,highshelf=f=3000:g=-7:t=s:w=0.7,lowpass=f=8500:p=2",
+  "//son": "18/12 : son simple et agréable — un petit son par geste (famille « doux »), pas de souffle (« on dirait du souffle dans le micro »), rien de plus que ce qu'il faut ; un fond musical très bas. Chaque son se pose sur un événement de l'animation (ev), jamais à l'oreille : recette → « Le son d'un éclaté ».",
+  "fond": {
+    "id": "fond-doux-22s",
+    "db": -31,
+    "raison": "notre musique (scripts/musique-fond.mjs) : très bas, pour que le film ne sonne pas vide entre les gestes"
+  },
+  "sons": [
+    {
+      "ev": "corps_s_ouvre",
+      "id": "doux-decoupe",
+      "db": -10,
+      "raison": "le corps s'ouvre en deux"
+    },
+    {
+      "ev": "devissage",
+      "piece": "vis",
+      "id": "doux-cliquet",
+      "db": -17,
+      "cale": "debut",
+      "demi_tons": -3,
+      "raison": "la vis et les bouchons se dévissent"
+    },
+    {
+      "ev": "envol",
+      "piece": "ressort",
+      "id": "doux-ressort",
+      "db": -16,
+      "raison": "le ressort, libéré, rebondit"
+    },
+    {
+      "ev": "pose",
+      "piece": [
+        "ressort",
+        "piston"
+      ],
+      "id": "doux-tic",
+      "db": -19,
+      "demi_tons": -4,
+      "raison": "le ressort et le piston se reposent dans le corps"
+    },
+    {
+      "ev": "serre",
+      "piece": [
+        "vis",
+        "bouchon_d"
+      ],
+      "id": "doux-toc",
+      "db": -15,
+      "raison": "vissé à fond : toc"
+    },
+    {
+      "ev": "coupe",
+      "id": "doux-decoupe",
+      "db": -12,
+      "raison": "le piston et le pignon s'ouvrent dans le même plan"
+    },
+    {
+      "ev": "tu_ouvres",
+      "id": "doux-bulles",
+      "db": -17,
+      "cale": "debut",
+      "jusqua": "ressort_comprime_a_fond",
+      "fondu_ms": 160,
+      "demi_tons": -3,
+      "raison": "l'huile passe par la bille ouverte"
+    },
+    {
+      "ev": "ressort_comprime_a_fond",
+      "id": "doux-toc-grave",
+      "db": -14,
+      "raison": "la porte est grande ouverte, le ressort est serré"
+    },
+    {
+      "ev": "clapet_se_ferme",
+      "id": "doux-toc",
+      "db": -12,
+      "raison": "la bille retombe sur son siège"
+    },
+    {
+      "ev": "on_serre",
+      "id": "doux-cliquet",
+      "db": -16,
+      "cale": "debut",
+      "demi_tons": -3,
+      "raison": "la vis tourne"
+    },
+    {
+      "ev": "porte_ralentit",
+      "id": "doux-toc",
+      "db": -15,
+      "demi_tons": -2,
+      "raison": "vis serrée"
+    },
+    {
+      "ev": "on_relache",
+      "id": "doux-tic",
+      "db": -20,
+      "demi_tons": -4,
+      "raison": "la porte est lâchée, la bille se ferme"
+    },
+    {
+      "ev": "coupe_refermee",
+      "at": "fin",
+      "id": "doux-toc-grave",
+      "db": -11,
+      "raison": "le corps se referme"
+    },
+    {
+      "ev": "lieu_revient",
+      "id": "amb-interieur-nuit",
+      "extrait": [
+        1,
+        5
+      ],
+      "cale": "debut",
+      "jusqua": "lieu_s_efface.fin+D",
+      "enveloppe": [
+        [
+          ".",
+          -40
+        ],
+        [
+          ".fin",
+          0
+        ],
+        [
+          "lieu_s_efface+D",
+          0
+        ],
+        [
+          "lieu_s_efface.fin+D",
+          -40
+        ]
+      ],
+      "db": -18,
+      "passe_haut": 150,
+      "fondu_ms": 40,
+      "raison": "le lieu revient puis s'efface : son air monte et retombe avec lui, à travers la boucle"
+    }
+  ],
+  "cover": {
+    "//": "La couverture (npm run eclate -- E06 cover) : le titre est une promesse avec un enjeu, jamais le seul nom de l'objet ; précis (l'objet que tout le monde connaît), le mot cherché, *mot* en signal ; jugé à la taille de la grille sur une planche de candidates.",
+    "at": 3.75,
+    "title": [
+      "Ta porte",
+      "*claque* ?"
+    ]
+  }
+}

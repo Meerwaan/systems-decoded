@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Système Décodé · Éclaté · textes</title>
+    <!-- La couche de textes d'un éclaté (docs/recette-eclate.md → « Les textes ») : la légende du schéma.
+         Pas d'en-tête, pas de dossier : un titre-choc, puis une légende par étape en bas à gauche (le nom de l'organe,
+         une ligne qui dit ce qu'on voit), et sur la pièce une bulle de repère numérotée, comme sur un dessin technique.
+         scripts/eclate.mjs l'ouvre, lui passe eclate.json (instants déjà résolus sur les événements de l'animation) et
+         anchors.json (Blender : la boîte de chaque pièce à l'écran, image par image), puis appelle renderAt(t).
+         Le fond (#bg) est pris une fois en image : ne pas y toucher, le film validé en dépend. -->
+    <link rel="stylesheet" href="../../../kit/brand.css" />
+    <style>
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      body.is-bg #root > :not(#bg) { display: none; }
+      body:not(.is-bg):not(.is-cover) #bg { display: none; }
+      /* la signature (#sig) se prend à part, dans sa couche posée DERRIÈRE la 3D ; la couverture (#cov) a son mode à elle */
+      body.is-sig #root > :not(#sig) { display: none; }
+      body:not(.is-sig) #sig { display: none; }
+      body.is-cover #root > :not(#bg):not(#cov) { display: none; }
+      body:not(.is-cover) #cov { display: none; }
+
+      /* le fond : un halo chaud derrière le sujet, des bords qui tombent au noir. Le laiton (clair) se détache dessus. */
+      #bg { position: absolute; inset: 0;
+        background:
+          radial-gradient(ellipse 620px 760px at 520px 840px, rgba(92, 84, 72, 0.55) 0%, rgba(54, 49, 43, 0.35) 45%, rgba(0, 0, 0, 0) 100%),
+          radial-gradient(ellipse 1100px 1500px at 540px 860px, #26231f 0%, #141210 55%, #080706 100%); }
+
+      /* ── la légende : un seul endroit où lire, en bas à gauche, au-dessus de la légende de l'appli (y < 1600) ── */
+      :root { --x: 88px; --base: 336px; /* bas des textes : y 1584 */ --sh: 0 0 3px rgba(0, 0, 0, 0.9), 0 2px 18px rgba(0, 0, 0, 0.85), 0 0 42px rgba(0, 0, 0, 0.55); }
+      .blk { position: absolute; left: var(--x); bottom: var(--base); opacity: 0; white-space: nowrap; }
+      em { font-style: normal; color: var(--signal); }
+      b { font-weight: inherit; color: var(--veille); }
+
+      /* le titre-choc : la promesse ; sa dernière ligne (sub) a sa place réservée même quand elle n'est pas là */
+      /* les petites lignes (contexte, annotation) : la même voix que le nom des organes, un ton en dessous */
+      .accroche .k, .ans .k, .carte .k, .tag { font: 700 50px/1 var(--display); letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink); opacity: 0.8; text-shadow: var(--sh); }
+      .accroche .big { margin-top: 14px; font: 800 112px/0.9 var(--display); letter-spacing: 0.004em; text-transform: uppercase; color: var(--ink); text-shadow: var(--sh); }
+      .accroche .big span, .ans .big span { display: block; }
+      .accroche .sub, .ans .sub { margin-top: 18px; font: 700 56px/1 var(--display); letter-spacing: 0.01em; text-transform: uppercase; color: var(--ink); text-shadow: var(--sh); }
+      .ans .big { margin-top: 14px; font: 800 104px/0.9 var(--display); letter-spacing: 0.004em; text-transform: uppercase; color: var(--ink); text-shadow: var(--sh); }
+
+      /* une étape : la bulle et le nom de l'organe, puis UNE ligne qui dit ce qu'on voit */
+      .badge { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 60px; height: 60px; border-radius: 50%;
+        border: 3.5px solid var(--ink); background: rgba(12, 11, 10, 0.88); font: 700 34px/1 var(--mono); color: var(--ink); box-shadow: 0 0 18px rgba(0, 0, 0, 0.7); }
+      .step .k { display: flex; align-items: center; gap: 16px; font: 700 52px/1 var(--display); letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink); text-shadow: var(--sh); }
+      .step .k .nm { opacity: 0.88; }
+      .step .ph { position: relative; height: 74px; margin-top: 16px; }
+      .step .ph span { position: absolute; left: 0; bottom: 0; font: 800 74px/1 var(--display); letter-spacing: 0.004em; text-transform: uppercase; color: var(--ink); text-shadow: var(--sh); opacity: 0; }
+
+      /* la carte : la nomenclature du dessin, un repère par organe */
+      .carte .it { display: flex; align-items: center; gap: 18px; margin-top: 14px; font: 800 66px/1 var(--display); letter-spacing: 0.03em; text-transform: uppercase; color: var(--ink); text-shadow: var(--sh); opacity: 0; }
+
+      /* les bulles de repère, sur les pièces */
+      #lines { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+      #lines line { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.95)); }
+      #lines circle.dot { fill: var(--ink); stroke: rgba(0, 0, 0, 0.8); stroke-width: 2; }
+      .bal { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; }
+
+      /* ── la signature : notre nom, DERRIÈRE l'objet (docs/recette-eclate.md → « La signature »). L'objet passe devant elle :
+         pour l'effacer, il faudrait détourer l'objet image par image. Elle change de place à chaque étape, toujours près de
+         l'objet, jamais dans un coin qu'on rogne ni sous une bulle. scripts/eclate.mjs choisit ses places sur la 3D rendue. ── */
+      #sig { position: absolute; left: 0; top: 0; font: 700 32px/1 var(--mono); letter-spacing: 0.05em; color: var(--ink); white-space: nowrap; opacity: 0; }
+
+      /* ── la couverture (scripts/eclate.mjs → cover) : l'objet ouvert en haut, le nom du format et celui de l'objet en bas,
+         tout dans le 3:4 du milieu que montrent les grilles de TikTok et d'Instagram (y 240 → 1680) ── */
+      #cov { position: absolute; inset: 0; }
+      #cov img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+      #cov .shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(7, 10, 12, 0.96) 0, rgba(7, 10, 12, 0.86) 20%, rgba(7, 10, 12, 0) 38%); }
+      #cov .lock { position: absolute; left: 84px; right: 84px; bottom: 280px; }
+      #cov .tag { display: flex; align-items: center; gap: 20px; font: 500 46px/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-dim); white-space: nowrap; }
+      #cov .tag i { display: block; width: 22px; height: 22px; border-radius: 50%; background: var(--veille); box-shadow: 0 0 26px var(--veille); }
+      #cov h1 { margin: 30px 0 0; font: 800 200px/0.9 var(--display); letter-spacing: 0.004em; text-transform: uppercase; color: var(--ink); white-space: nowrap; text-shadow: 0 6px 34px rgba(0, 0, 0, 0.85); }
+      #cov h1 span { display: block; }
+      #cov h1 span:last-child { color: var(--veille); }
+      /* a title with its own colours (*mot* signal, +mot+ veille) keeps them alone: no green last line on top */
+      #cov h1.marked span:last-child { color: var(--ink); }
+      /* the context line, between the format and the title: where it is, so the big words are never vague */
+      #cov .kick { margin-top: 28px; font: 700 66px/1 var(--display); letter-spacing: 0.03em; text-transform: uppercase; color: var(--ink); opacity: 0.86; white-space: nowrap; text-shadow: 0 4px 24px rgba(0, 0, 0, 0.85); }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div id="bg"></div>
+      <svg id="lines" viewBox="0 0 1080 1920"></svg>
+      <div id="bals"></div>
+      <div id="card"></div>
+      <div id="sig"></div>
+      <div id="cov"><img alt="" /><div class="shade"></div><div class="lock"><div class="tag"><i></i><span></span></div><div class="kick"></div><h1></h1></div></div>
+    </div>
+    <script>
+      // eclate.json → textes (instants in s, resolved by scripts/eclate.mjs) ; anchors.json: per frame, per anchor,
+      // [cx, cy, x0, y0, x1, y1] in screen px
+      let SPEC, X, ANCH, FPS, NF;
+      const $ = (id) => document.getElementById(id);
+      const clamp = (x) => Math.max(0, Math.min(1, x));
+      const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
+      const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      // *mot* : signal (la pression, l'eau chaude, l'inquiétude) · +mot+ : veille (l'eau froide, ce qui marche)
+      const marks = (s) => esc(s).replace(/\*([^*]+)\*/g, "<em>$1</em>").replace(/\+([^+]+)\+/g, "<b>$1</b>");
+      const SVG = "http://www.w3.org/2000/svg";
+      const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+      const BLK = [], BAL = [];
+      const IN = 0.28, OUT = 0.2, SWAP = 0.14;
+
+      const badge = (n) => '<span class="badge">' + n + "</span>";
+      function balloon(b, from, to) {
+        // a numbered balloon beside the piece: a dot on it, a leader, the number
+        const line = document.createElementNS(SVG, "line"), dot = document.createElementNS(SVG, "circle");
+        dot.setAttribute("class", "dot"); dot.setAttribute("r", 6.5);
+        $("lines").append(line, dot);
+        const e = el("div", "bal", badge(b.n));
+        $("bals").appendChild(e);
+        BAL.push({ ...b, from: b.from ?? from, to: b.to ?? to, line, dot, e });
+      }
+
+      window.init = (spec, anchors) => {
+        SPEC = spec; X = spec.textes; ANCH = anchors; FPS = spec.fps; NF = Object.keys(anchors).length;
+        // "habillage": false: no texts at all, the signature alone
+        if (!X) return document.fonts.ready.then(() => true);
+        const H = X.hook;
+        const hk = el("div", "blk accroche", '<div class="k">' + esc(H.kicker) + '</div><div class="big">' + H.lines.map((l) => "<span>" + marks(l) + "</span>").join("") + '</div><div class="sub">' + marks(H.sub.text) + "</div>");
+        $("card").appendChild(hk);
+        BLK.push({ kind: "hook", e: hk, sub: hk.querySelector(".sub") });
+        for (const b of X.blocs) {
+          let e;
+          if (b.liste) {
+            e = el("div", "blk carte", (b.titre ? "<div class=\"k\">" + esc(b.titre) + "</div>" : "") + b.liste.map((it) => '<div class="it">' + badge(it.n) + "<span>" + esc(it.nom) + "</span></div>").join(""));
+            b.liste.forEach((it) => balloon(it, it.at, b.to));
+          } else if (b.tag) {
+            e = el("div", "blk tag", esc(b.tag));
+          } else if (b.reponse) {
+            e = el("div", "blk ans", '<div class="k">' + esc(b.kicker) + '</div><div class="big">' + b.lines.map((l) => "<span>" + marks(l) + "</span>").join("") + '</div><div class="sub">' + marks(b.sub.text) + "</div>");
+          } else {
+            e = el("div", "blk step", '<div class="k">' + badge(b.n) + '<span class="nm">' + esc(b.kicker) + '</span></div><div class="ph">' + b.phrases.map((p) => "<span>" + marks(p.text) + "</span>").join("") + "</div>");
+            if (b.repere) balloon({ n: b.n, ...b.repere }, b.from, b.to);
+          }
+          $("card").appendChild(e);
+          BLK.push({ kind: b.liste ? "carte" : b.tag ? "tag" : b.reponse ? "ans" : "step", b, e, sub: e.querySelector(".sub"), its: [...e.querySelectorAll(".it")], phs: [...e.querySelectorAll(".ph span")] });
+        }
+        return document.fonts.ready.then(() => true);
+      };
+
+      const anchor = (id, t) => ANCH[((Math.round(t * FPS) % NF) + NF) % NF][id];
+      // a thing that lives from a to b: [how far it has risen in (over inn), how much is left of it (fades over out)].
+      // It rises into place; it leaves on the spot, without sliding (nothing ever drifts toward the app's caption).
+      const life = (t, a, b, inn = IN, out = OUT) => (t < a || t > b ? [0, 0] : [easeOut((t - a) / inn), clamp((b - t) / out)]);
+      const show = (e, [a, z], dy = 16) => { e.style.opacity = a * z; e.style.transform = "translateY(" + ((1 - a) * dy).toFixed(1) + "px)"; };
+
+      window.renderAt = (t) => {
+        const H = X ? X.hook : null;
+        for (const B of BLK) {
+          if (B.kind === "hook") {
+            // whole at image 0 (= the last image); fades at H.out; comes back from H.in. Its sub line only on the way out.
+            show(B.e, t < H.out ? [1, clamp((H.out - t) / 0.3)] : t >= H.in ? [easeOut((t - H.in) / 0.5), 1] : [0, 0], 18);
+            show(B.sub, t < H.out ? life(t, H.sub.at, H.out, 0.26, 0.3) : [0, 0], 12);
+            continue;
+          }
+          const b = B.b, v = life(t, b.from, b.to);
+          B.e.style.opacity = v[0] > 0 ? 1 : 0;
+          if (B.kind === "carte") {
+            const kt = B.e.querySelector(".k"); if (kt) show(kt, v, 14);
+            B.its.forEach((e, i) => show(e, life(t, b.liste[i].at, b.to), 14));
+          } else if (B.kind === "tag" || B.kind === "ans") {
+            show(B.e, v, 14);
+            if (B.sub) show(B.sub, life(t, b.sub.at, b.to, 0.26), 12);
+          } else {
+            show(B.e.querySelector(".k"), v, 14);
+            // one line at a time: each phrase holds until the next one's instant, then gives way (SWAP) — the new one rises
+            B.phs.forEach((e, i) => {
+              const a = b.phrases[i].at, last = i + 1 === b.phrases.length, z = last ? b.to : b.phrases[i + 1].at;
+              show(e, life(t, a, z, i === 0 ? IN : 0.24, last ? OUT : SWAP), 18);
+            });
+          }
+        }
+        for (const B of BAL) {
+          const on = t >= B.from && t <= B.to;
+          B.line.style.display = B.dot.style.display = B.e.style.display = on ? "" : "none";
+          if (!on) continue;
+          const [cx, cy] = anchor(B.ancre, t);
+          const [dx, dy] = B.decal, bx = cx + dx, by = cy + dy;
+          const L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+          // the leader is drawn from the piece outwards, then the balloon opens
+          const draw = easeOut((t - B.from) / 0.24), pop = easeOut((t - B.from - 0.12) / 0.22), out = clamp((B.to - t) / OUT);
+          const ex = cx + ux * (L - 30) * draw, ey = cy + uy * (L - 30) * draw;
+          B.line.setAttribute("x1", cx); B.line.setAttribute("y1", cy); B.line.setAttribute("x2", ex); B.line.setAttribute("y2", ey);
+          B.line.style.opacity = out; B.dot.setAttribute("cx", cx); B.dot.setAttribute("cy", cy); B.dot.style.opacity = out;
+          B.e.style.opacity = pop * out;
+          B.e.style.transform = "translate(" + (bx - 30).toFixed(1) + "px," + (by - 30).toFixed(1) + "px) scale(" + (0.6 + 0.4 * pop).toFixed(3) + ")";
+        }
+        return sigAt(t);
+      };
+
+      // ── la signature : [{ from, to, x, y }], posés par scripts/eclate.mjs là où l'objet ne la cache pas, près de lui
+      let SIG = [], SIG_A = 0.3;
+      window.sigSize = async (text) => {
+        const e = $("sig");
+        e.textContent = text;
+        document.body.classList.add("is-sig");
+        await document.fonts.load(getComputedStyle(e).font, text);
+        const r = e.getBoundingClientRect();
+        document.body.classList.remove("is-sig");
+        return [Math.ceil(r.width), Math.ceil(r.height)];
+      };
+      window.initSig = (segs, a) => { SIG = segs || []; if (a != null) SIG_A = a; return true; };
+      // what the signature looks like at t ("0" when it is away): the same state twice is the same image
+      function sigAt(t) {
+        const e = $("sig"), s = SIG.find((s) => t >= s.from && t < s.to);
+        if (!s) { e.style.opacity = 0; return "0"; }
+        // it appears where it lands and fades before it moves: never two at once, never sliding across the frame
+        const a = SIG_A * easeOut((t - s.from) / 0.35) * clamp((s.to - t) / 0.3);
+        e.style.opacity = a.toFixed(3);
+        e.style.transform = "translate(" + s.x + "px," + s.y + "px)";
+        return a.toFixed(3) + "|" + s.x + "|" + s.y;
+      }
+
+      // ── la couverture : c = { src (une image de la 3D), box [x0, y0, x1, y1] (l'objet, en px du 1080 × 1920), tag, lines, max }
+      // the width of the text itself (a block is as wide as its box, whatever it holds)
+      const textWidth = (e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect().width; };
+      window.cover = async (c) => {
+        const root = $("cov"), img = root.querySelector("img"), h1 = root.querySelector("h1");
+        root.querySelector(".tag span").textContent = c.tag;
+        const kick = root.querySelector(".kick");
+        kick.innerHTML = c.kicker ? marks(c.kicker) : "";
+        kick.style.display = c.kicker ? "" : "none";
+        h1.innerHTML = c.lines.map((l) => "<span>" + marks(l) + "</span>").join("");
+        h1.classList.toggle("marked", c.lines.some((l) => /[*+]/.test(l)));
+        await new Promise((ok, ko) => { img.onload = ok; img.onerror = () => ko(new Error("image 3D introuvable : " + c.src)); img.src = c.src; });
+        document.body.className = "is-cover";
+        await document.fonts.load(getComputedStyle(h1).font, c.lines.join(" "));
+        if (c.kicker) await document.fonts.load(getComputedStyle(kick).font, c.kicker);
+        if (c.kicker && textWidth(kick) > 912) kick.style.fontSize = ((66 * 912) / textWidth(kick)).toFixed(1) + "px";
+        await document.fonts.load(getComputedStyle(root.querySelector(".tag")).font, c.tag);
+        // the title takes the width it is given (912 px), never more
+        const widest = Math.max(...[...h1.children].map(textWidth));
+        if (widest > 912) h1.style.fontSize = ((200 * 912) / widest).toFixed(1) + "px";
+        // the object: as large as it fits between the top of the grid (y 250) and the title, centred, never blown up past c.max
+        const top = 250, bottom = root.querySelector(".lock").getBoundingClientRect().top - 50;
+        const [x0, y0, x1, y1] = c.box, bw = x1 - x0, bh = y1 - y0;
+        const s = Math.min(912 / bw, (bottom - top) / bh, c.max ?? 1.15);
+        const tx = 540 - (x0 + bw / 2) * s, ty = (top + bottom) / 2 - (y0 + bh / 2) * s;
+        // E06 (copie de l’E05) : when the 3D fills the frame (the room, the fire), it stays full bleed: the object framed by the room, never a picture in a box
+        if (bw > 1060 && bh > 1880) {
+          img.style.transform = "translate(0px,-60px) scale(" + 1.0625 + ")"; img.style.marginLeft = "-34px";
+          root.querySelector(".shade").style.background = "linear-gradient(to top, rgba(7,10,12,0.97) 0, rgba(7,10,12,0.93) 24%, rgba(7,10,12,0.55) 36%, rgba(7,10,12,0) 48%)";
+          return { echelle: 1.063, titre: Math.round(Math.min(widest, 912)), objet: [0, 0, 1080, 1920] };
+        }
+        img.style.transform = "translate(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px) scale(" + s.toFixed(4) + ")";
+        return { echelle: +s.toFixed(3), titre: Math.round(Math.min(widest, 912)), objet: [Math.round(x0 * s + tx), Math.round(y0 * s + ty), Math.round(x1 * s + tx), Math.round(y1 * s + ty)] };
+      };
+
+      // for the checks: the box of every visible text, in px (scripts/eclate.mjs → planche --boites)
+      window.boxes = () => [...document.querySelectorAll(".blk, .bal")].filter((e) => getComputedStyle(e).display !== "none" && +getComputedStyle(e).opacity > 0.02)
+        .flatMap((e) => [...e.querySelectorAll(".k, .big span, .sub, .ph span, .it, .badge")].filter((x) => +getComputedStyle(x).opacity > 0.02).map((x) => { const r = x.getBoundingClientRect(); return [x.className || x.tagName, Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom), x.textContent]; }));
+    </script>
+  </body>
+</html>
