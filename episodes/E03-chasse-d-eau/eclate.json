@@ -1,0 +1,519 @@
+{
+  "id": "E03",
+  "slug": "chasse-d-eau",
+  "serie": "eclate",
+  "title": "La chasse d'eau",
+  "fps": 30,
+  "duration": 22,
+  "//": "Les instants sont en secondes ; le film est une boucle (l'image 660 est l'image 0). L'horloge de l'histoire est en tête de blender/eclate.py ; les textes et la voix se calent sur ses événements.",
+  "textes": {
+    "//": "La légende du schéma (recette → « Les textes »). Avant la voix, les instants se lisent sur l'animation (secondes ou événements) ; après, chaque `at`, `from`, `in` passe en « voix:<premiers mots> » : la ligne arrive quand Eric la dit. *mot* = signal (chaud, pression, ce qui inquiète) ; +mot+ = veille (froid, ce qui passe, ce qui est normal) ; un mot en couleur par ligne au plus. Une ligne = 790 px au plus, cinq ou six mots, 1 s à l'écran au moins (la réponse 2 s).",
+    "hook": {
+      "kicker": "Ta chasse d'eau",
+      "lines": [
+        "Elle *fuit*.",
+        "Sans un bruit."
+      ],
+      "enjeu": "Jusqu'à *600 litres* par jour.",
+      "sub": {
+        "at": "voix:Qu'est-ce",
+        "text": "Qu'est-ce qui arrête l'eau ?"
+      },
+      "out": 2.92,
+      "in": "voix:Ta chasse"
+    },
+    "blocs": [
+      {
+        "id": "carte",
+        "titre": "Dans le réservoir",
+        "from": 2.97,
+        "to": 5.1,
+        "liste": [
+          {
+            "n": 1,
+            "nom": "Flotteur",
+            "at": "voix:Flotteur#1",
+            "ancre": "flotteur",
+            "decal": [
+              150,
+              50
+            ]
+          },
+          {
+            "n": 2,
+            "nom": "Robinet",
+            "at": "voix:robinet",
+            "ancre": "robinet_haut",
+            "decal": [
+              180,
+              -10
+            ]
+          },
+          {
+            "n": 3,
+            "nom": "Joint",
+            "at": "voix:joint#1",
+            "ancre": "joint",
+            "decal": [
+              170,
+              40
+            ]
+          }
+        ]
+      },
+      {
+        "id": "flotteur",
+        "n": 1,
+        "kicker": "Le flotteur",
+        "from": "voix:Tu tires-0.1",
+        "to": "voix:l'eau entre-0.12",
+        "repere": {
+          "ancre": "flotteur",
+          "decal": [
+            150,
+            60
+          ]
+        },
+        "phrases": [
+          {
+            "at": "voix:Tu tires",
+            "text": "Tu tires : il descend."
+          }
+        ]
+      },
+      {
+        "id": "remplit",
+        "n": 2,
+        "kicker": "Le robinet",
+        "from": "voix:l'eau entre-0.04",
+        "to": 8.5,
+        "repere": {
+          "ancre": "robinet_pt",
+          "decal": [
+            170,
+            -120
+          ]
+        },
+        "phrases": [
+          {
+            "at": "voix:l'eau entre",
+            "text": "L'eau +entre+."
+          }
+        ]
+      },
+      {
+        "id": "trou",
+        "n": 1,
+        "kicker": "Le flotteur",
+        "from": "voix:Ici-0.06",
+        "to": "voix:L'eau s'accumule-0.12",
+        "repere": {
+          "ancre": "doigt",
+          "decal": [
+            -68,
+            190
+          ]
+        },
+        "phrases": [
+          {
+            "at": "voix:Ici",
+            "text": "Il ferme un petit trou."
+          }
+        ]
+      },
+      {
+        "id": "membrane",
+        "n": 2,
+        "kicker": "Le robinet",
+        "from": "voix:L'eau s'accumule-0.04",
+        "to": 13.3,
+        "repere": {
+          "ancre": "membrane_pt",
+          "decal": [
+            -105,
+            210
+          ]
+        },
+        "phrases": [
+          {
+            "at": "voix:L'eau s'accumule",
+            "text": "L'eau s'accumule..."
+          },
+          {
+            "at": "voix:et c'est",
+            "text": "C'est *elle* qui bloque."
+          }
+        ]
+      },
+      {
+        "id": "joint",
+        "n": 3,
+        "kicker": "Le joint",
+        "from": "voix:Joint usé",
+        "to": "voix:Jusqu'à-0.12",
+        "repere": {
+          "ancre": "joint_pt",
+          "decal": [
+            25,
+            -210
+          ]
+        },
+        "phrases": [
+          {
+            "at": "voix:Joint usé",
+            "text": "Usé ? Ça coule *sans fin*."
+          }
+        ]
+      },
+      {
+        "id": "chiffre",
+        "kicker": "Si ça coule en continu",
+        "from": "voix:Jusqu'à-0.04",
+        "to": "voix:Du colorant-0.12",
+        "phrases": [
+          {
+            "at": "voix:Jusqu'à",
+            "text": "Jusqu'à *600 l* par jour."
+          }
+        ],
+        "n": 3
+      },
+      {
+        "id": "reponse",
+        "reponse": true,
+        "kicker": "Ce soir, sans tirer la chasse",
+        "lines": [
+          "Du colorant",
+          "dans le réservoir."
+        ],
+        "sub": {
+          "at": "voix:Si la cuvette",
+          "text": "Cuvette colorée ? Elle fuit."
+        },
+        "from": "voix:Du colorant-0.04",
+        "to": 20.8
+      }
+    ]
+  },
+  "voix": {
+    "//": "Eric dit les lignes de l'écran, en UNE requête (recette → « La voix »). `npm run eclate -- E03 voix` chiffre ; rien ne s'enregistre sans --budget, et --budget seulement après le oui de Merwan (un lot : `eclate -- lot E02 E03…`, un seul message). Une balise par ligne, jamais au milieu. La dernière ligne redit le début de l'accroche et finit par une virgule : la boucle. tranches : { dit } suffit (la tranche est trouvée dans la prise, coupée dans le silence le plus calme, et posée à la suite de la précédente) ; + pose (secondes ou événement) pour la poser ailleurs ; + mot + sur pour qu'un mot tombe sur un événement ; tempo ≤ 1,12 pour la resserrer. `eclate -- E03 tranches` montre où tombe chacune.",
+    "eric": {
+      "voiceId": "9osbeK6KzhDRV0yX4rTq",
+      "model": "eleven_v4_turbo",
+      "stability": 0.4,
+      "similarity": 0.8,
+      "speed": 1,
+      "seed": 21,
+      "language": "fr"
+    },
+    "texte": [
+      "[tense] Elle fuit. Sans un bruit.",
+      "[curious] Qu'est-ce qui arrête l'eau ?",
+      "[conversational, curious] Flotteur, robinet, joint.",
+      "Tu tires : il descend, l'eau entre.",
+      "Ici, le flotteur ferme un petit trou.",
+      "[tense] L'eau s'accumule... et c'est elle qui bloque.",
+      "[conversational, curious] Joint usé ? Ça coule sans fin.",
+      "[tense] Jusqu'à six cents litres par jour.",
+      "[firm, matter-of-fact] Du colorant dans le réservoir.",
+      "[conversational, curious] Si la cuvette se colore...",
+      "[calm] Ta chasse d'eau,"
+    ],
+    "prise": "audio/voix.mp3",
+    "alignement": "audio/voix.json",
+    "tranches": [
+      {
+        "dit": "Elle fuit. Sans un bruit.",
+        "pose": 0.08
+      },
+      {
+        "dit": "Qu'est-ce qui arrête l'eau ?",
+        "pose": 2
+      },
+      {
+        "dit": "Flotteur, robinet, joint.",
+        "pose": 2.98,
+        "tempo": 1.1
+      },
+      {
+        "dit": "Tu tires : il descend, l'eau entre.",
+        "mot": "tires",
+        "sur": "tu_tires"
+      },
+      {
+        "dit": "Ici, le flotteur ferme un petit trou.",
+        "mot": "trou",
+        "sur": "petit_trou_ferme"
+      },
+      {
+        "dit": "L'eau s'accumule... et c'est elle qui bloque.",
+        "mot": "bloque",
+        "sur": "membrane_claque",
+        "tempo": 1.09
+      },
+      {
+        "dit": "Joint usé ? Ça coule sans fin.",
+        "pose": 13.65,
+        "tempo": 1.06
+      },
+      {
+        "dit": "Jusqu'à six cents litres par jour.",
+        "pose": 15.58,
+        "tempo": 1.08
+      },
+      {
+        "dit": "Du colorant dans le réservoir.",
+        "mot": "colorant",
+        "sur": "colorant+0.05"
+      },
+      {
+        "dit": "Si la cuvette se colore...",
+        "pose": 19.32
+      },
+      {
+        "dit": "Ta chasse d'eau,",
+        "pose": 20.92
+      }
+    ],
+    "mix": {
+      "sons_db": -4,
+      "seuil": 0.03,
+      "ratio": 3,
+      "attaque": 15,
+      "relache": 300,
+      "lufs": -14,
+      "crete": -1.8
+    }
+  },
+  "t": {
+    "//": "cut : les organes coupés ; uncut : ils se referment. Le reste de l'horloge est en tête de blender/eclate.py (TIRE, PILOTE, CLAQUE, FUITE, COLOR).",
+    "cut": 5.15,
+    "uncut": 19.85
+  },
+  "coupe": {
+    "//": "Tout est coupé dans le plan y = 0 (z sous l'objet : le quart devient une moitié). La cuve s'ouvre dès l'éclatement, le reste à t.cut.",
+    "z": -20,
+    "x": null,
+    "taille": 120,
+    "coques": [
+      "reservoir",
+      "arrivee",
+      "corps_robinet",
+      "membrane",
+      "chapeau",
+      "siege",
+      "joint",
+      "clapet"
+    ]
+  },
+  "sources": [
+    "Le principe (le flotteur commande un petit clapet, l'eau du réseau passe par le petit trou de la membrane, s'accumule derrière et la plaque sur son siège) : brevet CA1221202 (SPMP, 1984), texte lu. C'est le robinet à membrane (« contre-pression »), pas celui à levier simple : la voix dit « ici ».",
+    "Pièces, joint de clapet usé comme première cause de fuite, trop-plein : Castorama, « Comment réparer une chasse d'eau » ; docs/faits/E03-chasse-d-eau.md.",
+    "« Jusqu'à 600 litres par jour » : Que Choisir (« plus de 600 litres ») ; Veolia, guide Consommation d'eau (25 carafes par heure = 25 l/h = 600 l/jour). Un maximum pour une fuite continue, jamais une moyenne.",
+    "« Jusqu'à 1 000 € par an » (légende) : 600 l/jour = 219 m³ par an × 4,89 €/m³ TTC au 1er janvier 2025 (SISPEA, rapport 2024) ≈ 1 070 €.",
+    "Le test du colorant (dans le réservoir, sans tirer la chasse, 20 à 30 minutes) : letribunaldunet, Selectra, Ootravaux, EBMUD.",
+    "Volume d'une chasse : 6 litres (Wikipédia FR) ; à l'image le niveau tombe de 12 cm dans une cuve de 34 × 14 cm, soit ≈ 6 litres.",
+    "Agrandi : le robinet ≈ 1,8 fois (membrane montrée à 5 cm, 2,8 cm en vrai), le flotteur ≈ 1,3 fois, le joint (1,6 cm d'épaisseur) et son usure ≈ 3 fois, la course de la membrane, le filet de fuite.",
+    "Reconstitué : le filet orange de l'éclaté (≈ 3 à 4 s) rappelle la fuite de l'image 0, sans eau dans la cuve ouverte ; l'eau de la cuvette est dessinée un peu plus haut que la vraie ; un flotteur qui coulisse sur la colonne et pousse un levier (les robinets varient selon la marque) ; le remplissage dure 3 s au lieu de ≈ 38 s ; l'eau qui s'accumule et la pression sont ralenties et colorées ; le colorant traverse en 1 s au lieu de 20 à 30 minutes ; il est bleu pour rester lisible. La voix n'explique pas ce qui fait retomber le clapet (non sourcé). À l'image 0, l'eau qui fuit est déjà teintée en bleu, le colorant du test de la fin : une vraie fuite est transparente et presque invisible ; le filet est montré large (≈ 3 à 6 cm)."
+  ],
+  "//sources": "Une ligne par fait que dit l'écran ou la voix, avec sa source (docs/faits/E03-*.md), et ce que l'image agrandit ou reconstitue. `check` en demande trois au moins.",
+  "post": {
+    "keyword": "chasse d'eau qui fuit",
+    "caption": "Chasse d'eau qui fuit : tu ne l'entends pas, et ça peut aller jusqu'à 600 litres par jour, environ 1 000 € par an. Le test est à la fin : il se fait ce soir, avec un truc de ta cuisine.\n\nTu le fais, ou tu préfères ne pas savoir ?",
+    "hashtags": [
+      "#chassedeau",
+      "#plomberie",
+      "#fuitedeau",
+      "#wc",
+      "#bricolage"
+    ],
+    "pinned": "Attends 20 à 30 minutes avant de regarder la cuvette. Résultat chez toi : colorée ou claire ?",
+    "youtubeTitle": "Chasse d'eau qui fuit : jusqu'à 600 litres par jour, sans un bruit #shorts",
+    "instagram": {
+      "caption": "Chasse d'eau qui fuit : tu ne l'entends pas, et ça peut aller jusqu'à 600 litres par jour, environ 1 000 € par an. Le test est à la fin : il se fait ce soir, avec un truc de ta cuisine.\n\nOn l'ouvre · n°03 : la chasse d'eau.\n\nTu le fais, ou tu préfères ne pas savoir ?",
+      "hashtags": [
+        "#chassedeau",
+        "#plomberie",
+        "#fuitedeau",
+        "#wc",
+        "#bricolage"
+      ]
+    },
+    "youtube": {
+      "title": "Chasse d'eau qui fuit : jusqu'à 600 litres par jour, sans un bruit #shorts",
+      "description": "Chasse d'eau qui fuit : tu ne l'entends pas, et ça peut aller jusqu'à 600 litres par jour, environ 1 000 € par an. Le test est à la fin : il se fait ce soir, avec un truc de ta cuisine.\n\nOn l'ouvre · n°03 : la chasse d'eau.\n\nTu le fais, ou tu préfères ne pas savoir ?",
+      "hashtags": [
+        "#shorts",
+        "#chassedeau",
+        "#plomberie",
+        "#fuitedeau",
+        "#wc"
+      ]
+    },
+    "captionAvant": "Chasse d'eau qui fuit : tu ne l'entends pas, elle peut laisser passer jusqu'à 600 litres par jour. À l'année, jusqu'à 1 000 € d'eau.\n\nLe test de ce soir : du colorant alimentaire dans le réservoir, sans tirer la chasse. La cuvette se colore ? Elle fuit.\n\nTu fais le test ce soir, ou tu préfères ne pas savoir ?",
+    "youtubeTitleAvant": "Chasse d'eau qui fuit : ce qui arrête l'eau, ouvert en 3D #shorts"
+  },
+  "loudness": -27.2,
+  "habillage": "textes",
+  "crete_vraie": -3,
+  "ton": "lowshelf=f=160:g=2:t=s:w=0.7,highshelf=f=3000:g=-7:t=s:w=0.7,lowpass=f=8500:p=2",
+  "//son": "18/12 : son simple et agréable — un petit son par geste (famille « doux »), pas de souffle (« on dirait du souffle dans le micro »), rien de plus que ce qu'il faut ; un fond musical très bas. Chaque son se pose sur un événement de l'animation (ev), jamais à l'oreille : recette → « Le son d'un éclaté ».",
+  "fond": {
+    "id": "fond-doux-22s",
+    "db": -31,
+    "raison": "notre musique (scripts/musique-fond.mjs) : très bas, pour que le film ne sonne pas vide entre les gestes"
+  },
+  "sons": [
+    {
+      "ev": "cuve_s_ouvre",
+      "id": "doux-decoupe",
+      "db": -10,
+      "raison": "le couvercle part, la face du réservoir s'ouvre"
+    },
+    {
+      "ev": "envol",
+      "id": "doux-ressort",
+      "db": -17,
+      "raison": "le robinet s'écarte en cascade",
+      "piece": "chapeau"
+    },
+    {
+      "ev": "pose",
+      "id": "doux-tic",
+      "db": -21,
+      "raison": "chaque pièce se repose à sa place",
+      "piece": [
+        "flotteur",
+        "corps_robinet",
+        "chapeau",
+        "levier"
+      ],
+      "demi_tons": -4
+    },
+    {
+      "ev": "coupe",
+      "id": "doux-decoupe",
+      "db": -11,
+      "raison": "les organes s'ouvrent en coupe"
+    },
+    {
+      "ev": "tu_tires",
+      "id": "doux-toc",
+      "db": -12,
+      "raison": "tu tires : le clapet se soulève"
+    },
+    {
+      "ev": "tu_tires",
+      "id": "doux-bulles",
+      "db": -14,
+      "raison": "l'eau part",
+      "cale": "debut",
+      "jusqua": "eau_partie",
+      "demi_tons": -3,
+      "fondu_ms": 160
+    },
+    {
+      "ev": "clapet_retombe",
+      "id": "doux-toc-grave",
+      "db": -13,
+      "raison": "le clapet retombe sur son siège"
+    },
+    {
+      "ev": "eau_partie",
+      "id": "doux-bulles",
+      "db": -19,
+      "raison": "le réservoir se remplit",
+      "cale": "debut",
+      "jusqua": "petit_trou_ferme",
+      "fondu_ms": 160
+    },
+    {
+      "ev": "petit_trou_ferme",
+      "id": "doux-tic",
+      "db": -18,
+      "raison": "le petit trou est fermé",
+      "demi_tons": -4
+    },
+    {
+      "ev": "membrane_claque",
+      "id": "doux-toc",
+      "db": -9,
+      "raison": "la membrane se plaque : contact, tout s'arrête",
+      "demi_tons": -1
+    },
+    {
+      "ev": "fuite",
+      "id": "doux-plic",
+      "db": -18,
+      "raison": "le filet passe sous le joint : ensuite, rien ne s'entend",
+      "demi_tons": -4
+    },
+    {
+      "ev": "robinet_se_rouvre",
+      "id": "doux-tic",
+      "db": -22,
+      "raison": "le robinet se rouvre pour compléter",
+      "demi_tons": -4
+    },
+    {
+      "ev": "colorant",
+      "id": "doux-plic",
+      "db": -16,
+      "raison": "la goutte de colorant touche l'eau",
+      "demi_tons": -4
+    },
+    {
+      "ev": "coupe_refermee",
+      "id": "doux-toc",
+      "db": -15,
+      "raison": "les organes se referment",
+      "at": "fin"
+    },
+    {
+      "ev": "couvercle_se_pose",
+      "id": "doux-toc-grave",
+      "db": -11,
+      "raison": "le couvercle se repose : le réservoir est entier"
+    },
+    {
+      "ev": "lieu_revient",
+      "id": "amb-interieur-nuit",
+      "extrait": [
+        1,
+        5
+      ],
+      "cale": "debut",
+      "jusqua": "lieu_s_efface.fin+D",
+      "enveloppe": [
+        [
+          ".",
+          -40
+        ],
+        [
+          ".fin",
+          0
+        ],
+        [
+          "lieu_s_efface+D",
+          0
+        ],
+        [
+          "lieu_s_efface.fin+D",
+          -40
+        ]
+      ],
+      "db": -18,
+      "passe_haut": 150,
+      "fondu_ms": 40,
+      "raison": "le lieu revient puis s'efface : son air monte et retombe avec lui, à travers la boucle"
+    }
+  ],
+  "cover": {
+    "at": 0,
+    "title": [
+      "Ta chasse d'eau",
+      "*fuit* ?"
+    ]
+  },
+  "derape": "Tes toilettes : la chasse d'eau coule toute seule dans la cuvette, sans un bruit (l'eau est teintée en bleu, comme dans le test de la fin)."
+}
