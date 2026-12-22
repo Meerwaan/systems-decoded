@@ -1,0 +1,424 @@
+{
+  "id": "E01",
+  "slug": "serrure",
+  "serie": "eclate",
+  "title": "La serrure",
+  "fps": 30,
+  "duration": 22,
+  "//": "E01 — la serrure de ta porte d'entrée : un cylindre européen double 30×30, ta clé et celle du voisin. Le pas à pas : docs/chaine-eclate.md ; les règles : docs/recette-eclate.md. Les instants sont en secondes ; le film est une boucle (l'image N est l'image 0). Un instant peut aussi se lire sur un événement de l'animation (« nom[.fin|.debut][:pièce][±s] ») ou, une fois la voix enregistrée, sur la voix (« voix:<premiers mots>[#n][±s] »).",
+  "textes": {
+    "//": "La légende du schéma (recette → « Les textes »). Avant la voix, les instants se lisent sur l'animation (secondes ou événements) ; après, chaque `at`, `from`, `in` passe en « voix:<premiers mots> » : la ligne arrive quand Eric la dit. *mot* = signal (chaud, pression, ce qui inquiète) ; +mot+ = veille (froid, ce qui passe, ce qui est normal) ; un mot en couleur par ligne au plus. Une ligne = 790 px au plus, cinq ou six mots, 1 s à l'écran au moins (la réponse 2 s).",
+    "hook": {
+      "kicker": "Ta porte d'entrée",
+      "lines": [
+        "Pas ta clé.",
+        "Elle *entre*."
+      ],
+      "sub": {
+        "at": 1.7,
+        "text": "Elle va tourner ?"
+      },
+      "out": 3,
+      "in": "voix:Ta porte d'entrée"
+    },
+    "blocs": [
+      {
+        "id": "carte",
+        "titre": "Le cylindre",
+        "from": 3.05,
+        "to": 5.35,
+        "liste": [
+          {
+            "n": 1,
+            "nom": "Goupilles",
+            "at": 3.2,
+            "ancre": "goupilles",
+            "decal": [
+              -200,
+              -60
+            ]
+          },
+          {
+            "n": 2,
+            "nom": "Rotor",
+            "at": 3.85,
+            "ancre": "rotor",
+            "decal": [
+              -150,
+              -110
+            ]
+          },
+          {
+            "n": 3,
+            "nom": "Came",
+            "at": 4.15,
+            "ancre": "came",
+            "decal": [
+              60,
+              -110
+            ]
+          }
+        ]
+      },
+      {
+        "id": "goupilles",
+        "n": 1,
+        "kicker": "Les goupilles",
+        "from": "voix:Ta clé les soulève-0.15",
+        "to": "voix:Libre, il tourne",
+        "repere": {
+          "ancre": "goupilles",
+          "decal": [
+            -330,
+            -330
+          ]
+        },
+        "phrases": [
+          {
+            "at": "voix:Ta clé les soulève",
+            "text": "Ta clé les soulève,"
+          },
+          {
+            "at": "voix:cran par cran",
+            "text": "cran par cran."
+          },
+          {
+            "at": "voix:Toutes sur la",
+            "text": "Toutes sur la ligne."
+          }
+        ]
+      },
+      {
+        "id": "rotor",
+        "n": 2,
+        "kicker": "Le rotor",
+        "from": "voix:Libre, il tourne",
+        "to": "voix:Un cylindre courant",
+        "repere": {
+          "ancre": "rotor",
+          "decal": [
+            -230,
+            -250
+          ]
+        },
+        "phrases": [
+          {
+            "at": "voix:Libre, il tourne",
+            "text": "+Libre+, il tourne."
+          },
+          {
+            "at": "voix:La came pousse",
+            "text": "La came pousse le pêne."
+          }
+        ]
+      },
+      {
+        "id": "voisin",
+        "n": 1,
+        "kicker": "La clé du voisin",
+        "from": "voix:Un cylindre courant",
+        "to": "voix:Ta serrure ne",
+        "repere": {
+          "ancre": "trop_haute",
+          "decal": [
+            -265,
+            -330
+          ]
+        },
+        "phrases": [
+          {
+            "at": "voix:Un cylindre courant",
+            "text": "Un cylindre courant :"
+          },
+          {
+            "at": "voix:plus de trente",
+            "text": "plus de *30 000* clés."
+          },
+          {
+            "at": "voix:Un cran diffère",
+            "text": "Un cran diffère : *bloqué*."
+          }
+        ]
+      },
+      {
+        "id": "reponse",
+        "reponse": true,
+        "kicker": "Ta serrure ne lit pas ta clé",
+        "lines": [
+          "Elle mesure",
+          "des +hauteurs+."
+        ],
+        "sub": {
+          "at": 18,
+          "text": "Cinq crans, cinq hauteurs."
+        },
+        "from": "voix:Ta serrure ne",
+        "to": 19.8
+      }
+    ]
+  },
+  "voix": {
+    "//": "Eric dit les lignes de l'écran, en UNE requête (recette → « La voix »). `npm run eclate -- E01 voix` chiffre ; rien ne s'enregistre sans --budget, et --budget seulement après le oui de Merwan (un lot : `eclate -- lot E02 E03…`, un seul message). Une balise par ligne, jamais au milieu. La dernière ligne redit le début de l'accroche et finit par une virgule : la boucle. tranches : { dit } suffit (la tranche est trouvée dans la prise, coupée dans le silence le plus calme, et posée à la suite de la précédente) ; + pose (secondes ou événement) pour la poser ailleurs ; + mot + sur pour qu'un mot tombe sur un événement ; tempo ≤ 1,12 pour la resserrer. `eclate -- E01 tranches` montre où tombe chacune. E01 — créneaux (≈ 3 mots/s) : accroche 8 mots / 0,15-2,9 s · carte 3 / 3,2-4,4 · ① 10 / 6,3-9,15 · ② 8 / 9,25-11,4 · ③ 13 / 11,85-16,0 · réponse 11 / 16,3-19,9 · boucle 3 / 20,6-21,6. Restent seulement écrits : « Ta porte d'entrée » au début (dit à la fin : la boucle), « Le cylindre », « Vue en coupe », les noms des étapes, « Cinq crans, cinq hauteurs. ».",
+    "eric": {
+      "voiceId": "9osbeK6KzhDRV0yX4rTq",
+      "model": "eleven_v4_turbo",
+      "stability": 0.4,
+      "similarity": 0.8,
+      "speed": 1,
+      "seed": 21,
+      "language": "fr"
+    },
+    "texte": [
+      "[curious] Pas ta clé... Elle entre. Elle va tourner ?",
+      "[conversational, curious] Goupilles, rotor, came.",
+      "Ta clé les soulève, cran par cran... Toutes sur la ligne.",
+      "Libre, il tourne. La came pousse le pêne.",
+      "Un cylindre courant : plus de trente mille clés.",
+      "[tense] Un cran diffère... bloqué.",
+      "[firm, matter-of-fact] Ta serrure ne lit pas ta clé. Elle mesure des hauteurs.",
+      "[calm] Ta porte d'entrée,"
+    ],
+    "prise": "audio/voix.mp3",
+    "alignement": "audio/voix.json",
+    "tranches": [
+      {
+        "dit": "Pas ta clé... Elle entre. Elle va tourner ?",
+        "pose": 0.12
+      },
+      {
+        "dit": "Goupilles, rotor, came."
+      },
+      {
+        "dit": "Ta clé les soulève, cran par cran..."
+      },
+      {
+        "dit": "Toutes sur la ligne."
+      },
+      {
+        "dit": "Libre, il tourne."
+      },
+      {
+        "dit": "La came pousse le pêne."
+      },
+      {
+        "dit": "Un cylindre courant : plus de trente mille clés."
+      },
+      {
+        "dit": "Un cran diffère... bloqué."
+      },
+      {
+        "dit": "Ta serrure ne lit pas ta clé. Elle mesure des hauteurs."
+      },
+      {
+        "dit": "Ta porte d'entrée,"
+      }
+    ],
+    "mix": {
+      "sons_db": -5.5,
+      "seuil": 0.03,
+      "ratio": 3,
+      "attaque": 15,
+      "relache": 300,
+      "lufs": -14,
+      "crete": -1.8
+    }
+  },
+  "t": {
+    "//": "Les instants (s) que lit blender/eclate.py : cut et uncut (la coupe en quart) ; une fenêtre [début, fin] par étape (les autres pièces passent en bronze).",
+    "cut": 5.6,
+    "goupilles": [
+      5.9,
+      9.4
+    ],
+    "rotor": [
+      9.4,
+      11.8
+    ],
+    "voisin": [
+      11.8,
+      16.6
+    ],
+    "uncut": 19.4
+  },
+  "coupe": {
+    "//": "La coupe en quart (npm run eclate -- E01 coupe) : on retire y < 0 et z > 0 ; le corps et les deux rotors s'ouvrent, les goupilles, la came, le pêne et les clés restent entiers.",
+    "z": 0,
+    "x": null,
+    "taille": 8,
+    "coques": [
+      "corps",
+      "rotor",
+      "rotor_int"
+    ]
+  },
+  "sources": [
+    "Cylindre européen double « 30×30 » à 5 goupilles, le plus courant sur les portes d'entrée en France ; 30 mm de chaque côté de la came, 59 mm de long : fiches Legallais Europa, C2000 [P] (docs/faits/E01-serrure.md).",
+    "Profil 17 mm de large, ≈ 33 mm de haut, came ≈ 10 mm : fiche ASSA ABLOY CY100 (dessin) [P] ; rotor ≈ 12,7 mm [S].",
+    "Cinq goupilles, cinq crans ; stator fixe vissé dans la porte, rotor qui tourne avec la clé, contre-goupille qui bloque, goupille de clé que la clé soulève, ressort qui pousse chaque paire vers le bas, came qui entraîne le pêne : Legallais, C2000, Wikipédia (pin tumbler) [P/S].",
+    "« Toutes sur la ligne » (le rotor est libre quand chaque paire s'arrête pile sur la ligne de cisaillement) et « un cran diffère : bloqué » (une goupille à cheval bloque le rotor) : Wikipédia (pin tumbler) [S].",
+    "« Un cylindre courant : plus de 30 000 clés » : fiche fabricant C2000, cylindre à 5 goupilles, « plus de 30 000 combinaisons » [P] ; EN 1303 : de 100 à 100 000 clés différentes selon le grade [S, norme non lue] — dit comme le chiffre d'un cylindre courant, jamais comme une statistique.",
+    "« Un tour : la came pousse le pêne » : la came d'un cylindre européen fait 360° quand la clé tourne (Wikipédia DE, Profilzylinder) [S].",
+    "« Ta serrure ne lit pas ta clé, elle mesure des hauteurs » : seule la hauteur de chaque cran compte (docs/faits/E01-serrure.md, idée reçue n° 1) [P/O].",
+    "AGRANDI : l'écart entre deux hauteurs de taille porté à 1 mm (≈ 0,4 à 0,6 mm en vrai, LockWiki, serrures américaines [O]), cinq niveaux (0 à 4 mm), pour que les hauteurs se lisent à 270 px ; pas (4 mm) et diamètre des goupilles (3 mm) : ordres de grandeur [O], jamais donnés comme mesures du profil européen.",
+    "RECONSTITUÉ : le pêne, barre simplifiée sous le cylindre, de l'encoche (le lobe de la came y entre) à la têtière (axe à 35 mm), et son coffre montré en traits (rayons X) pendant le tour seulement ; la came le pousse de 12 mm hors de la têtière (aucune source ne décrit ce boîtier-là) ; la vis M5 raccourcie (elle traverse en vrai la têtière) ; la clé du voisin qui ne diffère que d'un cran (choix du film) ; la ligne de cisaillement qui s'allume (annotation de schéma) ; l'éclaté n'ouvre que la moitié côté clé (l'autre reste fermée, dans l'ombre).",
+    "La clé bouge seule (pas de main) ; le palier est un décor reconstitué, sans marque : porte peinte à moulures, plaque et béquille (entraxe 70 mm, ordre de grandeur courant), huisserie et chambranle, interrupteur de minuterie allumé, lumière chaude du plafonnier."
+  ],
+  "//sources": "Une ligne par fait que dit l'écran ou la voix, avec sa source (docs/faits/E01-*.md), et ce que l'image agrandit ou reconstitue. `check` en demande trois au moins.",
+  "post": {
+    "keyword": "serrure",
+    "caption": "Serrure : ta clé entre, cinq goupilles montent, le rotor tourne. Et la clé du voisin, presque la même, bute. Ouvert en 3D.\n\nSur ta clé : cinq crans… ou six ?",
+    "hashtags": [
+      "#serrure",
+      "#serrurier",
+      "#cylindre",
+      "#portedentree",
+      "#bricolage"
+    ],
+    "pinned": "La plus ancienne serrure à goupilles connue vient du palais de Khorsabad, au VIIIe siècle av. J.-C. Sur ta clé : cinq crans… ou six ?",
+    "youtubeTitle": "Serrure : pourquoi une clé presque juste bute dans ton cylindre, ouvert en 3D #shorts",
+    "instagram": {
+      "caption": "Serrure : ta clé entre, cinq goupilles montent, le rotor tourne. Et la clé du voisin, presque la même, bute. Ouvert en 3D.\n\nOn l'ouvre · n°01 : la serrure.\n\nSur ta clé : cinq crans… ou six ?",
+      "hashtags": [
+        "#serrure",
+        "#serrurier",
+        "#cylindre",
+        "#portedentree",
+        "#bricolage"
+      ]
+    },
+    "youtube": {
+      "title": "Serrure : pourquoi une clé presque juste bute dans ton cylindre, ouvert en 3D #shorts",
+      "description": "Serrure : ta clé entre, cinq goupilles montent, le rotor tourne. Et la clé du voisin, presque la même, bute. Ouvert en 3D.\n\nOn l'ouvre · n°01 : la serrure.\n\nSur ta clé : cinq crans… ou six ?",
+      "hashtags": [
+        "#shorts",
+        "#serrure",
+        "#serrurier",
+        "#cylindre",
+        "#portedentree"
+      ]
+    }
+  },
+  "loudness": -27.2,
+  "habillage": "textes",
+  "crete_vraie": -3,
+  "ton": "lowshelf=f=160:g=2:t=s:w=0.7,highshelf=f=3000:g=-7:t=s:w=0.7,lowpass=f=8500:p=2",
+  "//son": "Son simple et doux (recette → « Le son d'un éclaté ») : un petit son par geste, sur son événement (ev). Les gestes du film : un tic par goupille qui tombe dans son cran, un cliquet quand le rotor part, un toc pour le pêne, un toc sourd quand la clé du voisin bute ; plus ceux du format (dévissage, ressort, poses, découpe, coupe refermée, air du palier).",
+  "fond": {
+    "id": "fond-doux-22s",
+    "db": -31,
+    "raison": "notre musique (scripts/musique-fond.mjs) : très bas, pour que le film ne sonne pas vide entre les gestes"
+  },
+  "sons": [
+    {
+      "ev": "devissage",
+      "id": "doux-cliquet",
+      "db": -15,
+      "cale": "debut",
+      "raison": "la vis de fixation se dévisse : un petit cliquetis"
+    },
+    {
+      "ev": "ressort_libere",
+      "piece": "rs2",
+      "id": "doux-ressort",
+      "db": -18,
+      "raison": "les ressorts, libérés, s'allongent et rebondissent (un seul son pour les dix)"
+    },
+    {
+      "ev": "pose",
+      "piece": [
+        "gc0",
+        "gc1",
+        "gc2",
+        "gc3",
+        "gc4"
+      ],
+      "id": "doux-tic",
+      "db": -18,
+      "raison": "les cinq goupilles de clé retombent dans le rotor, une à une"
+    },
+    {
+      "ev": "coupe",
+      "id": "doux-decoupe",
+      "db": -9,
+      "raison": "la coupe s'ouvre"
+    },
+    {
+      "ev": "goupille_tombe",
+      "id": "doux-tic",
+      "db": -14,
+      "raison": "ta clé : chaque goupille tombe dans son cran"
+    },
+    {
+      "ev": "rotor_tourne",
+      "id": "doux-cliquet",
+      "db": -15,
+      "cale": "debut",
+      "raison": "le rotor part : cliquet"
+    },
+    {
+      "ev": "pene_sort",
+      "id": "doux-toc",
+      "db": -12,
+      "at": "fin",
+      "raison": "la came pousse le pêne : toc"
+    },
+    {
+      "ev": "cle_bute",
+      "id": "doux-toc-grave",
+      "db": -11,
+      "raison": "la clé du voisin force et bute : toc sourd"
+    },
+    {
+      "ev": "coupe_refermee",
+      "at": "fin",
+      "id": "063-cassette",
+      "extrait": [
+        1.106,
+        1.31
+      ],
+      "demi_tons": -2,
+      "db": -10,
+      "raison": "le quart se repose : laiton contre laiton, le cylindre est de nouveau entier"
+    },
+    {
+      "ev": "lieu_revient",
+      "id": "amb-interieur-nuit",
+      "extrait": [
+        1,
+        5
+      ],
+      "cale": "debut",
+      "jusqua": "lieu_s_efface.fin+D",
+      "enveloppe": [
+        [
+          ".",
+          -40
+        ],
+        [
+          ".fin",
+          0
+        ],
+        [
+          "lieu_s_efface+D",
+          0
+        ],
+        [
+          "lieu_s_efface.fin+D",
+          -40
+        ]
+      ],
+      "db": -18,
+      "passe_haut": 150,
+      "fondu_ms": 40,
+      "raison": "le palier revient puis s'efface : son air monte et retombe avec lui, à travers la boucle"
+    }
+  ],
+  "cover": {
+    "//": "Choisi sur quatre titres rendus et lus à 170 px (18/12) : « La clé du voisin / ouvre ta serrure ? » (l'enjeu : une clé qui n'est pas la tienne ; le mot cherché), « Ta serrure / lit ta clé ? » (le plus gros, mais sans enjeu), « Une autre clé / dans ta serrure », « Ta clé, pas la sienne / la serrure sait ? ». La réponse du film n'est pas « jamais » : un cran diffère, bloqué.",
+    "at": 3.8,
+    "title": [
+      "La clé du voisin",
+      "ouvre ta *serrure* ?"
+    ]
+  }
+}
