@@ -1,0 +1,510 @@
+{
+  "id": "082",
+  "serie": "dossier",
+  "slug": "sapin-qui-s-embrase",
+  "title": "Le sapin qui s'embrase",
+  "fps": 30,
+  "lead": 0.2,
+  "tail": 0.45,
+  "voice": {
+    "name": "Eric",
+    "voiceId": "9osbeK6KzhDRV0yX4rTq",
+    "model": "eleven_v4_turbo",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "speed": 1,
+    "seed": 21,
+    "language": "fr"
+  },
+  "cover": {
+    "at": 0.6,
+    "title": [
+      "Ton sapin :",
+      "brasier en 30 s"
+    ],
+    "cam": {
+      "tx": 0,
+      "ty": 90,
+      "tz": 0,
+      "d": 330,
+      "az": -20,
+      "el": -14,
+      "shift": -430,
+      "side": 0,
+      "fov": 58,
+      "roll": 0
+    }
+  },
+  "post": {
+    "keyword": "Sapin de Noël",
+    "caption": "Sapin de Noël naturel, l'arbre coupé du salon : dans un essai, le sec est un brasier en trente secondes, et la flamme meurt toute seule sur l'arrosé. Ce soir, plie une aiguille. Et le tien : ses aiguilles, elles plient… ou elles cassent ?",
+    "hashtags": [
+      "#sapindenoel",
+      "#sapinnaturel",
+      "#nordmann",
+      "#pompiers",
+      "#preventionincendie"
+    ],
+    "pinned": "Aspirine ou sucre dans l'eau du sapin : inutile, l'eau claire suffit. Et le tien : ses aiguilles, elles plient… ou elles cassent ?",
+    "instagram": {
+      "caption": "Ton sapin prend feu. Chez ton voisin, le même s'éteint tout seul.\n\nDossier 082 : le sapin de Noël ouvert. L'eau du pied entre par la coupe du tronc, monte par les canaux du bois et remplit chaque aiguille. Pour brûler, une aiguille doit d'abord changer cette eau en vapeur, et ça mange la chaleur. Sèche, plus rien ne freine : dans un essai du NIST, un laboratoire américain, l'arbre sec atteint sept mégawatts en trente et une secondes.\n\nCe soir : l'eau toujours au-dessus de la coupe, la guirlande éteinte avant de dormir. Aiguilles cassantes : on sort le sapin. Si ça prend : tout le monde dehors, porte fermée, puis le 18 ou le 112.\n\nEt le tien : ses aiguilles, elles plient… ou elles cassent ?",
+      "hashtags": [
+        "#sapindenoel",
+        "#sapinnaturel",
+        "#nordmann",
+        "#pompiers",
+        "#preventionincendie"
+      ]
+    },
+    "youtube": {
+      "title": "Ton sapin de Noël peut s'embraser en 30 secondes : ce qui se joue sous le tronc",
+      "description": "Dossier 082 — le sapin de Noël naturel ouvert : pourquoi un sapin sec devient un brasier, et pourquoi la flamme s'éteint seule sur un sapin arrosé. Dans l'essai du NIST (note technique 2131), un Douglas sec d'environ deux mètres atteint un pic de 7 362 kW 31 secondes après le départ du feu ; sur l'arbre arrosé, la flamme s'éteint d'elle-même, avec un pic de 6,7 kW. Un seul arbre sec et un seul arrosé ont été comparés : c'est un essai, pas une garantie, et un sapin arrosé reste à surveiller.\n\nLes gestes de ce soir : plie une aiguille (cassante, on sort le sapin), garde l'eau au-dessus de la base du tronc, éteins les guirlandes la nuit et quand tu sors, éloigne l'arbre du radiateur, de la cheminée et des bougies. Tu l'achètes aujourd'hui ? Au-delà de douze heures après l'abattage, Penn State conseille de recouper une fine tranche bien plate avant de le mettre dans l'eau. En cas de feu : tout le monde dehors, porte fermée, puis le 18 ou le 112.\n\nLa scène du salon est un scénario reconstitué. Sources : NIST (TN 2131 et page de 2010), Penn State Extension, ministère de la Transition écologique, sante.fr.\n\nEt le tien : ses aiguilles, elles plient… ou elles cassent ?",
+      "hashtags": [
+        "#shorts",
+        "#sapindenoel",
+        "#sapinnaturel",
+        "#nordmann",
+        "#pompiers"
+      ]
+    }
+  },
+  "sources": [
+    "Sapin sec : pic de 7 362 kW à 31 s après le départ du feu (« trente secondes », « trente et une secondes », « sept mégawatts ») — NIST TN 2131 [P]. C'est le pic de puissance de l'arbre, pas la ruine du salon : la voix dit « brasier »",
+    "Sapin arrosé : la flamme s'éteint seule, pic 6,7 kW ; trois tentatives, même espèce (Douglas) — NIST TN 2131 [P]. Un seul arbre sec, un seul arrosé, sans répétition : la voix dit « un vrai essai »",
+    "Départ de feu par une guirlande défectueuse — Que Choisir, Futura, Groupama [S]",
+    "Faire sortir tout le monde, fermer la porte, appeler le 18 ou le 112 une fois dehors — Ville de Paris, Allianz via recherche [S] ; ministère de la Transition écologique, « appeler le 18 » [P]",
+    "L'eau entre par la surface de coupe — Penn State Extension [P] ; elle monte par les canaux du bois (xylème) jusqu'aux aiguilles — botanique générale [O]",
+    "Avant de brûler, l'aiguille doit vaporiser son eau, ce qui consomme de la chaleur (≈ 2,3 MJ par kilo d'eau) — physique standard [O]",
+    "Aiguilles d'un arbre sec : moins de 10 % d'humidité — NIST 2010 [P]",
+    "Au-delà de 12 h depuis la coupe, il faut recouper une tranche avant la mise à l'eau — Penn State Extension [P] ; une coupe restée à sec se bouche et absorbe moins — Purdue [P] (docs/faits/082-contre-verification.md), Chastagner [S]. Les délais varient selon les sources : la voix n'en donne aucun. Cause non tranchée : la voix dit « se bouche », jamais par quoi",
+    "Aiguilles cassantes : on sort le sapin ; l'eau toujours au-dessus de la base du tronc — Penn State Extension [P]",
+    "Guirlandes éteintes la nuit et en sortant — sante.fr [P]",
+    "Épinglé : additifs (aspirine, sucre) sans bénéfice, l'eau claire suffit — Penn State Extension [P]",
+    "La scène du salon est un scénario reconstitué, sans incident réel ni blessé ; l'acte 3 reconstitue l'essai du NIST. Aucune source ni aucun geste d'allumage n'est montré ou dit",
+    "Prochain dossier (083) : le vérin à gaz sous pression d'une chaise de bureau — docs/faits/083-chaise-de-bureau.md",
+    "Image reconstituée : le salon, le voisin, la porte et le coin d'essai sont des décors ; les deux sapins de l'essai sont montrés côte à côte et en même temps alors que le NIST les a brûlés séparément ; le tronc grossit à l'ouverture (loupe) et les aiguilles géantes sont hors échelle ; l'eau est figurée en vert, dans l'aubier seulement ; le voile qui ferme la coupe est un symbole, sa cause n'est pas tranchée ; le chrono court de 5 à 30 s pendant l'accroche"
+  ],
+  "beats": [
+    {
+      "id": "accroche",
+      "text": "Ton sapin prend *feu*. Trente secondes : un *brasier*. Chez ton voisin, le même s'éteint +tout seul+.",
+      "vo": "[tense] Ton sapin prend feu. Trente secondes : un brasier. Chez ton voisin, le même s'éteint tout seul.",
+      "voAlt": [
+        "[firm, matter-of-fact] Ton sapin prend feu. Trente secondes : un brasier. Chez ton voisin, le même s'éteint tout seul."
+      ],
+      "voir": "Plan bas au ras du parquet d'un salon le soir : ton sapin décoré, plein et peint, vu d'en dessous, sur plus de 40 % de la largeur ; dès l'image 1 le feu, déjà en cours, grimpe dans le tiers bas et éclaire les boules, le fauteuil et le mur en orange ; au premier plan le pied à eau, petit et lisible ; sur « brasier », l'arbre entier est en flammes ; sur « Chez ton voisin », coupe sur le même cadrage exact dans un autre salon (autre mur, autre fauteuil, fenêtre à l'opposé) : le même sapin, même taille, mêmes boules, bien vert, où une petite flamme du tiers bas retombe et s'éteint sur « tout seul ». Le titre-choc est sorti avant cette coupe. Personne dans les pièces."
+    },
+    {
+      "id": "promesse",
+      "hold": 0.3,
+      "text": "Tout s'est joué sous le *tronc*. Le tien, c'est *lequel* ?",
+      "vo": "[firm, matter-of-fact] Tout s'est joué sous le tronc. [short pause] Le tien, c'est lequel ?",
+      "voir": "La caméra descend le long du tronc jusqu'au pied à eau, vu aux rayons X : la base du tronc et l'eau autour ; sur « lequel », les deux silhouettes de sapin de part et d'autre, une liseré signal, une liseré veille."
+    },
+    {
+      "id": "scene",
+      "hold": 0.3,
+      "text": "Une guirlande a lâché. Tout le monde *dehors*. Un seul frein : l'eau que l'arbre a *bue*.",
+      "vo": "[tense] Une guirlande a lâché. Tout le monde dehors. Un seul frein : l'eau que l'arbre a bue.",
+      "voir": "Même salon, même seconde, le chrono tourne : la guirlande éteinte pend dans les branches du bas, le feu déjà au-dessus d'elle ; depuis le couloir, des silhouettes entières sortent, la porte du salon se referme derrière elles, la lueur orange passe dessous (étiquette « 18 ») ; à travers la porte aux rayons X, on file au tronc, où un filet d'eau vert monte. Aucun blessé, aucun allumage montré."
+    },
+    {
+      "id": "ouvre",
+      "hold": 0.4,
+      "text": "Alors… on l'ouvre.",
+      "vo": "[calm] Alors... on l'ouvre.",
+      "voAlt": [
+        "[calm] Alors... [short pause] on l'ouvre."
+      ],
+      "voir": "Sur « on », le sapin s'ouvre en cascade sur l'axe du tronc : le pied à eau descend, la surface de coupe se dégage, le tronc s'ouvre en long, une branche s'écarte, une aiguille géante se détache au bout. Le plan le plus soigné du film, sans feu."
+    },
+    {
+      "id": "eclate",
+      "hold": 0.2,
+      "text": "L'eau monte par les +canaux+ du bois, la branche, l'aiguille. Seule entrée : la *coupe* du tronc.",
+      "vo": "[conversational, curious] L'eau monte par les canaux du bois, la branche, l'aiguille. Seule entrée : la coupe du tronc.",
+      "voAlt": [
+        "[curious] L'eau monte par les canaux du bois, la branche, l'aiguille. Seule entrée : la coupe du tronc."
+      ],
+      "voir": "De trois quarts, on suit un filet d'eau vert dans l'éclaté : le pied à eau, les canaux du tronc ouvert en long (dans l'aubier, l'anneau clair sous l'écorce, jamais le centre), la branche, l'aiguille qui se remplit ; chaque pièce porte son étiquette quand elle est dite ; puis on redescend d'un trait jusqu'à la surface de coupe, disque de bois clair, isolée en gros plan sur son halo."
+    },
+    {
+      "id": "principe",
+      "text": "Avant de brûler, l'aiguille doit changer son eau en +vapeur+ : ça mange la chaleur. Sèche, moins de [10|dix] pour cent d'eau : plus de *frein*.",
+      "vo": "[curious] Avant de brûler, l'aiguille doit changer son eau en vapeur : ça mange la chaleur. Sèche, moins de dix pour cent d'eau : plus de frein.",
+      "voir": "Deux aiguilles géantes en coupe, l'une au-dessus de l'autre, face à la même chaleur orange : la première, pleine d'eau, souffle de la vapeur et reste verte ; la seconde, brune, n'a qu'un fond d'eau, qui disparaît, et elle rougit ; chiffre géant « < 10 % d'eau » dans la zone haute."
+    },
+    {
+      "id": "repos",
+      "text": "S'il ne boit plus, il sèche : décoré, *allumé*.",
+      "vo": "[warm, conversational] S'il ne boit plus, il sèche : décoré, allumé.",
+      "voAlt": [
+        "[curious] S'il ne boit plus, il sèche : décoré, allumé."
+      ],
+      "voir": "Le salon calme, jours et nuits en accéléré : le niveau du pied à eau ne baisse plus, le vert s'éteint dans le tronc aux rayons X, de bas en haut ; des aiguilles tombent sur le parquet, les boules brillent, la guirlande est toujours allumée."
+    },
+    {
+      "id": "seuil",
+      "act": "autopsie",
+      "text": "Pour garder le tien debout… +abonne-toi+, et regarde bien.",
+      "vo": "[conversational, curious] Pour garder le tien debout... abonne-toi, et regarde bien.",
+      "voir": "La caméra recule depuis la guirlande sans s'arrêter et découvre un deuxième sapin à côté du premier, dans un coin de salon d'essai : le vert circule dans l'un, rien dans l'autre ; sur le mot, le nom du compte s'allume et les chevrons #rail-seuil montrent le bouton ; le chrono reste, aucun panneau."
+    },
+    {
+      "id": "zero",
+      "hold": 0.15,
+      "text": "*Zéro*. Un vrai essai : deux *sapins*.",
+      "vo": "[firm, matter-of-fact] Zéro. Un vrai essai : deux sapins.",
+      "voir": "Les deux sapins côte à côte, même taille, même coin de salon d'essai, en contre-plongée ; le chrono part de zéro ; une petite flamme est déjà là, au même endroit dans chacun (ni source ni geste d'allumage) ; étiquettes XL « sec » à gauche, « arrosé » à droite."
+    },
+    {
+      "id": "reponse",
+      "hold": 0.3,
+      "text": "Le *sec* : [31|trente et une] secondes, *[7|sept] mégawatts*. L'+arrosé+ : la flamme lèche… et +s'éteint+.",
+      "vo": "[tense] Le sec : trente et une secondes, sept mégawatts. L'arrosé : la flamme lèche... et s'éteint.",
+      "voir": "Climax, les deux arbres dans le même cadre : à gauche le feu monte de branche en branche jusqu'à la cime, tout le cadre vire à l'orange, le chrono s'arrête sur 31 s, chiffre géant « 7 MW » ; puis la caméra glisse à droite, en grand sur les branches de l'arrosé : la flamme touche les aiguilles pleines d'eau, la vapeur sort, la flamme rapetisse et meurt sur « s'éteint », l'arbre passe au vert, encore éclairé par le brasier voisin."
+    },
+    {
+      "id": "chute",
+      "hold": 0.4,
+      "text": "Ton sapin peut avoir *soif* les pieds dans l'eau. Une fois à sec, sa coupe se *bouche*.",
+      "vo": "[firm, matter-of-fact] Ton sapin peut avoir soif les pieds dans l'eau. Une fois à sec, sa coupe se bouche.",
+      "voir": "Le pied plein d'eau en coupe, très grand, l'eau à ras bord : les filets verts butent sous le tronc et ne montent plus ; sur « bouche », la surface de coupe se ferme du bord vers le centre (un voile neutre, sans étiquette : la cause n'est pas tranchée) et le tronc s'éteint au-dessus ; le nom du compte s'allume."
+    },
+    {
+      "id": "comment",
+      "hold": 0.3,
+      "text": "Le tien ? Plie une aiguille. Cassante : *sors-le*. Sinon, l'eau au-dessus de la coupe. En +commentaire+ : elle plie… ou elle *casse* ?",
+      "vo": "[conversational, curious] Le tien ? [short pause] Plie une aiguille. Cassante : sors-le. Sinon, l'eau au-dessus de la coupe. [short pause] En commentaire : elle plie... ou elle casse ?",
+      "voAlt": [
+        "[curious] Le tien ? [short pause] Plie une aiguille. Cassante : sors-le. Sinon, l'eau au-dessus de la coupe. [short pause] En commentaire : elle plie... ou elle casse ?"
+      ],
+      "voir": "Une aiguille géante entre deux doigts : elle se rompt net, et l'arbre sec passe la porte, dehors ; puis l'arrosoir remplit le pied de l'autre, le niveau passe au-dessus d'un trait posé sur la coupe ; enfin les deux aiguilles côte à côte, pliée et cassée, et les chevrons du rail."
+    },
+    {
+      "id": "like",
+      "text": "Un +like+, et éteins ta *guirlande* avant de dormir.",
+      "vo": "[warm, conversational] Un like, [short pause] et éteins ta guirlande avant de dormir.",
+      "voAlt": [
+        "[firm, matter-of-fact] Un like, [short pause] et éteins ta guirlande avant de dormir."
+      ],
+      "voir": "Le salon la nuit, vide, le sapin intact dont la guirlande clignote encore ; elle s'éteint à la fin de la phrase ; chevrons vers le bouton like."
+    },
+    {
+      "id": "abo",
+      "hold": 0.2,
+      "text": "Prochain dossier : ta +chaise de bureau+, et le tube de *gaz* qui te porte.",
+      "vo": "[serious] Prochain dossier : [short pause] ta chaise de bureau, et le tube de gaz qui te porte.",
+      "voir": "panneau du prochain dossier : une chaise de bureau de trois quarts, son tube à gaz éclairé sous l'assise, sans éclat ni explosion ; chevrons « S'abonner pour l'ouvrir »."
+    },
+    {
+      "id": "boucle",
+      "text": "Ce soir, chez toi…",
+      "vo": "[calm] Ce soir, chez toi,",
+      "voir": "La caméra redescend au ras du parquet du salon et retrouve ton sapin, le feu dans le tiers bas : la dernière image est la première."
+    }
+  ],
+  "hookTitle": {
+    "lines": [
+      "Ton sapin :",
+      "*brasier* en 30 s"
+    ],
+    "until": 3.25
+  },
+  "cues": {
+    "choc": "accroche:feu",
+    "tobench": "ouvre-0.2",
+    "explode": "ouvre:ouvre",
+    "suis": "seuil:abonne",
+    "tozero": "zero-0.2",
+    "trigger": "reponse:éteint-0.05",
+    "toverdict": "chute-0.2",
+    "verdict": "chute:soif",
+    "tocta": "comment-0.16",
+    "toloop": "boucle-0.22",
+    "rewind": "boucle:soir"
+  },
+  "bedVolume": 0.8,
+  "sons": [
+    {
+      "id": "feu",
+      "reprend": "feu",
+      "image": "le feu dans l'arbre (accroche, réponse) ; bus fx, bas et court, jamais tenu fort sous la voix"
+    },
+    {
+      "id": "061-porte",
+      "reprend": "061-porte",
+      "image": "la porte du salon qu'on referme sur le feu (scène « porte »)"
+    },
+    {
+      "id": "082-eau-pied",
+      "image": "l'arrosoir remplit le pied du sapin (comment « l'eau au-dessus de la coupe »)",
+      "duree": 3,
+      "prompt": "Small watering can pouring a gentle stream of water into a half-full plastic Christmas tree stand, soft low gurgle, close-mic, quiet living room, isolated, no music"
+    },
+    {
+      "id": "082-flamme-meurt",
+      "image": "la flamme lèche les aiguilles humides et s'éteint (accroche « tout seul », réponse « s'éteint »)",
+      "duree": 2,
+      "prompt": "Small flame touching damp green fir needles, a faint soft sizzle of moisture, then the flame gently dying out to silence, close-mic, indoors, isolated, no music"
+    },
+    {
+      "id": "082-aiguille-casse",
+      "image": "l'aiguille sèche qui se rompt entre deux doigts (comment « casse »)",
+      "duree": 1,
+      "prompt": "One dry fir needle snapped between two fingers: a single tiny crisp dry woody snap, very close-mic, quiet room, isolated, no music"
+    }
+  ],
+  "sfx": [
+    {
+      "type": "space",
+      "mix": 0.14
+    },
+    {
+      "type": "sample",
+      "file": "amb-interieur-nuit.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -26,
+      "passe_bas": 2000,
+      "curve": [
+        [
+          0,
+          0.5
+        ],
+        [
+          "scene",
+          0.9
+        ],
+        [
+          "tobench",
+          0.5
+        ],
+        [
+          "explode",
+          0.6
+        ],
+        [
+          "tozero",
+          0.9
+        ],
+        [
+          "toverdict",
+          0.7
+        ],
+        [
+          "tocta",
+          0.6
+        ],
+        [
+          "toloop",
+          0.5
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "feu.wav",
+      "loop": true,
+      "from": 0,
+      "to": 3.27,
+      "offset": 0.8,
+      "fade": 0.04,
+      "gain": -21,
+      "passe_bas": 2500,
+      "curve": [
+        [
+          0,
+          0.55
+        ],
+        [
+          3.1,
+          1
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "bus": "main",
+      "file": "sig-dossier.wav",
+      "at": 0.02,
+      "dur": 1.2,
+      "fade": 0.7,
+      "gain": -16,
+      "passe_bas": 3500
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "082-flamme-meurt.wav",
+      "at": 5.4,
+      "dur": 1.2,
+      "fade": 0.6,
+      "gain": -14,
+      "passe_bas": 4000
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "feu.wav",
+      "at": 7.95,
+      "dur": 1.6,
+      "fade": 0.8,
+      "gain": -22,
+      "passe_bas": 2800
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "061-porte.wav",
+      "at": 10.02,
+      "gain": -5,
+      "passe_bas": 4000
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "doux-aspire.wav",
+      "at": "ouvre-0.75",
+      "to": "ouvre-0.04",
+      "gain": -20
+    },
+    {
+      "type": "hush",
+      "from": "ouvre",
+      "to": "ouvre$+0.02",
+      "depth": -90
+    },
+    {
+      "type": "sample",
+      "bus": "main",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.16",
+      "dur": 0.3,
+      "gain": -8,
+      "passe_bas": 3000
+    },
+    {
+      "type": "sample",
+      "bus": "main",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.38",
+      "offset": 1.75,
+      "dur": 0.55,
+      "fade": 0.2,
+      "gain": -6,
+      "passe_bas": 3000
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "doux-bulles.wav",
+      "at": 15,
+      "to": 17,
+      "fade": 0.5,
+      "gain": -20
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "doux-pssh.wav",
+      "at": 23.25,
+      "gain": -20
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "feu.wav",
+      "at": 24.4,
+      "offset": 0.8,
+      "dur": 2.2,
+      "fade": 1,
+      "gain": -27,
+      "passe_bas": 2500
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "doux-toc-grave.wav",
+      "at": "tozero",
+      "gain": -16
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "feu.wav",
+      "at": 36.38,
+      "dur": 1.5,
+      "fade": 0.8,
+      "gain": -21,
+      "passe_bas": 2800
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "feu.wav",
+      "at": 38.53,
+      "dur": 1.1,
+      "fade": 0.7,
+      "gain": -16,
+      "passe_bas": 3000
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "082-flamme-meurt.wav",
+      "at": 41.24,
+      "dur": 1.3,
+      "fade": 0.7,
+      "gain": -13,
+      "passe_bas": 4000
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "doux-toc.wav",
+      "at": 45.58,
+      "gain": -16
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "082-aiguille-casse.wav",
+      "at": 47.52,
+      "gain": -6,
+      "passe_bas": 4500
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "082-eau-pied.wav",
+      "at": 49.43,
+      "dur": 1.3,
+      "fade": 0.5,
+      "gain": -14,
+      "passe_bas": 3500
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "feu.wav",
+      "loop": true,
+      "from": "toloop",
+      "offset": 0.8,
+      "fade": 0.3,
+      "gain": -24,
+      "passe_bas": 2500
+    },
+    {
+      "type": "sample",
+      "bus": "main",
+      "file": "sig-boucle.wav",
+      "at": "boucle$+0.05",
+      "offset": 1.3,
+      "gain": -19,
+      "passe_bas": 2000
+    }
+  ],
+  "ton": "lowshelf=f=160:g=2:t=s:w=0.7,highshelf=f=3000:g=-7:t=s:w=0.7,lowpass=f=8500:p=2"
+}
