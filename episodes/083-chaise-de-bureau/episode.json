@@ -1,0 +1,374 @@
+{
+  "id": "083",
+  "serie": "dossier",
+  "slug": "chaise-de-bureau",
+  "title": "La chaise de bureau",
+  "hookTitle": [
+    "Ta chaise peut",
+    "*exploser* ?"
+  ],
+  "fps": 30,
+  "lead": 0.2,
+  "tail": 0.45,
+  "voice": {
+    "name": "Eric",
+    "voiceId": "9osbeK6KzhDRV0yX4rTq",
+    "model": "eleven_v4_turbo",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "speed": 1,
+    "seed": 21,
+    "language": "fr"
+  },
+  "cover": {
+    "at": "eclate$",
+    "title": [
+      "Ta chaise",
+      "descend seule ?"
+    ],
+    "cam": {
+      "tx": 0,
+      "ty": 8,
+      "tz": 0,
+      "d": 120,
+      "az": -40,
+      "el": 14,
+      "shift": -430,
+      "side": 0,
+      "fov": 28,
+      "roll": 0
+    }
+  },
+  "post": {
+    "keyword": "Chaise de bureau",
+    "caption": "Chaise de bureau ou chaise de gamer qui descend toute seule : sous ton assise, un tube de gaz sous pression, le vérin, porte tout ton poids. Ce soir, assieds-toi et ne touche plus à la manette. La tienne : elle tient… ou elle descend ?",
+    "hashtags": [
+      "#chaisedebureau",
+      "#chaisegamer",
+      "#setupgaming",
+      "#teletravail",
+      "#verin"
+    ],
+    "pinned": "Ce tube a sa propre norme européenne, EN 16955, avec des essais de résistance. Ta chaise, ce soir : elle tient… ou elle descend ?",
+    "instagram": {
+      "caption": "Tu es assis sur un tube de gaz sous pression. Et parfois, il descend tout seul.\n\nDossier 083 : la chaise de bureau, ouverte. Sous l'assise, un vérin à gaz. Dedans, un piston sépare le gaz en deux chambres, et une valve, commandée par la manette, les fait communiquer ou les isole. Sa tige, d'environ un centimètre, est fixée tout en bas, dans le pied : c'est le tube qui monte et qui descend, avec toi.\n\nLe bon réflexe : si elle descend sans que tu touches la manette, n'ouvre jamais le vérin. Il est sous pression.\n\nLa tienne : elle tient… ou elle descend ?",
+      "hashtags": [
+        "#chaisedebureau",
+        "#chaisegamer",
+        "#setupgaming",
+        "#teletravail",
+        "#verin"
+      ]
+    },
+    "youtube": {
+      "title": "Ta chaise de bureau descend toute seule ? Ce qui se passe dans le tube de gaz",
+      "description": "Dossier 083 — chaise de bureau ou chaise de gamer qui descend toute seule : ce qui se passe dans le vérin à gaz, le tube sous pression qui porte ton poids. Le tube est emmanché sous l'assise ; la tige, d'environ un centimètre, est fixée au fond du pied et ne monte pas. Un piston sépare le gaz en deux chambres ; la manette ouvre une valve qui les relie. À pression égale, la tige prend de la place sur la face du bas, donc le gaz pousse plus fort vers le haut : environ 35 kilos sur une colonne courante, assez pour remonter un siège vide. Valve fermée, le gaz du haut est prisonnier et te porte. Quand un joint ou la valve s'use, il passe d'une chambre à l'autre et l'assise descend. Et l'explosion ? Quelques accidents rapportés par la presse, sans enquête publique ni statistique que nous ayons trouvées : très rare, d'après ce qu'on en sait. N'ouvre jamais un vérin, il est sous pression. La scène est un scénario reconstitué. Sources : brevets US6234461B1, US3711054A et US4580749, norme EN 16955:2017 (présentation DIN Media), Wikipédia (Gas spring, Gasdruckfeder).\n\nTechniciens : qu'est-ce qu'on a simplifié ? Et toi : ta chaise tient… ou elle descend ?",
+      "hashtags": [
+        "#shorts",
+        "#chaisedebureau",
+        "#chaisegamer",
+        "#setupgaming",
+        "#teletravail"
+      ]
+    }
+  },
+  "sources": [
+    "La scène (quelqu'un à son bureau, le siège qui descend sans qu'il touche la manette) est un scénario ; le chrono est mis en scène, aucune durée réelle de descente n'est sourcée.",
+    "Le siège repose sur un vérin, un tube de gaz sous pression — brevet US 4 580 749 [P] ; Wikipédia EN Gas spring et DE Gasdruckfeder [S]",
+    "Le tube est emmanché sous l'assise, la tige est fixée au fond du pied : tige et piston ne montent pas, c'est le tube et l'assise qui montent — brevets US 6 234 461 B1 et US 3 711 054 A [P]. « Jamais » : dans ce montage, celui que le film montre.",
+    "Le piston coupe le tube en deux chambres ; la valve, en haut, est ouverte par la manette et relie les deux chambres ; fermée, le gaz du haut est prisonnier et porte la personne — brevet US 6 234 461 B1 [P]",
+    "Une tige d'environ un centimètre (ordre de grandeur) — 10 mm sur les ressorts à gaz bloquables industriels du catalogue Suspa et de Tecview ; aucune fiche de colonne de chaise lue [O]",
+    "À pression égale, la tige prend de la place sur la face du bas, donc le gaz pousse plus fort vers le haut — Wikipédia EN Gas spring [S]",
+    "Poussée d'environ 35 kilos (ordre de grandeur : 350 à 400 N, soit 35 à 40 kg) — Horizon Gas Spring vu par recherche, une annonce vendeur classe 4 à 400 N ; l'image montre une poussée sur l'assise vide, pas une charge maximale [O]",
+    "Une fuite interne (joint du piston ou valve) laisse passer le gaz d'une chambre à l'autre et le siège descend ; le gaz reste alors dans le tube — déduction du schéma du brevet US 6 234 461 B1 [P] et affaissement par usure, Wikipédia EN [S]. Une fuite vers l'extérieur existe aussi : le film montre la fuite interne.",
+    "Des accidents ont été rapportés (Chine, 2009 et 2010) — TechCrunch et Gizmodo du 20/02/2009, Searchina du 14/05/2010 : récits de presse, sans enquête publique trouvée [S]",
+    "« Très rare » : aucune statistique trouvée ; appréciation tirée du petit nombre de récits et de l'absence de rappel officiel trouvé pour un vérin de chaise qui éclate [O]",
+    "« Ne l'ouvre jamais » : un ressort à gaz ne doit pas être ouvert par un profane — Wikipédia DE Gasdruckfeder [S]",
+    "Épinglé : norme EN 16955:2017, essais de résistance et de durabilité du tube des vérins de sièges — DIN Media [P]",
+    "Aucun chiffre de pression n'est dit : les sources ne concordent pas."
+  ],
+  "beats": [
+    {
+      "id": "accroche",
+      "text": "Tu es assis sur un tube de *gaz*. Et ta chaise descend… *toute seule*.",
+      "vo": "[tense] Tu es assis sur un tube de gaz. Et ta chaise descend... toute seule.",
+      "voAlt": [
+        "[firm, matter-of-fact] Tu es assis sur un tube de gaz. Et ta chaise descend... toute seule."
+      ],
+      "voir": "Caméra au ras du parquet, sous la chaise de gamer : les branches et une roulette énormes au premier plan, la colonne au centre, éclairée, le tube clair qui s'enfonce dans le pied dès l'image 1 (l'assise descend avec lui, la main est loin de la manette) ; colonne et pied éclairés sous le titre-choc (y 790 à 1160) ; au-dessus, l'assise et quelqu'un en entier, assis à son bureau, visage hors des lettres du titre, écran allumé derrière, sapin de Noël dans la pièce."
+    },
+    {
+      "id": "promesse",
+      "hold": 0.3,
+      "text": "Sous pression, il porte tout ton poids. Peut-il *exploser* sous toi ?",
+      "vo": "[firm, matter-of-fact] Sous pression, il porte tout ton poids. [short pause] Peut-il exploser sous toi ?",
+      "voir": "La caméra monte le long de la colonne sans coupe ; elle passe aux rayons X : le tube seul entre le pied et la silhouette assise, l'assise pèse dessus ; dedans, le gaz en points serrés, qui rougit sous l'assise sur « exploser »."
+    },
+    {
+      "id": "scene",
+      "hold": 0.3,
+      "text": "Tu n'as rien touché. Le bureau monte vers ton menton. Qu'est-ce qui *lâche* ?",
+      "vo": "[tense] Tu n'as rien touché. Le bureau monte vers ton menton. Qu'est-ce qui lâche ?",
+      "voir": "Même pièce, même seconde, de profil : la main sur la souris, la manette libre sous l'assise ; la caméra descend avec le siège, le plateau du bureau monte dans le cadre vers le menton ; elle finit sur la colonne, le tube qui rentre dans le pied."
+    },
+    {
+      "id": "ouvre",
+      "hold": 0.4,
+      "text": "Alors… on l'ouvre.",
+      "vo": "[calm] Alors... on l'ouvre.",
+      "voAlt": [
+        "[calm] Alors... [short pause] on l'ouvre."
+      ],
+      "voir": "La colonne sort de la chaise et s'éclate en cascade sur son axe vertical, de haut en bas : assise, manette, valve, tube, piston, tige, bague de guidage, pied à cinq branches."
+    },
+    {
+      "id": "eclate",
+      "hold": 0.3,
+      "text": "Un +piston+ coupe le gaz en deux. Sa tige, environ un centimètre, est fixée en bas. Le tube, lui, monte… avec *toi*.",
+      "vo": "[conversational, curious] Un piston coupe le gaz en deux. Sa tige, environ un centimètre, est fixée en bas. Le tube, lui, monte... avec toi.",
+      "voAlt": [
+        "[curious] Un piston coupe le gaz en deux. Sa tige, environ un centimètre, est fixée en bas. Le tube, lui, monte... avec toi."
+      ],
+      "voir": "Le tube en coupe, de trois quarts : le gaz en points, le piston net au milieu, une chambre en haut, une en bas ; on suit la tige (chiffre géant « 1 cm ») jusqu'à son attache au fond du pied ; puis tige et piston restent immobiles pendant que le tube et l'assise coulissent autour d'eux."
+    },
+    {
+      "id": "principe",
+      "text": "La tige prend de la place en bas. À pression égale, le gaz pousse plus vers le +haut+. Environ [35|trente-cinq] kilos.",
+      "vo": "[curious] La tige prend de la place en bas. [short pause] À pression égale, le gaz pousse plus vers le haut. Environ trente-cinq kilos.",
+      "voir": "La coupe en grand, siège vide : la valve s'ouvre en haut, en bas, la tige occupe le centre et prend sa place au gaz ; les points se répartissent, même densité dans les deux chambres ; la flèche du haut dépasse celle du bas et le tube remonte ; chiffre géant « ≈ 30 kg ».",
+      "hold": 0.3
+    },
+    {
+      "id": "repos",
+      "text": "Manette lâchée, une valve +enferme+ le gaz du haut. Il te porte.",
+      "vo": "[warm, conversational] Manette lâchée, une valve enferme le gaz du haut. Il te porte.",
+      "voAlt": [
+        "[curious] Manette lâchée, une valve enferme le gaz du haut. Il te porte."
+      ],
+      "voir": "En coupe : le pointeau de la valve remonte et ferme, la chambre du haut se tasse et se serre sous le poids, l'assise fait un léger ressort ; la caméra glisse jusqu'au bord du piston, où le joint frotte contre le tube."
+    },
+    {
+      "id": "seuil",
+      "act": "autopsie",
+      "text": "Pour voir par où il file… +abonne-toi+, ça descend déjà.",
+      "vo": "[conversational, curious] Pour voir par où il file... abonne-toi, ça descend déjà.",
+      "voir": "Sans coupe ni panneau : la caméra file le long du joint du piston, les points de gaz s'y pressent, le tube commence à descendre ; le chrono reste ; sur le mot, le nom du compte s'allume et les chevrons #rail-seuil montrent le bouton."
+    },
+    {
+      "id": "zero",
+      "hold": 0.2,
+      "text": "*Zéro*. Manette immobile. Un joint est *usé*.",
+      "vo": "[firm, matter-of-fact] Zéro. Manette immobile. Un joint est usé.",
+      "voir": "Manette immobile et valve fermée en haut du cadre ; on plonge sur le piston : un jour s'ouvre au bord du joint, un premier filet de points passe, en signal."
+    },
+    {
+      "id": "reponse",
+      "hold": 0.6,
+      "text": "Le gaz contourne le piston. En haut, la pression baisse. Ton poids gagne. Tu *descends*.",
+      "vo": "[tense] Le gaz contourne le piston. En haut, la pression baisse. Ton poids gagne. Tu descends.",
+      "voir": "Le climax, en grand et en coupe : le gaz coule par le joint d'une chambre à l'autre, le haut s'éclaircit, le bas se serre, les deux flèches s'égalisent presque ; le tube glisse d'un coup autour du piston immobile, l'assise et la personne descendent avec lui jusqu'en bas."
+    },
+    {
+      "id": "chute",
+      "hold": 0.4,
+      "text": "Rien ne s'est *vidé*. Le gaz a changé de +côté+.",
+      "vo": "[firm, matter-of-fact] Rien ne s'est vidé. Le gaz a changé de côté.",
+      "voir": "Le tube entier en coupe, siège en bas, plus rien ne bouge : aucun point dehors, tous les points sont passés sous le piston ; le vert s'allume."
+    },
+    {
+      "id": "comment",
+      "hold": 0.3,
+      "text": "Exploser ? C'est +très rare+ : quelques accidents rapportés. Ne l'ouvre jamais. En +commentaire+ : manette lâchée, ta chaise tient… ou elle *descend* ?",
+      "vo": "[conversational, curious] Exploser ? [short pause] C'est très rare : quelques accidents rapportés. Ne l'ouvre jamais. [short pause] En commentaire : manette lâchée, ta chaise tient... ou elle descend ?",
+      "voAlt": [
+        "[curious] Exploser ? [short pause] C'est très rare : quelques accidents rapportés. Ne l'ouvre jamais. [short pause] En commentaire : manette lâchée, ta chaise tient... ou elle descend ?"
+      ],
+      "voir": "Le tube se referme, plein et intact, et reprend sa place sous l'assise ; aucune explosion montrée ; la personne assise, de profil, la main quitte la manette, un repère fin à hauteur d'assise : le siège reste dessus, sans qu'on voie la suite."
+    },
+    {
+      "id": "like",
+      "text": "+Like+ : pour celui qui voudrait l'ouvrir.",
+      "vo": "[warm, conversational] Like : [short pause] pour celui qui voudrait l'ouvrir.",
+      "voAlt": [
+        "[firm, matter-of-fact] Like : [short pause] pour celui qui voudrait l'ouvrir."
+      ],
+      "voir": "La chaise retournée au sol, un tournevis posé à côté ; une main, avec son bras et son corps, repousse l'outil et remet la chaise sur ses roulettes. Aucun geste de démontage."
+    },
+    {
+      "id": "abo",
+      "hold": 0.2,
+      "text": "Prochain dossier : ta voiture qui démarre dans la rue, alors que ta *clé* dort dans l'entrée.",
+      "vo": "[serious] Prochain dossier : [short pause] ta voiture qui démarre dans la rue, alors que ta clé dort dans l'entrée.",
+      "voir": "Panneau du prochain dossier : la rue la nuit, les phares d'une voiture vide de face s'allument ; au premier plan, la clé posée dans l'entrée ; « S'abonner pour l'ouvrir » et ses chevrons. Ne rien montrer du procédé (réponse du 084)."
+    },
+    {
+      "id": "boucle",
+      "text": "Et toi, pendant ce temps…",
+      "vo": "[calm] Et toi, pendant ce temps,",
+      "voir": "De la fenêtre sur la rue, la caméra recule dans la pièce et redescend au ras du parquet, sous la chaise : le tube, le pied, la personne assise. Dernière image = première image."
+    }
+  ],
+  "cues": {
+    "choc": "accroche:gaz",
+    "tobench": "ouvre:on-0.14",
+    "explode": "ouvre:on",
+    "suis": "seuil:abonne",
+    "tozero": "zero-0.12",
+    "trigger": "reponse:descends-0.05",
+    "toverdict": "chute-0.12",
+    "verdict": "chute:vidé",
+    "tocta": "comment-0.12",
+    "toloop": "boucle-0.12",
+    "rewind": "boucle:pendant"
+  },
+  "bedVolume": 0.8,
+  "sons": [
+    {
+      "id": "083-siege-descend",
+      "image": "le tube s'enfonce dans le pied, l'assise descend toute seule (accroche « descend », scène « monte », réponse « descends »)",
+      "duree": 3,
+      "prompt": "Office chair gas lift slowly sinking under a seated person: soft smooth sliding of a steel tube in a plastic guide sleeve, faint low air sigh, close distance, quiet room, isolated, no music"
+    },
+    {
+      "id": "083-assise-grince",
+      "image": "le poids se tasse dans l'assise en similicuir (promesse « poids », repos « porte »)",
+      "duree": 1.5,
+      "prompt": "Person settling into a padded faux-leather gaming chair: soft leather creak and gentle foam compression, close-mic, quiet bedroom, isolated, no music"
+    },
+    {
+      "id": "083-manette-valve",
+      "image": "la manette relâchée, la valve se ferme (repos « lâchée », commentaire « lâchée »)",
+      "duree": 1,
+      "prompt": "Office chair height lever released: one short soft plastic and metal click of the lever returning, tiny muffled valve tick inside the column, close-mic, dry, isolated, no music"
+    },
+    {
+      "id": "083-gaz-faufile",
+      "image": "le gaz passe au bord du joint du piston, à l'intérieur du tube (zéro « usé », réponse « contourne »)",
+      "duree": 3,
+      "prompt": "Gas slowly seeping past a worn rubber seal inside a closed steel cylinder: very soft muffled low airy whisper, no sharp hiss, contact-mic feel, isolated, no music"
+    },
+    {
+      "id": "083-butee-basse",
+      "image": "le siège arrive en bas de sa course (fin de la réponse)",
+      "duree": 1,
+      "prompt": "Office chair seat reaching the bottom of its travel: one soft padded thud with a slight plastic rattle of the base, close distance, wooden floor, isolated, no music"
+    }
+  ],
+  "sfx": [
+    {
+      "type": "space",
+      "mix": 0.18
+    },
+    {
+      "type": "sample",
+      "file": "amb-tension.wav",
+      "loop": true,
+      "from": 0,
+      "gain": -16,
+      "curve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          "explode",
+          0.5
+        ],
+        [
+          "tozero",
+          0.9
+        ],
+        [
+          "trigger",
+          1
+        ],
+        [
+          "toverdict",
+          0.45
+        ],
+        [
+          "tocta",
+          0.4
+        ],
+        [
+          "rewind",
+          0.8
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "sig-dossier.wav",
+      "at": 0.02,
+      "gain": -8,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "aspiration.wav",
+      "at": "ouvre-0.7",
+      "to": "ouvre-0.04",
+      "offset": 0.6,
+      "gain": -18
+    },
+    {
+      "type": "hush",
+      "from": "ouvre",
+      "to": "ouvre$+0.02",
+      "depth": -90
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.16",
+      "dur": 0.3,
+      "gain": -5,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "at": "ouvre$+0.38",
+      "offset": 1.75,
+      "gain": -2,
+      "bus": "main",
+      "dur": 0.55,
+      "fade": 0.2
+    },
+    {
+      "type": "sample",
+      "file": "riser.wav",
+      "at": "tozero-2",
+      "to": "tozero",
+      "offset": 1.5,
+      "gain": -22
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "tozero",
+      "gain": -17,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "impact-lourd.wav",
+      "at": "trigger",
+      "gain": -15,
+      "bus": "main"
+    },
+    {
+      "type": "sample",
+      "file": "impact-sec.wav",
+      "at": "verdict",
+      "gain": -15
+    },
+    {
+      "type": "sample",
+      "file": "sig-boucle.wav",
+      "at": "rewind",
+      "gain": -8,
+      "offset": 0.6
+    }
+  ]
+}
