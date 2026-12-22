@@ -1,0 +1,359 @@
+{
+ "id": "E08",
+ "slug": "detendeur-de-gaz",
+ "serie": "eclate",
+ "title": "Le détendeur de gaz",
+ "fps": 30,
+ "duration": 22,
+ "//": "MODÈLE (kit/template-eclate, 18/12) — tout ce qui est écrit ici décrit la petite vanne de démonstration et se remplace. Le pas à pas : docs/chaine-eclate.md ; les règles : docs/recette-eclate.md. Les instants sont en secondes ; le film est une boucle (l'image N est l'image 0). Un instant peut aussi se lire sur un événement de l'animation (« nom[.fin|.debut][:pièce][±s] », la liste : son/plan-son.md après un premier montage) ou, une fois la voix enregistrée, sur la voix (« voix:<premiers mots>[#n][±s] »).",
+ "textes": {
+  "//": "La légende du schéma (recette → « Les textes »). Avant la voix, les instants se lisent sur l'animation (secondes ou événements) ; après, chaque `at`, `from`, `in` passe en « voix:<premiers mots> » : la ligne arrive quand Eric la dit. *mot* = signal (chaud, pression, ce qui inquiète) ; +mot+ = veille (froid, ce qui passe, ce qui est normal) ; un mot en couleur par ligne au plus. Une ligne = 790 px au plus, cinq ou six mots, 1 s à l'écran au moins (la réponse 2 s).",
+  "hook": {
+   "kicker": "Dans ta maison",
+   "lines": [
+    "Ce bloc",
+    "*fuit* ?"
+   ],
+   "sub": {
+    "at": 1.3,
+    "text": "Voilà comment il marche."
+   },
+   "out": 3.25,
+   "in": 20.55
+  },
+  "blocs": [
+   {
+    "id": "carte",
+    "titre": "Le détendeur de gaz",
+    "from": 3.3,
+    "to": 5.85,
+    "liste": [
+     {
+      "n": 1,
+      "nom": "Ressort",
+      "at": 3.44,
+      "ancre": "ressort",
+      "decal": [
+       -160,
+       -120
+      ]
+     },
+     {
+      "n": 2,
+      "nom": "Clapet",
+      "at": 4.14,
+      "ancre": "clapet",
+      "decal": [
+       -170,
+       60
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ressort",
+    "n": 1,
+    "kicker": "Le ressort",
+    "from": "coupe+0.1",
+    "to": "flux_arrive.fin+0.4",
+    "repere": {
+     "ancre": "ressort",
+     "decal": [
+      -170,
+      -160
+     ]
+    },
+    "phrases": [
+     {
+      "at": "coupe+0.2",
+      "text": "Il plaque le clapet."
+     }
+    ]
+   },
+   {
+    "id": "clapet",
+    "n": 2,
+    "kicker": "Le clapet",
+    "from": "flux_arrive.fin+0.5",
+    "to": "clapet_se_ferme.fin+0.8",
+    "repere": {
+     "ancre": "clapet",
+     "decal": [
+      -150,
+      200
+     ]
+    },
+    "phrases": [
+     {
+      "at": "flux_arrive.fin+0.6",
+      "text": "Le fluide le *pousse*."
+     },
+     {
+      "at": "clapet_se_ferme-0.3",
+      "text": "Le ressort le +referme+."
+     }
+    ]
+   },
+   {
+    "id": "reponse",
+    "reponse": true,
+    "kicker": "Quand ça coule",
+    "lines": [
+     "Cette fuite,",
+     "c'est +normal+."
+    ],
+    "sub": {
+     "at": 17.4,
+     "text": "La phrase qui le prouve."
+    },
+    "from": 15.6,
+    "to": 19.3
+   }
+  ]
+ },
+ "voix": {
+  "//": "Eric dit les lignes de l'écran, en UNE requête (recette → « La voix »). `npm run eclate -- E08 voix` chiffre ; rien ne s'enregistre sans --budget, et --budget seulement après le oui de Merwan (un lot : `eclate -- lot E02 E03…`, un seul message). Une balise par ligne, jamais au milieu. La dernière ligne redit le début de l'accroche et finit par une virgule : la boucle. tranches : { dit } suffit (la tranche est trouvée dans la prise, coupée dans le silence le plus calme, et posée à la suite de la précédente) ; + pose (secondes ou événement) pour la poser ailleurs ; + mot + sur pour qu'un mot tombe sur un événement ; tempo ≤ 1,12 pour la resserrer. `eclate -- E08 tranches` montre où tombe chacune.",
+  "eric": {
+   "voiceId": "9osbeK6KzhDRV0yX4rTq",
+   "model": "eleven_v4_turbo",
+   "stability": 0.4,
+   "similarity": 0.8,
+   "speed": 1,
+   "seed": 21,
+   "language": "fr"
+  },
+  "texte": [
+   "[curious] Ce bloc fuit ? Voilà comment il marche.",
+   "[conversational, curious] Le ressort plaque le clapet.",
+   "Le fluide le pousse... le ressort le referme.",
+   "[firm, matter-of-fact] Cette fuite, c'est normal. La phrase qui le prouve.",
+   "[calm] Dans ta maison,"
+  ],
+  "prise": "audio/voix.mp3",
+  "alignement": "audio/voix.json",
+  "tranches": [
+   {
+    "dit": "Ce bloc fuit ? Voilà comment il marche."
+   },
+   {
+    "dit": "Le ressort plaque le clapet.",
+    "pose": "coupe+0.2"
+   },
+   {
+    "dit": "Le fluide le pousse...",
+    "pose": "flux_arrive.fin+0.6"
+   },
+   {
+    "dit": "le ressort le referme.",
+    "mot": "referme",
+    "sur": "clapet_se_ferme"
+   },
+   {
+    "dit": "Cette fuite, c'est normal. La phrase qui le prouve.",
+    "pose": 15.6
+   },
+   {
+    "dit": "Dans ta maison,",
+    "pose": 20.45
+   }
+  ],
+  "mix": {
+   "sons_db": -4,
+   "seuil": 0.03,
+   "ratio": 3,
+   "attaque": 15,
+   "relache": 300,
+   "lufs": -14,
+   "crete": -1.8
+  }
+ },
+ "t": {
+  "//": "Les instants (s) que lit blender/eclate.py : cut et uncut (la coupe en quart) sont obligatoires ; une fenêtre [début, fin] par organe nommé.",
+  "cut": 5.9,
+  "ressort": [
+   6.2,
+   8.4
+  ],
+  "clapet": [
+   8.4,
+   13.6
+  ],
+  "uncut": 19.4
+ },
+ "coupe": {
+  "//": "La coupe en quart (npm run eclate -- E08 coupe écrit sculta/dos.sculta et avant.sculta, puis les .glb) : on retire y < 0 et z > z, et (si x n'est pas null) y < 0 et x > x, en cm. coques : les pièces que la coupe ouvre ; les autres restent entières dans la coupe. taille : le côté des boîtes de coupe (cm), plus grand que l'objet.",
+  "z": 0,
+  "x": null,
+  "taille": 20,
+  "coques": [
+   "corps",
+   "chapeau"
+  ]
+ },
+ "sources": [],
+ "//sources": "Une ligne par fait que dit l'écran ou la voix, avec sa source (docs/faits/E08-*.md), et ce que l'image agrandit ou reconstitue. `check` en demande trois au moins.",
+ "post": {
+  "keyword": "le mot que les gens cherchent",
+  "caption": "Le mot cherché : ce que la vidéo montre, en une phrase.\n\nLa question fermée, à deux camps ?",
+  "hashtags": [
+   "#objet",
+   "#metier",
+   "#passionnes",
+   "#objet2",
+   "#metier2"
+  ],
+  "pinned": "Un geste vrai et utile, puis la question (150 caractères au plus).",
+  "youtubeTitle": "Le mot cherché : ce qu'on voit, ouvert en 3D #shorts"
+ },
+ "loudness": -27.2,
+ "habillage": "textes",
+ "crete_vraie": -3,
+ "ton": "lowshelf=f=160:g=2:t=s:w=0.7,highshelf=f=3000:g=-7:t=s:w=0.7,lowpass=f=8500:p=2",
+ "//son": "18/12 : son simple et agréable — un petit son par geste (famille « doux »), pas de souffle (« on dirait du souffle dans le micro »), rien de plus que ce qu'il faut ; un fond musical très bas. Chaque son se pose sur un événement de l'animation (ev), jamais à l'oreille : recette → « Le son d'un éclaté ».",
+ "fond": {
+  "id": "fond-doux-22s",
+  "db": -31,
+  "raison": "notre musique (scripts/musique-fond.mjs) : très bas, pour que le film ne sonne pas vide entre les gestes"
+ },
+ "sons": [
+  {
+   "ev": "devissage",
+   "id": "doux-cliquet",
+   "db": -15,
+   "cale": "debut",
+   "par_piece": {
+    "chapeau": {
+     "demi_tons": -2
+    }
+   },
+   "raison": "le chapeau se dévisse : un petit cliquetis"
+  },
+  {
+   "ev": "ressort_libere",
+   "piece": "ressort_clapet",
+   "id": "doux-ressort",
+   "db": -17,
+   "raison": "le ressort, libéré, rebondit"
+  },
+  {
+   "ev": "pose",
+   "piece": [
+    "clapet",
+    "ressort_clapet"
+   ],
+   "id": "doux-tic",
+   "db": -17,
+   "raison": "chaque petite pièce se pose à sa place"
+  },
+  {
+   "ev": "filet_reprend",
+   "id": "doux-cliquet",
+   "db": -18,
+   "cale": "debut",
+   "par_piece": {
+    "chapeau": {
+     "demi_tons": -1
+    }
+   },
+   "raison": "il se revisse"
+  },
+  {
+   "ev": "serre",
+   "id": "doux-toc",
+   "db": -13,
+   "raison": "vissé à fond : toc"
+  },
+  {
+   "ev": "coupe",
+   "id": "doux-decoupe",
+   "db": -9,
+   "raison": "la coupe s'ouvre"
+  },
+  {
+   "ev": "flux_arrive",
+   "id": "doux-bulles",
+   "db": -17,
+   "cale": "debut",
+   "jusqua": "clapet_se_ferme",
+   "enveloppe": [
+    [
+     ".",
+     -18
+    ],
+    [
+     "+0.35",
+     0
+    ]
+   ],
+   "fondu_ms": 120,
+   "raison": "le fluide entre et court, comme à l'image"
+  },
+  {
+   "ev": "clapet_s_ouvre",
+   "id": "doux-tic",
+   "db": -16,
+   "demi_tons": -2,
+   "raison": "le fluide pousse le clapet"
+  },
+  {
+   "ev": "clapet_se_ferme",
+   "id": "doux-toc",
+   "db": -11,
+   "demi_tons": -1,
+   "at": "fin",
+   "raison": "le ressort le plaque sur son siège : contact"
+  },
+  {
+   "ev": "coupe_refermee",
+   "at": "fin",
+   "id": "063-cassette",
+   "extrait": [
+    1.106,
+    1.31
+   ],
+   "demi_tons": -2,
+   "db": -10,
+   "raison": "il se pose : laiton contre laiton, l'objet est de nouveau entier"
+  },
+  {
+   "ev": "lieu_revient",
+   "id": "amb-interieur-nuit",
+   "extrait": [
+    1,
+    5
+   ],
+   "cale": "debut",
+   "jusqua": "lieu_s_efface.fin+D",
+   "enveloppe": [
+    [
+     ".",
+     -40
+    ],
+    [
+     ".fin",
+     0
+    ],
+    [
+     "lieu_s_efface+D",
+     0
+    ],
+    [
+     "lieu_s_efface.fin+D",
+     -40
+    ]
+   ],
+   "db": -18,
+   "passe_haut": 150,
+   "fondu_ms": 40,
+   "raison": "le lieu revient puis s'efface : son air monte et retombe avec lui, à travers la boucle"
+  }
+ ],
+ "cover": {
+  "//": "La couverture (npm run eclate -- E08 cover) : le titre est une promesse avec un enjeu, jamais le seul nom de l'objet ; précis (l'objet que tout le monde connaît), le mot cherché, *mot* en signal ; jugé à la taille de la grille sur une planche de candidates.",
+  "at": 3.8,
+  "title": [
+   "Ton objet",
+   "*fuit* ?"
+  ]
+ }
+}
