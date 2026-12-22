@@ -1,0 +1,808 @@
+{
+  "id": "080",
+  "serie": "dossier",
+  "slug": "porte-lave-linge",
+  "title": "Porte du lave-linge",
+  "fps": 30,
+  "lead": 0.2,
+  "tail": 0.45,
+  "voice": {
+    "name": "Eric",
+    "voiceId": "9osbeK6KzhDRV0yX4rTq",
+    "model": "eleven_v4_turbo",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "speed": 1,
+    "seed": 21,
+    "language": "fr"
+  },
+  "cover": {
+    "at": "scene:fort",
+    "title": [
+      "Porte bloquée",
+      "en plein essorage"
+    ],
+    "cam": {
+      "tx": 12,
+      "ty": 44,
+      "tz": 42,
+      "d": 215,
+      "az": -26,
+      "el": -2,
+      "fov": 39,
+      "shift": -430,
+      "side": 0,
+      "roll": 0
+    }
+  },
+  "post": {
+    "keyword": "Porte de machine à laver bloquée",
+    "caption": "Porte de machine à laver bloquée : ton enfant tire dessus en plein essorage, et derrière, ça tourne à mille tours par minute. La tienne : elle s'ouvre tout de suite… ou elle te fait attendre ?",
+    "hashtags": [
+      "#machinealaver",
+      "#lavelinge",
+      "#electromenager",
+      "#reparateur",
+      "#buanderie"
+    ],
+    "pinned": "Texas Instruments a breveté un verrou de ce type dans les années 70. La tienne : elle s'ouvre tout de suite… ou elle te fait attendre ?",
+    "instagram": {
+      "caption": "Ta machine essore. Ton enfant tire la porte. Derrière : mille tours par minute.\n\nDossier 080 : le verrou du hublot, ouvert. Dans beaucoup de machines, le crochet de la porte entre dans un petit boîtier où une pièce coulisse et le bloque. À côté, une résistance chauffe un bilame : deux métaux collés, qui ne s'allongent pas pareil à la chaleur. Chaude, la lame se courbe et tient le verrou. À la fin du cycle, elle doit refroidir pour se redresser : compte deux à trois minutes, selon les machines. D'autres modèles ont un verrou piloté par la carte électronique.\n\nSi elle ne s'ouvre toujours pas, ne force pas : regarde d'abord s'il reste de l'eau dedans.\n\nLa tienne : elle s'ouvre tout de suite… ou elle te fait attendre ?",
+      "hashtags": [
+        "#machinealaver",
+        "#lavelinge",
+        "#electromenager",
+        "#reparateur",
+        "#buanderie"
+      ]
+    },
+    "youtube": {
+      "title": "Porte de machine à laver bloquée : ton enfant tire, le tambour tourne à mille tours",
+      "description": "Dossier 080 — porte de machine à laver bloquée : ton enfant tire dessus en plein essorage, et derrière, le tambour tourne à mille tours par minute. Voici ce qui la retient, et pourquoi le hublot attend encore, même machine finie, alors que rien n'est en panne. Dans beaucoup de machines, le verrou de porte est thermique : une petite résistance (CTP) chauffe un bilame, deux métaux collés qui ne se dilatent pas pareil. Chaud, il se courbe et bloque la pièce qui retient le crochet du hublot. Quand le courant est coupé, il refroidit et se redresse : environ deux minutes, de une à cinq selon les fabricants. Le brevet US4032180 (Texas Instruments, 1977) l'explique : ce délai de refroidissement est calculé sur le temps que met le tambour à s'arrêter après l'essorage, et il tient même si le courant est coupé. Toutes les machines ne font pas ainsi : certaines ont un verrou à solénoïde, piloté par la carte électronique, qui vérifie l'arrêt du tambour, le niveau d'eau et la température. Le bon geste : attendre deux à trois minutes ; si la porte tient toujours, regarder s'il reste de l'eau et vidanger par le filtre. Ne jamais forcer ni contourner le verrou. La scène est un scénario reconstitué. Sources : brevet US4032180, Samsung, manuels Electrolux et LG, Whitegoods Help, EngineerFix.\n\nRéparateurs : qu'est-ce qu'on a simplifié ? Et toi : la tienne s'ouvre tout de suite… ou elle te fait attendre ?",
+      "hashtags": [
+        "#shorts",
+        "#machinealaver",
+        "#lavelinge",
+        "#electromenager",
+        "#reparateur"
+      ]
+    },
+    "captionAvant": "Porte de machine à laver bloquée, le hublot qui refuse de s'ouvrir en fin de cycle : souvent, ce n'est pas une panne. Dans le verrou, une petite pièce de métal fait patienter ta main. La tienne : elle s'ouvre tout de suite… ou elle te fait attendre ?"
+  },
+  "sources": [
+    "La scène (l'enfant qui tire, le tambour encore lancé en fin de cycle) est un scénario : aucun accident réel lu, l'image reconstitue — dossier de faits, « La scène »",
+    "La porte ne s'ouvre pas tout de suite après le cycle : environ 2 à 3 minutes — Samsung FR [P constructeur] ; 3 à 5 minutes pour un verrou en métal — Samsung BE [P constructeur]",
+    "Le tambour peut tourner encore quand le courant est coupé, et le verrou tient jusqu'à son arrêt complet — brevet US4032180, Texas Instruments [P]",
+    "Verrou thermique (résistance CTP + bilame, sans électronique), le plus répandu : « souvent », « dans beaucoup de machines » — sources secondaires [S] ; d'autres ont un solénoïde piloté par la carte — manuels LG WM3360H et Electrolux TC2 [P]",
+    "Essorage à mille tours par minute — EngineerFix (≈ 1 000 tr/min ou plus) [S]",
+    "Pièces : crochet, pièce qui coulisse et que le verrou immobilise, résistance CTP, bilame, contact — brevet US4032180 [P], Whitegoods Help [S]",
+    "Bilame : deux métaux collés qui ne se dilatent pas pareil ; chaud, il se courbe ; refroidi, il se redresse — brevet US4032180 [P], Whitegoods Help [S]",
+    "Environ deux minutes pour reprendre sa forme — Whitegoods Help, EngineerFix [S] ; 1 à 4 minutes par refroidissement de la CTP — manuel Electrolux TC2 [P]",
+    "Le bilame reste alimenté pendant le cycle (puissance de chauffe réduite), puis le courant est coupé et il refroidit — brevet US4032180 [P]",
+    "Le délai de refroidissement est calculé sur le temps d'arrêt du tambour après un essorage ; le verrou ne mesure pas cet arrêt — brevet US4032180 [P] (vrai pour ce type de verrou seulement)",
+    "Débrancher n'ouvre pas tout de suite : le verrou tient même courant coupé, le temps du refroidissement — brevet US4032180 [P], manuel Electrolux TC2 [P]",
+    "Épinglé : verrou à bilame chauffé par CTP, Walter Pohl, Texas Instruments, priorité 1973, publié en 1977 — brevet US4032180 [P]",
+    "Légendes : regarder s'il reste de l'eau, vidanger par le filtre — Samsung FR [P constructeur]",
+    "Image, ce qui est reconstitué : la forme exacte du boîtier et l'ordre d'empilage de ses pièces varient selon les modèles ; le verrou montré est un modèle type (crochet, coulisseau et sa fente, cliquet, bilame, résistance, contact) d'après le brevet US4032180",
+    "Image : la courbure de la lame est exagérée (environ quatre fois) pour se lire ; le sens de la courbure n'est ni dit ni étiqueté",
+    "Image : le tambour tourne moins vite à l'écran que mille tours par minute (impossible à montrer à 30 images par seconde) ; le compteur « Tambour » affiche la valeur sourcée et tombe avec lui",
+    "Image, acte 3 : les deux minutes sont accélérées ; l'instant où le tambour s'arrête dans ces deux minutes n'est pas sourcé, l'image le reconstitue",
+    "Image : la porte s'entrouvre seule par la poussée du joint — reconstitution ; la lumière dans le tambour existe sur certains modèles seulement",
+    "Image : la fiche sort de la prise sans main (un geste montré, pas un conseil) ; le radar tourelle est un modèle type, mât d'environ 4 m (dossier 081), sans éclair"
+  ],
+  "beats": [
+    {
+      "id": "accroche",
+      "text": "Ta machine essore. Ton enfant *tire* la porte. Derrière : mille tours par minute.",
+      "vo": "[tense] Ta machine essore. Ton enfant tire la porte. Derrière : mille tours par minute.",
+      "voAlt": [
+        "[firm, matter-of-fact] Ta machine essore. Ton enfant tire la porte. Derrière : mille tours par minute."
+      ],
+      "voir": "Caméra au ras du carrelage, de trois quarts : le hublot, énorme (la moitié de la largeur), éclairé de l'intérieur, le tambour déjà lancé et le linge plaqué au bord en traînées claires ; à côté, un enfant en pied, entier, de profil, arc-bouté en arrière, les deux mains sur la poignée ; la porte tremble dans son cadre dès l'image 1 ; au bord du hublot, le boîtier du verrou, petit, déjà allumé.",
+      "derape": "un enfant tire de tout son poids sur la porte de la machine en plein essorage, le tambour lancé juste derrière la vitre"
+    },
+    {
+      "id": "promesse",
+      "hold": 0.12,
+      "text": "Même finie, ta machine peut la +bloquer+ encore [2|deux] minutes. Et débranchée… elle *s'ouvre* ?",
+      "vo": "[firm, matter-of-fact] Même finie, ta machine peut la bloquer encore deux minutes. [short pause] Et débranchée... elle s'ouvre ?",
+      "voir": "On glisse de la poignée au bord du hublot : le boîtier du verrou grandit, vu aux rayons X, le crochet pris dedans ; sur « finie », le tambour est à l'arrêt derrière le verre et le crochet reste pris ; puis, en suivant le câble, la fiche dans la prise murale et une main qui s'en approche, avec son bras."
+    },
+    {
+      "id": "scene",
+      "hold": 0.3,
+      "text": "La porte tremble. Ton enfant tire plus fort. Ce qui l'arrête ? Un *verrou*.",
+      "vo": "[tense] La porte tremble. Ton enfant tire plus fort. Ce qui l'arrête ? Un verrou.",
+      "voir": "Même buanderie, même seconde : le tambour flou de vitesse derrière la vitre ; la silhouette de l'enfant, entière, de dos à hauteur du hublot, bras tendu vers la poignée ; la porte tremble et tient ; la caméra finit sur le boîtier du verrou, dans le cadre."
+    },
+    {
+      "id": "ouvre",
+      "hold": 0.4,
+      "text": "Alors… on l'ouvre.",
+      "vo": "[calm] Alors... on l'ouvre.",
+      "voAlt": [
+        "[calm] Alors... [short pause] on l'ouvre."
+      ],
+      "voir": "Le boîtier du verrou sort du cadre et s'éclate en cascade sur son axe de montage : capot, coulisseau, résistance, bilame, contact."
+    },
+    {
+      "id": "eclate",
+      "hold": 0.08,
+      "text": "Dans beaucoup de machines, une pièce bloque le crochet. Une résistance chauffe… le cœur : le +bilame+.",
+      "vo": "[conversational, curious] Dans beaucoup de machines, une pièce bloque le crochet. Une résistance chauffe... le cœur : le bilame.",
+      "voAlt": [
+        "[curious] Dans beaucoup de machines, une pièce bloque le crochet. Une résistance chauffe... le cœur : le bilame."
+      ],
+      "voir": "On suit le chemin du verrou : la pièce qui coulisse passe devant le crochet et le bloque, la résistance rougeoie, la caméra finit sur la lame de bilame, seule, claire sur le halo."
+    },
+    {
+      "id": "principe",
+      "text": "Deux métaux collés. À chaud, l'un s'allonge plus : la lame se *courbe*. Refroidie, elle se redresse. Environ [2|deux] +minutes+.",
+      "vo": "[curious] Deux métaux collés. [short pause] À chaud, l'un s'allonge plus : la lame se courbe. Refroidie, elle se redresse. Environ deux minutes.",
+      "voir": "La lame en gros plan de trois quarts, ses deux couches de teintes différentes : l'une s'étire, la lame se courbe en grand ; la lueur baisse, elle commence à se redresser ; chiffre géant « 2 min »."
+    },
+    {
+      "id": "repos",
+      "text": "Le courant la garde chaude. À la fin, ton tambour doit s'arrêter avant qu'elle *refroidisse*.",
+      "vo": "[warm, conversational] Le courant la garde chaude. À la fin, ton tambour doit s'arrêter avant qu'elle refroidisse.",
+      "voAlt": [
+        "[curious] Le courant la garde chaude. À la fin, ton tambour doit s'arrêter avant qu'elle refroidisse."
+      ],
+      "voir": "Coupe du verrou dans le cadre, lame courbée et rougeoyante, linge qui tourne juste derrière ; puis lame et tambour dans le même cadre : l'un perd sa vitesse, l'autre sa lueur."
+    },
+    {
+      "id": "seuil",
+      "act": "autopsie",
+      "text": "Si tu veux voir qui gagne… +abonne-toi+, on y arrive.",
+      "vo": "[conversational, curious] Si tu veux voir qui gagne... abonne-toi, on y arrive.",
+      "voir": "Sans arrêt ni panneau : la caméra passe entre la lame et le tambour, tous deux en mouvement, et file vers la poignée ; le chrono reste ; le nom du compte et les chevrons s'allument sur le mot."
+    },
+    {
+      "id": "zero",
+      "hold": 0.08,
+      "text": "*Zéro*. Courant coupé. Le tambour tourne encore.",
+      "vo": "[firm, matter-of-fact] Zéro. Courant coupé. Le tambour tourne encore.",
+      "voir": "Le voyant s'éteint, la résistance perd sa lueur d'un coup ; derrière la vitre le tambour file toujours, la main de l'enfant est sur la poignée."
+    },
+    {
+      "id": "reponse",
+      "hold": 0.12,
+      "text": "La lame refroidit. La porte tient. Le tambour ralentit… *s'arrête*. La lame se redresse. +Clac+ : libre.",
+      "vo": "[tense] La lame refroidit. La porte tient. Le tambour ralentit... s'arrête. La lame se redresse. Clac : libre.",
+      "voir": "Le climax, en grand et en coupe : la lame passe du rouge au gris et se redresse pendant que, juste derrière, le tambour ralentit jusqu'à l'arrêt ; la lame quitte le coulisseau, il recule d'un coup, le crochet sort, la porte s'entrouvre."
+    },
+    {
+      "id": "chute",
+      "hold": 0.16,
+      "text": "Ce verrou ne surveille *pas* ton tambour. Il refroidit, assez lentement pour le laisser +s'arrêter+.",
+      "vo": "[firm, matter-of-fact] Ce verrou ne surveille pas ton tambour. Il refroidit, assez lentement pour le laisser s'arrêter.",
+      "voir": "Verrou et tambour dans le même cadre, aucun fil entre eux : la lame droite et froide, le tambour immobile ; tout s'arrête, le vert s'allume."
+    },
+    {
+      "id": "comment",
+      "hold": 0.12,
+      "text": "Et débranchée ? Ce verrou tient : il est encore *chaud*. En +commentaire+ : la tienne s'ouvre tout de suite… ou te fait *attendre* ?",
+      "vo": "[conversational, curious] Et débranchée ? [short pause] Ce verrou tient : il est encore chaud. [short pause] En commentaire : la tienne s'ouvre tout de suite... ou te fait attendre ?",
+      "voAlt": [
+        "[curious] Et débranchée ? [short pause] Ce verrou tient : il est encore chaud. [short pause] En commentaire : la tienne s'ouvre tout de suite... ou te fait attendre ?"
+      ],
+      "voir": "La fiche sort de la prise, la machine s'éteint ; aux rayons X, la lame reste courbée, encore rouge, et la porte tient ; puis la porte face à toi, la main posée sur la poignée."
+    },
+    {
+      "id": "like",
+      "text": "+Like+ : pour celui qui tire dessus.",
+      "vo": "[warm, conversational] Like : [short pause] pour celui qui tire dessus.",
+      "voAlt": [
+        "[firm, matter-of-fact] Like : [short pause] pour celui qui tire dessus."
+      ],
+      "voir": "La main lâche la poignée ; la porte s'ouvre seule d'un doigt, le linge derrière."
+    },
+    {
+      "id": "abo",
+      "hold": 0.08,
+      "text": "Prochain dossier : le radar tourelle. Souvent, aucun flash… ta *photo* est partie.",
+      "vo": "[serious] Prochain dossier : [short pause] le radar tourelle. Souvent, aucun flash… ta photo est partie.",
+      "voir": "Le radar tourelle au bord de la route, une voiture passe sous le mât, aucun éclair visible ; ne rien montrer de l'infrarouge ni du suivi (réponses du 081)."
+    },
+    {
+      "id": "boucle",
+      "text": "Et quand tu rentres…",
+      "vo": "[calm] Et quand tu rentres,",
+      "voir": "De la route à la buanderie : on revient au hublot, au ras du sol, la main sur la poignée, le tambour qui tourne ; dernière image = première image."
+    }
+  ],
+  "hookTitle": [
+    "Et si la porte",
+    "*s'ouvre* ?"
+  ],
+  "cues": {
+    "choc": "accroche:tire",
+    "tobench": "ouvre-0.14",
+    "explode": "ouvre:ouvre",
+    "suis": "seuil:abonne",
+    "tozero": "zero-0.12",
+    "trigger": "reponse:clac-0.05",
+    "toverdict": "chute-0.12",
+    "verdict": "chute:pas",
+    "tocta": "comment-0.12",
+    "toloop": "boucle-0.12",
+    "rewind": "boucle:rentres",
+    "arrete": "reponse:s'arrête"
+  },
+  "bedVolume": 0.8,
+  "sons": [
+    {
+      "id": "080-poignee-tient",
+      "image": "la main tire la poignée du hublot, la porte bute et ne s'ouvre pas (accroche « tire », scène « tire », réponse « tient »)",
+      "duree": 1,
+      "prompt": "Hand pulling the plastic door handle of a locked front-loading washing machine: a short plastic creak and one dull thud as the locked door holds, close-mic, small laundry room, isolated, no music"
+    },
+    {
+      "id": "080-tambour-ralentit",
+      "image": "le tambour sorti d'essorage qui ralentit jusqu'à l'arrêt (réponse « ralentit » → « s'arrête »)",
+      "duree": 5,
+      "prompt": "Front-loading washing machine drum coasting down after a spin cycle: low soft rumble of the steel drum slowing steadily, damp laundry tumbling, then a gentle stop, close distance, no motor whine, isolated, no music"
+    },
+    {
+      "id": "080-verrou-clac",
+      "image": "le coulisseau recule d'un coup, le crochet est libre (réponse « clac »)",
+      "duree": 1,
+      "prompt": "Washing machine door interlock releasing: one crisp but soft plastic and metal clack of a small sliding bolt snapping back inside a plastic housing, close-mic, dry, isolated, no music"
+    },
+    {
+      "id": "080-hublot-ouvre",
+      "image": "le hublot qui s'ouvre enfin (like)",
+      "duree": 2,
+      "prompt": "Round glass door of a front-loading washing machine opening: latch pops, the rubber gasket peels away softly, light hinge creak, close-mic, small laundry room, isolated, no music"
+    },
+    {
+      "id": "080-fiche-debranche",
+      "image": "la fiche tirée de la prise murale (promesse et comment « débranchée »)",
+      "duree": 1,
+      "prompt": "Household electrical plug pulled out of a wall socket: short plastic friction and one soft pop, close-mic, quiet room, isolated, no music"
+    }
+  ],
+  "sfx": [
+    {
+      "type": "space",
+      "mix": 0.14
+    },
+    {
+      "type": "sample",
+      "file": "amb-interieur-nuit.wav",
+      "loop": true,
+      "from": 0,
+      "to": "abo-0.13",
+      "gain": -25,
+      "passe_bas": 2500,
+      "curve": [
+        [
+          0,
+          0.7
+        ],
+        [
+          "promesse",
+          1
+        ],
+        [
+          "explode",
+          0.4
+        ],
+        [
+          "repos",
+          0.6
+        ],
+        [
+          "tozero",
+          0.9
+        ],
+        [
+          "arrete",
+          0.5
+        ],
+        [
+          "tocta",
+          1
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "sig-dossier.wav",
+      "bus": "main",
+      "at": 0.02,
+      "dur": 1.2,
+      "fade": 0.7,
+      "gain": -16,
+      "passe_bas": 2800
+    },
+    {
+      "type": "sample",
+      "file": "080-poignee-tient.wav",
+      "bus": "fx",
+      "at": 0,
+      "gain": -9,
+      "offset": 0.28,
+      "dur": 0.26,
+      "fade": 0.12,
+      "passe_bas": 3000
+    },
+    {
+      "type": "sample",
+      "file": "080-tambour-ralentit.wav",
+      "bus": "fx",
+      "loop": true,
+      "from": 0,
+      "to": 4.7,
+      "fade": 0.06,
+      "gain": -11,
+      "passe_bas": 1800,
+      "curve": [
+        [
+          0,
+          1
+        ],
+        [
+          "accroche:essore",
+          0.6
+        ],
+        [
+          4.4,
+          0.6
+        ],
+        [
+          4.6,
+          1
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "080-tambour-ralentit.wav",
+      "bus": "fx",
+      "loop": true,
+      "offset": 1,
+      "demi_tons": -2,
+      "from": 0,
+      "to": 4.7,
+      "fade": 0.06,
+      "gain": -14,
+      "passe_bas": 1500,
+      "curve": [
+        [
+          0,
+          1
+        ],
+        [
+          "accroche:essore",
+          0.6
+        ],
+        [
+          4.4,
+          0.6
+        ],
+        [
+          4.6,
+          1
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "080-poignee-tient.wav",
+      "bus": "fx",
+      "at": "choc-0.1",
+      "gain": -8,
+      "offset": 0.28,
+      "dur": 0.5,
+      "fade": 0.25,
+      "passe_bas": 3000
+    },
+    {
+      "type": "sample",
+      "file": "080-fiche-debranche.wav",
+      "bus": "fx",
+      "at": "promesse:débranchée+0.38",
+      "gain": -10,
+      "offset": 0.1,
+      "dur": 0.3,
+      "fade": 0.15,
+      "passe_bas": 4000
+    },
+    {
+      "type": "sample",
+      "file": "080-tambour-ralentit.wav",
+      "bus": "fx",
+      "loop": true,
+      "from": "scene-0.14",
+      "to": 12.58,
+      "fade": 0.2,
+      "gain": -10,
+      "passe_bas": 1800,
+      "curve": [
+        [
+          "scene",
+          0.8
+        ],
+        [
+          10.4,
+          0.6
+        ],
+        [
+          12.5,
+          0.9
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "080-tambour-ralentit.wav",
+      "bus": "fx",
+      "loop": true,
+      "offset": 1,
+      "demi_tons": -2,
+      "from": "scene-0.14",
+      "to": 12.58,
+      "fade": 0.2,
+      "gain": -13,
+      "passe_bas": 1500,
+      "curve": [
+        [
+          "scene",
+          0.8
+        ],
+        [
+          10.4,
+          0.6
+        ],
+        [
+          12.5,
+          0.9
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "080-poignee-tient.wav",
+      "bus": "fx",
+      "at": "scene:fort-0.06",
+      "gain": -8,
+      "offset": 0.28,
+      "dur": 0.5,
+      "fade": 0.25,
+      "passe_bas": 3000
+    },
+    {
+      "type": "sample",
+      "file": "doux-aspire.wav",
+      "bus": "fx",
+      "at": "ouvre-0.55",
+      "gain": -22
+    },
+    {
+      "type": "hush",
+      "from": "ouvre",
+      "to": "ouvre$+0.02",
+      "depth": -90
+    },
+    {
+      "type": "sample",
+      "file": "doux-whoosh-long.wav",
+      "bus": "fx",
+      "at": "ouvre$+0.05",
+      "gain": -15
+    },
+    {
+      "type": "sample",
+      "file": "sig-ouverture.wav",
+      "bus": "main",
+      "at": "ouvre$+0.16",
+      "dur": 0.3,
+      "gain": -10,
+      "passe_bas": 2800
+    },
+    {
+      "type": "sample",
+      "file": "doux-tic.wav",
+      "bus": "fx",
+      "at": "explode+0.74",
+      "gain": -19,
+      "demi_tons": 2
+    },
+    {
+      "type": "sample",
+      "file": "doux-tic.wav",
+      "bus": "fx",
+      "at": "explode+0.92",
+      "gain": -19
+    },
+    {
+      "type": "sample",
+      "file": "doux-tic.wav",
+      "bus": "fx",
+      "at": "explode+1.06",
+      "gain": -19,
+      "demi_tons": -2
+    },
+    {
+      "type": "sample",
+      "file": "doux-cliquet.wav",
+      "bus": "fx",
+      "at": "eclate:bloque+0.06",
+      "gain": -15,
+      "passe_bas": 3500
+    },
+    {
+      "type": "sample",
+      "file": "doux-toc.wav",
+      "bus": "fx",
+      "at": "eclate$-0.66",
+      "gain": -14
+    },
+    {
+      "type": "sample",
+      "file": "080-tambour-ralentit.wav",
+      "bus": "fx",
+      "loop": true,
+      "from": "principe:environ-0.12",
+      "to": "repos-0.14",
+      "fade": 0.12,
+      "gain": -15,
+      "passe_bas": 1800
+    },
+    {
+      "type": "sample",
+      "file": "080-tambour-ralentit.wav",
+      "bus": "fx",
+      "loop": true,
+      "from": "principe:environ-0.12",
+      "to": "repos-0.14",
+      "fade": 0.12,
+      "gain": -18,
+      "offset": 1,
+      "demi_tons": -2,
+      "passe_bas": 1500
+    },
+    {
+      "type": "sample",
+      "file": "080-tambour-ralentit.wav",
+      "bus": "fx",
+      "loop": true,
+      "from": "repos:fin-0.32",
+      "to": "arrete-1.46",
+      "fade": 0.3,
+      "gain": -11,
+      "passe_bas": 1800,
+      "curve": [
+        [
+          "repos:fin-0.32",
+          0.25
+        ],
+        [
+          "seuil-0.12",
+          0.3
+        ],
+        [
+          "suis",
+          0.6
+        ],
+        [
+          33.9,
+          1
+        ],
+        [
+          "tozero+0.2",
+          0.6
+        ],
+        [
+          "zero:tambour",
+          1
+        ],
+        [
+          "reponse",
+          0.6
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "080-tambour-ralentit.wav",
+      "bus": "fx",
+      "loop": true,
+      "offset": 1,
+      "demi_tons": -2,
+      "from": "repos:fin-0.32",
+      "to": "arrete-1.46",
+      "fade": 0.3,
+      "gain": -14,
+      "passe_bas": 1500,
+      "curve": [
+        [
+          "repos:fin-0.32",
+          0.25
+        ],
+        [
+          "seuil-0.12",
+          0.3
+        ],
+        [
+          "suis",
+          0.6
+        ],
+        [
+          33.9,
+          1
+        ],
+        [
+          "tozero+0.2",
+          0.6
+        ],
+        [
+          "zero:tambour",
+          1
+        ],
+        [
+          "reponse",
+          0.6
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "doux-tic.wav",
+      "bus": "fx",
+      "at": "zero:coupé+0.02",
+      "gain": -15,
+      "demi_tons": -2
+    },
+    {
+      "type": "sample",
+      "file": "080-poignee-tient.wav",
+      "bus": "fx",
+      "at": "reponse:tient-0.1",
+      "gain": -7,
+      "offset": 0.28,
+      "dur": 0.5,
+      "fade": 0.25,
+      "passe_bas": 3000
+    },
+    {
+      "type": "sample",
+      "file": "080-tambour-ralentit.wav",
+      "bus": "fx",
+      "loop": true,
+      "offset": 1.7,
+      "from": "arrete-1.6",
+      "to": "arrete+0.1",
+      "fade": 0.14,
+      "gain": -5,
+      "passe_bas": 1800
+    },
+    {
+      "type": "hush",
+      "from": "arrete+0.1",
+      "to": "trigger-0.12",
+      "depth": -12
+    },
+    {
+      "type": "sample",
+      "file": "080-verrou-clac.wav",
+      "bus": "main",
+      "at": "trigger-0.07",
+      "offset": 0.16,
+      "dur": 0.24,
+      "fade": 0.08,
+      "gain": 3,
+      "passe_bas": 3000
+    },
+    {
+      "type": "sample",
+      "file": "080-verrou-clac.wav",
+      "bus": "main",
+      "at": "chute$-0.03",
+      "offset": 0.16,
+      "dur": 0.24,
+      "fade": 0.08,
+      "gain": -2,
+      "passe_bas": 3000
+    },
+    {
+      "type": "sample",
+      "file": "080-fiche-debranche.wav",
+      "bus": "fx",
+      "at": "comment:débranchée+0.02",
+      "gain": -10,
+      "offset": 0.1,
+      "dur": 0.3,
+      "fade": 0.15,
+      "passe_bas": 4000
+    },
+    {
+      "type": "sample",
+      "file": "080-hublot-ouvre.wav",
+      "bus": "fx",
+      "at": "comment$+0.12",
+      "gain": -8,
+      "offset": 0.14,
+      "fade": 0.15,
+      "passe_bas": 3500
+    },
+    {
+      "type": "sample",
+      "file": "072-voiture-arrive.wav",
+      "bus": "fx",
+      "loop": true,
+      "from": "abo-0.12",
+      "to": "toloop",
+      "fade": 0.25,
+      "gain": -23,
+      "passe_bas": 1500,
+      "curve": [
+        [
+          "abo",
+          0.5
+        ],
+        [
+          "abo$",
+          1
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "080-tambour-ralentit.wav",
+      "bus": "fx",
+      "loop": true,
+      "from": "toloop",
+      "fade": 0.06,
+      "gain": -12,
+      "passe_bas": 1800,
+      "curve": [
+        [
+          "toloop",
+          0.4
+        ],
+        [
+          "rewind",
+          0.7
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "080-tambour-ralentit.wav",
+      "bus": "fx",
+      "loop": true,
+      "offset": 1,
+      "demi_tons": -2,
+      "from": "toloop",
+      "fade": 0.06,
+      "gain": -15,
+      "passe_bas": 1500,
+      "curve": [
+        [
+          "toloop",
+          0.4
+        ],
+        [
+          "rewind",
+          0.7
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "sig-boucle.wav",
+      "bus": "main",
+      "at": "boucle$+0.04",
+      "offset": 1.3,
+      "gain": -12,
+      "passe_bas": 1600
+    }
+  ],
+  "ton": "lowshelf=f=160:g=2:t=s:w=0.7,highshelf=f=3000:g=-7:t=s:w=0.7,lowpass=f=8500:p=2",
+  "hookTitleAvant": [
+    "Porte bloquée",
+    "à *1000 tours*"
+  ]
+}

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Système Décodé · 080 · La porte du lave-linge</title>
+    <link rel="stylesheet" href="gen/brand.css" />
+    <script src="gen/gsap.min.js"></script>
+    <style>
+      /* Les dispositifs récurrents (en-tête, étiquettes, titre barré, les trois appels à l'action) sont stylés dans
+         kit/brand.css. Ici : ce qui n'existe que dans cet épisode. */
+
+      /* le second compteur de l'en-tête (.hud__count est signal par défaut) */
+      #hud-count { color: var(--ink); }
+      /* une pièce claire derrière l'en-tête (lave-linge blanc, hublot allumé) : son voile est plus dense que dans la nuit des autres films */
+      #hud-shade { background: linear-gradient(to bottom, rgba(7, 10, 12, 0.94) 0, rgba(7, 10, 12, 0.92) 74%, rgba(7, 10, 12, 0) 100%); }
+      /* les étiquettes : couleur fixée par identifiant (.chip--live est signal par défaut) */
+      #chip-verrou, #chip-bilame, #chip-tient, #chip-lame, #chip-stop { color: var(--veille); }
+      #chip-crochet, #chip-tambour, #chip-fiche, #chip-metaux, #chip-libre { color: var(--ink); }
+      #chip-resistance, #chip-encore { color: var(--signal); }
+    </style>
+  </head>
+  <body>
+    <!-- data-labels="xl" : les étiquettes XL (depuis le 25/11, docs/recette-actes.md → « Ce qui s'affiche ») -->
+    <div id="root" data-labels="xl" data-composition-id="main" data-start="0" data-duration="61.167" data-width="1080" data-height="1920">
+      <canvas id="stage" width="1080" height="1920"></canvas>
+      <div id="vignette" class="layer"></div>
+      <div id="hud-shade"></div>
+      <div id="title-shade"></div>
+      <svg id="leaders" viewBox="0 0 1080 1920"></svg>
+
+      <header id="hud">
+        <div class="hud__tag"><i class="hud__dot"></i><span>Dossier 080</span></div>
+        <div class="hud__title" id="hud-title">La porte du lave-linge</div>
+        <div class="hud__clock" id="hud-clock">T−0:16</div>
+        <div class="hud__count" id="hud-count"><span id="hud-count-l">Tambour</span><b id="hud-count-v">1 000 tr/min</b></div>
+        <div class="hud__rule"></div>
+        <nav class="hud__acts">
+          <span>01 Menace</span><span>02 Autopsie</span><span>03 Réponse</span>
+          <em class="hud__brand">Système Décodé</em>
+        </nav>
+      </header>
+
+      <!-- 01 · MENACE (acte1.js) -->
+      <div id="chip-verrou" class="chip chip--live"><b>Verrou</b></div>
+      <div id="chip-fiche" class="chip chip--live"><b>La prise</b></div>
+
+      <!-- 02 · AUTOPSIE (acte2.js) -->
+      <div id="chip-crochet" class="chip chip--live"><span>De ta porte</span><b>Crochet</b></div>
+      <div id="chip-resistance" class="chip chip--live"><span>Elle chauffe</span><b>Résistance</b></div>
+      <div id="chip-bilame" class="chip chip--live"><span>Le cœur</span><b>Bilame</b></div>
+      <!-- (acte2b.js) -->
+      <div id="chip-metaux" class="chip chip--live"><b>Deux métaux</b></div>
+      <div id="chip-tambour" class="chip chip--live"><b>Tambour</b></div>
+      <div id="chip-lame" class="chip chip--live"><b>Bilame</b></div>
+
+      <!-- 03 · RÉPONSE (acte3.js) : un seul panneau à la fois dans la zone haute -->
+      <div id="chip-encore" class="chip chip--live"><span>Le tambour</span><b>Tourne encore</b></div>
+      <div id="chip-tient" class="chip chip--live"><span>Le verrou</span><b>Tient</b></div>
+      <div id="chip-libre" class="chip chip--live"><b>Libre</b></div>
+      <!-- la fin (fin.js) -->
+      <div id="chip-stop" class="chip chip--live"><b>Encore chaud</b></div>
+
+      <!-- la chute (fin.js) : l'idée reçue, barrée, puis corrigée -->
+      <div id="retitle">
+        <div class="kicker" id="retitle-k">Ce verrou</div>
+        <div id="retitle-main">
+          <span id="retitle-slot">
+            <span id="retitle-a">Il surveille<i id="retitle-strike"></i></span>
+            <span id="retitle-b" class="is-veille">Il refroidit</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- appels à l'action (fin.js) : désignent l'interface, ne la remplacent pas -->
+      <div id="rail-follow" class="rail"><i></i><i></i><i></i></div>
+      <div id="rail-seuil" class="rail"><i></i><i></i><i></i></div>
+      <div id="rail-like" class="rail"><i></i><i></i><i></i></div>
+      <div id="rail-comment" class="rail"><i></i><i></i><i></i></div>
+
+      <section id="net" class="panel">
+        <div class="panel__h"><span>Ceux qui tirent dessus</span><span id="net-n">1 personne</span></div>
+        <div id="net-grid"><i id="net-wave"></i></div>
+      </section>
+
+      <section id="next">
+        <div class="panel__h"><span>Prochain dossier · 081</span><span>Classé</span></div>
+        <div id="next-title">Le radar<br>tourelle<span id="next-redact" style="display:none"></span></div>
+        <!-- un seul fait comme appât ; aucun chiffre qui ne soit déjà sourcé -->
+        <div id="next-fact"><span>Souvent, aucun flash.</span></div>
+        <div id="next-cta"><span>S'abonner pour l'ouvrir</span><span>+</span></div>
+      </section>
+
+      <!-- la question du commentaire posée en DEUX réponses (duelCall, fin.js) : chacune s'allume quand la voix la dit, le film ne
+           répond jamais à la place du spectateur — prendre parti fait commenter. Une question fermée à deux issues seulement. -->
+      <div id="duel">
+        <div class="kicker">La tienne ?</div>
+        <div id="duel-row"><span id="duel-a" class="duel__opt">Tout de suite</span><span class="duel__or">ou</span><span id="duel-b" class="duel__opt">J'attends</span></div>
+        <div id="duel-you"><span>À toi · en commentaire</span><i id="duel-caret"></i></div>
+      </div>
+
+      <div id="callouts" class="layer"></div>
+      <div id="hook"></div>
+      <div id="captions"></div>
+      <div id="flash" class="layer"></div>
+
+      <!-- AUDIO:START (généré par scripts/build.mjs — ne pas éditer à la main) -->
+      <audio id="vo" src="audio/voix.wav" data-start="0" data-track-index="10" data-volume="1"></audio>
+      <audio id="bed" src="audio/bed.wav" data-start="0" data-track-index="12" data-volume="0.8"></audio>
+      <!-- AUDIO:END -->
+    </div>
+
+    <script src="gen/episode.data.js"></script>
+    <script src="gen/bundle.js"></script>
+    <script>
+      const tl = window.SD.build();
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
