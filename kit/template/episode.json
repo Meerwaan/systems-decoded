@@ -49,6 +49,7 @@
   "beats": [
     {
       "id": "accroche",
+      "derape": "À FAIRE : ce qui déraille à l'image 1, et chez qui (docs/recette-script.md § 0) ; jamais affiché",
       "text": "Ta main *glisse*. Le mot-choc tombe avant trois secondes.",
       "vo": "[tense] Ta main glisse. Le mot-choc tombe avant trois secondes.",
       "voAlt": [
@@ -99,6 +100,13 @@
       ]
     },
     {
+      "id": "seuil",
+      "act": "autopsie",
+      "text": "Si tu veux voir ce que le cœur en fait… +abonne-toi+, on y arrive.",
+      "vo": "[conversational, curious] Si tu veux voir ce que le cœur en fait... abonne-toi, on y arrive.",
+      "voir": "Le seuil (depuis le 080) : né de la phrase d'avant, « abonne-toi » au milieu, une relance au bout, 8 à 18 mots. Aucun blanc avant ni après, aucun panneau ; le mécanisme bouge toujours, le chrono reste, la caméra file vers le climax. Sur le mot : le nom du compte s'allume, les chevrons #rail-seuil montrent le bouton (followCall)."
+    },
+    {
       "id": "zero",
       "hold": 0.2,
       "text": "*Zéro*. Le danger arrive. Des points. Pas de virgules.",
@@ -136,8 +144,8 @@
     {
       "id": "abo",
       "hold": 0.2,
-      "text": "+Abonne-toi+ : prochain dossier, un seul fait, et il *menace*.",
-      "vo": "[serious] Abonne-toi : [short pause] prochain dossier, un seul fait, et il menace."
+      "text": "Prochain dossier : un seul fait, et il *menace*.",
+      "vo": "[serious] Prochain dossier : [short pause] un seul fait, et il menace."
     },
     {
       "id": "boucle",
@@ -149,6 +157,7 @@
     "choc": "accroche:glisse",
     "tobench": "ouvre:on-0.14",
     "explode": "ouvre:on",
+    "suis": "seuil:abonne",
     "tozero": "zero-0.12",
     "trigger": "reponse:réagit-0.05",
     "toverdict": "chute-0.12",

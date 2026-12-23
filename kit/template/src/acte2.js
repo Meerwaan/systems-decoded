@@ -3,12 +3,12 @@
 // Each part has its shot on its word, with a gesture that shows what it is for. A mechanism is shown from
 // three quarters, never from the front; try four azimuths at once with `npm run look` before choosing a side.
 import { setAct } from "@kit/overlay.js";
-import { benchCut } from "@kit/blocks.js";
+import { benchCut, followCall } from "@kit/blocks.js";
 import { SET, HOME, VIEW, BENCHED } from "./world.js";
 
 export default function acte2({ D, world, co }) {
   const { tl, st, shot, chip } = D;
-  const t = D.times({ ouvre: "ouvre", tobench: "tobench", explode: "explode", eclate: "eclate", coeur: "eclate:cœur", principe: "principe", repos: "repos", tozero: "tozero" });
+  const t = D.times({ ouvre: "ouvre", tobench: "tobench", explode: "explode", eclate: "eclate", coeur: "eclate:cœur", principe: "principe", repos: "repos", seuil: "seuil", suis: "suis", tozero: "tozero" });
   setAct(tl, 2, t.ouvre);
 
   // "alors…" — time stops; "…on l'ouvre": the bench, and from there the camera backs away as the system comes apart
@@ -34,7 +34,13 @@ export default function acte2({ D, world, co }) {
   shot(t.principe - 0.1, t.repos - t.principe + 0.1, { d: 48, az: -46, el: 14 }, "sine.inOut");
 
   // "il attend." — how it waits: a slow breath, never a flicker; the last sentence tightens, and we leave for act 3.
-  // (Since 03/11 there is no subscribe call here any more: it is asked once, at the end, with the next file.)
   st(t.repos, 1.2, { heart: 0.8 }, "sine.inOut");
-  shot(t.repos, t.tozero - t.repos, { d: 60, az: -40 }, "sine.inOut");
+  shot(t.repos, t.seuil - t.repos, { d: 60, az: -40 }, "sine.inOut");
+
+  // THE THRESHOLD (seuil, since the 080): the subscribe call, born from the sentence before it, "abonne-toi" in the
+  // middle, a relaunch at the end. It must never feel like the end of the film: no panel, no silence, the mechanism
+  // keeps moving and the camera is already on its way to the climax. The name lights up and the chevrons point at the
+  // follow button ON THE WORD, not before.
+  shot(t.seuil, t.tozero - t.seuil, { d: 90, az: -52, el: 10 }, "sine.inOut");
+  followCall(tl, { from: t.suis, to: t.tozero - 0.1 });
 }

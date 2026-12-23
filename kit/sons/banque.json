@@ -1497,6 +1497,328 @@
       "famille": "sujet",
       "sujet": "078",
       "image": "la manette d'essuie-glace basculée de AUTO à OFF (comment « Off »)"
+    },
+    {
+      "id": "doux-toc",
+      "duree": 0.3,
+      "prompt": "synthétisé (scripts/sons-doux.mjs) : quelque chose se pose ou se serre : un toc rond, boisé, sans résonance",
+      "famille": "doux",
+      "image": "quelque chose se pose ou se serre : un toc rond, boisé, sans résonance"
+    },
+    {
+      "id": "doux-toc-grave",
+      "duree": 0.3,
+      "prompt": "synthétisé (scripts/sons-doux.mjs) : une grosse pièce se pose : le même toc, plus grave",
+      "famille": "doux",
+      "image": "une grosse pièce se pose : le même toc, plus grave"
+    },
+    {
+      "id": "doux-tic",
+      "duree": 0.07,
+      "prompt": "synthétisé (scripts/sons-doux.mjs) : une petite pièce se pose, un filet lâche : un tout petit clic doux",
+      "famille": "doux",
+      "image": "une petite pièce se pose, un filet lâche : un tout petit clic doux"
+    },
+    {
+      "id": "doux-cliquet",
+      "duree": 0.56,
+      "prompt": "synthétisé (scripts/sons-doux.mjs) : ça se dévisse ou se revisse : six petits clics qui ralentissent",
+      "famille": "doux",
+      "image": "ça se dévisse ou se revisse : six petits clics qui ralentissent"
+    },
+    {
+      "id": "doux-whoosh",
+      "duree": 0.6,
+      "prompt": "synthétisé (scripts/sons-doux.mjs) : une pièce s'envole : un souffle d'air qui monte et retombe",
+      "famille": "doux",
+      "image": "une pièce s'envole : un souffle d'air qui monte et retombe"
+    },
+    {
+      "id": "doux-whoosh-long",
+      "duree": 1,
+      "prompt": "synthétisé (scripts/sons-doux.mjs) : tout s'éclate : un souffle plus long et plus large",
+      "famille": "doux",
+      "image": "tout s'éclate : un souffle plus long et plus large"
+    },
+    {
+      "id": "doux-aspire",
+      "duree": 0.55,
+      "prompt": "synthétisé (scripts/sons-doux.mjs) : tout revient : un souffle aspiré, coupé à l'arrivée",
+      "famille": "doux",
+      "image": "tout revient : un souffle aspiré, coupé à l'arrivée"
+    },
+    {
+      "id": "doux-decoupe",
+      "duree": 0.32,
+      "prompt": "synthétisé (scripts/sons-doux.mjs) : la coupe : un « zip » qui descend et un petit coup sourd",
+      "famille": "doux",
+      "image": "la coupe : un « zip » qui descend et un petit coup sourd"
+    },
+    {
+      "id": "doux-plic",
+      "duree": 0.22,
+      "prompt": "synthétisé (scripts/sons-doux.mjs) : une goutte : le « plic » qui monte",
+      "famille": "doux",
+      "image": "une goutte : le « plic » qui monte"
+    },
+    {
+      "id": "doux-bulles",
+      "duree": 4,
+      "prompt": "synthétisé (scripts/sons-doux.mjs) : l'eau coule : des bulles douces sur un écoulement grave et léger",
+      "famille": "doux",
+      "image": "l'eau coule : des bulles douces sur un écoulement grave et léger"
+    },
+    {
+      "id": "doux-pssh",
+      "duree": 1.2,
+      "prompt": "synthétisé (scripts/sons-doux.mjs) : la soupape cède : un souffle d'eau doux, jamais un sifflement",
+      "famille": "doux",
+      "image": "la soupape cède : un souffle d'eau doux, jamais un sifflement"
+    },
+    {
+      "id": "doux-souffle",
+      "duree": 1.2,
+      "prompt": "synthétisé (scripts/sons-doux.mjs) : le lieu s'efface ou revient : une houle d'air lente et grave",
+      "famille": "doux",
+      "image": "le lieu s'efface ou revient : une houle d'air lente et grave"
+    },
+    {
+      "id": "doux-ressort",
+      "duree": 0.5,
+      "prompt": "synthétisé (scripts/sons-doux.mjs) : un ressort libéré : un petit « doing » grave qui se pose",
+      "famille": "doux",
+      "image": "un ressort libéré : un petit « doing » grave qui se pose"
+    },
+    {
+      "id": "fond-doux-22s",
+      "duree": 22,
+      "prompt": "synthétisé (scripts/musique-fond.mjs 22) : fond musical doux, ré · si m · sol · la sus, 87.3 bpm, huit mesures, boucle exacte",
+      "famille": "doux",
+      "image": "tout le film, sous les sons"
+    },
+    {
+      "id": "080-poignee-tient",
+      "duree": 1,
+      "prompt": "Hand pulling the plastic door handle of a locked front-loading washing machine: a short plastic creak and one dull thud as the locked door holds, close-mic, small laundry room, isolated, no music",
+      "famille": "sujet",
+      "sujet": "080",
+      "image": "la main tire la poignée du hublot, la porte bute et ne s'ouvre pas (accroche « tire », scène « tire », réponse « tient »)"
+    },
+    {
+      "id": "080-tambour-ralentit",
+      "duree": 5,
+      "prompt": "Front-loading washing machine drum coasting down after a spin cycle: low soft rumble of the steel drum slowing steadily, damp laundry tumbling, then a gentle stop, close distance, no motor whine, isolated, no music",
+      "famille": "sujet",
+      "sujet": "080",
+      "image": "le tambour sorti d'essorage qui ralentit jusqu'à l'arrêt (réponse « ralentit » → « s'arrête »)"
+    },
+    {
+      "id": "080-verrou-clac",
+      "duree": 1,
+      "prompt": "Washing machine door interlock releasing: one crisp but soft plastic and metal clack of a small sliding bolt snapping back inside a plastic housing, close-mic, dry, isolated, no music",
+      "famille": "sujet",
+      "sujet": "080",
+      "image": "le coulisseau recule d'un coup, le crochet est libre (réponse « clac »)"
+    },
+    {
+      "id": "080-hublot-ouvre",
+      "duree": 2,
+      "prompt": "Round glass door of a front-loading washing machine opening: latch pops, the rubber gasket peels away softly, light hinge creak, close-mic, small laundry room, isolated, no music",
+      "famille": "sujet",
+      "sujet": "080",
+      "image": "le hublot qui s'ouvre enfin (like)"
+    },
+    {
+      "id": "080-fiche-debranche",
+      "duree": 1,
+      "prompt": "Household electrical plug pulled out of a wall socket: short plastic friction and one soft pop, close-mic, quiet room, isolated, no music",
+      "famille": "sujet",
+      "sujet": "080",
+      "image": "la fiche tirée de la prise murale (promesse et comment « débranchée »)"
+    },
+    {
+      "id": "081-deux-voitures",
+      "duree": 4,
+      "prompt": "two passenger cars driving past side by side on dry asphalt at highway speed, soft tyre roar rising then fading, recorded from the roadside at a few metres, dusk, no horn, isolated, no music",
+      "famille": "sujet",
+      "sujet": "081",
+      "image": "les deux voitures passent côte à côte sur la voie rapide (accroche, scène « doubles », zéro « ensemble », boucle)"
+    },
+    {
+      "id": "081-clignotant",
+      "duree": 2,
+      "prompt": "car turn signal relay ticking inside a cabin, four soft regular clicks, close, dry, isolated, no music",
+      "famille": "sujet",
+      "sujet": "081",
+      "image": "le clignotant de ta voiture qui déboîte (scène « Tu doubles »)"
+    },
+    {
+      "id": "081-obturateur",
+      "duree": 1,
+      "prompt": "single industrial camera shutter actuation inside a metal housing, short soft mechanical click, close, isolated, no music",
+      "famille": "sujet",
+      "sujet": "081",
+      "image": "la caméra de la tourelle prend la photo (réponse « La caméra, si »)"
+    },
+    {
+      "id": "081-enveloppe",
+      "duree": 2,
+      "prompt": "paper envelope dropped on a wooden table then torn open by hand, close, soft paper texture, isolated, no music",
+      "famille": "sujet",
+      "sujet": "081",
+      "image": "l'enveloppe de l'avis qu'on pose et qu'on ouvre (commentaire « l'avis arrive »)"
+    },
+    {
+      "id": "082-eau-pied",
+      "duree": 3,
+      "prompt": "Small watering can pouring a gentle stream of water into a half-full plastic Christmas tree stand, soft low gurgle, close-mic, quiet living room, isolated, no music",
+      "famille": "sujet",
+      "sujet": "082",
+      "image": "l'arrosoir remplit le pied du sapin (comment « l'eau au-dessus de la coupe »)"
+    },
+    {
+      "id": "082-flamme-meurt",
+      "duree": 2,
+      "prompt": "Small flame touching damp green fir needles, a faint soft sizzle of moisture, then the flame gently dying out to silence, close-mic, indoors, isolated, no music",
+      "famille": "sujet",
+      "sujet": "082",
+      "image": "la flamme lèche les aiguilles humides et s'éteint (accroche « tout seul », réponse « s'éteint »)"
+    },
+    {
+      "id": "082-aiguille-casse",
+      "duree": 1,
+      "prompt": "One dry fir needle snapped between two fingers: a single tiny crisp dry woody snap, very close-mic, quiet room, isolated, no music",
+      "famille": "sujet",
+      "sujet": "082",
+      "image": "l'aiguille sèche qui se rompt entre deux doigts (comment « casse »)"
+    },
+    {
+      "id": "083-siege-descend",
+      "duree": 3,
+      "prompt": "Office chair gas lift slowly sinking under a seated person: soft smooth sliding of a steel tube in a plastic guide sleeve, faint low air sigh, close distance, quiet room, isolated, no music",
+      "famille": "sujet",
+      "sujet": "083",
+      "image": "le tube s'enfonce dans le pied, l'assise descend toute seule (accroche « descend », scène « monte », réponse « descends »)"
+    },
+    {
+      "id": "083-assise-grince",
+      "duree": 1.5,
+      "prompt": "Person settling into a padded faux-leather gaming chair: soft leather creak and gentle foam compression, close-mic, quiet bedroom, isolated, no music",
+      "famille": "sujet",
+      "sujet": "083",
+      "image": "le poids se tasse dans l'assise en similicuir (promesse « poids », repos « porte »)"
+    },
+    {
+      "id": "083-manette-valve",
+      "duree": 1,
+      "prompt": "Office chair height lever released: one short soft plastic and metal click of the lever returning, tiny muffled valve tick inside the column, close-mic, dry, isolated, no music",
+      "famille": "sujet",
+      "sujet": "083",
+      "image": "la manette relâchée, la valve se ferme (repos « lâchée », commentaire « lâchée »)"
+    },
+    {
+      "id": "083-gaz-faufile",
+      "duree": 3,
+      "prompt": "Gas slowly seeping past a worn rubber seal inside a closed steel cylinder: very soft muffled low airy whisper, no sharp hiss, contact-mic feel, isolated, no music",
+      "famille": "sujet",
+      "sujet": "083",
+      "image": "le gaz passe au bord du joint du piston, à l'intérieur du tube (zéro « usé », réponse « contourne »)"
+    },
+    {
+      "id": "083-butee-basse",
+      "duree": 1,
+      "prompt": "Office chair seat reaching the bottom of its travel: one soft padded thud with a slight plastic rattle of the base, close distance, wooden floor, isolated, no music",
+      "famille": "sujet",
+      "sujet": "083",
+      "image": "le siège arrive en bas de sa course (fin de la réponse)"
+    },
+    {
+      "id": "084-voiture-part",
+      "duree": 4,
+      "prompt": "Modern petrol car pulling away gently from a kerb on a quiet residential street at night: soft engine, tyres rolling on dry asphalt, passing and fading into the distance, medium distance, no screech, isolated, no music",
+      "famille": "sujet",
+      "sujet": "084",
+      "image": "la voiture quitte sa place dans la rue silencieuse (scène « partie »)"
+    },
+    {
+      "id": "084-coque-ouvre",
+      "duree": 1,
+      "prompt": "Small plastic car key fob shell being unclipped: two light plastic snaps, then the halves separating softly, close-mic, dry, quiet room, isolated, no music",
+      "famille": "sujet",
+      "sujet": "084",
+      "image": "les deux demi-coques de la clé se déclipsent et s'écartent (« on l'ouvre »)"
+    },
+    {
+      "id": "084-verrous-portes",
+      "duree": 1,
+      "prompt": "Car central locking unlocking all doors: one soft muffled double clunk of door lock actuators, heard from just outside a parked car at night, isolated, no beep, no music",
+      "famille": "sujet",
+      "sujet": "084",
+      "image": "les verrous de la voiture se lèvent quand le code est accepté (principe « proche », réponse « bon »)"
+    },
+    {
+      "id": "084-pochette-ferme",
+      "duree": 2,
+      "prompt": "Car key slid into a small fabric-lined pouch, light plastic rustle against cloth, then the flap pressed shut with a soft velcro touch, close-mic, quiet room, isolated, no music",
+      "famille": "sujet",
+      "sujet": "084",
+      "image": "la clé glissée dans sa pochette, le rabat se ferme (commentaire « loin de la rue »)"
+    },
+    {
+      "id": "085-avion-approche",
+      "duree": 5,
+      "prompt": "Twin-engine airliner on final approach passing low overhead in thick fog: soft muffled turbofan whistle at low thrust and rushing air over the extended landing gear, slowly growing, outdoors, isolated, no music",
+      "famille": "sujet",
+      "sujet": "085",
+      "image": "l'avion de ligne perce la brume, train sorti, réacteurs presque au ralenti (accroche, boucle)"
+    },
+    {
+      "id": "085-nez-ouvre",
+      "duree": 2.5,
+      "prompt": "Aircraft nose radome being opened in a quiet hangar: a few metal latches released one after another, then a large light composite cone swinging away and an electronics box sliding out on metal rails, close-mic, soft, isolated, no music",
+      "famille": "sujet",
+      "sujet": "085",
+      "image": "les attaches du cône lâchent, le nez s'ouvre et les boîtiers coulissent (ouvre)"
+    },
+    {
+      "id": "085-deux-notes",
+      "duree": 4,
+      "prompt": "Two steady low electronic hum tones, one at 90 hertz and one at 150 hertz, heard together through an aviation radio headset: first one louder, then the other, then both perfectly balanced, soft, clean, isolated, no music",
+      "famille": "sujet",
+      "sujet": "085",
+      "image": "les deux notes mélangées de l'antenne, l'une domine, puis l'autre, puis l'égalité (principe)"
+    },
+    {
+      "id": "085-roues-touchent",
+      "duree": 2,
+      "prompt": "Airliner main wheels touching down gently on a wet concrete runway: two short soft tyre chirps, then a low steady rolling rumble, medium distance, outdoors, isolated, no music",
+      "famille": "sujet",
+      "sujet": "085",
+      "image": "les roues touchent le béton (réponse « touchent »)"
+    },
+    {
+      "id": "087-tartine-fume",
+      "duree": 4,
+      "prompt": "Thick slice of bread slowly scorching inside a kitchen toaster: very soft dry sizzle and a few faint tiny crackles of toasting crumbs, gentle and low, close-mic, quiet kitchen, isolated, no music",
+      "famille": "sujet",
+      "sujet": "087",
+      "image": "la tartine coincée noircit et fume dans la fente (accroche, scène, boucle)"
+    },
+    {
+      "id": "087-levier-baisse",
+      "duree": 1.5,
+      "prompt": "Toaster lever pushed down by hand: short metal carriage slide with light spring tension, ending in one soft catch click at the bottom, close-mic, quiet kitchen, isolated, no music",
+      "famille": "sujet",
+      "sujet": "087",
+      "image": "le levier descend le chariot et l'aimant l'attrape (éclaté)"
+    },
+    {
+      "id": "087-pain-monte",
+      "duree": 1.5,
+      "prompt": "Kitchen toaster popping up: soft release click, quick spring-driven metal carriage rise and a small muffled clunk at the top with a light spring rattle, close-mic, isolated, no music",
+      "famille": "sujet",
+      "sujet": "087",
+      "image": "cycle normal : le ressort remonte le chariot et le pain (repos, chute)"
     }
   ]
 }
