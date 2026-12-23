@@ -26,7 +26,7 @@ B["cafe"] = dict(color=(0.034, 0.015, 0.007), rough=0.92)
 B["cuivre"] = dict(color=(0.80, 0.36, 0.17), rough=0.30, metal=1.0)
 B["sombre"] = dict(color=(0.045, 0.045, 0.05), rough=0.42, metal=0.6)
 B["levier"] = dict(color=(0.74, 0.74, 0.74), rough=0.26, metal=1.0)
-B["lame"] = dict(color=(0.74, 0.76, 0.79), rough=0.20, metal=1.0)
+B["lame"] = dict(color=(0.50, 0.52, 0.55), rough=0.36, metal=1.0)
 
 E = Eclate(sys.argv)
 O, T, F, FPS, N, D, k, kvec, ev = E.O, E.T, E.F, E.FPS, E.N, E.D, E.k, E.kvec, E.ev
@@ -88,7 +88,7 @@ for sl in O["lames"].material_slots:
         bs_.inputs["Emission Color"].default_value = (0.93, 0.97, 1.0, 1)
         gl_ = M.node(nt, "ShaderNodeValue", (-600, 800))               # in the kitchen, plain steel in daylight; the rim is for the schema
         nt.links.new(M.math(nt, "MULTIPLY", M.math(nt, "MULTIPLY_ADD", M.math(nt, "POWER", lw.outputs["Facing"], 2.5), 2.4, 0.22), gl_.outputs[0]), bs_.inputs["Emission Strength"])
-        for t, v in ((0, 0.22), (1.0, 0.22), (1.5, 1.0), (18.9, 1.0), (19.6, 0.22), (D, 0.22)): k(nt, gl_.outputs[0].path_from_id() + ".default_value", 0, F(t), v)
+        for t, v in ((0, 0.0), (1.0, 0.0), (1.5, 1.0), (18.9, 1.0), (19.6, 0.0), (D, 0.0)): k(nt, gl_.outputs[0].path_from_id() + ".default_value", 0, F(t), v)
 
 # ───────── the plate and the spout turn to glass while the foil tears: a clear body, a thin outline ─────────
 GHOST = ((0, 0.0), (11.85, 0.0), (12.42, 1.0), (13.55, 1.0), (13.95, 0.0), (D, 0.0))

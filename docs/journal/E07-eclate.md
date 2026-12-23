@@ -97,3 +97,6 @@ Puis : capot rouge → bleu (l'orange de « poignardes » s'y perdait), sujet re
 
 ### À changer ailleurs
 - `kit/blender/sdb/eclate.py → camera()` : écrire aussi l'image −1 (= image N − 1), pour que le flou de mouvement de l'image 0 soit celui de la boucle.
+
+## Lames, retouche de l'orchestrateur (23/12)
+Acier mat (rugosité 0,36, plus de lueur dans la cuisine) : elles ne ressemblent plus à du verre. Vu en pleine résolution à 0 et 0,47 s.
