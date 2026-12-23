@@ -57,3 +57,43 @@ Où on en est : l'éclaté est monté et `check` passait sans ✗ AVANT la retou
 3. Ajouter dans `eclate.json → sources` la ligne « lames agrandies ».
 4. `npm run eclate -- E07 check` (sans ✗), puis la planche v2 aux instants 0 / 3,9 / 7 / 9,9 / 12,7 / 15,3 / 15,7 / 19,4 → `scratchpad/e07/planche-finale-v2.png` (hors de `renders/`), et `npm run eclate -- E07 lot` pour le devis du jour.
 5. Renvoyer la planche v2 à la session du planning. Toujours aucun crédit.
+
+## Reprise du 23/12 : ouverture sur le geste (agent `eclate`)
+
+Pièces : bec raccourci (pour voir la tasse), lames redessinées en dagues, capot rouge ouvert de notre côté. La cage est montrée en coupe tout le film.
+Le fond de la capsule est refait dans Blender (`dome_sheet`) : deux formes, `pointe` et `entaille`, avec des plis, pilotées par l'enfoncement réel des lames (`PEN`).
+Boucle : le levier part à ≈ 20,7 s et bute à 0,80 s ; il traverse la couture en mouvement.
+
+### Titres-chocs en concurrence
+1. « Des *lames* percent ta capsule » : exact, mais descriptif, le spectateur ne fait rien.
+2. « Ta capsule est *transpercée* » : constat, passif, long.
+3. « Ta machine *poignarde* ta capsule » : fort, mais c'est la machine, pas toi.
+4. « Ta machine cache des *lames* » : bon mystère, mais l'image les montre déjà.
+5. « Ta capsule reste *fermée* » : l'énigme sans la violence.
+6. **« Tu *poignardes* ta capsule », retenu** : 2ᵉ personne, présent, mot-choc au 2ᵉ mot, c'est le geste de l'image 0, et la boucle se dit d'une traite (« Tu baisses le levier, / tu poignardes ta capsule »). La 1 est la réserve.
+
+### Image 0 : dix candidates rendues, jugées à 270 px sans texte
+Planches gardées dans `C:/Users/merwa.ORDI-MERWAN/AppData/Local/Temp/claude/s/417650236350/scratchpad/e07/` : `c1.png` (A B C D E), `c2.png` (F G H, puis F à 0,4 s), `c3.png` (I J). Chacune a son cadre, son angle et son instant de perçage (`E07_CAND`, tables `U0` et `CANDS`).
+- A trois quarts serré, D presque de profil, E plongée : la capsule est grande, mais le levier est coupé ; dans D, les plis de l'alu ne se voient pas.
+- B macro : la plus violente, mais ni cuisine ni levier.
+- C contre-plongée : les lames claires se lisent bien, le lieu disparaît.
+- F et G : le levier entier, la mâchoire trop petite.
+- H : bon compromis, poignée hors cadre. J : l'angle du capot mange le bord gauche.
+- **I, retenue** : H un peu plus large. Le bras du levier traverse le haut et tombe, la capsule fait plus de 40 % de la largeur, les pointes et les plis se voient, la fenêtre et la plante disent la cuisine. Instant avancé ensuite (`U0` 0,73 → 0,675) pour que les pointes entrent à peine : on voit des lames, plus des moignons.
+Puis : capot rouge → bleu (l'orange de « poignardes » s'y perdait), sujet remonté pour dégager le titre du nom coulé.
+
+### Retouches du 21/12 restées sans contrôle, vues à l'image le 23/12
+- Café brun : lisible à 13,3, 14,2 et 15,2 s ; la tasse était trop ocre, assombrie ; la nappe de café dépassait de la paroi de la tasse, corrigé (son rayon suit la paroi).
+- Lames : à la première image de cette reprise, elles se lisaient comme des pelles ; redessinées en dagues, nettes dans l'éclaté et dans la coupe.
+- Plaque en verre : lisible à 12,3 → 13,3 s (ancien 14,5 → 15,7 s), le grand anneau du bec ne voile plus.
+
+### État au 23/12 (livré à l'orchestrateur)
+- Temps : perçage 0 → 0,8 s · ouverture 1,2 → 3,9 s · coupe 4,1 s · pompe 6,95 s · déchirure 12,65 s · tasse 14,0 s · capsule trouée 17,1 s · capsule neuve 20,1 s · le levier repart à ≈ 20,95 s. La carte des organes saute (la coupe avant 5 s).
+- Boucle mesurée sur l'image 660 contre l'image 0 : 47 dB en brouillon (35 dB avant d'écrire les clés du levier à l'image −1 : la première image n'avait pas le flou de mouvement de la dernière).
+- Piège : un lot de trois images sur la carte peut être sauté si `verrou.sh` abandonne (code 3) ; relancer.
+- `check` : aucun ✗ ; ⚠ voix, piste, film, couverture (rien dans `renders/`). Devis du jour : 393 caractères, ≈ 197 crédits, rien d'enregistré.
+- Planche : `C:/Users/merwa.ORDI-MERWAN/AppData/Local/Temp/claude/s/417650236350/scratchpad/e07/planche-finale.png` ; couverture d'essai : `…/e07/couverture.png` ; version d'avant la reprise : `…/e07/avant/`.
+- Après la voix : passer les `at` des textes en `voix:…`. Voix et écran diffèrent sur deux lignes : « Les lames percent… » (écran « Elles percent… ») et « et se déchire sur les reliefs » (écran « Déchirée sur les reliefs. », la phrase entière sortait de la zone).
+
+### À changer ailleurs
+- `kit/blender/sdb/eclate.py → camera()` : écrire aussi l'image −1 (= image N − 1), pour que le flou de mouvement de l'image 0 soit celui de la boucle.
