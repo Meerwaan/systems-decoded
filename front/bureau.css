@@ -885,3 +885,20 @@ body.is-locked .toast { bottom: calc(16px + env(safe-area-inset-bottom)); }
 
 .stk__p { display: flex; align-items: center; gap: 6px; font-size: 12.5px; line-height: 1.35; color: var(--veille); }
 .stk__p .i { width: 13px; height: 13px; flex: none; }
+
+/* ---------- la version courte et la longue (23/12) */
+.cutgroup { margin-bottom: 14px; background: var(--l2); }
+.row__t small.row__cut { color: var(--veille); font-weight: 600; font-size: 14px; }
+.row--second .row__t small.row__cut { color: var(--ink-3); font-weight: 400; }
+.cutwait { margin-bottom: 14px; }
+.cutmiss { display: grid; gap: 8px; margin-bottom: 14px; padding: 14px; border-radius: var(--r); background: var(--signal-2); border: 0.5px solid var(--signal-3); }
+.cutmiss__t { display: flex; align-items: center; gap: 8px; color: var(--signal); font-size: 16px; }
+.cutmiss__t .i { width: 20px; height: 20px; flex: none; }
+.cutmiss .group { margin-top: 4px; }
+.cuts { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.cuts__where { display: block; margin-top: 8px; }
+.cutstats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cutstat { display: grid; gap: 6px; align-content: start; padding: 14px 16px; border-radius: var(--r); background: var(--l1); border: 0.5px solid var(--hair); }
+.cutstat b { font: 800 34px/0.9 var(--display); }
+.cutstat small { font-size: 12.5px; color: var(--ink-3); }
+.kicker .cutline { display: block; margin-top: 3px; }

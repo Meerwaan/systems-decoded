@@ -1,5 +1,5 @@
 {
-  "//": "Le jour de sortie prévu de chaque dossier, fixé sur le bureau (onglet Calendrier). Sans ligne ici, le bureau propose un jour (un court par jour à 20 h, un « On l'ouvre » par jour à 22 h, les longs mardi, jeudi et samedi) sans rien écrire.",
+  "//": "Le jour de sortie prévu de chaque dossier, fixé sur le bureau (onglet Calendrier). Sans ligne ici, le bureau propose un jour (un court par jour à 20 h, un « On l'ouvre » par jour à 22 h, les longs mardi, jeudi et samedi) sans rien écrire. Une heure à part s'écrit avec le jour : « 2026-12-27T22:00 ».",
   "dossiers": {
     "038-sous-marin": "2026-11-06",
     "039-cendrier-reacteur": "2026-11-07",
@@ -37,7 +37,11 @@
     "080-porte-lave-linge": "2026-12-22",
     "081-radar-tourelle": "2026-12-23",
     "082-sapin-qui-s-embrase": "2026-12-24",
-    "087-grille-pain": "2026-12-27",
+    "083-chaise-de-bureau": "2026-12-25",
+    "084-vol-de-voiture-sans-cle": "2026-12-26",
+    "085-atterrissage-brouillard": "2026-12-27",
+    "086-poele-a-granules": "2026-12-28",
+    "087-grille-pain": "2026-12-27T22:00",
     "C01-ta-voiture": "2026-11-05",
     "C02-ta-maison": "2026-11-16",
     "C03-dans-le-ciel": "2026-11-24",

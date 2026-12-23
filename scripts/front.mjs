@@ -91,13 +91,48 @@ function wholeMp4(file, size) {
   }
 }
 
+const lengths = new Map(); // MP4 → { key, seconds }: read once per render
+/** How long an MP4 lasts, as its own header says (moov › mvhd), or null. */
+function mp4Seconds(file, st) {
+  const key = `${st.size}-${st.mtimeMs}`;
+  if (lengths.get(file)?.key === key) return lengths.get(file).seconds;
+  let seconds = null;
+  let fd;
+  try {
+    fd = fs.openSync(file, "r");
+    const b = Buffer.alloc(64);
+    for (let i = 0, pos = 0; i < 64 && pos + 8 <= st.size; i++) {
+      const got = fs.readSync(fd, b, 0, 64, pos);
+      if (got < 16) break;
+      if (b.toString("latin1", 4, 8) === "moov") {
+        if (b.toString("latin1", 12, 16) !== "mvhd") break;
+        const v1 = b[16] === 1; // 64-bit dates and duration
+        const scale = b.readUInt32BE(v1 ? 36 : 28);
+        if (scale) seconds = Math.round((100 * (v1 ? Number(b.readBigUInt64BE(40)) : b.readUInt32BE(32))) / scale) / 100;
+        break;
+      }
+      const length = b.readUInt32BE(0) === 1 ? Number(b.readBigUInt64BE(8)) : b.readUInt32BE(0);
+      if (length < 8) break;
+      pos += length;
+    }
+  } catch {
+    // unreadable: no length
+  } finally {
+    if (fd !== undefined) fs.closeSync(fd);
+  }
+  lengths.set(file, { key, seconds });
+  return seconds;
+}
+
 /** A file of renders/ as the page needs it, or null when it is not there (or not finished). */
 function rendered(name) {
   try {
     const file = path.join(RENDERS, name);
     const st = fs.statSync(file);
     if (!st.isFile() || (name.endsWith(".mp4") && !wholeMp4(file, st.size))) return null;
-    return { url: `/media/${encodeURIComponent(name)}`, bytes: st.size, mtime: Math.round(st.mtimeMs) };
+    const out = { url: `/media/${encodeURIComponent(name)}`, bytes: st.size, mtime: Math.round(st.mtimeMs) };
+    if (name.endsWith(".mp4")) out.seconds = mp4Seconds(file, st);
+    return out;
   } catch {
     return null;
   }
@@ -385,7 +420,8 @@ function dossiers() {
         cover: rendered(`${dir}-couverture.png`),
         preview: rendered(`${dir}-apercu.mp4`),
         phone: rendered(`${dir}-iphone.mp4`), // the copy under 30 Mio (npm run phone): what the page plays, when it is the same film
-        tiktok: rendered(`${dir}-tiktok.mp4`), // the film stopped on the comment question (npm run coupe): what goes on TikTok
+        tiktok: rendered(`${dir}-tiktok.mp4`), // the film stopped on the comment question (npm run coupe): what goes on TikTok, and on YouTube Shorts from 081 on
+        tiktokPhone: rendered(`${dir}-tiktok-iphone.mp4`), // the copy under 30 Mio of that short version, when there is one
         mute: rendered(`${dir}-apercu-muet.mp4`), // a film waiting for its voice
         draft: rendered(`${dir}-draft.mp4`), // the draft (render --draft, eclate film --draft): what the page plays while the film is not rendered
       };
@@ -411,8 +447,9 @@ function dossiers() {
 }
 
 /** Everything the desk's page draws, read from the disk at this instant. */
+// caps.hours : le calendrier garde une heure (« 2026-12-27T22:00 ») ; caps.releves : les vues de metrics/vues-tiktok.json sont lues
 // caps.schedule : ce serveur sait garder un « programmé » (une plateforme datée dans le futur) ; un ancien ne le sait pas
-const desk = () => ({ profile: profile(), dossiers: withViews(dossiers()), accounts: true, essais: essais(), series: seriesNames(), caps: { schedule: true } });
+const desk = () => ({ profile: profile(), dossiers: withViews(dossiers()), accounts: true, essais: essais(), series: seriesNames(), caps: { schedule: true, hours: true, releves: true } });
 
 function profile() {
   const p = readJson(path.join(BRAND, "profil.json")) ?? {};
@@ -441,7 +478,7 @@ function accountsOf(p = readJson(path.join(BRAND, "profil.json")) ?? {}) {
 /* ---------------------------------------------------------------- the release calendar */
 
 // The day each dossier is planned to go out, when Merwan fixed one on the desk: metrics/calendrier.json,
-// { dossiers: { "<dossier>": "YYYY-MM-DD" } }. A dossier with no date gets one proposed by the page
+// { dossiers: { "<dossier>": "YYYY-MM-DD" } }, or "YYYY-MM-DDTHH:MM" for a film with an hour of its own. A dossier with no date gets one proposed by the page
 // (a short a day at 20 h, the longs on Tuesday, Thursday and Saturday): nothing is written for a proposal.
 const CALENDAR = path.join(ROOT, "metrics", "calendrier.json");
 
@@ -455,7 +492,7 @@ function keepPlanned(dir, date) {
   if (date === null) delete all[dir];
   else all[dir] = date;
   const next = {
-    "//": "Le jour de sortie prévu de chaque dossier, fixé sur le bureau (onglet Calendrier). Sans ligne ici, le bureau propose un jour (un court par jour à 20 h, un « On l'ouvre » par jour à 22 h, les longs mardi, jeudi et samedi) sans rien écrire.",
+    "//": "Le jour de sortie prévu de chaque dossier, fixé sur le bureau (onglet Calendrier). Sans ligne ici, le bureau propose un jour (un court par jour à 20 h, un « On l'ouvre » par jour à 22 h, les longs mardi, jeudi et samedi) sans rien écrire. Une heure à part s'écrit avec le jour : « 2026-12-27T22:00 ».",
     dossiers: Object.fromEntries(Object.entries(all).sort(([a], [b]) => a.localeCompare(b, "fr", { numeric: true }))),
   };
   const draft = `${CALENDAR}.${process.pid}.tmp`;
@@ -464,11 +501,11 @@ function keepPlanned(dir, date) {
   fs.renameSync(draft, CALENDAR);
 }
 
-/** POST /api/calendrier/<dossier>: { date: "YYYY-MM-DD" | null } — then answer with the desk as it now stands. */
+/** POST /api/calendrier/<dossier>: { date: "YYYY-MM-DD" | "YYYY-MM-DDTHH:MM" | null } — then answer with the desk as it now stands. */
 async function calendarPost(req, res, dir) {
   const asked = await postedJson(req, dir, "Origine refusée : seule la page du bureau peut changer le calendrier");
   const date = isMap(asked) ? asked.date : undefined;
-  if (date !== null && !(typeof date === "string" && /^\d{4}-\d\d-\d\d$/.test(date) && !Number.isNaN(Date.parse(date)))) {
+  if (date !== null && !(typeof date === "string" && /^\d{4}-\d\d-\d\d(T\d\d:\d\d)?$/.test(date) && !Number.isNaN(Date.parse(date)))) {
     throw refuse(400, 'Corps attendu : { date: "AAAA-MM-JJ" } ou { date: null }');
   }
   try {
@@ -552,6 +589,21 @@ async function essaiPost(req, res, day) {
 /* ---------------------------------------------------------------- the views of each film */
 
 const VIEWS = path.join(ROOT, "metrics", "vues-par-film.json");
+const TIKTOK_VIEWS = path.join(ROOT, "metrics", "vues-tiktok.json"); // npm run releve: every video's public page, day by day
+
+/** Each dossier's last TikTok count in metrics/vues-tiktok.json: { dir: { vues, likes, date, seconds } }. Posted twice: the newer video. */
+function tiktokReleves() {
+  const videos = readJson(TIKTOK_VIEWS)?.videos;
+  const out = {};
+  const list = Object.values(isMap(videos) ? videos : {}).filter((v) => isMap(v) && typeof v.ep === "string" && isMap(v.releves));
+  for (const v of list.sort((a, b) => String(a.publie).localeCompare(String(b.publie)))) {
+    const day = Object.keys(v.releves).sort().pop();
+    const r = day && v.releves[day];
+    if (!isMap(r) || !Number.isFinite(r.vues)) continue;
+    out[v.ep] = { vues: r.vues, likes: Number.isFinite(r.likes) ? r.likes : null, date: day, seconds: Number.isFinite(v.duree) ? v.duree : null };
+  }
+  return out;
+}
 
 /**
  * What each film did, platform by platform, from the last relevé that names it: metrics/vues-par-film.json
@@ -563,6 +615,7 @@ function withViews(list) {
   const releves = isMap(readJson(VIEWS)?.releves) ? readJson(VIEWS).releves : {};
   const dates = Object.keys(releves).sort(); // oldest first: a newer relevé overwrites
   const plan = planned();
+  const live = tiktokReleves();
   const pick = (block, date) =>
     isMap(block) && Number.isFinite(block.vues) ? { vues: block.vues, likes: Number.isFinite(block.likes) ? block.likes : null, date: String(block.releve ?? date ?? "").slice(0, 10) } : null;
   return list.map((d) => {
@@ -575,6 +628,8 @@ function withViews(list) {
         if (got) views[platform] = got;
       }
     }
+    const last = own(live, d.dir);
+    if (last && !(views.tiktok && views.tiktok.date > last.date)) views.tiktok = last;
     const day = own(plan, d.dir);
     return { ...d, views, planned: typeof day === "string" ? day : null };
   });

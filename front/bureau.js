@@ -74,7 +74,18 @@
     return f;
   }
   const isEssaiId = (d) => /^[A-Z]+9\d\b/.test(d.id); // CR90, E90… : un essai, il n'a de jour que si on lui en donne un
-  const hourOf = (d) => formatOf(d).hour || HOUR;
+  /** L'heure d'un film : celle fixée au calendrier pour lui seul (« 2026-12-27T22:00 »), sinon celle de son format. */
+  const hourOf = (d) => d.plannedHour || formatOf(d).hour || HOUR;
+
+  // Deux versions d'un même film (décision du 23/12, docs/etude-copieur-2026-12-23.md) : à partir du dossier 081, la
+  // courte (renders/<ep>-tiktok.mp4) va sur TikTok et YouTube Shorts, la longue (renders/<ep>.mp4) sur Instagram et Facebook.
+  // Tout le reste (080 et avant, « On l'ouvre », longs, Comptes à rebours, hors-séries) garde un seul fichier.
+  const CUTS_FROM = 81;
+  const CUT_OF = { tiktok: "short", youtube: "short", instagram: "long" };
+  const CUT_NAME = { short: "Version courte", long: "Version longue" };
+  // le test : les courtes contre les derniers films sortis en entier, sur TikTok
+  const CUT_TEST = { before: [71, 80], first: [81, 83], day: "2026-12-27" };
+  const SHORT_MAX = 50; // s : au-delà, ce qui est en ligne n'est pas la courte
   const MEM_KEY = "sd.bureau.v2";
   const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const WIDE = window.matchMedia("(min-width: 900px)");
@@ -416,7 +427,10 @@
   // (jamais deux sorties TikTok à moins de deux heures, jamais plus de deux par soir) ; les longs (L, compilations)
   // le mardi, le jeudi, le samedi ; une promo (HS) le jour de son long. Un numéro de 90 à 99 (CR90, E90…) est un
   // essai : il n'a de jour que si on lui en donne un.
-  const slotOf = (d) => (isEssaiId(d) ? "essai" : formatOf(d).slot);
+  // Un dossier fixé à 22 h prend le second créneau ce soir-là : pas d'« On l'ouvre » à côté de lui.
+  // Le 090 (l'éolien en mer, pour un partenaire) est hors grille : le bureau ne lui propose pas de soir.
+  const OFF_GRID = new Set(["090"]);
+  const slotOf = (d) => (isEssaiId(d) || (OFF_GRID.has(d.id) && !d.planned) ? "essai" : formatOf(d).slot === "short" && hourOf(d) >= LATE_HOUR ? "late" : formatOf(d).slot);
   const onTikTokSlot = (d) => ["short", "late", "promo"].includes(slotOf(d)) && (d.platforms || ["tiktok"]).includes("tiktok");
   /** Les formats dont on attend un film par jour et qui existent : ceux dont le calendrier compte le stock. */
   const dailyFormats = () => FORMATS.filter((f) => f.daily && all().some((d) => formatOf(d) === f && !isEssaiId(d))).sort((a, b) => a.hour - b.hour); // dans l'ordre de la soirée
@@ -561,6 +575,12 @@
     if (raw === state.raw) return paintSync();
     state.raw = raw;
     state.data = JSON.parse(raw);
+    for (const d of state.data.dossiers) {
+      // « 2026-12-27T22:00 » : un jour, et une heure à lui
+      const m = /^(\d{4}-\d\d-\d\d)T(\d\d)/.exec(d.planned || "");
+      d.plannedRaw = d.planned || null;
+      if (m) [d.planned, d.plannedHour] = [m[1], Number(m[2])];
+    }
     if (state.data.profile && state.data.profile.name) $("#brand").textContent = state.data.profile.name;
     paintSync();
     render();
@@ -655,11 +675,13 @@
   }
 
   async function setPlanned(d, date, { quiet = false } = {}) {
-    const before = d.planned || null;
+    let before = d.plannedRaw || null;
+    // un ancien serveur ne prend que le jour
+    if (before && !(state.data.caps && state.data.caps.hours)) before = before.slice(0, 10);
     try {
       await post(`/api/calendrier/${encodeURIComponent(d.dir)}`, { date });
       if (quiet) return;
-      say(date ? `${d.id} : sortie ${relDay(date)} à ${hourOf(d)}${SP}h` : `${d.id} : date proposée par le bureau`, {
+      say(date ? `${d.id} : sortie ${relDay(date.slice(0, 10))} à ${hourOf(find(d.dir) || d)}${SP}h` : `${d.id} : date proposée par le bureau`, {
         action: "Annuler",
         run: () => setPlanned(find(d.dir), before, { quiet: true }).then(() => say("Date remise")),
       });
@@ -693,15 +715,121 @@
     if (draft) return { file: draft, note: "Brouillon : le film final n'est pas encore rendu.", draft: true };
     return mute ? { file: mute, note: "Aperçu muet : la voix n'est pas encore posée.", mute: true } : null;
   }
-  function playFilm(d) {
-    const film = filmOf(d);
+  function playFilm(d, cut = null) {
+    const both = hasCuts(d) && d.ready ? ["short", "long"].filter((c) => cutOf(d, c).state === "ok") : [];
+    if (!both.includes(cut)) cut = both[0] || null;
+    const film = cut === "short" ? { file: cutOf(d, "short").light || cutOf(d, "short").file, note: "" } : filmOf(d);
     if (!film || typeof viewer.showModal !== "function") return;
     const v = h("video", { controls: true, playsinline: true, src: fresh(film.file), poster: d.files.cover ? fresh(d.files.cover) : null });
     stage.replaceChildren(v);
     $("#viewer-tag").textContent = `${kindOf(d)} ${d.id} · ${d.title}`;
-    $("#viewer-hint").textContent = film.note;
-    viewer.showModal();
+    const where = cut === "short" ? "TikTok et YouTube Shorts" : "Instagram et Facebook";
+    $("#viewer-hint").replaceChildren(
+      ...(cut
+        ? [
+            h("span", { class: "cuts", role: "group", "aria-label": "Version" }, both.map((c) => h("button", { type: "button", class: "seg", "aria-pressed": String(c === cut), onclick: () => c !== cut && playFilm(d, c) }, `${CUT_NAME[c]} · `, secondsOf(cutOf(d, c).file)))),
+            h("span", { class: "cuts__where", text: `Pour ${where}` }),
+          ]
+        : [film.note]),
+    );
+    if (!viewer.open) viewer.showModal();
     v.play().catch(() => {});
+  }
+
+  /* ---------------------------------------------------------------- la version courte et la longue */
+
+  const PHONE = IOS || /Android/.test(navigator.userAgent);
+  const hasCuts = (d) => !d.long && formatOf(d).id === "dossier" && /^\d{3}$/.test(d.id) && Number(d.id) >= CUTS_FROM;
+  /**
+   * Une version d'un film : { state, file, light }. ok : prête ; missing : pas faite ; stale : la courte date d'avant le
+   * dernier rendu du film, elle est à refaire et ne se donne plus. light : la copie sous 30 Mio de ce fichier-là, ou null.
+   */
+  function cutOf(d, cut) {
+    const { video, phone, tiktok, tiktokPhone } = d.files;
+    const file = cut === "short" ? tiktok : video;
+    if (!file || !video) return { state: "missing", file: null, light: null };
+    if (cut === "short" && file.mtime < video.mtime) return { state: "stale", file: null, light: null };
+    const small = cut === "short" ? tiktokPhone : phone;
+    return { state: "ok", file, light: small && small.mtime >= file.mtime ? small : null };
+  }
+  /** Ce qui cloche avec la courte tant que TikTok ou YouTube l'attend : « Courte à faire », « Courte à refaire », ou null. */
+  function cutAlert(d) {
+    if (!hasCuts(d) || !d.ready || (isOn(d, "tiktok") && isOn(d, "youtube"))) return null;
+    return { missing: "Courte à faire", stale: "Courte à refaire", ok: null }[cutOf(d, "short").state];
+  }
+
+  /** La durée d'un MP4 (en s), lue dans son en-tête : pour un serveur qui ne la donne pas encore. */
+  async function readSeconds(file) {
+    for (let pos = 0, i = 0; i < 12 && pos + 8 < file.bytes; i++) {
+      const res = await fetch(fresh(file), { headers: { Range: `bytes=${pos}-${Math.min(pos + 63, file.bytes - 1)}` } });
+      if (res.status !== 206) return null;
+      const b = new DataView(await res.arrayBuffer());
+      if (b.byteLength < 16) return null;
+      const type = String.fromCharCode(b.getUint8(4), b.getUint8(5), b.getUint8(6), b.getUint8(7));
+      if (type === "moov") {
+        // moov (8) › mvhd (8) › version et drapeaux (4) › deux dates › échelle, durée
+        const v1 = b.getUint8(16) === 1;
+        const scale = b.getUint32(v1 ? 36 : 28);
+        const n = v1 ? Number(b.getBigUint64(40)) : b.getUint32(32);
+        return scale ? n / scale : null;
+      }
+      const size = b.getUint32(0) === 1 ? Number(b.getBigUint64(8)) : b.getUint32(0);
+      if (size < 8) return null;
+      pos += size;
+    }
+    return null;
+  }
+  const lengths = new Map(); // fichier → sa durée, ou la lecture en cours
+  /** « 36 s » : posé tout de suite si le PC la donne, sinon dès qu'elle est lue. */
+  function secondsOf(file) {
+    const el = h("span", { class: "secs" });
+    const show = (s) => (el.textContent = Number.isFinite(s) ? `${Math.round(s)}${SP}s` : "durée inconnue");
+    if (Number.isFinite(file.seconds)) return show(file.seconds), el;
+    const k = fresh(file);
+    if (!lengths.has(k)) lengths.set(k, readSeconds(file).catch(() => null).then((s) => (lengths.set(k, { s }), s)));
+    const got = lengths.get(k);
+    if (got instanceof Promise) {
+      el.textContent = "…";
+      got.then(show);
+    } else show(got.s);
+    return el;
+  }
+
+  /** Télécharger une version : sur un téléphone, sa copie sous 30 Mio quand elle existe. */
+  function cutRow(d, cut, { second = false } = {}) {
+    const c = cutOf(d, cut);
+    const f = (PHONE && c.light) || c.file;
+    const light = f === c.light;
+    return h(
+      "a",
+      { class: `row${second ? " row--second" : ""}`, "data-cut": cut, href: `${f.url}?dl=1`, download: decodeURIComponent(f.url.split("/").pop()) },
+      h("span", { class: `row__ico${second ? "" : " row__ico--go"}` }, icon("download")),
+      h(
+        "span",
+        { class: "row__t" },
+        second ? "Prendre la longue quand même" : "Télécharger",
+        h("small", { class: "row__cut" }, `${CUT_NAME[cut]} · `, secondsOf(c.file), light ? " · copie légère" : ""),
+        cut === "long" && !second ? h("small", { text: "La même pour Facebook" }) : null,
+        IOS ? h("small", { text: "Puis dans Fichiers : Partager › Enregistrer la vidéo" }) : null,
+      ),
+      h("span", { class: "row__v" }, h("b", { text: size(f.bytes) })),
+    );
+  }
+
+  /** La vidéo d'une plateforme, une seule : la bonne. Si la courte manque, on le dit, et la longue n'est qu'un second choix. */
+  function cutBlock(d, platform) {
+    const cut = CUT_OF[platform];
+    const c = cutOf(d, cut);
+    if (!d.ready) return h("p", { class: "hint cutwait" }, h("b", { text: `${CUT_NAME[cut]}.` }), " Le film n'est pas encore rendu.");
+    if (c.state === "ok") return h("div", { class: "group cutgroup" }, cutRow(d, cut), canShareVideo ? shareRow(d, (PHONE && c.light) || c.file) : null);
+    const stale = c.state === "stale";
+    return h(
+      "div",
+      { class: "cutmiss", role: "status" },
+      h("p", { class: "cutmiss__t" }, icon("alert"), h("b", { text: stale ? "La version courte est à refaire" : "La version courte n'est pas prête" })),
+      h("p", { class: "hint" }, stale ? "Le film a changé après elle : elle ne correspond plus. Demande-la de nouveau dans la conversation." : "Demande-la dans la conversation."),
+      h("div", { class: "group" }, cutRow(d, "long", { second: true })),
+    );
   }
 
   const canShareVideo = (() => {
@@ -928,7 +1056,9 @@
         ? h("span", { class: "pill pill--ok" }, schedSomewhere(d) ? `Programmé · ${schedLabel(firstSched(d))}` : "En ligne partout")
         : null;
     const loop = Number.isFinite(d.seconds) && formatOf(d).id === "eclate" ? h("span", { class: "pill" }, `Boucle de ${oneDecimal.format(d.seconds)}${SP}s`) : null;
-    const status = state_ || loop ? h("span", { class: "pills" }, state_, loop) : null;
+    const alert_ = cutAlert(d);
+    const cutPill = alert_ ? h("span", { class: "pill pill--warn", text: alert_ }) : null;
+    const status = state_ || loop || cutPill ? h("span", { class: "pills" }, state_, loop, cutPill) : null;
     const card = h(
       "div",
       { class: `film__card${d.long ? " film__card--wide" : ""}` },
@@ -946,12 +1076,16 @@
     // ce qu'on fait du fichier
     const rows = [];
     const v = d.files.video;
-    if (film) rows.push(h("button", { type: "button", class: "row", onclick: () => playFilm(d) }, h("span", { class: "row__ico" }, icon("play")), h("span", { class: "row__t", text: film.mute ? "Voir l'aperçu muet" : film.draft ? "Voir le brouillon" : "Regarder le film" }), h("span", { class: "row__v" }, icon("chev"))));
-    const tk = tiktokFile(d);
-    if (v) rows.push(h("a", { class: "row", href: `${v.url}?dl=1`, download: `${d.dir}.mp4` }, h("span", { class: "row__ico row__ico--go" }, icon("download")), h("span", { class: "row__t" }, tk ? "Télécharger la vidéo complète" : "Télécharger la vidéo", tk ? h("small", { text: "Instagram, Facebook, YouTube" }) : IOS ? h("small", { text: "Puis dans Fichiers : Partager › Enregistrer la vidéo" }) : null), h("span", { class: "row__v" }, h("b", { text: size(v.bytes) }))));
+    const cuts = hasCuts(d) && d.ready; // chaque version se télécharge dans la carte de sa plateforme, nulle part ailleurs
+    if (cuts)
+      for (const c of ["short", "long"].filter((x) => cutOf(d, x).state === "ok"))
+        rows.push(h("button", { type: "button", class: "row", onclick: () => playFilm(d, c) }, h("span", { class: "row__ico" }, icon("play")), h("span", { class: "row__t", text: c === "short" ? "Regarder la courte" : "Regarder la longue" }), h("span", { class: "row__v" }, h("b", {}, secondsOf(cutOf(d, c).file)), icon("chev"))));
+    else if (film) rows.push(h("button", { type: "button", class: "row", onclick: () => playFilm(d) }, h("span", { class: "row__ico" }, icon("play")), h("span", { class: "row__t", text: film.mute ? "Voir l'aperçu muet" : film.draft ? "Voir le brouillon" : "Regarder le film" }), h("span", { class: "row__v" }, icon("chev"))));
+    const tk = cuts ? null : tiktokFile(d);
+    if (v && !cuts) rows.push(h("a", { class: "row", href: `${v.url}?dl=1`, download: `${d.dir}.mp4` }, h("span", { class: "row__ico row__ico--go" }, icon("download")), h("span", { class: "row__t" }, tk ? "Télécharger la vidéo complète" : "Télécharger la vidéo", tk ? h("small", { text: "Instagram, Facebook, YouTube" }) : IOS ? h("small", { text: "Puis dans Fichiers : Partager › Enregistrer la vidéo" }) : null), h("span", { class: "row__v" }, h("b", { text: size(v.bytes) }))));
     if (tk) rows.push(tiktokRow(d, tk));
-    if (d.files.cover && !d.long) rows.push(h("a", { class: "row", href: `${d.files.cover.url}?dl=1`, download: `${d.dir}-couverture.png` }, h("span", { class: "row__ico" }, icon("image")), h("span", { class: "row__t", text: "Couverture" }), h("span", { class: "row__v" }, "PNG", icon("download"))));
-    if (canShareVideo && v) rows.push(shareRow(d));
+    if (d.files.cover && !d.long) rows.push(h("a", { class: "row", href: `${d.files.cover.url}?dl=1`, download: `${d.dir}-couverture.png` }, h("span", { class: "row__ico" }, icon("image")), h("span", { class: "row__t" }, "Couverture", cuts ? h("small", { text: "La même partout" }) : null), h("span", { class: "row__v" }, "PNG", icon("download"))));
+    if (canShareVideo && v && !cuts) rows.push(shareRow(d));
     const w = when(d);
     if (w.editable) {
       rows.push(h("label", { class: "row is-tap" }, h("span", { class: "row__ico" }, icon("calendar")), h("span", { class: "row__t" }, "Sortie", h("small", { text: w.sub })), h("span", { class: "row__v" }, h("b", { text: w.label }), icon("chev")), dateInput(d, w.day)));
@@ -1007,7 +1141,7 @@
     return input;
   }
 
-  function shareRow(d) {
+  function shareRow(d, video = d.files.video) {
     const label = h("span", { class: "row__t", text: "Partager la vidéo" });
     let file = null;
     return h(
@@ -1019,8 +1153,8 @@
           try {
             if (!file) {
               label.textContent = "Préparation…";
-              const res = await fetch(d.files.video.url);
-              file = new File([await res.blob()], `${d.dir}.mp4`, { type: "video/mp4" });
+              const res = await fetch(video.url);
+              file = new File([await res.blob()], decodeURIComponent(video.url.split("/").pop()), { type: "video/mp4" });
             }
             label.textContent = "Partager la vidéo";
             await navigator.share({ files: [file], title: d.title });
@@ -1074,6 +1208,7 @@
       });
     } else head = h("div", { class: "plat__head" }, kids);
     const words = platWords(d, p.id);
+    if (hasCuts(d)) words.unshift(cutBlock(d, p.id));
     const last = words[words.length - 1];
     const tail = last && last.classList && last.classList.contains("steps") ? words.pop() : null;
     const body = h("div", { class: "plat__body" }, words);
@@ -1116,7 +1251,7 @@
     const f = formatOf(d);
     const out = [];
     if (platform === "tiktok") {
-      const tk = tiktokFile(d);
+      const tk = hasCuts(d) ? null : tiktokFile(d);
       if (tk) out.push(h("div", { class: "group", style: "margin-bottom:12px" }, tiktokRow(d, tk)));
       const tags = (post.hashtags || []).join(" ");
       if (post.caption || tags) out.push(field("Légende + hashtags", post.caption || "", { tags }));
@@ -1386,7 +1521,7 @@
         "div",
         { class: "dgroup" },
         h("p", { class: `dgroup__h${g.label === "En retard" ? " is-late" : ""}`, text: g.label }),
-        h("div", { class: "list" }, g.films.map((x) => item(x, state.cal.dayOf.get(x.dir) ? slotLine(x) : `${kindOf(x)} ${x.id}`, end(x), { onclick: onpick ? onpick(x) : null, current: current === x.dir }))),
+        h("div", { class: "list" }, g.films.map((x) => item(x, [state.cal.dayOf.get(x.dir) ? slotLine(x) : `${kindOf(x)} ${x.id}`, cutAlert(x) ? h("span", { class: "warn cutline", text: cutAlert(x) }) : null], end(x), { onclick: onpick ? onpick(x) : null, current: current === x.dir }))),
       ),
     );
   }
@@ -2033,6 +2168,58 @@
     return h("section", { class: "fmtsec" }, sh("Par format", "TikTok, d'après les relevés"), table, pari);
   }
 
+  /** Le film est-il sorti en version courte sur TikTok ? La durée relevée tranche ; sans relevé, c'est la règle. */
+  function wentShort(d) {
+    if (!hasCuts(d) || !isLive(d, "tiktok")) return false;
+    const s = d.views && d.views.tiktok && d.views.tiktok.seconds;
+    return Number.isFinite(s) ? s < SHORT_MAX : true;
+  }
+
+  /** Le test des deux versions : les courtes sorties sur TikTok contre les dix films d'avant, sortis en entier. */
+  function cutTestBlock() {
+    const num = (d) => (formatOf(d).id === "dossier" && /^\d{3}$/.test(d.id) ? Number(d.id) : 0);
+    const v = (d) => (d.views && d.views.tiktok && Number.isFinite(d.views.tiktok.vues) ? d.views.tiktok : null);
+    const mid = (list) => {
+      const n = list.map((d) => v(d).vues).sort((a, b) => a - b);
+      const i = n.length / 2;
+      return n.length ? Math.round((n[Math.ceil(i) - 1] + n[Math.floor(i)]) / 2) : null;
+    };
+    const before = all().filter((d) => num(d) >= CUT_TEST.before[0] && num(d) <= CUT_TEST.before[1] && v(d));
+    const films = all()
+      .filter((d) => (num(d) >= CUT_TEST.first[0] && num(d) <= CUT_TEST.first[1]) || wentShort(d))
+      .sort((a, b) => num(a) - num(b));
+    if (!films.length) return null;
+    const after = films.filter((d) => wentShort(d) && v(d));
+    const id3 = (n) => String(n).padStart(3, "0");
+    const [b, a] = [mid(before), mid(after)];
+    const box = (label, n, small) => h("div", { class: "cutstat" }, h("span", { class: "kicker", text: label }), h("b", { text: n == null ? "–" : fmt(n) }), h("small", { text: small }));
+    const blind = !(state.data.caps && state.data.caps.releves);
+    return h(
+      "section",
+      { class: "fmtsec cuttest" },
+      sh("Version courte", "test en cours"),
+      h("p", { class: "pari__h" }, h("b", { text: today() <= CUT_TEST.day ? `Relevé ${relDay(CUT_TEST.day) === dayLabel(CUT_TEST.day) ? `le ${dayLabel(CUT_TEST.day)}` : relDay(CUT_TEST.day)} (${CUT_TEST.day.slice(8)}/${CUT_TEST.day.slice(5, 7)}).` : `Relevé prévu le ${CUT_TEST.day.slice(8)}/${CUT_TEST.day.slice(5, 7)}.` }), " Vues TikTok : la moitié des films fait plus que ce chiffre, l'autre moitié moins. Les films d'avant sont en ligne depuis plus longtemps : c'est une tendance, pas une preuve."),
+      h(
+        "div",
+        { class: "cutstats" },
+        box("En version courte", a, after.length ? `${plural(after.length, "film relevé", "films relevés")}` : "rien de relevé encore"),
+        box(`Avant · ${id3(CUT_TEST.before[0])} à ${id3(CUT_TEST.before[1])}`, b, before.length ? plural(before.length, "film relevé", "films relevés") : "pas de relevé"),
+      ),
+      blind ? h("p", { class: "hint", style: "padding:10px 4px 0" }, "Pour voir les vues ici, ferme la fenêtre du bureau sur le PC et relance ", h("b", { text: "publier.cmd" }), ".") : null,
+      h(
+        "div",
+        { class: "list", style: "margin-top:12px" },
+        films.map((d) => {
+          const day = state.cal.dayOf.get(d.dir);
+          const live = isLive(d, "tiktok");
+          const x = v(d);
+          const where = !live ? (day ? `prévu ${relDay(day)}` : "sans date") : wentShort(d) ? "sorti en courte" : "sorti en longue, hors du test";
+          return item(d, `${d.id} · ${where}`, h("span", { class: "pair__n" }, x ? fmt(x.vues) : "–", h("small", { text: x ? `relevé du ${stamp(x.date, { time: false })}` : live ? "à relever" : "" })));
+        }),
+      ),
+    );
+  }
+
   function drawChiffres() {
     const root = $("#chiffres");
     if (!state.data) return;
@@ -2085,6 +2272,7 @@
       vhead("Chiffres", sub, [refresh], "chiffres"),
       h("div", { class: "hero-n" }, h("div", { class: "hero-n__n", text: some ? `${approx ? "≈ " : ""}${fmt(total)}` : "…" }), h("div", { class: "hero-n__l" }, h("p", { text: "abonnés sur les trois comptes" }))),
       h("div", { class: "accts" }, PLATFORMS.map(accountCard)),
+      cutTestBlock(),
       formatsBlock(),
       h(
         "div",
@@ -2315,7 +2503,7 @@
             "tr",
             { tabindex: "0", "aria-label": `${d.id} ${d.title}` },
             h("td", {}, thumb(d)),
-            h("td", {}, h("div", { class: "t-title", text: d.title }), h("div", { class: "t-sub", text: `${kindOf(d)} ${d.id}` })),
+            h("td", {}, h("div", { class: "t-title", text: d.title }), h("div", { class: "t-sub", text: `${kindOf(d)} ${d.id}${wentShort(d) ? " · version courte" : ""}` })),
             h("td", {}, dateCell(d)),
             PLATFORMS.map((p) => h("td", { class: "r" }, cellFor(d, p))),
           );
@@ -2331,7 +2519,7 @@
       films.map((d) => {
         const posted = firstPosted(d);
         const day = state.cal.dayOf.get(d.dir);
-        const kicker = [formatOf(d).id === "eclate" ? `${kindOf(d)} ${d.id}` : d.id, !liveSomewhere(d) && schedSomewhere(d) ? h("em", { text: ` · programmé ${schedLabel(firstSched(d))}` }) : posted ? ` · ${stamp(posted, { time: false })}` : !d.ready ? h("span", { class: "warn", text: " · en fabrication" }) : day ? h("em", { text: ` · prévu ${relDay(day)}` }) : ""];
+        const kicker = [formatOf(d).id === "eclate" ? `${kindOf(d)} ${d.id}` : d.id, !liveSomewhere(d) && schedSomewhere(d) ? h("em", { text: ` · programmé ${schedLabel(firstSched(d))}` }) : posted ? ` · ${stamp(posted, { time: false })}${wentShort(d) ? " · courte" : ""}` : !d.ready ? h("span", { class: "warn", text: " · en fabrication" }) : day ? h("em", { text: ` · prévu ${relDay(day)}` }) : ""];
         return h(
           "button",
           { type: "button", class: "item", onclick: () => openSheet(d.dir) },
