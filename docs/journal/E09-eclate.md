@@ -1,3 +1,18 @@
+# E09 : le compteur d'eau, à remplacer (proposition du 23/12, à valider par Merwan)
+
+**Pourquoi** : avec un compteur, il n'arrive rien à personne. Une étoile tourne, une facture monte : aucun accident visible en 1,5 s, aucun geste engagé, et le mécanisme ne répond à rien. Le forcer donnerait un E01 de plus. Rien n'est modélisé (seul le modèle est dans le dossier) : on ne perd que les faits, gardés dans `docs/faits/E09-compteur-d-eau.md`.
+
+**Remplaçant proposé : le bouchon sécurité enfant** (déboucheur, Javel). Tout le monde en a un sous l'évier.
+- Image 0 : en plein jour sous l'évier, placard ouvert, doudou par terre, le flacon couché, le bouchon qui tourne, tourne… et claque dans le vide.
+- Le mécanisme l'empêche : deux bouchons l'un dans l'autre ; sans appuyer, les dents glissent (clic-clic) ; on appuie, elles s'engagent et le bouchon s'ouvre.
+- Dénouement : le bouchon n'a pas bougé d'un millimètre sur le flacon. Puis la boucle.
+- Peu de pièces, donc vite fait ; le clic est déjà un son doux.
+- À vérifier avant tout script (agent `faits`) : la part d'enfants qui y arrivent quand même dans l'essai de la norme ISO 8317, et l'obligation sur ces produits. Rien de cela n'est lu à la source aujourd'hui. Dire aussi qu'il retarde, qu'il ne remplace pas le placard fermé.
+
+**Réserve** : le briquet à sécurité enfant (même idée, plus petit, déjà plus vu).
+
+---
+
 # E09 — Le compteur d'eau : journal (orchestrateur)
 
 Sortie prévue : lundi 28/12 à 22 h (`metrics/calendrier.json`, ligne ajoutée le 21/12).
