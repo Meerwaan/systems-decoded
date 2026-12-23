@@ -1,31 +1,25 @@
-// 01 · MENACE — from the first frame to "Alors…". The hook A · B · C, the scene, what happens if nothing acts.
-// The whole act in ONE move if it can be (the cuts are kept for act 3, where they make the tension):
-// each shot is born from the one before — follow the part that moves, back away from the detail just shown.
-// Every sentence has its demonstration: what it says happens on screen while it says it.
+// 01 · MENACE — accroche, promesse, scene: 0 → 13.11 (tobench). docs/083-actes.md › acte1.js            [SKELETON: cuts, poses, state]
 import { setAct } from "@kit/overlay.js";
-import { POSE0, VIEW } from "./world.js";
+import { SET, POSE0, VIEW, STAGED, RACCORD, ouverture, secousse, passe, CHUTE } from "./world.js";
 
-export default function acte1({ D, world }) {
-  const { tl, st, shot, chip } = D;
-  const t = D.times({ promesse: "promesse", scene: "scene", tard: "scene:trop", seule: "scene:Une", tobench: "tobench" });
+export default function acte1({ D }) {
+  const { tl, st, cut, path } = D;
+  const t = D.times({ descend: "accroche:descend", promesse: "promesse", exploser: "promesse:exploser", scene: "scene", bureau: "scene:bureau", lache: "scene:lâche" });
+  const { A, D: L } = RACCORD;
   setAct(tl, 1, 0);
-
-  // A — the camera moves before the first half-second, toward what the hook names (frame 1 already moving: a speed ramp,
-  // glide(s0, s1) from @kit/direct.js, if the subject stays in the frame — docs/recette-actes.md, « La grille »)
-  shot(0, t.promesse, { d: 300, az: -30, el: 10 }, "sine.inOut", POSE0.d);
-  // the words marked *…* / +…+ in the script land bigger on the captions, and settle
   D.captionStyle({ hit: 0.25 });
-  // THE WORD THAT HITS — on the word a sentence turns on, one a sentence at most, never on a cut, never two within a
-  // second: D.punch(t.mot, 0.06), with a "hit" in episode.json → sfx in the breath after the word
-  chip("chip-toi", world.hero.A.top, -44, -130, 0, 0.55);
-  // B · C — …
-  shot(t.promesse, t.scene - t.promesse, { d: 190, az: -26, el: 14, fov: 34 }, "sine.inOut", 300);
 
-  // the scene: the danger grows, the clock runs. The stake the voice puts in a number (a speed, a distance, a mass)
-  // stands giant in the top slot while it is said — keyFigure(tl, { at, hideAt, value, unit, kicker, tone: "signal" })
-  // from @kit/blocks.js: 3 to 5 in a film, one at a time, gone before the cut; the subject framed under it.
-  st(t.scene, t.tard - t.scene + 0.4, { threat: 1 }, "sine.in");
-  // …and the camera closes on the one thing that can stop it: act 2 cuts to the bench from VIEW.system
-  shot(t.seule - 0.2, t.tobench - t.seule + 0.2, VIEW.system, "sine.inOut", 190);
-  st(t.seule - 0.2, t.tobench - t.seule + 0.2, { fs: 9 }, "sine.inOut");
+  // the fall is there at once (plan.js), then goes on, slower, all by itself
+  ouverture(D);
+  st(2.05, t.promesse - 2.05, { descente: A.etat.descente }, "sine.inOut"); secousse(D, t.descend, CHUTE(0.4));
+  path([...passe(POSE0, L.v, 0, { only: "in" }), [1.3, { az: -70, d: 302 }], [2.2, { az: -66, d: 284 }], [t.promesse, { ...POSE0, ty: 45, d: 210, az: -50, el: -4, fov: 42, shift: 0 }],
+    [t.promesse + 1.6, { ...A.pose, d: 180, az: -47 }], ...passe(A.pose, A.v, A.t[0])]);
+  st(t.promesse - 0.1, 0.01, { nuit: 1, fy: 36, fs: 50 }, "none"); st(t.promesse, 0.8, { xray: 1, coupe: 1 }, "sine.inOut"); st(t.exploser, 0.4, { rouge: 1 }, "power2.out");
+
+  // the same second again, in profile: the whole body goes down behind the desk; then the column, exactly as it was left at 7.80
+  cut(t.scene - 0.09, SET.CHAMBRE, VIEW.profil, { ...STAGED, descente: 0.1 });
+  st(t.bureau, 1.5, { descente: 0.95 }, "power2.in"); secousse(D, t.bureau + 0.5, CHUTE(0.8));
+  path([[t.scene - 0.09, VIEW.profil], [t.bureau, { d: 272, az: -90 }], [t.lache - 0.42, { ty: 96, d: 256, az: -80 }]]);
+  cut(t.lache - 0.4, SET.CHAMBRE, { ...A.pose, d: 200, az: -56 }, { ...STAGED, ...A.etat });
+  path([[t.lache - 0.4, { ...A.pose, d: 200, az: -56 }], ...passe(A.pose, A.v, A.t[1], { only: "out" })]);
 }

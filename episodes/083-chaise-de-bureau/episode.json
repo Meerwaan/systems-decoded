@@ -21,21 +21,21 @@
     "language": "fr"
   },
   "cover": {
-    "at": "eclate$",
+    "at": "accroche:chaise",
     "title": [
       "Ta chaise",
       "descend seule ?"
     ],
     "cam": {
       "tx": 0,
-      "ty": 8,
-      "tz": 0,
-      "d": 120,
-      "az": -40,
-      "el": 14,
+      "ty": 78,
+      "tz": -16,
+      "d": 330,
+      "az": -66,
+      "el": -6,
       "shift": -430,
       "side": 0,
-      "fov": 28,
+      "fov": 46,
       "roll": 0
     }
   },
@@ -73,7 +73,7 @@
     }
   },
   "sources": [
-    "La scène (quelqu'un à son bureau, le siège qui descend sans qu'il touche la manette) est un scénario ; le chrono est mis en scène, aucune durée réelle de descente n'est sourcée.",
+    "La scène (quelqu'un à son bureau, le siège qui descend sans qu'il touche la manette) est un scénario ; le chrono et la vitesse de la descente sont mis en scène (une fuite de joint est d'ordinaire plus lente) ; aucune durée réelle de descente n'est sourcée.",
     "Le siège repose sur un vérin, un tube de gaz sous pression — brevet US 4 580 749 [P] ; Wikipédia EN Gas spring et DE Gasdruckfeder [S]",
     "Le tube est emmanché sous l'assise, la tige est fixée au fond du pied : tige et piston ne montent pas, c'est le tube et l'assise qui montent — brevets US 6 234 461 B1 et US 3 711 054 A [P]. « Jamais » : dans ce montage, celui que le film montre.",
     "Le piston coupe le tube en deux chambres ; la valve, en haut, est ouverte par la manette et relie les deux chambres ; fermée, le gaz du haut est prisonnier et porte la personne — brevet US 6 234 461 B1 [P]",
@@ -85,7 +85,8 @@
     "« Très rare » : aucune statistique trouvée ; appréciation tirée du petit nombre de récits et de l'absence de rappel officiel trouvé pour un vérin de chaise qui éclate [O]",
     "« Ne l'ouvre jamais » : un ressort à gaz ne doit pas être ouvert par un profane — Wikipédia DE Gasdruckfeder [S]",
     "Épinglé : norme EN 16955:2017, essais de résistance et de durabilité du tube des vérins de sièges — DIN Media [P]",
-    "Aucun chiffre de pression n'est dit : les sources ne concordent pas."
+    "Aucun chiffre de pression n'est dit : les sources ne concordent pas.",
+    "L'image est une maquette : tube élargi et course de l'assise (18 cm) choisis pour la lisibilité, aucune cote affichée sauf la tige ; quand la valve est ouverte, le gaz passe par un canal entre deux parois, comme au brevet US 6 234 461 B1. Le chrono de l'en-tête est un compte à rebours mis en scène, sans valeur de mesure."
   ],
   "beats": [
     {

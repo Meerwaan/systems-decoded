@@ -1,28 +1,20 @@
-// 03 · RÉPONSE — from "Zéro": the clock starts again, the mechanism reacts, the climax. In cuts: a cut is
-// laid a few frames BEFORE the sentence that motivates it, its pose is complete, its state says everything
-// the picture needs (nothing is inherited). The mechanism follows the VOICE, word by word; the figures on
-// screen stay exact. One panel at a time in the top slot, and it has left before the next cut.
+// 03 · RÉPONSE — zero, reponse: 33.98 → 42.53. docs/083-actes.md › acte3.js            [SKELETON: cuts, poses, state]
 import { setAct } from "@kit/overlay.js";
-import { SET, HOME, VIEW, STAGED } from "./world.js";
+import { SET, VIEW, BENCHED, STAGED, RACCORD, passe, secousse, CHUTE } from "./world.js";
 
 export default function acte3({ D }) {
-  const { tl, st, shot, cut, jolt, blip } = D;
-  const t = D.times({ zero: "zero", tozero: "tozero", danger: "zero:danger", reponse: "reponse", trigger: "trigger", toverdict: "toverdict" });
+  const { tl, st, cut, path, jolt } = D;
+  const t = D.times({ tozero: "tozero", zero: "zero", joint: "zero:joint", use: "zero:usé", reponse: "reponse", contourne: "reponse:contourne", haut: "reponse:haut", baisse: "reponse:baisse", poids: "reponse:poids", trigger: "trigger", toverdict: "toverdict" });
+  const { C } = RACCORD;
   setAct(tl, 3, t.zero);
-  tl.fromTo("#hud-clock", { scale: 1 }, { scale: 1.2, color: "#ff5b2e", duration: 0.12, ease: "power2.out", transformOrigin: "100% 50%" }, t.zero);
-  tl.to("#hud-clock", { scale: 1, color: "#e9e4d8", duration: 0.6, ease: "power2.out" }, t.zero + 0.12);
-
-  // "zéro. le danger arrive." — back in the scene, the system assembled, the threat on it
-  cut(t.tozero, SET.SCENE, { ...VIEW.system, d: 150, az: -58, el: 10 }, { ...STAGED, shell: 0.5, threat: 0.6, heart: 0.8, mood: 1, fs: 30 });
-  shot(t.tozero, t.reponse - t.tozero, { d: 120, az: -50 }, "sine.inOut");
-  st(t.danger, 0.8, { threat: 1 }, "power2.in");
-  jolt(t.zero, 0.3, 0.4);
-
-  // "…le système réagit." — a light that has a place, never a veil over the whole picture (#flash ≤ 0.08)
-  cut(t.reponse - 0.12, SET.SCENE, { ...VIEW.system, d: 70, az: -36, el: 20, tx: HOME[0], ty: HOME[1] + 2.5, tz: HOME[2] });
-  shot(t.reponse - 0.12, t.toverdict - t.reponse, { d: 60, az: -28 }, "sine.inOut");
-  st(t.trigger, 0.12, { heart: 6, threat: 0 }, "power2.out");
-  st(t.trigger + 0.12, 1.0, { heart: 2, mood: 0 }, "power2.out");
-  blip("#flash", t.trigger, 0.06, 0.03, 0.3);
-  jolt(t.trigger, 0.45, 0.5);
+  // « Zéro »: from the shut valve down to the seal; at 34.60 the picture of 30.93, at the same speed
+  const from = { ...C.pose, ty: 41, d: 84, az: -46 };
+  cut(t.tozero, SET.CHAMBRE, from, { ...BENCHED, ...C.etat });
+  path([[t.tozero, from], ...passe(C.pose, C.v, C.t[1]), [t.joint, { ...VIEW.joint, dof: 0, d: 24 }], [t.reponse, { ...VIEW.joint, dof: 0, d: 15, az: -12 }], [t.haut - 0.15, { ...VIEW.joint, dof: 0, d: 20, az: -2 }]]);
+  tl.set("#captions", { opacity: 0 }, C.t[1] - 0.05); tl.set("#captions", { opacity: 1 }, C.t[1] + 0.04); // « Zéro » must not be on the short's first frames
+  st(t.joint, 0.6, { usure: 1, hiJoint: 1, mood: 0 }); st(t.reponse, t.haut - 0.15 - t.reponse, { descente: 0.53 }, "sine.in"); // the macro
+  // the top thins out, then THE CLIMAX, one shot, no cut on the fall
+  cut(t.haut - 0.13, SET.CHAMBRE, { ...VIEW.climax, d: 150 }, { ...STAGED, coupe: 1, usure: 1, fy: 60, fs: 90, descente: 0.3 }); st(t.haut, t.trigger - t.haut, { descente: 0.42 }, "sine.in"); st(t.haut, t.baisse - t.haut + 0.4, { gaz: 0.35 });
+  path([[t.haut - 0.13, { ...VIEW.climax, d: 150 }], [t.poids, { az: -56, d: 160 }], [t.trigger + 0.35, { az: -48, d: 170 }], [t.toverdict, { az: -43, d: 160, ty: 50 }]]);
+  st(t.trigger, 0.42, { descente: 1 }, "power2.in"); secousse(D, t.trigger, CHUTE(1)); jolt(t.trigger + 0.42, 0.8, 0.5);
 }

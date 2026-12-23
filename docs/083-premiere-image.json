@@ -1,0 +1,6 @@
+[
+ {"at":0.02,"label":"1 ras du sol, entier","pose":{"tx":0,"ty":72,"tz":-4,"d":262,"az":-42,"el":-13,"fov":58,"shift":-150}},
+ {"at":0.02,"label":"2 l'assise tombe","pose":{"tx":0,"ty":46,"tz":0,"d":112,"az":-36,"el":-20,"fov":66,"shift":-150}},
+ {"at":0.02,"label":"3 profil bas","pose":{"tx":0,"ty":78,"tz":-16,"d":292,"az":-72,"el":-7,"fov":50,"shift":-170}},
+ {"at":0.02,"label":"4 dos, contre-jour ecran","pose":{"tx":0,"ty":76,"tz":-6,"d":270,"az":-24,"el":-10,"fov":54,"shift":-160}}
+]

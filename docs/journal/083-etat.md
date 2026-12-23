@@ -36,3 +36,8 @@ L'image de sortie et l'image d'entrée de chaque raccord se voient bout à bout 
 ## Journal
 - 6 h 40 : `courte` écrite. Jauge 24 % (remise à zéro 8 h 50), hebdo 40 %.
 - Merwan dort, on avance sans lui. **L'accroche passe avant tout le reste** : image 0 et titre-choc comparés à ce qui a tenu à 3 s (`npm run -s accroches`), et les deux premières secondes regardées image par image avant les actes. Les commits sont faits par la conversation principale, pas par les agents.
+- 06 h 53 : architecte rendu (ae30705abe5ff3dba, 0,31 M). Vague décors : chaise, verin, personne, chambre. Candidates docs/083-premiere-image.json.
+- 07 h 18 : ARRÊT AVANT LES ACTES. Décors rendus (chaise a2988b92f69417567, verin a7942be28d2528f2e, personne a0cf59766a75cc8fe, chambre a124d54156b767f56 ; 0,76 M). Première image retenue : profil bas (POSE0), ouverture 0 → 2 s montée dans plan.js, nouvel état leve. Pas de décorateur : la chambre est déjà habillée.
+- Planches : .cache/planches/083/ → image0.jpg et image0c.jpg (candidates), bande3.jpg (0 → 2 s), ouverture.jpg, plans.jpg, boucle.jpg.
+- check passe (71/71), quatre raccords égaux, voix intacte. camera ✗ à cause du seul plan de la rue (acte fin). Mouvement 0-0,5 s ≥ 3,8 : à mesurer au brouillon.
+- Reste : 5 actes (acte1, acte2, acte2b, acte3, fin ; lire docs/083-actes-maj.md d'abord ; quatre agents à la fois au plus, donc acte1/acte2/acte3/fin puis acte2b), monteur-son, relecture, brouillon, qa. Jauge 41 %, hebdo 42 %.
