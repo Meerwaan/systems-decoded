@@ -11,61 +11,30 @@
     "hook": {
       "kicker": "La porte de ton immeuble",
       "lines": [
-        "Elle devrait te",
-        "*claquer* dessus."
+        "Elle *claque*",
+        "comme ça ?"
       ],
+      "enjeu": "*60 kilos* sur tes courses.",
       "sub": {
         "at": 1.9,
-        "text": "Qui la retient ?"
+        "text": "Ce boîtier devrait la +freiner+."
       },
-      "out": 2.88,
-      "in": 20.9
+      "out": 3.2,
+      "in": 20.2
     },
     "blocs": [
       {
-        "id": "carte",
-        "titre": "Le ferme-porte",
-        "from": 2.93,
-        "to": 4.95,
-        "liste": [
-          {
-            "n": 1,
-            "nom": "Ressort",
-            "at": 3,
-            "ancre": "ressort",
-            "decal": [
-              70,
-              -72
-            ]
-          },
-          {
-            "n": 2,
-            "nom": "Piston",
-            "at": 3.3,
-            "ancre": "piston",
-            "decal": [
-              -170,
-              -90
-            ]
-          },
-          {
-            "n": 3,
-            "nom": "Vis de réglage",
-            "at": 3.6,
-            "ancre": "vis",
-            "decal": [
-              15,
-              140
-            ]
-          }
-        ]
+        "id": "nom",
+        "tag": "Le ferme-porte",
+        "from": 3.3,
+        "to": 4.4
       },
       {
         "id": "ressort",
         "n": 1,
         "kicker": "Le ressort",
-        "from": 5.2,
-        "to": 8.55,
+        "from": 4.5,
+        "to": 6.35,
         "repere": {
           "ancre": "ressort_pt",
           "decal": [
@@ -75,37 +44,17 @@
         },
         "phrases": [
           {
-            "at": 5.3,
-            "text": "Tu ouvres, il se *comprime*."
-          }
-        ]
-      },
-      {
-        "id": "piston",
-        "n": 2,
-        "kicker": "Le piston",
-        "from": 8.65,
-        "to": 11.3,
-        "repere": {
-          "ancre": "piston_pt",
-          "decal": [
-            -130,
-            190
-          ]
-        },
-        "phrases": [
-          {
-            "at": 8.75,
-            "text": "Tu lâches : il *revient*."
+            "at": 4.55,
+            "text": "Il *referme* la porte."
           }
         ]
       },
       {
         "id": "vis",
-        "n": 3,
+        "n": 2,
         "kicker": "La vis de réglage",
-        "from": 11.45,
-        "to": 13.85,
+        "from": 6.45,
+        "to": 9.6,
         "repere": {
           "ancre": "vis_pt",
           "decal": [
@@ -115,17 +64,21 @@
         },
         "phrases": [
           {
-            "at": 11.55,
-            "text": "L'huile n'a que +ce trou+."
+            "at": 6.5,
+            "text": "Elle est *trop ouverte* :"
+          },
+          {
+            "at": 7.95,
+            "text": "l'huile *file* d'un coup."
           }
         ]
       },
       {
         "id": "serre",
-        "n": 3,
+        "n": 2,
         "kicker": "On serre la vis",
-        "from": 13.9,
-        "to": 15.95,
+        "from": 9.7,
+        "to": 12.2,
         "repere": {
           "ancre": "vis_pt",
           "decal": [
@@ -135,25 +88,45 @@
         },
         "phrases": [
           {
-            "at": 14.5,
-            "text": "La porte +ralentit+."
+            "at": 10.3,
+            "text": "Le trou se +réduit+."
+          }
+        ]
+      },
+      {
+        "id": "huile",
+        "n": 3,
+        "kicker": "L'huile",
+        "from": 12.25,
+        "to": 14.3,
+        "repere": {
+          "ancre": "trou",
+          "decal": [
+            150,
+            -170
+          ]
+        },
+        "phrases": [
+          {
+            "at": 12.3,
+            "text": "passe au +compte-gouttes+."
           }
         ]
       },
       {
         "id": "reponse",
         "reponse": true,
-        "kicker": "La porte de ton immeuble",
+        "kicker": "La même porte",
         "lines": [
-          "Le ressort pousse",
-          "l'huile la +retient+."
+          "Elle revient",
+          "+doucement+."
         ],
         "sub": {
-          "at": 18.5,
-          "text": "Côté charnières, gare aux doigts."
+          "at": 18.25,
+          "text": "Tes courses sont sauves."
         },
-        "from": 16.6,
-        "to": 20.75
+        "from": 15.9,
+        "to": 19.9
       }
     ]
   },
@@ -169,63 +142,57 @@
       "language": "fr"
     },
     "texte": [
-      "[tense] Elle devrait te claquer dessus.",
-      "[curious] Qui la retient ?",
-      "[conversational, curious] Ressort, piston, vis.",
-      "Tu ouvres, il se comprime.",
-      "[tense] Tu lâches : il revient.",
-      "[conversational, curious] L'huile n'a que ce trou.",
-      "On serre la vis : la porte ralentit.",
-      "[firm, matter-of-fact] Le ressort pousse, l'huile la retient.",
-      "[conversational, curious] Côté charnières, gare aux doigts.",
+      "[tense] Elle claque comme ça ?",
+      "[curious] Ce boîtier devrait la freiner.",
+      "[conversational, curious] Le ressort la referme.",
+      "[tense] La vis est trop ouverte : l'huile file.",
+      "[conversational, curious] On serre la vis : le trou se réduit.",
+      "L'huile passe au compte-gouttes.",
+      "[firm, matter-of-fact] Elle revient doucement.",
+      "Tes courses sont sauves.",
       "[calm] La porte de ton immeuble,"
     ],
     "prise": "audio/voix.mp3",
     "alignement": "audio/voix.json",
     "tranches": [
       {
-        "dit": "Elle devrait te claquer dessus.",
+        "dit": "Elle claque comme ça ?",
         "pose": 0.08
       },
       {
-        "dit": "Qui la retient ?",
-        "pose": 1.95
+        "dit": "Ce boîtier devrait la freiner.",
+        "pose": 1.85
       },
       {
-        "dit": "Ressort, piston, vis.",
-        "pose": 3
+        "dit": "Le ressort la referme.",
+        "mot": "referme",
+        "sur": "ressort_pousse"
       },
       {
-        "dit": "Tu ouvres, il se comprime.",
-        "mot": "ouvres",
-        "sur": "tu_ouvres"
+        "dit": "La vis est trop ouverte : l'huile file.",
+        "mot": "file",
+        "sur": "huile_file"
       },
       {
-        "dit": "Tu lâches : il revient.",
-        "mot": "lâches",
-        "sur": "tu_laches"
-      },
-      {
-        "dit": "L'huile n'a que ce trou.",
-        "mot": "trou",
-        "sur": "trou_cercle+0.5"
-      },
-      {
-        "dit": "On serre la vis : la porte ralentit.",
+        "dit": "On serre la vis : le trou se réduit.",
         "mot": "serre",
         "sur": "on_serre"
       },
       {
-        "dit": "Le ressort pousse, l'huile la retient.",
-        "pose": 16.65
+        "dit": "L'huile passe au compte-gouttes.",
+        "pose": 12.3
       },
       {
-        "dit": "Côté charnières, gare aux doigts.",
-        "pose": 19
+        "dit": "Elle revient doucement.",
+        "pose": 16
+      },
+      {
+        "dit": "Tes courses sont sauves.",
+        "pose": "porte_touche+0.05"
       },
       {
         "dit": "La porte de ton immeuble,",
-        "pose": 20.9
+        "pose": 20.3
       }
     ],
     "mix": {
@@ -240,8 +207,8 @@
   },
   "t": {
     "//": "cut : les organes coupés ; uncut : tout se referme. Le reste de l'horloge est en tête de blender/eclate.py.",
-    "cut": 5,
-    "uncut": 19.85
+    "cut": 4.35,
+    "uncut": 14.3
   },
   "coupe": {
     "//": "TOUTE la moitié haute s'enlève (une vue de dessus) : detail.sculta est décalé de 6 cm vers −y, donc « y < 0 et z > 0 » prend tout ; blender/eclate.py ramène l'ensemble en place.",
@@ -260,19 +227,21 @@
     ]
   },
   "sources": [
-    "« Le ressort pousse, l'huile retient » : brevet US 3 220 047 (Schlage, 1965), texte lu : le ressort fournit l'énergie de fermeture, l'huile règle la vitesse ; confirmé par Locksmith Ledger, « Door closers 101 ».",
-    "« Tu ouvres, il se comprime » / « Tu lâches : il revient » : même brevet : la porte fait tourner le pignon, le piston à crémaillère comprime le ressort et un clapet laisse passer l'huile ; à la fermeture le ressort repousse le piston et le clapet se ferme.",
-    "« L'huile n'a que ce trou », « On serre la vis : la porte ralentit » : même brevet (orifices réglables par pointeau) ; brochure dormakaba TS 83 (valves de vitesse de fermeture) ; TESA CT1800 (vitesse réglable par vis). Pendant la fermeture seulement ; la plupart des modèles ont une deuxième vis pour les derniers degrés : on n'en montre qu'une.",
-    "« Côté charnières, gare aux doigts » : le ferme-porte n'y protège rien, une protection de doigts se pose sur le chant (guide de Southampton, BS 7036-4, lu en résumé) ; docs/faits/E06-ferme-porte.md, § 6.",
+    "« Ce boîtier devrait la freiner », « Le ressort la referme » : brevet US 3 220 047 (Schlage, 1965), texte lu : le ressort fournit l'énergie de fermeture, l'huile règle la vitesse ; confirmé par Locksmith Ledger, « Door closers 101 ».",
+    "« La vis est trop ouverte : l'huile file » / « On serre la vis : le trou se réduit » : même brevet (orifices réglables par pointeau : l'huile ne revient que par eux à la fermeture) ; brochure dormakaba TS 83 (valves de vitesse de fermeture) ; TESA CT1800 (vitesse réglable par vis). La plupart des modèles ont une deuxième vis pour les derniers degrés : on n'en montre qu'une.",
+    "« L'huile passe au compte-gouttes », « Elle revient doucement » : Locksmith Ledger, « Door closers 101 » (plus le passage est petit, plus la porte est lente) ; « compte-gouttes » est une image, aucun débit n'est publié.",
+    "« 60 kilos » : ordre de grandeur, la masse d'essai d'une porte de 950 mm pour un ferme-porte EN 3 (tableau EN 1154 d'ISEO, source secondaire ; docs/faits/E06-ferme-porte.md, § 5). Ce n'est pas la masse mesurée de la porte montrée.",
+    "RECONSTITUÉ : la scène du sac de courses (la porte qui claque dessus, la baguette cassée, les oranges qui roulent) n'est pas un accident documenté ; la porte arrêtée par le sac, la vitesse du claquement et le retour tout doux contre le sac intact sont mis en scène.",
+    "Le film ne dit jamais que le ferme-porte protège les doigts : côté charnières, il n'y protège rien (docs/faits/E06-ferme-porte.md, § 6).",
     "Cotes : corps 245 × 46 × 60 mm (brochure dormakaba TS 83). Piston montré à 32 mm (Yale : 32 à 38 mm, LCN 4020 : 38 mm) : le TS 83 ne publie pas le sien.",
-    "Agrandi : le canal de l'huile, le petit trou et la course de la vis (≈ 3 fois, un tour visible de 2,5 mm). La course du piston, elle, est vraie : le rayon du pignon (1 cm) × l'angle du bras.",
-    "Reconstitué : le corps est en réalité d'une seule pièce, on le montre scié en deux dans l'axe du piston ; la bille du clapet, la forme du canal et le nombre de dents sont dessinés (aucun fabricant ne les publie) ; un seul clapet montré ; huile teintée en vert, ressort en orange quand il travaille ; les perles vont plus vite que la vraie huile ; le bras s'efface à partir de 9 cm pour dégager le texte ; au total la porte s'ouvre deux fois et se ferme en quelques secondes : aucun temps n'est une norme.",
-    "Le lieu : montage sur le dormant, côté opposé aux charnières, un des montages courants d'un ferme-porte à bras ; l'autocollant « doigts pincés » est dessiné d'après les pictogrammes du commerce."
+    "Agrandi : le canal de l'huile, le petit trou et la course de la vis (≈ 3 fois, 2,5 mm par tour visible). La course du piston, elle, est vraie : le rayon du pignon (1 cm) × l'angle du bras.",
+    "Reconstitué dans la coupe : le corps est en réalité d'une seule pièce, on le montre scié en deux dans l'axe du piston ; la bille du clapet, la forme du canal et le nombre de dents sont dessinés (aucun fabricant ne les publie) ; un seul clapet montré ; huile teintée en vert, ressort en orange quand il est comprimé ; le bras s'efface à partir de 9 cm pour dégager le texte ; la porte s'ouvre et se referme trois fois en quelques secondes : aucun temps n'est une norme.",
+    "Le lieu : montage sur le dormant, côté opposé aux charnières, un des montages courants d'un ferme-porte à bras ; porte de 197 cm, l'autocollant « doigts pincés » est dessiné d'après les pictogrammes du commerce."
   ],
   "//sources": "Une ligne par fait que dit l'écran ou la voix, avec sa source (docs/faits/E06-*.md), et ce que l'image agrandit ou reconstitue. `check` en demande trois au moins.",
   "post": {
     "keyword": "ferme-porte",
-    "caption": "Ferme-porte : le boîtier au-dessus de la porte de ton immeuble. Dedans, deux forces se battent à chaque passage.\n\nElle claque ? Il y a une vis de réglage pour ça. Mais côté charnières, il ne protège pas tes doigts.\n\nLa porte de ton immeuble : elle claque, ou elle se ferme en douceur ?",
+    "caption": "Ferme-porte : le boîtier au-dessus de la porte de ton immeuble. S'il est mal réglé, elle claque sur tout ce qui traîne. Même sur tes courses.\n\nDedans, le ressort pousse et l'huile freine. Une vis règle le trou par où elle passe.\n\nLa porte de ton immeuble : elle claque, ou elle se ferme en douceur ?",
     "hashtags": [
       "#fermeporte",
       "#porte",
@@ -281,9 +250,9 @@
       "#immeuble"
     ],
     "pinned": "Ne dévisse jamais la vis à fond : l'huile peut sortir. Chez toi, la porte claque ou prend son temps ?",
-    "youtubeTitle": "Ferme-porte : ce qui empêche la porte de claquer, ouvert en 3D #shorts",
+    "youtubeTitle": "Ferme-porte : pourquoi ta porte claque, ouvert en 3D #shorts",
     "instagram": {
-      "caption": "Ferme-porte : le boîtier au-dessus de la porte de ton immeuble. Dedans, deux forces se battent à chaque passage.\n\nElle claque ? Il y a une vis de réglage pour ça. Mais côté charnières, il ne protège pas tes doigts.\n\nOn l'ouvre · n°06 : le ferme-porte.\n\nLa porte de ton immeuble : elle claque, ou elle se ferme en douceur ?",
+      "caption": "Ferme-porte : le boîtier au-dessus de la porte de ton immeuble. S'il est mal réglé, elle claque sur tout ce qui traîne. Même sur tes courses.\n\nDedans, le ressort pousse et l'huile freine. Une vis règle le trou par où elle passe.\n\nOn l'ouvre · n°06 : le ferme-porte.\n\nLa porte de ton immeuble : elle claque, ou elle se ferme en douceur ?",
       "hashtags": [
         "#fermeporte",
         "#porte",
@@ -293,8 +262,8 @@
       ]
     },
     "youtube": {
-      "title": "Ferme-porte : ce qui empêche la porte de claquer, ouvert en 3D #shorts",
-      "description": "Ferme-porte : le boîtier au-dessus de la porte de ton immeuble. Dedans, deux forces se battent à chaque passage.\n\nElle claque ? Il y a une vis de réglage pour ça. Mais côté charnières, il ne protège pas tes doigts.\n\nOn l'ouvre · n°06 : le ferme-porte.\n\nLa porte de ton immeuble : elle claque, ou elle se ferme en douceur ?",
+      "title": "Ferme-porte : pourquoi ta porte claque, ouvert en 3D #shorts",
+      "description": "Ferme-porte : le boîtier au-dessus de la porte de ton immeuble. S'il est mal réglé, elle claque sur tout ce qui traîne. Même sur tes courses.\n\nDedans, le ressort pousse et l'huile freine. Une vis règle le trou par où elle passe.\n\nOn l'ouvre · n°06 : le ferme-porte.\n\nLa porte de ton immeuble : elle claque, ou elle se ferme en douceur ?",
       "hashtags": [
         "#shorts",
         "#fermeporte",
@@ -316,6 +285,33 @@
   },
   "sons": [
     {
+      "ev": "porte_reclaque",
+      "id": "doux-toc-grave",
+      "db": -5,
+      "raison": "la porte frappe le sac : le coup sourd de la première image"
+    },
+    {
+      "ev": "sac_ecrase",
+      "id": "065-sac-courses",
+      "db": -20,
+      "passe_bas": 3500,
+      "raison": "le papier kraft se froisse"
+    },
+    {
+      "ev": "oranges_tombent",
+      "id": "doux-toc",
+      "db": -15,
+      "demi_tons": -5,
+      "raison": "la première orange touche le carrelage"
+    },
+    {
+      "ev": "oranges_roulent",
+      "id": "doux-toc",
+      "db": -19,
+      "demi_tons": -3,
+      "raison": "une autre rebondit"
+    },
+    {
       "ev": "corps_s_ouvre",
       "id": "doux-decoupe",
       "db": -10,
@@ -323,97 +319,81 @@
     },
     {
       "ev": "devissage",
-      "piece": "vis",
       "id": "doux-cliquet",
       "db": -17,
+      "piece": "vis",
       "cale": "debut",
       "demi_tons": -3,
       "raison": "la vis et les bouchons se dévissent"
     },
     {
       "ev": "envol",
-      "piece": "ressort",
       "id": "doux-ressort",
       "db": -16,
+      "piece": "ressort",
       "raison": "le ressort, libéré, rebondit"
     },
     {
-      "ev": "pose",
-      "piece": [
-        "ressort",
-        "piston"
-      ],
-      "id": "doux-tic",
-      "db": -19,
-      "demi_tons": -4,
-      "raison": "le ressort et le piston se reposent dans le corps"
-    },
-    {
       "ev": "serre",
-      "piece": [
-        "vis",
-        "bouchon_d"
-      ],
       "id": "doux-toc",
-      "db": -15,
+      "db": -16,
+      "piece": [
+        "vis"
+      ],
       "raison": "vissé à fond : toc"
     },
     {
       "ev": "coupe",
       "id": "doux-decoupe",
-      "db": -12,
+      "db": -13,
       "raison": "le piston et le pignon s'ouvrent dans le même plan"
     },
     {
-      "ev": "tu_ouvres",
-      "id": "doux-bulles",
-      "db": -17,
-      "cale": "debut",
-      "jusqua": "ressort_comprime_a_fond",
-      "fondu_ms": 160,
-      "demi_tons": -3,
-      "raison": "l'huile passe par la bille ouverte"
-    },
-    {
-      "ev": "ressort_comprime_a_fond",
+      "ev": "ca_claque",
       "id": "doux-toc-grave",
-      "db": -14,
-      "raison": "la porte est grande ouverte, le ressort est serré"
+      "db": -8,
+      "raison": "le piston arrive à fond, d'un coup : ça claque"
     },
     {
-      "ev": "clapet_se_ferme",
-      "id": "doux-toc",
-      "db": -12,
-      "raison": "la bille retombe sur son siège"
+      "ev": "ca_reclaque",
+      "id": "doux-toc-grave",
+      "db": -9,
+      "raison": "le même claquement, vu du petit trou"
     },
     {
       "ev": "on_serre",
       "id": "doux-cliquet",
-      "db": -16,
+      "db": -15,
       "cale": "debut",
       "demi_tons": -3,
       "raison": "la vis tourne"
     },
     {
-      "ev": "porte_ralentit",
+      "ev": "vis_serree",
       "id": "doux-toc",
       "db": -15,
       "demi_tons": -2,
       "raison": "vis serrée"
     },
     {
-      "ev": "on_relache",
-      "id": "doux-tic",
-      "db": -20,
-      "demi_tons": -4,
-      "raison": "la porte est lâchée, la bille se ferme"
+      "ev": "goutte",
+      "id": "doux-plic",
+      "db": -17,
+      "raison": "une goutte d'huile franchit le petit trou"
     },
     {
       "ev": "coupe_refermee",
-      "at": "fin",
       "id": "doux-toc-grave",
-      "db": -11,
+      "db": -12,
+      "at": "fin",
       "raison": "le corps se referme"
+    },
+    {
+      "ev": "porte_touche",
+      "id": "doux-tic",
+      "db": -15,
+      "demi_tons": -5,
+      "raison": "la porte se pose contre le sac, sans l'écraser"
     },
     {
       "ev": "lieu_revient",
@@ -445,15 +425,26 @@
       "db": -18,
       "passe_haut": 150,
       "fondu_ms": 40,
-      "raison": "le lieu revient puis s'efface : son air monte et retombe avec lui, à travers la boucle"
+      "raison": "le hall revient puis s'efface : son air monte et retombe avec lui, à travers la boucle"
     }
   ],
   "cover": {
     "//": "La couverture (npm run eclate -- E06 cover) : le titre est une promesse avec un enjeu, jamais le seul nom de l'objet ; précis (l'objet que tout le monde connaît), le mot cherché, *mot* en signal ; jugé à la taille de la grille sur une planche de candidates.",
-    "at": 3.75,
+    "at": 0,
     "title": [
       "Ta porte",
       "*claque* ?"
     ]
+  },
+  "derape": "Dans le hall de ton immeuble : la porte claque sur ton sac de courses posé sur le seuil, le sac s'écrase, une baguette casse, les oranges sautent et roulent.",
+  "accident": {
+    "quoi": "la porte de l'immeuble claque sur un sac de courses posé en travers du seuil : le sac est écrasé, une baguette casse, les oranges roulent dans le hall",
+    "chez": "toi, dans le hall de ton immeuble, les bras chargés de courses",
+    "reponse": "explique",
+    "comment": "le ressort du ferme-porte repousse la porte ; la vis de réglage est trop ouverte, l'huile file d'un coup et ne freine rien ; vis serrée, l'huile passe goutte à goutte et la porte revient doucement contre le même sac, intact",
+    "compris": 0.5,
+    "dedans": "coupe",
+    "denouement": "porte_touche",
+    "boucle": "porte_reclaque"
   }
 }

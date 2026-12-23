@@ -2,9 +2,9 @@
 #   blender -b -P eclate.py -- <kit/blender> <dossier> <sortie> <all|anchors|events|f1,f2,…> <échantillons> [draft]
 # Axes : X = l'axe du corps (la vis de réglage à −x, le ressort à +x), Z = l'axe du pignon, −Y = vers la caméra. 1 unité Sculta = 1 cm.
 # Le lieu : le côté poussée d'une porte d'immeuble ; le corps est fixé sur le dormant, le bras à compas tient la porte, qui s'ouvre vers +y (la rue).
-# Le film : la porte se referme (image 0) · le corps s'ouvre en deux, le ressort et le piston se soulèvent · tu ouvres : le bras tourne, le
-# pignon pousse le piston, le ressort se comprime, l'huile passe par la bille · tu lâches : il repousse, la bille se ferme · l'huile n'a plus
-# que le trou de la vis ; on serre, la porte ralentit · un dernier passage, porte retenue · le hall revient (la boucle).
+# Le film (23/12, il ARRIVE quelque chose) : la porte claque sur un sac de courses (image 0) · la caméra monte au boîtier, il s'ouvre · le ressort
+# referme, l'huile file par un trou trop grand : ça claque · on serre la vis : l'huile passe goutte à goutte · la même porte revient
+# doucement contre le même sac, intact · elle repart et reclaque (la boucle).
 # UNE SEULE FONCTION commande tout : theta(t), l'angle de la porte (°). Le bras, le pignon, le piston, le ressort et l'huile la lisent.
 import bpy, bmesh, sys, math, os
 from mathutils import Vector
@@ -59,14 +59,14 @@ for o in O.values(): o.location.y += 6 * CM          # detail.sculta is modelled
 bpy.context.view_layer.update()
 
 # ───────── the story's clock (s) ─────────
-OPEN, CUTV, UNCUT = 1.55, T["cut"], T["uncut"]
-OUVRE, OUVERT, LACHE = 5.5, 7.5, 8.75              # you open; it stands open; you let go
-SERRE, SERRE_FIN = 14.15, 14.85                      # the screw is tightened: the door slows down
-REOUVRE, RELACHE = 17.3, 18.75                       # someone else goes through, while the answer is read
+OPEN, CUTV, UNCUT = 1.9, T["cut"], T["uncut"]
+OUV = [(2.3, 4.1), (6.4, 7.7), (9.6, 10.8)]           # the door opens (the piston goes back, the spring is squeezed)…
+LA = [5.0, 8.0, 11.3]; FIN = [6.0, 9.35, 14.4]         # …and is let go: a slam, the same slam seen at the little hole, then the slow one
+SERRE, SERRE_FIN = 10.0, 11.0                         # the screw is tightened
 # the door's angle (°): t, angle, speed (°/s) — a Hermite path; image 660 is image 0, position and speed
-TH = [(0.0, 26, -8.5), (2.2, 10, -5), (4.5, 0, 0), (OUVRE, 0, 0), (OUVERT, 92, 0), (LACHE, 92, 0), (9.15, 86.5, -24), (10.9, 52, -15), (12.0, 39, -9.6),
-      (SERRE, 18.6, -9.3), (SERRE_FIN, 14.6, -3.2), (17.0, 7.7, -3.2), (REOUVRE, 7.3, 0), (18.6, 64, 0), (RELACHE, 64, 0), (19.4, 56, -14), (22.0, 26, -8.5)]
-
+TH = [(0.0, 14.6, -24), (0.08, 13.3, 0), (0.24, 14.9, 0), (0.50, 13.1, 0), (1.0, 13.0, 0), (2.3, 13.0, 0), (4.1, 88, 0), (LA[0], 88, 0), (5.15, 82, -78), (5.85, 9, -100), (5.96, 0, 0), (6.4, 0, 0),
+      (7.7, 88, 0), (LA[1], 88, 0), (8.2, 81, -66), (9.15, 11, -78), (9.32, 0, 0), (9.6, 0, 0), (10.8, 88, 0), (LA[2], 88, 0), (11.9, 83.5, -9.5), (17.0, 35, -9.5), (18.2, 24, 0),
+      (19.6, 24, 0), (20.7, 84, 0), (20.95, 84, 0), (21.15, 76, -80), (21.8, 24, -110), (22.0, 14.6, -24)]
 
 def theta(t):
     for (a, x, u), (b, y, v) in zip(TH, TH[1:]):
@@ -92,7 +92,7 @@ def arm(t):
     return a, el, math.atan2(S.y - el.y, S.x - el.x), S
 
 
-A0 = arm(4.5)[0]                       # the door shut: the pieces are modelled there
+A0 = arm(6.2)[0]                       # the door shut: the pieces are modelled there
 ARM = [arm(f / FPS) for f in range(N + 1)]
 PHI = [a[0] - A0 for a in ARM]        # the pinion's angle = the piston's travel (pitch radius 1 cm)
 print("course max", round(max(PHI), 3), "cm · image 0", round(PHI[0], 3))
@@ -103,18 +103,18 @@ def dtrav(f): return (trav(f + 1) - trav(f)) * FPS
 
 
 def turn(t):
-    """The screw: 0 = as set, 1 = one turn in (0.25 cm, enlarged)."""
-    return smooth((t - SERRE) / (SERRE_FIN - SERRE)) - smooth((t - 17.4) / 0.7)
+    """The screw: −1 = too far open, +1 = tightened (0.25 cm each way, enlarged)."""
+    return -smooth((t - 4.4) / 0.6) + 2 * smooth((t - SERRE) / (SERRE_FIN - SERRE)) - smooth((t - 14.9) / 0.5)
 
 
 def ball(t):
     """The ball: 1 = pushed off its seat by the oil, 0 = on it."""
-    return smooth((t - OUVRE - 0.05) / 0.18) - smooth((t - LACHE) / 0.15) + smooth((t - REOUVRE - 0.03) / 0.15) - smooth((t - RELACHE) / 0.15)
+    return sum(smooth((t - a - 0.05) / 0.18) - smooth((t - c) / 0.15) for (a, _), c in zip(OUV, LA))
 
 
 # ───────── organs, materials ─────────
 E.organs({"marque": "marque", "ressort": "ressort", "piston": "piston joint_piston bille", "pignon": "pignon", "vis": "vis", "bras": "bras biellette sabot"})
-E.materials(windows=[(8.75, 11.2, {"marque", "ressort", "piston", "pignon"}), (11.2, 16.7, {"marque", "vis", "piston"})], gains=(0.0, 0.5))
+E.materials(windows=[(4.7, 6.5, {"marque", "ressort", "piston", "pignon"}), (6.7, 13.4, {"marque", "vis", "piston"})], gains=(0.0, 0.5))
 
 
 def value(nt, keys, interp=None):
@@ -129,8 +129,7 @@ def last(nt):
 
 # the spring takes the colour of the threat as it stores, and keeps it while it pushes
 def chaud(f):
-    t = f / FPS
-    return (0.8 * min(trav(f) / 1.6, 1) * smooth((t - OUVRE) / 0.3) if t < LACHE else 1.0) * (t >= OUVRE) * (1 - smooth((t - 19.8) / 0.5))
+    t = f / FPS; return max(0.0, min(trav(f) / 1.4, 1)) ** 0.6 * smooth((t - 4.3) / 0.4) * (1 - smooth((t - 14.5) / 0.5))
 
 
 nt = O["ressort"].material_slots[0].material.node_tree; out, src = last(nt)
@@ -145,16 +144,16 @@ for n in ("bras", "biellette", "sabot"):
         g = nt.nodes.new("ShaderNodeNewGeometry"); fl = nt.nodes.new("ShaderNodeVectorMath"); fl.operation = "MULTIPLY"; fl.inputs[1].default_value = (1, 1, 0)
         nt.links.new(g.outputs["Position"], fl.inputs[0]); ln = nt.nodes.new("ShaderNodeVectorMath"); ln.operation = "LENGTH"; nt.links.new(fl.outputs[0], ln.inputs[0])
         r = M.math(nt, "MULTIPLY", M.math(nt, "SUBTRACT", ln.outputs["Value"], 0.085 if n == "bras" else -0.1), 20.0, clamp=True)
-        s_ = value(nt, ((0, 0.0), (F(1.0), 0.0), (F(1.7), 1.0), (F(20.2), 1.0), (F(20.9), 0.0)))
+        s_ = value(nt, ((0, 0.0), (F(1.45), 0.0), (F(2.0), 1.0), (F(15.0), 1.0), (F(15.6), 0.0)))
         # E06 orchestrateur : pendant la réponse, le bras s'efface tout entier (son bout flottait au-dessus du corps)
-        w_ = value(nt, ((0, 0.0), (F(16.5), 0.0), (F(16.9), 1.0), (F(20.2), 1.0), (F(20.6), 0.0)))
+        w_ = value(nt, ((0, 0.0), (F(4.0), 0.0), (F(4.4), 1.0), (F(15.0), 1.0), (F(15.5), 0.0)))
         mx = nt.nodes.new("ShaderNodeMixShader"); nt.links.new(M.math(nt, "MAXIMUM", M.math(nt, "MULTIPLY", r, s_), w_), mx.inputs[0])
         tr = nt.nodes.new("ShaderNodeBsdfTransparent"); nt.links.new(src, mx.inputs[1]); nt.links.new(tr.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs[0])
 
 # our name, cast in the front face: it leaves before the close-ups would cut it, and comes back with the whole
 nt = O["marque"].material_slots[0].material.node_tree; out, src = last(nt); tr = nt.nodes.new("ShaderNodeBsdfTransparent"); mx = nt.nodes.new("ShaderNodeMixShader")
 nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(src, mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs[0])
-nt.links.new(value(nt, ((0, 1.0), (F(8.7), 1.0), (F(9.2), 0.0), (F(16.7), 0.0), (F(17.1), 1.0))), mx.inputs[0])
+nt.links.new(value(nt, ((0, 1.0), (F(6.4), 1.0), (F(6.9), 0.0), (F(13.3), 0.0), (F(13.8), 1.0))), mx.inputs[0])
 
 # ───────── pivots ─────────
 XR, LR = 11.4, 11.4 - 2.3                 # the spring stands on the right plug
@@ -166,9 +165,9 @@ L0 = E.rest()
 # ───────── 1 · the opening: the screw and the plugs unscrew on the bore's axis; the body opens like a shell; spring and piston rise ─────────
 XP = {"vis": ((-3.3, 0, 0), 0), "bouchon_g": ((-0.9, 0, 0), 0), "joint_g": ((-0.5, 0, 0), 1), "bouchon_d": ((3.0, 0, 0), 0), "joint_d": ((1.8, 0, 0), 1),
       "ressort": ((2.6, 0, 4.4), 2), "piston": ((-0.6, 0, 4.4), 3), "joint_piston": ((-0.6, 0, 4.4), 3), "bille": ((-0.6, 0, 4.4), 3)}
-SPIN = {"vis": (0, 1, (-1, 0, 0), (1.62, 2.05)), "bouchon_g": (0, 1, (-1, 0, 0), (1.62, 2.1)), "bouchon_d": (0, -1, (1, 0, 0), (1.62, 2.1))}
-E.explode(XP, SPIN, (1, 1, 1), t_open=1.72, step=0.07, pitch=0.4, breath=0.05,
-          back_start=lambda n, d: 3.95 if n in SPIN else 4.12 + 0.05 * (3 - d))
+SPIN = {"vis": (0, 1, (-1, 0, 0), (1.95, 2.35)), "bouchon_g": (0, 1, (-1, 0, 0), (1.95, 2.4)), "bouchon_d": (0, -1, (1, 0, 0), (1.95, 2.4))}
+E.explode(XP, SPIN, (1, 1, 1), t_open=2.05, step=0.07, pitch=0.4, breath=0.05,
+          back_start=lambda n, d: 3.25 if n in SPIN else 3.42 + 0.05 * (3 - d))
 MOBILE = [p + n for n in ("piston", "joint_piston") for p in ("", "dos_", "av_")] + ["bille"]
 CUTF, UNF, OPF = F(CUTV), F(UNCUT), F(OPEN)
 for n in ("piston", "joint_piston", "bille"):        # the door goes on closing all along: the travel is added to every key
@@ -182,8 +181,8 @@ def lift(t):
 
 
 def lift_corps(t):
-    if t < 3.9: return 11.2 * ease_out((t - OPEN) / 1.1) * (1 + 0.04 * smooth((t - 2.6) / 1.3)), 0.0
-    if t < 10: return 11.65 + 5.0 * ease_io((t - 3.9) / 0.8), smooth((t - 3.95) / 0.6)
+    if t < 3.35: return 11.2 * ease_out((t - OPEN) / 1.1) * (1 + 0.04 * smooth((t - 2.7) / 0.9)), 0.0
+    if t < 10: return 11.65 + 5.0 * ease_io((t - 3.35) / 0.8), smooth((t - 3.4) / 0.55)
     return 11.0 * (1 - ease_out((t - UNCUT - 0.1) / 0.75)), 1 - smooth((t - UNCUT - 0.05) / 0.3)
 
 
@@ -191,7 +190,7 @@ for n in E.SHELLS:
     a, b, fn = (OPF, F(UNCUT + 0.85), lift_corps) if n == "corps" else (CUTF, F(UNCUT + 0.65), lift)
     E.khide(O[n], 0, False); E.khide(O[n], a, True); E.khide(O[n], b, False)
     E.khide(O["dos_" + n], 0, True); E.khide(O["dos_" + n], a, False); E.khide(O["dos_" + n], b, True)
-    av = O["av_" + n]; E.khide(av, 0, True); E.khide(av, a, False); E.khide(av, F(4.6) if n == "corps" else a + 20, True); E.khide(av, UNF + 1, False); E.khide(av, b, True)
+    av = O["av_" + n]; E.khide(av, 0, True); E.khide(av, a, False); E.khide(av, F(4.05) if n == "corps" else a + 20, True); E.khide(av, UNF + 1, False); E.khide(av, b, True)
     for f in range(a, b + 1):
         z, c = fn(f / FPS)
         kvec(av, "location", f, L0["av_" + n] + Vector((trav(f) if n in ("piston", "joint_piston") else 0, 0, z)) * CM)
@@ -224,12 +223,10 @@ for f in range(N + 1):
     kvec(O["sabot"], "location", f, L0["sabot"] + Vector((S.x, S.y, 0)) * CM); k(O["sabot"], "rotation_euler", 2, f, math.radians(theta(t)), "LINEAR")
     if f > CUTF:
         kvec(O["vis"], "location", f, L0["vis"] + Vector((0.25 * turn(t), 0, 0)) * CM); k(O["vis"], "rotation_euler", 0, f, TOUR * turn(t))
-ev("tu_ouvres", OUVRE, fin=OUVERT, note="le bras tourne, le pignon pousse le piston, le ressort se comprime"); ev("ressort_comprime_a_fond", OUVERT)
-ev("tu_laches", LACHE, note="le ressort repousse le piston"); ev("clapet_se_ferme", LACHE + 0.15, note="la bille retombe sur son siège : contact")
-ev("on_serre", SERRE, fin=SERRE_FIN, note="la vis avance, le passage se resserre"); ev("porte_ralentit", SERRE_FIN)
-ev("pignon_mord", 6.4, note="le pignon entraîne la crémaillère, dent après dent"); ev("huile_pressee", 9.9, note="la chambre de gauche se vide, l'huile file dans le canal")
-ev("gros_plan_trou", 13.0, note="le plan serré sur le petit trou"); ev("filet_mince", 15.7, note="le filet se fait rare")
-ev("on_passe", REOUVRE, fin=18.6, note="la porte se rouvre"); ev("on_relache", RELACHE)
+ev("ressort_pousse", LA[0], fin=FIN[0], note="le ressort repousse le piston : la porte claque"); ev("ca_claque", 5.95, note="piston à fond : arrêt net")
+ev("piston_recule", OUV[1][0], fin=OUV[1][1], note="la porte se rouvre, le ressort se comprime"); ev("huile_file", LA[1] + 0.1, fin=9.3, note="l'huile file d'un coup par le trou grand ouvert"); ev("ca_reclaque", 9.32)
+ev("piston_recule2", OUV[2][0], fin=OUV[2][1]); ev("on_serre", SERRE, fin=SERRE_FIN, note="la vis avance, le trou se réduit"); ev("vis_serree", SERRE_FIN)
+ev("compte_gouttes", LA[2] + 0.1, fin=14.2, note="l'huile passe goutte à goutte, le piston rampe"); ev("clapet_se_ferme", LA[2] + 0.12); ev("vue_large", 13.4, note="on recule : le piston revient lentement")
 
 
 # ───────── the oil: a clear green sheet in the plane of the section (the pieces rise through it), brighter where it is pressed ─────────
@@ -246,7 +243,7 @@ def show(o, a, b): E.khide(o, 0, True); E.khide(o, F(a), False); E.khide(o, F(b)
 
 
 def press(f):
-    t = f / FPS; return smooth((t - LACHE) / 0.25) * (1 - smooth((t - 17.0) / 0.3)) + smooth((t - RELACHE) / 0.2) * (1 - smooth((t - 20.0) / 0.4))
+    t = f / FPS; return sum(smooth((t - a) / 0.15) * (1 - smooth((t - b) / 0.15)) for a, b in zip(LA, FIN))
 
 
 om, nt, bs = M.new("HUILE")
@@ -258,14 +255,14 @@ colr = M.mix(nt, (0.012, 0.21, 0.115, 1), (0.02, 0.42, 0.22, 1), hot)
 nt.links.new(colr, bs.inputs["Base Color"]); nt.links.new(colr, bs.inputs["Emission Color"]); nt.links.new(M.math(nt, "MULTIPLY_ADD", hot, 0.22, 0.10), bs.inputs["Emission Strength"])
 bs.inputs["Roughness"].default_value = 0.35; bs.inputs["Specular IOR Level"].default_value = 0.15
 out = next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL"); mx = nt.nodes.new("ShaderNodeMixShader"); tr = nt.nodes.new("ShaderNodeBsdfTransparent")
-OON = [(0, 0.0), (F(5.1), 0.0), (F(5.5), 1.0), (F(19.9), 1.0), (F(20.2), 0.0)]
+OON = [(0, 0.0), (F(4.4), 0.0), (F(4.75), 1.0), (F(14.3), 1.0), (F(14.6), 0.0)]
 nt.links.new(M.math(nt, "MULTIPLY", value(nt, OON), M.math(nt, "MULTIPLY_ADD", hot, 0.14, 0.62)), mx.inputs[0])
 nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(bs.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs[0])
 me = bpy.data.meshes.new("huile"); bm = bmesh.new(); zz = -0.03
 for x0, x1, y0, y1 in ((-8.7, 11.4, -1.59, 1.59), (-8.46, -7.25, 1.86, 2.38), (-7.25, -6.75, 1.95, 2.29), (-6.75, 0.75, 1.86, 2.38), (-8.15, -7.75, 1.59, 1.86), (0.25, 0.65, 1.59, 1.86)):
     bm.faces.new([bm.verts.new(Vector(p) * CM) for p in ((x0, y0, zz), (x1, y0, zz), (x1, y1, zz), (x0, y1, zz))])
 bm.to_mesh(me); bm.free(); huile = bpy.data.objects.new("huile", me); E.sc.collection.objects.link(huile); me.materials.append(om); huile.visible_shadow = False
-show(huile, 5.1, 20.25)
+show(huile, 4.4, 14.65)
 
 # beads of oil: their speed is the piston's; through the ball when it opens, through the little hole when it closes
 bead = M.emission("PERLE", (0.50, 1.0, 0.74), 2.6)
@@ -313,21 +310,23 @@ def beads(name, path, count, gain, r, on, a, b):
         show(o, a, b)
 
 
-beads("perle_s", path_out, 34, 13.0, 0.075, lambda t: (1 - 0.42 * turn(t)) * smooth((t - 8.8) / 0.3) * (1 - smooth((t - 16.95) / 0.25)), 8.75, 17.25)
-beads("perle_e", path_in, 26, 7.0, 0.14, lambda t: smooth((t - OUVRE - 0.1) / 0.25) * (1 - smooth((t - OUVERT + 0.15) / 0.3)), OUVRE, 7.7)
-beads("perle_f", path_in, 26, 7.0, 0.14, lambda t: smooth((t - REOUVRE - 0.1) / 0.2) * (1 - smooth((t - 18.45) / 0.25)), REOUVRE, 18.75)
-beads("perle_t", path_out, 34, 13.0, 0.10, lambda t: smooth((t - 18.8) / 0.25) * (1 - smooth((t - 19.85) / 0.25)), 18.75, 20.1)
+def on(a, b): return lambda t: smooth((t - a) / 0.12) * (1 - smooth((t - b) / 0.15))
+
+
+beads("perle_a", path_out, 24, 5.0, 0.17, on(5.03, 5.9), 5.0, 6.1); beads("perle_b", path_out, 30, 5.0, 0.165, on(8.03, 9.25), 8.0, 9.45)
+beads("perle_e", path_in, 14, 4.0, 0.14, on(6.45, 7.6), 6.4, 7.8); beads("perle_f", path_in, 14, 4.0, 0.14, on(9.65, 10.7), 9.6, 10.9)
+beads("perle_g", path_out, 5, 6.0, 0.15, on(11.35, 14.15), 11.3, 14.4)
 
 # the little hole, circled
 bpy.ops.mesh.primitive_torus_add(major_radius=0.62 * CM, minor_radius=0.035 * CM, major_segments=96, minor_segments=12, location=Vector((-7.05, 2.12, 0.3)) * CM)
 ce = bpy.context.object; ce.name = "cercle"; gm = M.emission("G_trou", VEILLE, 2.0); ce.data.materials.append(gm)
 nt = gm.node_tree; out, src = last(nt); tr = nt.nodes.new("ShaderNodeBsdfTransparent"); mx = nt.nodes.new("ShaderNodeMixShader")
 nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(src, mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs[0])
-nt.links.new(value(nt, ((0, 0.0), (F(12.0), 0.0), (F(12.3), 1.0), (F(13.8), 1.0), (F(14.1), 0.0))), mx.inputs[0])
-show(ce, 12.0, 14.1); ev("trou_cercle", 12.05, note="le petit trou s'entoure de vert")
+nt.links.new(value(nt, ((0, 0.0), (F(10.35), 0.0), (F(10.6), 1.0), (F(12.0), 1.0), (F(12.4), 0.0))), mx.inputs[0])
+show(ce, 10.35, 12.4); ev("trou_cercle", 10.45, note="le petit trou s'entoure de vert")
 
 # ───────── 3 · the light ─────────
-E.place_window(0.85, 1.45, 20.35, 21.15)
+E.place_window(1.4, 1.95, 15.05, 15.75)
 ev("lieu_s_efface", E.IN0 / FPS, fin=E.IN1 / FPS, note="le hall passe en transparent"); ev("lieu_revient", E.OUT0 / FPS, fin=E.OUT1 / FPS)
 E.studio((2, 0, 0), strength=0.30, key=15.0, rim=26.0, under=2.0)
 
@@ -338,40 +337,45 @@ def two_states(idb, path, room, solo):
 
 for _L in list(bpy.data.lights): two_states(_L, "energy", 0.0, _L.energy)
 _c = bpy.data.lights["cle"]            # the shell flies close to the key light: half of it while the object is open
-for f, v in ((F(1.9), 0.5), (F(4.2), 0.5), (F(5.2), 1.0)): k(_c, "energy", 0, f, v * 15.0)
+for f, v in ((F(2.0), 0.5), (F(3.6), 0.5), (F(4.5), 1.0)): k(_c, "energy", 0, f, v * 15.0)
 for _n in E.sc.world.node_tree.nodes:
     if _n.type == "BACKGROUND" and _n.inputs["Strength"].default_value > 0.1 and _n.inputs["Color"].is_linked:
-        two_states(E.sc.world.node_tree, _n.inputs["Strength"].path_from_id() + ".default_value", 0.10, _n.inputs["Strength"].default_value)
+        two_states(E.sc.world.node_tree, _n.inputs["Strength"].path_from_id() + ".default_value", 0.42, _n.inputs["Strength"].default_value)
 
-# ───────── 4 · the place: the hall of a building, the heavy front door closing on the daylight of the street ─────────
-peinture = E.place_mat("P_porte", (0.012, 0.072, 0.066), 0.30, coat=0.45, noise=0.05)
-cadre = E.place_mat("P_cadre", (0.020, 0.024, 0.026), 0.38, metal=0.3, noise=0.05)
-mur = E.place_fade(M.scan("P_mur", A.polyhaven_tex("painted_plaster_wall"), scale=0.9, tint=(0.46, 0.40, 0.33), box=True, normal=1.2))
+# ───────── 4 · the place: the hall of a building in full daylight, the heavy front door, and the shopping bag on its threshold ─────────
+peinture = E.place_mat("P_porte", (0.015, 0.105, 0.30), 0.32, coat=0.4, noise=0.04)          # a frank blue: the kraft and the oranges stand out on it
+cadre = E.place_mat("P_cadre", (0.030, 0.034, 0.038), 0.38, metal=0.2, noise=0.05)
+mur = E.place_fade(M.scan("P_mur", A.polyhaven_tex("painted_plaster_wall"), scale=0.9, tint=(1.0, 0.90, 0.70), box=True, normal=0.8))
 jaune = E.place_mat("P_jaune", (1.0, 0.56, 0.02), 0.45); noirp = E.place_mat("P_noir", (0.010, 0.010, 0.010), 0.5); blancp = E.place_mat("P_blanc", (0.80, 0.79, 0.75), 0.5)
 
 
 def flat(name, mat, lo, hi, bev=0.0): return E.place(box_obj(name, lo, hi, None, bev), mat, name, smooth=False)
 
 
-XG, XD, ZT = -24.5, 65.5, -3.4                                                     # hinge side, latch side, top of the door
-flat("linteau", cadre, (-32, 2.65, ZT + 0.3), (73, 14, 4.6), 0.3); flat("mur_haut", mur, (-200, 3.6, 4.6), (200, 16, 90))
-flat("mur_g", mur, (-200, 3.6, -240), (-32, 16, 4.6)); flat("mur_d", mur, (73, 3.6, -240), (200, 16, 4.6))
-flat("montant_g", cadre, (-32, 2.65, -240), (XG - 0.3, 14, ZT + 0.3), 0.3); flat("montant_d", cadre, (XD + 0.3, 2.65, -240), (73, 14, ZT + 0.3), 0.3)
+XG, XD, ZT, ZF = -24.5, 65.5, -3.4, -200.0                                         # hinge side, latch side, top of the door, the floor
+flat("linteau", cadre, (-32, 2.65, ZT + 0.3), (73, 14, 4.6), 0.3); flat("mur_haut", mur, (-420, 3.6, 4.6), (420, 16, 900))
+flat("mur_g", mur, (-420, 3.6, ZF), (-32, 16, 4.6)); flat("mur_d", mur, (73, 3.6, ZF), (420, 16, 4.6))
+flat("montant_g", cadre, (-32, 2.65, ZF), (XG - 0.3, 14, ZT + 0.3), 0.3); flat("montant_d", cadre, (XD + 0.3, 2.65, ZF), (73, 14, ZT + 0.3), 0.3)
+# the floor: cement tiles, slate and grey-blue (dark enough for the title), a brass threshold bar
+sol = M.paint("P_sol", (0.05, 0.06, 0.07), rough=0.32, coat=0.25)
+nt = sol.node_tree; b_ = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"); g = nt.nodes.new("ShaderNodeNewGeometry"); ck = nt.nodes.new("ShaderNodeTexChecker"); ck.inputs["Scale"].default_value = 5.0
+mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Location"].default_value = (0.03, 0.02, 0.05); nt.links.new(g.outputs["Position"], mp.inputs["Vector"]); nt.links.new(mp.outputs[0], ck.inputs["Vector"])
+ck.inputs["Color1"].default_value = (0.030, 0.038, 0.048, 1); ck.inputs["Color2"].default_value = (0.13, 0.155, 0.17, 1); nt.links.new(ck.outputs["Color"], b_.inputs["Base Color"])
+flat("sol", E.place_fade(sol), (-420, -400, ZF - 4), (420, 14, ZF)); flat("seuil", E.place_mat("P_seuil", (0.62, 0.42, 0.16), 0.3, metal=1.0), (XG, 5.0, ZF), (XD, 12.5, ZF + 0.5), 0.2)
 # the door, on its hinge
 bpy.ops.object.empty_add(location=Vector((H.x, H.y, 0)) * CM); gond = bpy.context.object; gond.name = "gond"
-# E06 orchestrateur : une porte d'immeuble se lit à sa vitre armée d'un cadre et à sa barre de tirage (le vantail plein se lisait comme un mur vert)
-VB, VH, MO = -70.0, ZT - 11.0, 13.0          # the glass: bottom, top, the stiles' width
-PORTE = [flat("porte", peinture, (XG, FACE, -212), (XD, FACE + EP, VB), 0.25), flat("porte_hg", peinture, (XG, FACE, VB), (XG + MO, FACE + EP, ZT), 0.25),
+VB, VH, MO = -100.0, ZT - 11.0, 12.0          # the glass: bottom, top, the stiles' width
+PORTE = [flat("porte", peinture, (XG, FACE, ZF + 0.7), (XD, FACE + EP, VB), 0.25), flat("porte_hg", peinture, (XG, FACE, VB), (XG + MO, FACE + EP, ZT), 0.25),
          flat("porte_hd", peinture, (XD - MO, FACE, VB), (XD, FACE + EP, ZT), 0.25), flat("porte_ht", peinture, (XG + MO, FACE, VH), (XD - MO, FACE + EP, ZT), 0.25)]
-verre = E.place_fade(M.glass("P_verre", tint=(0.86, 0.93, 0.92), rough=0.06))
-PORTE.append(flat("vitre_porte", verre, (XG + MO, FACE, VB), (XD - MO, FACE + 0.6, VH)))
-for lo, hi in (((XG + MO, FACE - 0.6, VB), (XD - MO, FACE + 0.9, VB + 1.6)), ((XG + MO, FACE - 0.6, VH - 1.6), (XD - MO, FACE + 0.9, VH)),
-               ((XG + MO, FACE - 0.6, VB), (XG + MO + 1.6, FACE + 0.9, VH)), ((XD - MO - 1.6, FACE - 0.6, VB), (XD - MO, FACE + 0.9, VH))): PORTE.append(flat("parclose", cadre, lo, hi, 0.3))
-for lo, hi in (((XG + 14, FACE - 0.9, -198), (XD - 14, FACE + 0.1, -196)), ((XG + 14, FACE - 0.9, -106), (XD - 14, FACE + 0.1, -104)),
-               ((XG + 14, FACE - 0.9, -198), (XG + 16, FACE + 0.1, -104)), ((XD - 16, FACE - 0.9, -198), (XD - 14, FACE + 0.1, -104))): PORTE.append(flat("moulure", peinture, lo, hi, 0.35))
+verre = E.place_fade(M.glass("P_verre", tint=(0.92, 0.97, 0.96), rough=0.0))
+PORTE.append(flat("vitre_porte", verre, (XG + MO, FACE + 1.5, VB), (XD - MO, FACE + 2.1, VH))); PORTE[-1].visible_shadow = False
+for lo, hi in (((XG + MO, FACE - 0.6, VB), (XD - MO, FACE + 1.2, VB + 1.6)), ((XG + MO, FACE - 0.6, VH - 1.6), (XD - MO, FACE + 1.2, VH)),
+               ((XG + MO, FACE - 0.6, VB), (XG + MO + 1.6, FACE + 1.2, VH)), ((XD - MO - 1.6, FACE - 0.6, VB), (XD - MO, FACE + 1.2, VH))): PORTE.append(flat("parclose", peinture, lo, hi, 0.3))
+for lo, hi in (((XG + 13, FACE - 1.0, -186), (XD - 13, FACE + 0.1, -183.5)), ((XG + 13, FACE - 1.0, -112), (XD - 13, FACE + 0.1, -109.5)),
+               ((XG + 13, FACE - 1.0, -186), (XG + 15.5, FACE + 0.1, -109.5)), ((XD - 15.5, FACE - 1.0, -186), (XD - 13, FACE + 0.1, -109.5))): PORTE.append(flat("moulure", peinture, lo, hi, 0.4))
 inox = E.place_mat("P_inox", (0.62, 0.62, 0.60), 0.22, metal=1.0)
-PORTE.append(flat("barre", inox, (XD - 8.4, FACE - 5.2, -118), (XD - 6.0, FACE - 2.8, -40), 0.9))           # the pull bar, on the latch side
-for z in (-112, -46): PORTE.append(flat("barre_pied", inox, (XD - 8.0, FACE - 3.0, z - 1.2), (XD - 6.4, FACE, z + 1.2), 0.5))
+PORTE.append(flat("barre", inox, (XD - 8.4, FACE - 5.2, -108), (XD - 6.0, FACE - 2.8, -40), 0.9))           # the pull bar, on the latch side
+for z in (-102, -46): PORTE.append(flat("barre_pied", inox, (XD - 8.0, FACE - 3.0, z - 1.2), (XD - 6.4, FACE, z + 1.2), 0.5))
 
 
 # the sticker « danger, doigts pincés »: flat shapes, one above the other (in the plane of the door, u → +x, v → up, cm)
@@ -407,34 +411,207 @@ def sticker(u, v, s):
     forme("st_porte", [[(0.17, -0.38), (0.25, -0.38), (0.25, 0.12), (0.17, 0.12)]], noirp, u, v, s, 0.12)
     forme("st_fleche", [[(0.47, y + 0.045), (0.47, y - 0.045), (0.40, y - 0.045), (0.40, y - 0.11), (0.29, y), (0.40, y + 0.11), (0.40, y + 0.045)]], noirp, u, v, s, 0.12)
 
-
-# the first image: four candidates (centre, direction, frame height, subject on screen, lens mm, the sticker: u, v, size)
-CANDS = {
-    "A": ((2.35, 0, 0), (-0.50, -0.62, -0.34), 74, (430, 560), 20, (2, -20, 7.5)),
-    "B": ((2.35, 0, 0), (-0.38, -0.70, -0.36), 78, (430, 550), 18, (6, -17.6, 8.0)),
-    "C": ((2.35, 0, 0), (-0.60, -0.52, -0.30), 70, (450, 580), 20, (2, -19, 7.5)),
-    "D": ((2.35, 0, 0), (-0.45, -0.65, -0.48), 72, (430, 600), 20, (4, -21, 9)),
-}
-C0 = CANDS[os.environ.get("E06_CAND", "B")]; LP = C0[4]
-sticker(*C0[5])
+sticker(6, -17.6, 6.0)
 bpy.context.view_layer.update()
 for o in PORTE: o.parent = gond; o.matrix_parent_inverse = gond.matrix_world.inverted()
 for f in range(N + 1): k(gond, "rotation_euler", 2, f, math.radians(theta(f / FPS)), "LINEAR")
-# the street: pale daylight, a façade out of focus
-ciel = E.place_fade(M.emission("P_ciel", (0.60, 0.80, 0.98), 1.7)); facade = E.place_fade(M.emission("P_facade", (0.86, 0.66, 0.42), 1.15)); vitre = E.place_fade(M.emission("P_vitre", (0.20, 0.27, 0.30), 0.9))
-# bright above the horizon, dark below (the road, the parked cars): the title is read over it
-for m_ in (ciel, facade, vitre):
-    nt = m_.node_tree; b_ = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"); g = nt.nodes.new("ShaderNodeNewGeometry"); q = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(g.outputs["Position"], q.inputs[0])
-    mr = nt.nodes.new("ShaderNodeMapRange"); mr.interpolation_type = "SMOOTHSTEP"; nt.links.new(q.outputs["Z"], mr.inputs["Value"]); st = b_.inputs["Emission Strength"].default_value
-    for k_, v in (("From Min", -0.62), ("From Max", -0.05), ("To Min", 0.03 * st), ("To Max", st)): mr.inputs[k_].default_value = v
-    nt.links.new(mr.outputs["Result"], b_.inputs["Emission Strength"])
-flat("ciel", ciel, (-300, 520, -260), (900, 522, 420)); flat("facade", facade, (-200, 400, -260), (700, 410, 66))
-for x in range(-160, 700, 70):
-    for z in (-105, -20): flat("fenetre", vitre, (x, 398, z), (x + 32, 400, z + 58))
+# the street in full day: a pale façade in the sun, its shutters, the pavement, the sky
+def lueur(n, c, s): return E.place_fade(M.emission(n, c, s))
+
+
+ciel, facade, vitre, volet, trottoir, chaussee = lueur("P_ciel", (0.42, 0.68, 1.0), 1.5), lueur("P_facade", (1.0, 0.80, 0.55), 1.25), lueur("P_vitre", (0.16, 0.24, 0.30), 0.9), lueur("P_volet", (0.20, 0.42, 0.36), 1.0), lueur("P_trottoir", (0.80, 0.76, 0.70), 1.0), lueur("P_chaussee", (0.30, 0.31, 0.33), 0.9)
+flat("ciel", ciel, (-900, 1120, -260), (2200, 1122, 5200)); flat("facade", facade, (-600, 800, ZF), (1800, 810, 330))
+flat("trottoir", trottoir, (-600, 16, ZF - 6), (1800, 260, ZF - 1)); flat("chaussee", chaussee, (-600, 260, ZF - 8), (1800, 800, ZF - 3))
+for x in range(-560, 1700, 170):
+    for z in (-150, 60):
+        flat("fenetre", vitre, (x, 797, z), (x + 70, 800, z + 130))
+        for s in (-36, 74): flat("volet", volet, (x + s, 795, z - 3), (x + s + 32, 800, z + 133))
+
+# ───────── 4 bis · the accident: the bag is a function of the door's angle — touched at TC, crushed below it ─────────
+TC, TMIN = 24.0, 13.0
+BS = float(os.environ.get("E06_SAC", "69"))          # where the bag stands along the leaf (cm from the hinge)
+def quash(t): return min(max((TC - theta(t)) / (TC - TMIN), 0.0), 1.0)
+
+
+def bagpt(s, a, z, q):
+    """A point of the bag: s along the leaf (cm from the hinge), a = 0 on the leaf … 1 on the hall side, z above the floor; q: crushed 0–1."""
+    v = z / 47.0; th = math.radians(TC - (TC - TMIN) * q)
+    n = a * (24 - 11.5 * q) + q * (17.0 * v * v * (0.55 + 0.45 * a) + 6.5 * math.exp(-((v - 0.30) / 0.2) ** 2) * a - 5.5 * math.exp(-((v - 0.62) / 0.10) ** 2) * a)   # it folds at two thirds, its belly bursts out, its top tips into the hall
+    p = H + rot2(Vector((BS + (s - BS) * (1 + q * (0.20 * math.exp(-((v - 0.30) / 0.24) ** 2) - 0.13 * math.exp(-((v - 0.64) / 0.12) ** 2) + 0.10 * v)), -4.5 - max(n, 0.15))), th)
+    return Vector((min(p.x, XD - 0.2) if p.y > 2.4 else p.x, p.y, ZF + 0.3 + z * (1 - 0.27 * q * min(v, 1.1) ** 0.7)))
+
+
+from mathutils import noise as NZ, Quaternion, Matrix
+import random
+NU, NV = 176, 64
+def bag_verts(q):
+    P = []
+    for j in range(NV + 1):
+        v = j / NV
+        for i in range(NU):
+            a = 2 * math.pi * i / NU; c, s = math.cos(a), math.sin(a)
+            u = math.copysign(abs(c) ** 0.28, c); w = math.copysign(abs(s) ** 0.28, s)
+            pin = (1 - abs(s) ** 2) * 0.9 * v                                   # the side folds of a paper bag, tucked in toward the top
+            z = 47 * v + (0.45 * (1 if i % 4 < 2 else -1) if j == NV else 0)
+            q_ = Vector((u * 3.1, w * 2.2, v * 5.0))
+            r = 0.30 * NZ.noise(q_ * 1.3) + q * (2.1 * (abs(NZ.noise(q_ * 0.9 + Vector((7, 1, 3)))) * 2 - 0.55) + 1.0 * (abs(NZ.noise(q_ * 2.3)) * 2 - 0.5))
+            crease = q * 0.8 * abs(((v * 4.2 + 0.5 * NZ.noise(Vector((u * 1.5, w, 0)))) % 1.0) - 0.5) * 2 * (0.2 + 0.8 * math.sin(math.pi * min(v * 1.05, 1)))
+            p = bagpt(BS + 19.5 * u * (1 - 0.06 * pin), 0.5 + 0.5 * w * (1 - 0.10 * pin), z, q)
+            k_ = r - crease
+            P.append((p + Vector((c * k_, (-s * k_) if s > 0 else 0.0, 0.25 * r * v))) * CM)
+    return P
+
+
+me = bpy.data.meshes.new("sac"); bm = bmesh.new()
+vs = [bm.verts.new(p) for p in bag_verts(0.0)]
+for j in range(NV):
+    for i in range(NU): bm.faces.new((vs[j * NU + i], vs[j * NU + (i + 1) % NU], vs[(j + 1) * NU + (i + 1) % NU], vs[(j + 1) * NU + i]))
+bm.faces.new(list(reversed(vs[:NU]))); bm.to_mesh(me); bm.free()
+kraft = M.paint("P_kraft", (0.56, 0.33, 0.145), rough=0.78, noise=0.10)
+nt = kraft.node_tree; b_ = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+tn = M.node(nt, "ShaderNodeTexNoise", (-900, -500), Scale=38.0, Detail=6.0); g = nt.nodes.new("ShaderNodeNewGeometry"); nt.links.new(g.outputs["Position"], tn.inputs["Vector"])
+bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.22; bp.inputs["Distance"].default_value = 0.004; nt.links.new(tn.outputs["Fac"], bp.inputs["Height"]); vr = nt.nodes.new("ShaderNodeTexVoronoi"); vr.feature = "DISTANCE_TO_EDGE"; vr.inputs["Scale"].default_value = 19.0; tc = nt.nodes.new("ShaderNodeTexCoord"); nt.links.new(tc.outputs["Object"], vr.inputs["Vector"])
+b2 = nt.nodes.new("ShaderNodeBump"); b2.inputs["Strength"].default_value = 0.55; b2.inputs["Distance"].default_value = 0.012; b2.invert = True; nt.links.new(vr.outputs["Distance"], b2.inputs["Height"]); nt.links.new(bp.outputs[0], b2.inputs["Normal"]); nt.links.new(b2.outputs[0], b_.inputs["Normal"])
+sac = bpy.data.objects.new("sac", me); E.sc.collection.objects.link(sac); E.place(sac, E.place_fade(kraft), "sac")
+sac.shape_key_add(name="Basis"); QK = (0.25, 0.5, 0.75, 1.0)
+for q in QK:
+    kb = sac.shape_key_add(name=f"q{q}"); kb.data.foreach_set("co", [c for p in bag_verts(q) for c in p])
+SEEN = [f for f in range(N + 1) if f <= E.IN1 + 1 or f >= E.OUT0 - 1]
+for f in SEEN:
+    q = quash(f / FPS)
+    for q0 in QK: k(me.shape_keys, f'key_blocks["q{q0}"].value', 0, f, max(0.0, 1 - abs(q - q0) / 0.25), "LINEAR")
+
+# what is in it: two baguettes (one snaps), leeks, oranges
+croute = E.place_mat("P_croute", (0.60, 0.27, 0.065), 0.62, noise=0.12); mie = E.place_mat("P_mie", (0.86, 0.70, 0.44), 0.8, noise=0.06)
+blanc_p = E.place_mat("P_poireau", (0.78, 0.84, 0.62), 0.45); vert_p = E.place_mat("P_feuille", (0.055, 0.24, 0.045), 0.45, noise=0.08)
+orange = M.paint("P_orange", (1.0, 0.27, 0.008), rough=0.36, coat=0.25)
+nt = orange.node_tree; b_ = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"); vo = nt.nodes.new("ShaderNodeTexVoronoi"); vo.inputs["Scale"].default_value = 330.0; tc = nt.nodes.new("ShaderNodeTexCoord")
+nt.links.new(tc.outputs["Object"], vo.inputs["Vector"]); bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.18; bp.inputs["Distance"].default_value = 0.001; nt.links.new(vo.outputs["Distance"], bp.inputs["Height"]); nt.links.new(bp.outputs[0], b_.inputs["Normal"])
+orange = E.place_fade(orange)
+
+
+def loaf(name, z0, z1, r, cut_top=False, cut_bot=False):
+    """A length of baguette along z (cm, origin at 0), its scores on the −y side."""
+    me = bpy.data.meshes.new(name); bm = bmesh.new(); seg, n = 36, 60; R_ = []
+    for j in range(n + 1):
+        z = z0 + (z1 - z0) * j / n; e = 1.0
+        if not cut_bot: e = min(e, math.sqrt(max(0, 1 - (1 - min((z - z0) / 6, 1)) ** 2)) + 0.02)
+        if not cut_top: e = min(e, math.sqrt(max(0, 1 - (1 - min((z1 - z) / 6, 1)) ** 2)) + 0.02)
+        jag = 0.7 if (cut_top and j == n) or (cut_bot and j == 0) else 0
+        R_.append([bm.verts.new(Vector((r * e * math.cos(2 * math.pi * i / seg), r * e * 0.9 * math.sin(2 * math.pi * i / seg) * (1 + (0.10 * math.sin(z * 0.9 + 0.5 * math.cos(2 * math.pi * i / seg)) if math.sin(2 * math.pi * i / seg) < 0 else 0)), z + jag * math.sin(i * 2.1))) * CM) for i in range(seg)])
+    for a, b in zip(R_, R_[1:]):
+        for i in range(seg): bm.faces.new((a[i], a[(i + 1) % seg], b[(i + 1) % seg], b[i]))
+    c0 = bm.faces.new(list(reversed(R_[0]))); c1 = bm.faces.new(R_[-1]); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(name, me); E.sc.collection.objects.link(o); E.place(o, croute, name); me.materials.append(mie)
+    if cut_bot: me.polygons[-2].material_index = 1
+    if cut_top: me.polygons[-1].material_index = 1
+    zz = z0 + 7
+    while zz < z1 - 5:                      # the scores: pale lens-shaped slashes
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12, radius=1, location=(0, 0, 0)); s_ = bpy.context.object
+        s_.data.transform(Matrix.Translation(Vector((0, -r * 0.80, zz)) * CM) @ Matrix.Rotation(math.radians(28), 4, "Y") @ Matrix.Diagonal((0.85 * CM, 0.75 * CM, 4.2 * CM, 1)))
+        E.place(s_, mie, name + "_grigne"); s_.parent = o; zz += 8.5
+    o.rotation_mode = "QUATERNION"; return o
+
+
+def leaf(name, h, bend, az, w):
+    me = bpy.data.meshes.new(name); bm = bmesh.new(); rows = []
+    for j in range(15):
+        u = j / 14; x = bend * u ** 2.2; z = h * u - 0.35 * bend * u ** 3; ww = w * (0.55 + 0.6 * u) * (1 - u ** 7) + 0.05
+        rows.append([bm.verts.new(Vector((x - 0.25 * abs(e) * 2, e * ww, z)) * CM) for e in (-1, -0.5, 0, 0.5, 1)])
+    for a, b in zip(rows, rows[1:]):
+        for i in range(4): bm.faces.new((a[i], a[i + 1], b[i + 1], b[i]))
+    bm.to_mesh(me); bm.free(); o = bpy.data.objects.new(name, me); E.sc.collection.objects.link(o); E.place(o, vert_p, name)
+    sd = o.modifiers.new("e", "SOLIDIFY"); sd.thickness = 0.18 * CM; o.rotation_euler = (0, 0, az); return o
+
+
+def stand(o, s, a, lean_x, lean_y, extra=0.0):
+    """A thing standing in the bag: its foot rides with the bag, it leans to the hall as the leaf pushes."""
+    o.rotation_mode = "QUATERNION"
+    for f in SEEN:
+        q = quash(f / FPS); kvec(o, "location", f, bagpt(s, a, 4, q) * CM)
+        R3 = Quaternion((0, 1, 0), math.radians(lean_x - 5 * q)) @ Quaternion((1, 0, 0), math.radians(lean_y + (24 + extra) * q))
+        for i in range(4): k(o, "rotation_quaternion", i, f, R3[i])
+
+
+b1 = loaf("baguette1", 0, 66, 3.3); stand(b1, BS - 9, 0.26, -9, 3)
+b2 = loaf("baguette2", 0, 46, 3.3, cut_top=True); stand(b2, BS + 1, 0.14, 3, 2); b2h = loaf("baguette2h", -12, 13, 3.3, cut_bot=True)
+for i, (s, lx, az) in enumerate(((BS + 9, 9, 0.4), (BS + 12, 15, 1.9))):
+    bpy.ops.mesh.primitive_cylinder_add(radius=1.6 * CM, depth=44 * CM, location=(0, 0, 0), vertices=32); st_ = bpy.context.object; st_.data.transform(Matrix.Translation((0, 0, 22 * CM))); E.place(st_, blanc_p, f"poireau{i}"); stand(st_, s, 0.24, lx, 3, 6)
+    for j, (h, bd, da) in enumerate(((22, 5, 0), (25, 9, 1.7), (20, 12, 3.3), (24, 7, 4.8), (17, 13, 5.7))):
+        lf = leaf(f"feuille{i}{j}", h, bd, az + da, 1.9); lf.location = (0, 0, 41 * CM); lf.parent = st_
+
+# the oranges leap as the leaf strikes (t = −0.2 s), bounce, roll into the hall
+random.seed(6); ZG = ZF
+def fly(p, v, r, t0, t1, bounce=0.42):
+    """{frame index from t0: position} — gravity, the floor, the leaf, a little friction (dt 1/240 s)."""
+    out = {}; p, v = Vector(p), Vector(v); n = 0; dt = 1 / 240; t = t0
+    while t <= t1 + 0.02:
+        if n % 8 == 0: out[round(t * 30)] = p.copy()
+        v.z -= 981 * dt; p += v * dt
+        if p.z < ZG + r:
+            p.z = ZG + r; v.z = -v.z * bounce if v.z < -25 else 0
+            v.x *= 0.93 if v.z else 0.9965; v.y *= 0.93 if v.z else 0.9965
+        ymax = H.y + (p.x - H.x) * math.tan(math.radians(14)) - 4.6 - r
+        if p.y > ymax and p.x < XD: p.y = ymax; v.y = -abs(v.y) * 0.4
+        t += dt; n += 1
+    return out
+
+
+T0L = -0.2
+ORG = [  # (s, a, height above the rim, velocity cm/s)
+    (BS - 11, 0.75, 1.0, (-95, -150, 215)), (BS - 3, 0.85, 1.5, (-25, -175, 265)), (BS + 5, 0.80, 0.5, (35, -130, 235)), (BS - 6, 0.55, 3.5, (-120, -80, 300)),
+    (BS + 10, 0.65, 2.5, (10, -190, 180)), (BS + 2, 0.60, 4.5, (-50, -60, 340)), (BS - 13, 0.5, 0.0, (-150, -110, 170))]
+for i, (s, a, h, v) in enumerate(ORG):
+    r = 3.9 - 0.25 * (i % 3); bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=r * CM, location=(0, 0, 0)); o = E.place(bpy.context.object, orange, f"orange{i}")
+    p0 = bagpt(s, a, 47 + h, 0.0); tr_ = fly(p0, v, r, T0L, 2.2); o.rotation_mode = "QUATERNION"; ax = Vector((-v[1], v[0], 0)).normalized(); w_ = Vector((v[0], v[1], 0)).length / r
+    for f in SEEN:
+        g_ = f - N if f > N / 2 else f                      # the last images are the instants before image 0
+        p = tr_.get(g_, p0) if g_ >= round(T0L * 30) else p0
+        kvec(o, "location", f, p * CM); an = w_ * 0.8 * max(0.0, g_ / 30 - T0L) if g_ >= round(T0L * 30) else 0.0; Q = Quaternion(ax, -an)
+        for c in range(4): k(o, "rotation_quaternion", c, f, Q[c], "LINEAR")
+# a bottle of milk has burst in the bag: drops, then a white pool that runs over the dark tiles
+lait = M.paint("P_lait", (0.93, 0.92, 0.88), rough=0.12, coat=0.6); lait = E.place_fade(lait)
+for i in range(230):                                          # a fine spray, never big beads (they read as pebbles)
+    a = random.uniform(-2.9, -0.2); sp_ = random.uniform(40, 270); v = (math.cos(a) * sp_, math.sin(a) * sp_, random.gauss(190, 85)); r = min(0.17 / random.uniform(0.28, 1.0), 0.6); x_ = 1.0
+    p0 = bagpt(BS + random.uniform(-15, 15), 0.9, random.uniform(30, 42), 0.3); t0 = T0L + 0.01 + random.uniform(0, 0.07)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=14, ring_count=8, radius=r * CM, location=(0, 0, 0)); o = E.place(bpy.context.object, lait, f"lait{i}"); o.rotation_mode = "QUATERNION"; n0 = round(t0 * 30) + 1
+    for f in SEEN:
+        g_ = f - N if f > N / 2 else f; u = g_ / 30 - t0; ok = u > 0
+        p = Vector(p0) + Vector(v) * max(u, 0) - Vector((0, 0, 490.5 * max(u, 0) ** 2)); w = Vector((v[0], v[1], v[2] - 981 * max(u, 0))); land = p.z < ZF + 0.5
+        if land: p.z = ZF + 0.35; T_ = (v[2] + math.sqrt(v[2] ** 2 + 1962 * (p0.z - ZF))) / 981; p.x, p.y = p0.x + v[0] * T_, p0.y + v[1] * T_
+        kvec(o, "location", f, p * CM); Q = Vector((0, 0, 1)).rotation_difference(w.normalized()) if not land else Quaternion()
+        for c in range(4): k(o, "rotation_quaternion", c, f, Q[c], "LINEAR")
+        if not ok: p = Vector(bagpt(BS, 0.5, 18, quash(f / FPS)))
+        kvec(o, "location", f, p * CM)
+        l_ = 1 + min(w.length / 150, 2.2) * (1 - 0.6 * x_)
+        for c, s_ in enumerate((1.7, 1.7, 0.3) if land else (l_ ** -0.4, l_ ** -0.4, l_)): k(o, "scale", c, f, s_ if ok else 0.001, "LINEAR")
+me = bpy.data.meshes.new("flaque"); bm = bmesh.new(); ct = bm.verts.new((0, 0, 0.5 * CM)); R_ = []
+for rr, zz in ((0.5, 0.5), (0.8, 0.48), (0.95, 0.38), (1.0, 0.05)):
+    R_.append([bm.verts.new(Vector((rr * (1 + 0.34 * NZ.noise(Vector((math.cos(a) * 1.7, math.sin(a) * 1.7, 4))) + 0.10 * NZ.noise(Vector((math.cos(a) * 5, math.sin(a) * 5, 9)))) * math.cos(a) * 27, rr * (1 + 0.34 * NZ.noise(Vector((math.cos(a) * 1.7, math.sin(a) * 1.7, 4)))) * math.sin(a) * 17, zz)) * CM) for a in (2 * math.pi * i / 160 for i in range(160))])
+for i in range(160): bm.faces.new((ct, R_[0][i], R_[0][(i + 1) % 160]))
+for A_, B_ in zip(R_, R_[1:]):
+    for i in range(160): bm.faces.new((A_[i], B_[i], B_[(i + 1) % 160], A_[(i + 1) % 160]))
+bm.to_mesh(me); bm.free(); fl = bpy.data.objects.new("flaque", me); E.sc.collection.objects.link(fl); E.place(fl, lait, "flaque")
+for f in SEEN:
+    g_ = f - N if f > N / 2 else f; u = max(0.0, g_ / 30 + 0.17); s_ = max(0.001, 1 - math.exp(-u * 2.4)) if u else 0.001
+    kvec(fl, "location", f, Vector((40 - 6 * s_, 4 - 10 * s_, ZF)) * CM); k(fl, "scale", 0, f, s_, "LINEAR"); k(fl, "scale", 1, f, s_, "LINEAR"); k(fl, "scale", 2, f, min(1, 0.3 + s_), "LINEAR")
+# the snapped half of the baguette
+p0 = bagpt(BS + 1, 0.34, 4, 0.0) + Vector((3.0, 0.8, 58)); tr_ = fly(p0, (-75, -165, 150), 3.3, T0L, 2.2, 0.25)
+for f in SEEN:
+    g_ = f - N if f > N / 2 else f; on_ = g_ >= round(T0L * 30); p = tr_.get(g_, p0) if on_ else p0; u = min(max(g_ / 30 - T0L, 0), 0.62) if on_ else 0.0
+    kvec(b2h, "location", f, p * CM); Q = Quaternion((0.25, 0, 1), 0.5 * u) @ Quaternion((1, 0.25, 0), math.radians(2 + 178 * u)) @ Quaternion((0, 1, 0), math.radians(3))
+    for c in range(4): k(b2h, "rotation_quaternion", c, f, Q[c], "LINEAR")
 E.place_done()
-E.place_light("rue", "AREA", (0.55, 1.5, -0.35), (0.10, 0.0, -0.25), 46.0, (1.0, 0.95, 0.84), 0.9)          # the day comes in through the gap
-E.place_light("plafonnier", "AREA", (-0.75, -0.95, 0.55), (0.0, 0.0, -0.05), 40.0, (1.0, 0.84, 0.62), 0.35)     # the hall's lamp, warm, on the front of the body
-E.place_light("sol", "AREA", (-0.35, -0.75, -1.3), (0.0, 0.05, -0.1), 14.0, (1.0, 0.90, 0.78), 0.7)              # its bounce on the floor: the underside we look at
+ev("sac_ecrase", 0.0, fin=1.2, note="la porte écrase le sac, les oranges sautent et roulent"); ev("oranges_tombent", 0.55, note="la première orange touche le carrelage"); ev("oranges_roulent", 0.86)
+ev("goutte", 12.0, note="une goutte franchit le petit trou"); ev("goutte", 12.9); ev("goutte", 13.8); ev("porte_touche", 18.2, note="la porte se pose contre le sac intact")
+ev("porte_repart", 19.6, fin=20.7, note="la porte se rouvre"); ev("porte_reclaque", 21.8, note="la porte frappe le sac : la boucle")
+# daylight: the sun comes in from the street through the glass and the gap; the hall is white with it
+ev("porte_revient", 16.0, fin=18.2, note="la porte revient, freinée"); ev("porte_ralentit", 17.0, note="elle ralentit encore avant de toucher")
+SUN = E.place_light("soleil", "SUN", (0.9, 2.6, 1.7), (0.35, 0.0, -1.5), 7.0, (1.0, 0.93, 0.80), 0.02)
+_j = E.place_light("jour", "AREA", (-1.5, -1.9, 0.1), (0.35, 0.0, -1.3), 115.0, (1.0, 0.97, 0.92), 0.9)
+_j.visible_glossy = False                             # a square of light on the glossy door gave the lamp away
+E.place_light("jour_haut", "AREA", (-0.2, -1.1, 0.9), (0.1, 0.0, -0.1), 22.0, (1.0, 0.97, 0.92), 0.8)
+E.place_light("rebond", "AREA", (-0.5, -0.9, -1.95), (0.1, 0.0, -0.2), 7.0, (1.0, 0.95, 0.88), 0.9)              # the floor's bounce: the underside we look at
 
 
 # ───────── points for the balloons ─────────
@@ -446,44 +623,73 @@ def pt(nm, fn):
 pt("pt_ressort", lambda f: ((2.3 + trav(f) + 11.4) / 2 + 1.0, 0.2, 1.1)); pt("pt_piston", lambda f: (-5.6 + trav(f), -1.1, 0.02))
 pt("pt_vis", lambda f: (-9.0 + 0.25 * turn(f / FPS), 2.12, 0.3)); pt("pt_trou", lambda f: (-7.1, 2.12, 0.1))
 
-# ───────── 5 · the camera: one move ─────────
-LENS_K = [(0.0, LP), (0.9, 23.0), (1.75, 50.0), (20.15, 50.0), (20.7, 34.0), (21.25, LP), (22.0, LP)]
+# ───────── 5 · the camera: one move, sampled every 0.1 s (the lens changes: poses alone would breathe) ─────────
+# the accident's frame: (point on the floor, direction to the camera, distance cm, lens mm, that point on screen px)
+CANDS = {
+    "G": ((44, 6, ZF), (-0.26, -0.92, -0.35), 90, 8.5, (600, 1270)),
+    "E": ((44, 6, ZF), (-0.26, -0.92, -0.27), 94, 9.5, (590, 1230)),
+    "F": ((44, 6, ZF), (-0.52, -0.78, -0.30), 92, 9.0, (620, 1230)),
+    "A": ((44, 6, ZF), (-0.50, -0.80, -0.27), 112, 9.5, (640, 1240)),
+    "B": ((44, 6, ZF), (-0.80, -0.52, -0.24), 100, 9.5, (610, 1240)),
+    "C": ((44, 6, ZF), (0.12, -0.96, -0.27), 100, 9.5, (560, 1240)),
+    "D": ((44, 6, ZF), (-0.66, -0.68, -0.10), 170, 12.5, (640, 1240)),
+}
+CA = CANDS[os.environ.get("E06_CAND", "G")]; PF = (2.35, 0, 0)
 
 
-def lens_at(t):
-    for (a, va), (b, vb) in zip(LENS_K, LENS_K[1:]):
-        if a <= t <= b: return va + (vb - va) * smooth((t - a) / (b - a))
-    return LP
+def frame_of(d):
+    dd = Vector(d).normalized(); up = (Vector((0, 0, 1)) + dd * -dd.z).normalized(); return dd, up, (-dd).cross(up).normalized()
 
 
-def pose(t, c, d, hh, sp):
-    L = lens_at(t); s_ = 50.0 / L
-    return (t, c, d, hh * L / 50.0, (540 + (sp[0] - 540) * s_, 960 + (sp[1] - 960) * s_))
+def seen_from(c, d, dist, L, sp):
+    """The same frame, written on the closer: (centre, direction, frame height there, its place on screen, lens)."""
+    dd, up, ri = frame_of(d); hh = dist * 24 / L; pos = Vector(c) - up * ((960 - sp[1]) / 1920 * hh) + ri * ((540 - sp[0]) / 1080 * hh * 9 / 16) + dd * dist
+    v = Vector(PF) - pos; de = v.dot(-dd); h2 = de * 24 / L
+    return PF, tuple(dd), h2, (540 + v.dot(ri) / (h2 * 9 / 16) * 1080, 960 - v.dot(up) / h2 * 1920), L
 
 
-E.camera([
-    pose(0.0, *C0[:4]),
-    pose(0.9, (2.3, 0, 0), (-0.46, -0.72, -0.27), 73, (440, 560)),
-    pose(1.4, (2.2, 0, 0.5), (-0.60, -0.70, -0.08), 58, (500, 660)),
-    pose(1.9, (2.2, 0, 2), (-0.70, -0.62, 0.16), 48, (520, 740)),
-    pose(3.0, (1.6, 0, 3.0), (-0.74, -0.52, 0.36), 47, (565, 770)),
-    pose(4.2, (1.6, 0, 2.8), (-0.69, -0.56, 0.44), 47, (565, 770)),
-    pose(5.4, (2.2, 0, 0), (-0.66, -0.46, 0.74), 39, (520, 750)),
-    pose(6.8, (2.8, 0, 0), (-0.62, -0.48, 0.80), 36, (520, 760)),
-    pose(8.5, (2.8, 0, 0), (-0.60, -0.50, 0.82), 35, (520, 760)),
-    pose(10.2, (-1.6, 0, 0), (-0.58, -0.52, 0.88), 28.5, (510, 740)),
-    pose(11.8, (-7.0, 2.1, 0), (-0.22, -0.62, 1.0), 13.4, (560, 480)),
-    pose(14.0, (-7.0, 2.1, 0), (-0.16, -0.62, 1.0), 12.0, (575, 470)),
-    pose(15.6, (-6.8, 2.0, 0), (-0.18, -0.62, 1.0), 12.8, (560, 475)),
-    pose(17.2, (2.4, 0, 0), (-0.60, -0.50, 0.80), 36.5, (520, 700)),
-    pose(19.6, (2.4, 0, 0), (-0.66, -0.50, 0.70), 37.5, (520, 705)),
-    pose(20.7, (2.2, 0, 0), (-0.62, -0.70, 0.02), 50, (510, 700)),
-    pose(21.25, (2.35, 0, 0), (-0.40, -0.71, -0.33), 77, (435, 540)),
-    pose(22.0, *C0[:4]),
-])
+def acc(t, zoom=1.0): return (t, *seen_from(CA[0], CA[1], CA[2] * zoom, CA[3], CA[4]))
+
+
+print("boitier a l'image 0", [round(x) for x in acc(0)[4]], "cadre", round(acc(0)[3]))
+KEYS = [
+    acc(0.0), acc(0.55, 0.97),
+    (2.0, (2.2, 0, 1), (-0.66, -0.68, 0.06), 50, (520, 730), 50),
+    (2.9, (1.6, 0, 3.0), (-0.74, -0.54, 0.34), 47.5, (560, 790), 50),
+    (3.6, (1.6, 0, 2.6), (-0.69, -0.54, 0.50), 46, (555, 800), 50),
+    (4.6, (2.4, 0, 0), (-0.65, -0.47, 0.76), 38, (545, 765), 50),
+    (5.9, (2.7, 0, 0), (-0.61, -0.49, 0.82), 36.5, (545, 765), 50),
+    (6.65, (-4.6, 1.3, 0), (-0.46, -0.56, 0.90), 23.5, (500, 640), 50),
+    (7.8, (-7.0, 2.1, 0), (-0.24, -0.62, 1.0), 14.2, (545, 520), 50),
+    (9.4, (-7.0, 2.1, 0), (-0.18, -0.62, 1.0), 12.8, (560, 500), 50),
+    (11.2, (-7.0, 2.1, 0), (-0.15, -0.62, 1.0), 12.0, (570, 490), 50),
+    (12.7, (-6.8, 2.0, 0), (-0.18, -0.62, 1.0), 13.0, (560, 495), 50),
+    (14.0, (2.4, 0, 0), (-0.60, -0.50, 0.78), 37, (520, 710), 50),
+    (14.9, (2.3, 0, 0), (-0.66, -0.64, 0.26), 48, (510, 700), 50),
+    acc(16.4, 1.05), acc(18.4, 1.02), acc(20.4, 1.01), acc(22.0),
+]
+VK = [(x[0], [*x[1], *Vector(x[2]).normalized(), math.log(x[3]), *x[4], math.log(x[5])]) for x in KEYS]
+
+
+def pchip(X, Y, x):
+    n = len(X); h = [X[i + 1] - X[i] for i in range(n - 1)]; s = [(Y[i + 1] - Y[i]) / h[i] for i in range(n - 1)]
+    m = [s[0]] + [0 if s[i - 1] * s[i] <= 0 else (2 * h[i] + h[i - 1] + h[i] + 2 * h[i - 1]) / ((2 * h[i] + h[i - 1]) / s[i - 1] + (h[i] + 2 * h[i - 1]) / s[i]) for i in range(1, n - 1)] + [s[-1]]
+    i = max(0, min(n - 2, next((j for j in range(n - 1) if x <= X[j + 1]), n - 2))); u = (x - X[i]) / h[i]
+    return (2 * u**3 - 3 * u**2 + 1) * Y[i] + (u**3 - 2 * u**2 + u) * h[i] * m[i] + (3 * u**2 - 2 * u**3) * Y[i + 1] + (u**3 - u**2) * h[i] * m[i + 1]
+
+
+TK = [t for t, _ in VK]; CH = list(zip(*[v for _, v in VK]))
+def at(t): return [pchip(TK, c, t) for c in CH]
+def lens_at(t): return math.exp(at(t)[9])
+
+
+SH = []
+for i in range(221):
+    t = i / 10; v = at(t); L = math.exp(v[9]); hh = math.exp(v[6]); s_ = 50.0 / L
+    SH.append((t, tuple(v[0:3]), tuple(v[3:6]), hh * L / 50.0, (540 + (v[7] - 540) * s_, 960 + (v[8] - 960) * s_)))
+E.camera(SH, drift=(2.0, 0.5))
 for f in range(N + 1):
-    t = f / FPS; k(E.cam.data, "lens", 0, f, lens_at(t), "LINEAR")
-    w = max(1 - smooth(t / 1.6), smooth((t - 20.2) / 1.4))
-    k(E.cam.data, "dof.aperture_fstop", 0, f, 16 + 6 * w if (t < 11.0 or t > 16.6) else 11, "LINEAR")
+    t = f / FPS; k(E.cam.data, "lens", 0, f, lens_at(t), "LINEAR"); k(E.cam.data, "dof.aperture_fstop", 0, f, 11 + 7 * (smooth((7.4 - t) / 0.8) + smooth((t - 13) / 0.8)), "LINEAR")
+E.cam.data.clip_end = 100
 
 E.finish(anchors={"ressort": ["ressort"], "piston": ["piston"], "vis": ["vis"], "ressort_pt": ["pt_ressort"], "piston_pt": ["pt_piston"], "vis_pt": ["pt_vis"], "trou": ["pt_trou"], "corps": ["dos_corps"]}, motion={})

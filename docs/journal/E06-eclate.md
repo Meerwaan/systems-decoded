@@ -39,3 +39,44 @@ Demandé par la conversation du planning : couverture dans le lieu, image 0 qui 
   1. `npm run eclate -- E06 planche --draft --zones --at 0,0.3,0.9,21.6 --out <scratchpad>` : vérifier que la porte se lit en un tiers de seconde à 270 px, que le boîtier reste grand, que la vitre ne cache rien et ne rend pas l'image trop claire sous le titre.
   2. `npm run eclate -- E06 cover --at 0 --out <scratchpad>/cov0.png`, titre « Ta porte / *claque* ? », jugé à 150 px à côté de la couverture à 3,75 s ; si elle gagne : `eclate.json → cover.at: 0`.
   3. `npm run eclate -- E06 check`, puis renvoyer la couverture et l'image 0 à la conversation du planning.
+
+# Reprise du 23/12 — il ARRIVE quelque chose (consigne : docs/journal/E06-consigne.md)
+Dossier de travail : `C:/Users/merwa.ORDI-MERWAN/AppData/Local/Temp/claude/s/417650236350/scratchpad/e06/` (avant : `eclate-v1.py`, `eclate-v1.json`, `overlay-v1/`).
+
+## L'image 0 : sept candidates, sans texte, à 270 px (`image0-candidates-270px.png`, de gauche à droite)
+| | cadre | instant du choc | sac | verdict |
+| --- | --- | --- | --- | --- |
+| A | trois quarts gauche, 112 cm, 9,5 mm | +0,1 s | 69 cm de la charnière | se lit « un sac devant une porte » : rien n'est cassé |
+| B | très de côté, 100 cm | +0,13 s | 69 | le jour de la porte se lit, le boîtier sort du cadre |
+| C | presque de face, 100 cm | juste avant le contact | 69 | porte et boîtier parfaits, mais le sac est intact |
+| D | plus loin, plus à niveau, 12,5 mm | +0,1 s | 66 | le sac trop petit, le boîtier coupé |
+| E | de face trois quarts, 94 cm | +0,23 s | 69, plié, lait qui gicle | l'accident se lit d'un coup ; le boîtier est sous la barre de recherche |
+| F | trois quarts gauche, 92 cm | +0,23 s | idem | baguettes confondues, boîtier coupé |
+| **G** | **celui de E, 8,5 mm, plus en contre-plongée** | **+0,2 s** | idem | **retenue** : la force de E, et le boîtier visible (y ≈ 233) avec son bras |
+
+Ce qui a fait la différence n'est pas le cadre, c'est l'instant (0,2 s après le contact, pas au contact) et ce qui se casse : le sac plié aux deux tiers, la baguette cassée net, le lait.
+
+## Le titre-choc : six en concurrence (sur-titre commun : « La porte de ton immeuble »)
+1. **« Elle claque comme ça ? » — retenu** : quatre mots, le mot cherché, une question à laquelle chacun répond, et la boucle se dit toute seule (« La porte de ton immeuble, elle claque comme ça ? »).
+2. « Elle claque sur tes courses ? » (la réserve) : redit l'image au lieu d'y ajouter ; l'enjeu le dit déjà en dessous.
+3. « Rien ne la freine » : juste, mais ni question ni mot cherché.
+4. « Ce boîtier l'a laissée claquer » : spoile le coupable avant que la caméra y monte.
+5. « 60 kilos dans tes courses » : le chiffre n'est pas celui de cette porte ; gardé en ligne d'enjeu.
+6. « Elle va te claquer dessus » : promet un blessé qu'on ne montre pas.
+
+Couverture : « Ta porte / *claque* ? » sur l'image 0 (plein cadre).
+
+## Ce qui est fait (23/12)
+- **Horloge** : 0 → 1,4 s l'accident ; la caméra monte au boîtier (1 → 2 s) ; le corps s'ouvre à 1,9 s, la coupe est ouverte à 4,35 s ; claquement 1 à 5,0 s (vue large), claquement 2 à 8,0 s (au petit trou), vis serrée 10 → 11 s, retour freiné dès 11,3 s ; le lieu revient à 15,05 s ; la porte touche le sac intact à 18,2 s ; elle se rouvre à 19,6 s et frappe à 21,8 s (l'image 660 est l'image 0, position et vitesse).
+- **Le sac est une fonction de l'angle de la porte** (`bagpt`, `quash`) : intact à 24°, plié à 13°. Le même objet sert à l'accident et au dénouement.
+- **Oranges, demi-baguette, lait** : trajectoires calculées (gravité, sol, vantail), départ à −0,2 s.
+- **Caméra** : poses échantillonnées tous les 0,1 s (focale 8,5 → 50 mm), le boîtier grossit d'un seul mouvement.
+- **Vis** : −1 trop ouverte (pointe hors du col), +1 serrée.
+- `overlay/` de l'épisode retiré : la page du kit sait maintenant faire la couverture plein cadre et la ligne d'enjeu.
+- Lait essayé en grosses gouttes (des cailloux), en filets de perles (du riz), en metaballs (le flou de mouvement casse) : gardé en brume fine et flaque.
+
+## Reste faible
+- La porte se rouvre toute seule de 19,6 à 20,7 s : personne ne la pousse. À juger en mouvement.
+- Le vantail pousse le sac vers la caméra : le jour de la porte et le sac plié portent la lecture, pas le trajet de la porte.
+- Le boîtier est à y ≈ 233 à l'image 0, au ras de la barre de recherche ; il fait 11 % de la largeur.
+- Aucun film rendu : ni la boucle ni la caméra ne sont mesurées.
