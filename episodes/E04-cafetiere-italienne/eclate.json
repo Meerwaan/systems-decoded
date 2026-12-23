@@ -19,7 +19,8 @@
         "text": "Voilà ce qu'il retient."
       },
       "out": 2.8,
-      "in": "voix:Sur ta cafetière"
+      "in": "voix:Sur ta cafetière",
+      "enjeu": "Ta moka peut *exploser*."
     },
     "blocs": [
       {
@@ -281,7 +282,8 @@
     "« À froid, teste ce bouton : il doit bouger. » : notices Bialetti (extraits lus par recherche le 21/12, pas le PDF entier) : actionner le petit piston de la soupape contre le calcaire, contrôle périodique — m.media-amazon.com/images/I/91ddsXsSuPL.pdf, bialetti.co.nz ; le ressort qui revient : guide (§ 6)",
     "« L'eau en dessous, café non tassé. » : consigne des fabricants, remplir jusque sous la soupape ; ne pas tasser (§ 5 et 6) ; dite comme une consigne, sans cause",
     "RECONSTITUÉ, aucune cote trouvée à la source : dimensions et dessin intérieur de la valve (bille, ressort, bouton creux), tube de l'entonnoir, filetages, colonne ; hauteur ≈ 15,5 cm et largeur ≈ 8,5 cm d'après des fiches de revendeurs",
-    "AGRANDI ou ACCÉLÉRÉ : la valve d'environ un tiers, la course de la bille et du bouton, le tartre, le tremblement ; les minutes de chauffe tiennent en quelques secondes ; le rouge du gaz et les flèches sont des annotations"
+    "AGRANDI ou ACCÉLÉRÉ : la valve d'environ un tiers, la course de la bille et du bouton, le tartre, le tremblement ; les minutes de chauffe tiennent en quelques secondes ; le rouge du gaz et les flèches sont des annotations",
+    "L’accident de l’image 0, RECONSTITUÉ (23/12) : sortie bouchée et valve grippée, la vapeur et le café sortent par le joint vissé et coulent sur la flamme. Aucune source ne décrit exactement cette scène ; le joint fait partie des pièces d’usure à remplacer (notice Bialetti, § 6). Le débit, les jets et le tremblement sont exagérés pour se lire."
   ],
   "//sources": "Une ligne par fait que dit l'écran ou la voix, avec sa source (docs/faits/E04-*.md), et ce que l'image agrandit ou reconstitue. `check` en demande trois au moins.",
   "post": {
@@ -462,6 +464,35 @@
       "passe_bas": 2800
     },
     {
+      "ev": "joint_relache",
+      "id": "doux-bulles",
+      "db": -17,
+      "cale": "debut",
+      "demi_tons": -2,
+      "jusqua": "joint_lache.fin+D",
+      "enveloppe": [
+        [
+          ".",
+          -30
+        ],
+        [
+          "+0.4",
+          0
+        ],
+        [
+          "joint_lache.fin-0.5+D",
+          0
+        ],
+        [
+          "joint_lache.fin+D",
+          -30
+        ]
+      ],
+      "passe_bas": 3000,
+      "fondu_ms": 80,
+      "raison": "le café bout et déborde au joint : il gargouille à travers la boucle, sans souffle de vapeur"
+    },
+    {
       "ev": "lieu_revient",
       "id": "amb-interieur-nuit",
       "extrait": [
@@ -495,11 +526,12 @@
     }
   ],
   "cover": {
-    "//": "choisie sur quatre titres et trois instants, lue à 170 px : la coupe, la chambre rouge, la valve à gauche",
-    "at": 16.9,
+    "//": "23/12 : l image 0, l accident en plein jour (contre la coupe de 16,9 s, sombre)",
+    "at": 0,
     "title": [
       "Ta cafetière italienne",
       "peut *exploser* ?"
     ]
-  }
+  },
+  "derape": "Chez toi, le matin : ta cafetière crache par le joint, le café coule sur la flamme, elle tremble."
 }

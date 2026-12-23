@@ -4,7 +4,7 @@
 Les instants viennent de `.cache/eclate/E04-cafetiere-italienne/son/events.json`, que `blender/eclate.py` écrit ; les sons, de `eclate.json → sons`.
 Chaque son est calé sur sa transitoire, mesurée dans le fichier (le pied de la montée, à 15 dB sous la crête du coup) ; la colonne « instant » est celle de l'événement, à la milliseconde.
 
-Piste : -27.2 LUFS intégrés, crête vraie -3.6 dBTP, limiteur -0.4 dB au plus (à 5.91 s), mixée en boucle (22 s).
+Piste : -27.2 LUFS intégrés, crête vraie -3.6 dBTP, limiteur -0.1 dB au plus (à 5.91 s), mixée en boucle (22 s).
 
 | instant (ms) | événement · pièce | son | calé sur | joue (ms) | niveau | pourquoi |
 | ---: | --- | --- | --- | --- | --- | --- |
@@ -28,9 +28,11 @@ Piste : -27.2 LUFS intégrés, crête vraie -3.6 dBTP, limiteur -0.4 dB au plus 
 | 19450 | bouton_appuye | `doux-tic` | attaque (0 ms dans l'extrait) | 19450 → 19520 | -15 dB | le bouton s'enfonce et revient |
 | 20500 | coupe_refermee | `063-cassette` [1.106–1.31 s] -2 dt | attaque (10 ms dans l'extrait) | 20490 → 20716 | -12 dB | le quart avant se pose : la cafetière est de nouveau entière |
 | 20500 | lieu_revient | `amb-interieur-nuit` [1–5 s] | debut (0 ms dans l'extrait) | 20500 → 23500 | -18 dB | la cuisine revient puis s'efface : son air monte et retombe avec elle, à travers la boucle |
+| 20750 | joint_relache | `doux-bulles` -2 dt | debut (0 ms dans l'extrait) | 20750 → 23300 | -17 dB | le café bout et déborde au joint : il gargouille à travers la boucle, sans souffle de vapeur |
 
 ## Les événements sans entrée dans `sons`
 
+- `joint_lache` : sert d'instant à `doux-bulles` (joint_relache)
 - `lieu_s_efface` : sert d'instant à `amb-interieur-nuit` (lieu_revient)
 - `envol` (12 : carafe, couvercle, pommeau, anse, joint, filtre, cafe, entonnoir, valve_bouton, valve_corps, valve_ressort, valve_bille) : rien ne l'entend
 - `filet_lache` (5 : carafe, couvercle, pommeau, anse, valve_corps) : rien ne l'entend

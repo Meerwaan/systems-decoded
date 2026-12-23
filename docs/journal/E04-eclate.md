@@ -23,3 +23,11 @@
 - `kit/blender/sdb/eclate.py → BASE` : ajouter `alu` et `cafe` ; `cut_shader` : hachurer une matière par un drapeau (`section: (r, g, b)`) au lieu de `key.startswith("laiton")`.
 - `kit/blender/sdb/eclate.py → surface_detail()` : un argument pour l'amplitude des salissures (0,16 en dur).
 - `kit/blender/sdb/eclate.py → studio()` : baisser aussi la HDRI pendant le lieu (fait ici par clés sur le fond du monde).
+
+## Reprise du 23/12 : l'accident à l'image 0
+- Avant : la moka au repos sur le gaz, le soir ; rien n'arrivait. Maintenant : le joint crache vapeur et café, le café coule sur la flamme qui vire à l'orange, la cafetière tremble, en plein jour (section « 5 bis » de `blender/eclate.py`). Voix inchangée, aucun crédit.
+- Quatre images 0 comparées (`E04_CAND` A à D) : A gardée, la seule où la silhouette entière de la moka se reconnaît avec la valve, le joint et la flamme.
+- `hook.enjeu` : « Ta moka peut *exploser*. » (la voix le dit à 15 s). Couverture : l'image 0.
+- Seules les images 0 à 46 et 612 à 659 sont refaites ; raccord vérifié (54 dB et plus aux jonctions). `check` : prêt.
+- Limite : la voix existante fait entrer dans la coupe à 5,9 s, pas avant 5 s.
+- Version d'avant : `.cache/garantie/` (film, couverture, images, dossier).
