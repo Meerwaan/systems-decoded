@@ -38,7 +38,7 @@ export const FIRST = {
   // the chair (chaise.js) — `xray` 0 solid → 1 glass: seat, base, sitter, all at once · `eclate` « on l'ouvre » · `manette` 0 let go → 1 pulled
   xray: 0, eclate: 0, manette: 0,
   // the sitter (personne.js) — `personne` 0 nobody → 1 · `debout` 1 standing → 0 seated · `geste` 1 the right hand at the lever
-  personne: 1, debout: 0, geste: 0,
+  personne: 1, debout: 0, geste: 0, agrippe: 0, // agrippe: both hands on the edge of the desk, whatever the seat does
   // the place (chambre.js) — `lampe` `ecran` 0–1 · `nuit` 0 the room → 1 the autopsy's pool of light (it changes at 0.5, on a cut) · `trait` a line at the height of the seat for
   // descente = `traitY` · RUE: `phares` the headlights, `cle` the light on the key
   lampe: 1, ecran: 1, nuit: 0, trait: 0, traitY: 0.1, phares: 0, cle: 1,
@@ -51,7 +51,7 @@ export const VIEW = {
   // profile, the lens at the height of the desk: the whole body goes down behind its edge
   profil: { ...P, tx: 0, ty: 106, tz: -18, d: 290, az: -98, el: 1, fov: 34, shift: -110 },
   // open: the axis of the column lies across the picture
-  eclatee: { ...P, tx: 0, ty: 66, tz: 0, d: 235, az: -40, el: 5, fov: 34, roll: 22, shift: 60 },
+  eclatee: { ...P, tx: 0, ty: 50, tz: 0, d: 160, az: -38, el: 6, fov: 34, roll: 32, shift: 190 },
   // the tube cut open: the piston · the foot of the rod · the whole tube and its travel
   piston: { ...P, tx: 0, ty: 30, tz: 0, d: 46, az: -46, el: 10, shift: 60, ...CLOSE },
   tige: { ...P, tx: 0, ty: 12, tz: 0, d: 52, az: -30, el: 12, shift: -150, ...CLOSE },
@@ -64,12 +64,12 @@ export const VIEW = {
   entier: { ...P, tx: 0, ty: 27, tz: 0, d: 112, az: -34, el: 6, shift: 130 },
   // the whole chair, in the room
   chaise: { ...P, tx: 0, ty: 66, tz: 0, d: 330, az: -52, el: 5, fov: 34, shift: -30 },
-  rue: { ...P, tx: -16, ty: 80, tz: 0, d: 200, az: 0, el: 7.5, fov: 40, shift: -180 },
-  fenetre: { ...P, tx: 78, ty: 150, tz: -112, d: 118, az: -54, el: 7, fov: 42, shift: -40 },
+  rue: aim([-30, 91, 60], [-40, 104, 138], { fov: 40, shift: -40 }), // on the key; fin.js glides on to the headlights
+  fenetre: aim([78, 152, -112], [-30, 168, -40], { fov: 42, shift: -20 }), // over the screen, through the window: the street
 };
 
 const QUIET = {
-  elan: 0, leve: 0, valve: 0, usure: 0, rouge: 0, fleches: 0, hiPiston: 0, hiTige: 0, hiTube: 0, hiValve: 0, hiJoint: 0, eclate: 0, manette: 0, debout: 0, geste: 0, trait: 0, traitY: 0.1, phares: 0, cle: 1, mood: 0, gel: 0, lampe: 1, ecran: 1, fx: 0, fz: 0,
+  elan: 0, leve: 0, agrippe: 0, valve: 0, usure: 0, rouge: 0, fleches: 0, hiPiston: 0, hiTige: 0, hiTube: 0, hiValve: 0, hiJoint: 0, eclate: 0, manette: 0, debout: 0, geste: 0, trait: 0, traitY: 0.1, phares: 0, cle: 1, mood: 0, gel: 0, lampe: 1, ecran: 1, fx: 0, fz: 0,
 };
 /** What a cut to the ROOM sets: everything solid, someone seated. Add `descente`. */
 export const STAGED = { ...QUIET, coupe: 0, xray: 0, nuit: 0, personne: 1, gaz: 1, fy: 60, fs: 120 };

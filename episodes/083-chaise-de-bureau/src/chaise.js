@@ -16,7 +16,7 @@ import { matte, box, cyl, lathe, plate, roundRect, canvasTex, rng } from "./outi
 
 /** « On l'ouvre »: the travels of plan.js › PIECES, on a gentler start and a longer run than its `part` (half the speed at the worst frame: no trail).
  *  The seat stays ahead of the plate, the plate ahead of the valve, at every instant. */
-const COURSES = { assise: { at: 0, span: 0.5 }, mecanisme: { at: 0.09, span: 0.45 } };
+const COURSES = { assise: { at: 0, span: 0.76 }, mecanisme: { at: 0.02, span: 0.76 } };
 const run = (k, e) => PIECES[k].by[1] * (1 - Math.pow(1 - Math.pow(clamp01((e - COURSES[k].at) / COURSES[k].span), 1.25), 2.1));
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);

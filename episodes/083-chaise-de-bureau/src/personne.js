@@ -1,11 +1,11 @@
 // DOSSIER 083 — THE SITTER: someone whole, dressed, on that chair. docs/083-decors.md › personne.js
 //   buildPersonne() → { group, A, update(p, time, px) }        A: anchors tete, menton, cul (what sits)
 //   reads    descente (assiseY: the hips) · elan −0.35 → 1 the body is late on the seat: hips off the foam, arms thrown up, shoulders at the ears, hood and hair later still,
-//            heels off the floor · debout 1 standing just in front of the seat → 0 seated · personne 0 nobody → 1 · xray 1 glass, whole · geste 1 the right hand at the lever
+//            heels off the floor · debout 1 standing just in front of the seat → 0 seated · personne 0 nobody → 1 · xray 1 glass, whole · geste 1 the right hand at the lever · agrippe 1 both hands fixed on the edge of the desk
 // HOW: each garment is ONE surface, sculpted at load as a distance field (limbs melt into the trunk, folds are carved in it), meshed once, then carried by a skeleton on the GPU.
 // The feet stay on the floor (on their toes when the seat is high), the hands on the desk but for a fall: that is what bends the arms and lifts the knees.
 import * as THREE from "three";
-import { assiseY, MAINS, mix, clamp01, smooth } from "./plan.js";
+import { assiseY, MAINS, BUREAU, mix, clamp01, smooth } from "./plan.js";
 import { matte, rng, tube, put } from "./outils.js";
 import { glass } from "@kit/build3d.js";
 
@@ -21,7 +21,7 @@ const ARM = [28, 25.5], LEG = [44.5, 42.5];
 
 /* ───────────── the pose: every joint, from the numbers of the state. No allocation. */
 function makePose() {
-  const J = { P: V(), S1: V(), C7: V(), H: V(), sh: [V(), V()], el: [V(), V()], wr: [V(), V()], hd: [V(), V()], hu: [V(), V()], fd: [V(), V()], hip: [V(), V()], kn: [V(), V()], an: [V(), V()], ball: [V(), V()], armRef: [V(), V()], legRef: [V(), V()], T0: V(), T1: V(), headY: V(), hair: 0, hood: 0 };
+  const J = { P: V(), S1: V(), C7: V(), H: V(), sh: [V(), V()], el: [V(), V()], wr: [V(), V()], hd: [V(), V()], hu: [V(), V()], fd: [V(), V()], hip: [V(), V()], kn: [V(), V()], an: [V(), V()], ball: [V(), V()], armRef: [V(), V()], legRef: [V(), V()], T0: V(), T1: V(), headY: V(), turn: V(0, 0, 1), hair: 0, hood: 0 };
   const u = V(), pole = V(), up = V(0, 1, 0);
   const bend = (from, to, l1, l2, lean, out, ref) => {
     u.subVectors(to, from); const d = min(l1 + l2 - 0.5, max(6, u.length())); u.normalize();
@@ -29,36 +29,40 @@ function makePose() {
     out.copy(from).addScaledVector(u, f).addScaledVector(ref, sqrt(max(0, l1 * l1 - f * f)));
   };
   return (p, time) => {
-    const e = p.elan, a = max(0, e), b = max(0, -e) / 0.35, st = p.debout, seat = assiseY(p.descente), g = p.geste * (1 - st), rise = sin(PI * clamp01(st));
+    const ag = p.agrippe ?? 0, low = ag * smooth(0.15, 0.95, p.descente), e = p.elan, kick = max(0, e), a = kick * (1 - 0.8 * ag), b = max(0, -e) / 0.35, st = p.debout, seat = assiseY(p.descente), g = p.geste * (1 - st), rise = sin(PI * clamp01(st));
     const br = sin(time * 1.7) * 0.18, life = sin(time * 0.9 + 0.6) * 0.012;
     const yS = seat + 9 + 3 * a + 6.5 * p.leve - 1.8 * b;
     J.P.set(0, mix(yS, 93, smooth(0, 1, st)), mix(6 - 1.5 * a, -21, smooth(-0.1, 0.8, st)));
-    const l0 = -0.04 - 0.14 * a + 0.1 * b + 0.5 * rise, l1 = 0.2 - 0.34 * a + 0.16 * b + 0.42 * rise - 0.12 * st, ro = 0.035 * a + 0.17 * g + life;
+    const l0 = -0.04 + 0.08 * ag + 0.1 * low - 0.14 * a + 0.1 * b + 0.5 * rise, l1 = 0.2 + 0.08 * ag + 0.3 * low - 0.34 * a + 0.16 * b + 0.42 * rise - 0.12 * st, ro = 0.035 * a + 0.17 * g + life;
     J.T0.set(sin(ro * 0.6), cos(l0), -sin(l0)).normalize(); J.T1.set(sin(ro), cos(l1), -sin(l1)).normalize();
     J.S1.copy(J.P).addScaledVector(J.T0, 20); J.C7.copy(J.S1).addScaledVector(J.T1, 31);
     // the head: tucked between the shoulders by the fall, then nodding when the seat stops
     const hl = 0.3 - 0.14 * a + 0.3 * b + 0.3 * rise; J.H.copy(J.C7); J.H.x += sin(ro * 0.4) * 14; J.H.y += (15.2 - 1.8 * a - 0.8 * b) * cos(hl * 0.5); J.H.z -= 15 * sin(hl);
     J.headY.set(-life * 1.5 - 0.05 * a, 1, 0.02 + 0.2 * a - 0.34 * b - 0.2 * rise);
+    J.turn.set(-0.5 * ag, 0, 1); // holding on, the head turns away from the lens (three quarters back)
     J.hair = a * a * (1.5 - 0.5 * a) - 0.3 * b; J.hood = a * (0.4 + 0.6 * a) - 0.35 * b;
     for (let k = 0; k < 2; k++) {
       const s = k ? 1 : -1, sh = J.sh[k], wr = J.wr[k];
-      const shrug = 5.4 * a - 2.6 * b + 1.6 * p.descente + br - (k ? 3.5 * g : 0);
+      const shrug = 3 * ag + 5.4 * a - 2.6 * b + 1.6 * p.descente + br - (k ? 3.5 * g : 0);
       sh.copy(J.S1).addScaledVector(J.T1, 24.5); sh.x += s * (17.3 - 1.2 * a); sh.y += shrug - s * sin(ro) * 9; sh.z -= 1.5 + 1.5 * b;
       // the hands: on the mouse and the keys; thrown up and open by the fall (the left one, on the lens's side, higher)
-      const m = k ? MAINS.souris : MAINS.clavier, L = a * (1.25 - 0.25 * a);
+      const m = k ? MAINS.souris : MAINS.clavier, L = kick * (1.25 - 0.25 * kick) * (1 - ag);
       wr.set(m[0] + (k ? 0.8 : -1.5) + s * (k ? 15 : 25) * L, m[1] + 2.4 + (k ? 25 : 32) * L, m[2] + 8.2 + (k ? 9 : 8) * L);
       J.hd[k].set(-s * 0.1 + s * 0.4 * L, -0.12 + (k ? 1.1 : 1.5) * L, -1); J.hu[k].set(s * 0.12, 1, 0.1 + 0.6 * L);
+      if (ag > 0) { // holding on to the edge of the desk: the knuckles never move, the wrist hangs lower and lower under them, back of the hand to us
+        const up1 = 0.72 * low - 0.12; u.set(-s * 0.08, up1, -sqrt(1 - up1 * up1)); J.hd[k].lerp(u, ag); u.multiplyScalar(-8.4); u.x += s * 23; u.y += BUREAU.top + 1.9; u.z += BUREAU.z0 - 0.5; wr.lerp(u, ag); J.hu[k].lerp(u.set(s * 0.15, 1 - 0.45 * low, 0.1 + 0.75 * low), ag);
+      }
       if (st > 0) { const q = smooth(0, 0.8, st); wr.x = mix(wr.x, s * 25, q); wr.y = mix(wr.y, J.P.y + 1 + 4 * rise, q); wr.z = mix(wr.z, J.P.z - 8 - 10 * rise, q); J.hd[k].lerp(u.set(-s * 0.05, -1, -0.45), q); J.hu[k].lerp(u.set(s, 0.1, 0.1), q); }
       if (k && g > 0) { // round the armrest, by the outside, down to the lever
         const i = 1 - g, ex = 39.5, ey = seat + 1.5, ez = 4; wr.set(i * i * wr.x + 2 * i * g * 55 + g * g * ex, i * i * wr.y + 2 * i * g * (seat + 34) + g * g * ey, i * i * wr.z + 2 * i * g * -16 + g * g * ez);
         J.hd[k].lerp(u.set(-0.55, -0.8, -0.12), g); J.hu[k].lerp(u.set(0.8, -0.55, 0), g);
       }
-      J.fd[k].copy(J.hd[k]).normalize().addScaledVector(J.hu[k], -0.22 + 0.5 * L);
-      pole.set(s * (0.5 + 0.7 * p.descente + 0.15 * a), -1, 0.25 + 0.3 * st); if (k) pole.lerp(u.set(0.75, -0.1, 0.8), g);
+      J.fd[k].copy(J.hd[k]).normalize().addScaledVector(J.hu[k], -0.22 + 0.5 * L - 0.95 * low);
+      pole.set(s * (0.5 + 0.7 * p.descente + 0.15 * a), -1, 0.25 + 0.3 * st); if (ag > 0) pole.lerp(u.set(s * (0.6 + 0.5 * low), -1 + 1.35 * low, 0.35), ag); if (k) pole.lerp(u.set(0.75, -0.1, 0.8), g);
       bend(sh, wr, ARM[0], ARM[1], pole, J.el[k], J.armRef[k]);
       // the legs: the toes never leave their place, the heels do
-      const ph = min(1.1, 0.62 * smooth(0.5, 0, p.descente) * (1 - st) + 0.5 * a + 0.35 * rise * (k ? 1 : 0.6)), ball = J.ball[k];
-      ball.set(s * 17 + s * 2 * a, 2.6 + (k ? 13 : 21) * a, -47 + (k ? 0 : 3) - (k ? 6 : 12) * a); J.an[k].set(s * 15.6 + s * 2 * a, ball.y + 7.4 * cos(ph) + 11 * sin(ph), ball.z + 11 * cos(ph) - 7.4 * sin(ph));
+      const ph = min(1.1, 0.62 * smooth(0.5, 0, p.descente) * (1 - st) + 0.5 * kick + 0.35 * rise * (k ? 1 : 0.6)), ball = J.ball[k];
+      ball.set(s * 17 + s * 2 * kick, 2.6 + (k ? 13 : 21) * kick, -47 + (k ? 0 : 3) - (k ? 6 : 12) * kick); J.an[k].set(s * 15.6 + s * 2 * kick, ball.y + 7.4 * cos(ph) + 11 * sin(ph), ball.z + 11 * cos(ph) - 7.4 * sin(ph));
       J.hip[k].copy(J.P); J.hip[k].x += s * 9; J.hip[k].y -= 0.8;
       pole.set(s * (0.28 + 0.4 * a), 1, -0.7); bend(J.hip[k], J.an[k], LEG[0], LEG[1], pole, J.kn[k], J.legRef[k]);
     }
@@ -73,7 +77,7 @@ function makeRig(group) {
   const lay = (i, at, dir, ref) => { Y.copy(dir).normalize(); X.crossVectors(Y, ref).normalize(); Z.crossVectors(X, Y); M.makeBasis(X, Y, Z); bones[i].quaternion.setFromRotationMatrix(M); bones[i].position.copy(at); };
   const pose = (J) => {
     lay(B.bassin, J.P, J.T0, zed); lay(B.reins, J.S1, t.addVectors(J.T0, J.T1), zed); lay(B.dos, J.S1, J.T1, zed);
-    lay(B.cou, J.C7, t.subVectors(J.H, J.C7), zed); lay(B.tete, J.H, J.headY, zed);
+    lay(B.cou, J.C7, t.subVectors(J.H, J.C7), zed); lay(B.tete, J.H, J.headY, J.turn);
     // what is late: the hood lifts off the back, the hair opens like a bell, the cords fly
     const h = J.hood, w = J.hair;
     lay(B.capuche, t.copy(J.C7).addScaledVector(J.T1, 3.8 * h).setZ(J.C7.z + 1.5 * h), J.T1, zed); bones[B.capuche].quaternion.multiply(Q.setFromEuler(E.set(-0.42 * h, 0, 0)));

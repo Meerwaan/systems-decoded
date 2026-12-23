@@ -48,17 +48,25 @@ export const D0 = 0; //                                        FIRST.descente: t
 export const E0 = 0.35; //                                     FIRST.elan: the hands have just left the desk
 export const LEVE0 = 1; //                                     FIRST.leve: the hips 6.5 cm off the foam (the seat has gone from under them)
 export const OUVERTURE = {
-  /** The seat drops 13.5 cm in 0.45 s, at full speed from the first frame; it catches, then lets go again (0.95 → 1.3 s). [seconds, value, ease] */
-  descente: [[0.45, 0.75, "power1.out"], [0.95, 0.77, "none"], [1.3, 0.9, "power2.in"], [2, 0.91, "none"]],
-  /** The hips fall with it and further (20 cm in all): the body goes DOWN… */
-  leve: [[0.42, 0, "power1.in"], [1.12, 0.35, "power1.out", 0.98], [1.34, 0, "power1.in", 1.12]],
-  /** …while the hands go UP: that opposition is what reads as a fall. They stay in the air until the second drop is over. */
-  corps: [[0, E0], [0.24, 1], [0.48, 0.92], [0.85, 0.62], [1.12, 1], [1.4, 0.8], [2, 0]],
+  /** The seat drops 4 cm in 0.14 s, from the very first frame, and catches. [seconds, value, ease] */
+  descente: [[0.14, 0.22, "power1.out"]],
+  /** The hips fall after it, and further (10.5 cm in all): the body goes DOWN… */
+  leve: [[0.42, 0, "power1.in"]],
+  /** …while the hands go UP: that opposition is what reads as a fall. They come down on the edge of the desk, and never leave it again. */
+  corps: [[0, E0], [0.2, 1], [0.46, 0.9], [0.95, 0.16]],
+  agrippe: [0.5, 0.9],
+  /** Then it lets go again, three times, on the words of the voice (acte1.js › accoup): 4.3 cm each, never a way back up. */
+  crans: [0.46, 0.7, 0.94],
 };
 export function ouverture(D) {
   let t = 0; for (const [to, v, ease] of OUVERTURE.descente) { D.st(t, to - t, { descente: v }, ease); t = to; }
-  t = 0; for (const [to, v, ease, from = t] of OUVERTURE.leve) { D.st(from, to - from, { leve: v }, ease); t = to; }
+  t = 0; for (const [to, v, ease] of OUVERTURE.leve) { D.st(t, to - t, { leve: v }, ease); t = to; }
+  const [a, b] = OUVERTURE.agrippe; D.st(a, b - a, { agrippe: 1 }, "sine.inOut");
   secousse(D, 0, OUVERTURE.corps);
+}
+/** One notch: the seat gives way under someone who holds on; the body is thrown back, its feet leave the floor, then it lands. It never quite settles (0.14). */
+export function accoup(D, at, descente, k = 1) {
+  D.st(at, 0.15, { descente }, "power2.in"); secousse(D, at, [[0, 0], [0.14, 0.85 * k], [0.3, 0.7 * k], [0.5, -0.3 * k], [0.95, 0.14]]);
 }
 /** A blow to the body (`elan`), from a list [[seconds after `at`, value], …]. */
 export function secousse(D, at, keys) {
@@ -89,18 +97,19 @@ export function passe(pose, v, t, { h = 0.2, only = null } = {}) {
   return [...(only === "in" ? [] : [at(-h)]), at(0), ...(only === "out" ? [] : [at(h)])];
 }
 
-/* ───────────── « ON L'OUVRE » (`eclate` 0–1, LINEAR, laid on 1.3 s from the word): the chair opens along the axis of its column, from the seat down to
+/* ───────────── « ON L'OUVRE » (`eclate` 0–1, laid by acte2.js on a sharp start and a very long landing): the chair opens along the axis of its column, from the seat down to
  * the heart. [when it starts, how long, its travel: along the axis (y), toward the left of the section (x), toward us (z)] in the section's frame (CUT).
- * The ROD and the PISTON never move, not even here: they are what is left standing. chaise.js moves `assise`, `mecanisme`; verin.js the rest. */
+ * The sleeve opens before the half tube swings out: nothing goes through anything. The ROD and the PISTON never move, not even here: they are what is left
+ * standing. chaise.js moves `assise`, `mecanisme`; verin.js the rest. */
 export const PIECES = {
-  assise: { at: 0, span: 0.5, by: [0, 48, 0] }, //        seat, back, arms
-  mecanisme: { at: 0.07, span: 0.5, by: [0, 37, 0] }, //  the plate under the seat and its LEVER
-  valve: { at: 0.15, span: 0.5, by: [0, 31, 0] }, //      the head of the tube
-  tube: { at: 0.23, span: 0.5, by: [0, 25, 0] }, //       the pressure tube, gas inside
-  tubeAvant: { at: 0.32, span: 0.48, by: [9, 25, 3] }, // its front half swings aside: the inside is seen
-  bague: { at: 0.4, span: 0.44, by: [0, 23, 0] }, //     the guide ring, at the foot of the tube
-  joint: { at: 0.46, span: 0.4, by: [0, 2.4, 0] }, //    the seal lifts off the piston
-  fourreauAvant: { at: 0.5, span: 0.5, by: [-10, 0, 3] }, // the sleeve opens last: the rod, the piston, standing
+  assise: { at: 0, span: 0.8, by: [0, 48, 0] }, //            seat, back, arms
+  mecanisme: { at: 0.03, span: 0.8, by: [0, 37, 0] }, //      the plate under the seat and its LEVER
+  valve: { at: 0.07, span: 0.8, by: [0, 31, 0] }, //          the head of the tube
+  fourreauAvant: { at: 0.09, span: 0.8, by: [-10, 0, 3] }, // the sleeve opens: the rod, the piston, standing
+  tube: { at: 0.11, span: 0.8, by: [0, 25, 0] }, //           the pressure tube, gas inside
+  tubeAvant: { at: 0.16, span: 0.8, by: [9, 25, 3] }, //      its front half swings aside: the inside is seen
+  bague: { at: 0.18, span: 0.8, by: [0, 23, 0] }, //          the guide ring, at the foot of the tube
+  joint: { at: 0.2, span: 0.8, by: [0, 2.4, 0] }, //          the seal lifts off the piston
 };
 export const ease3 = (x) => 1 - Math.pow(1 - clamp01(x), 3);
 export const part = (p, e) => 1 - (1 - clamp01((e - p.at) / p.span)) ** 2;

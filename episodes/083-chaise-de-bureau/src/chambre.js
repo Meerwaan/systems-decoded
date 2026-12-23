@@ -215,7 +215,8 @@ function buildRue(rue, A) {
   put(rue, box(56, 4, 96, 0.8), wood, -42, 86, 66); for (const z of [24, 108]) put(rue, box(4, 84, 4, 0.5), wood, -18, 42, z);
   put(rue, lathe([[0, 0], [6, 0], [7.4, 2], [7.4, 7], [4, 13], [1.4, 16], [1.4, 20], [0, 20]], 40), matte(0xa49a88, { rough: 0.3, coat: 0.6 }), -56, 88, 34); const shM = shadeMat(), sh = new THREE.Mesh(new THREE.CylinderGeometry(8, 13, 18, 48, 1, true), shM); sh.position.set(-56, 116, 34); rue.add(sh);
   // THE KEY: a car's remote and its house key on one ring
-  const K = new THREE.Group(); K.position.set(-31, 88, 84); K.rotation.y = 0.62; rue.add(K); A.cle = K; patch(K, 0.5, 0.12, 1.4, 7.5, 9, 0x000000, 0.75);
+  const K = new THREE.Group(); K.position.set(-31, 91.6, 84); K.rotation.order = "YXZ"; K.rotation.set(0.5, 0.62, 0); rue.add(K); A.cle = K; // it leans on a wallet, its face to us
+  put(rue, box(12, 2.6, 9, 0.8), matte(0x5b3f2c, { rough: 0.7 }), -32.6, 89.3, 80.6, 0, 0.62, 0); patch(rue, -31, 88.12, 84, 11, 11, 0x000000, 0.7);
   const flat = (s, d, b, m, x, y, z, ry = 0) => put(K, plate(s, d, { bevel: b, round: 4 }).rotateX(-Math.PI / 2), m, x, y, z, 0, ry, 0);
   flat(roundRect(4.4, 7.6, 1.7), 1.3, 0.4, dark, 0, 0.5, 0); flat(roundRect(4.75, 7.95, 1.85), 0.28, 0.1, steel, 0, 0.95, 0); const but = matte(0x6d706e, { rough: 0.5 }); for (const [z, s] of [[-2.1, 1], [0.1, 1], [2.1, 0.8]]) flat(roundRect(2.7 * s, 1.55, 0.7), 0.35, 0.12, but, 0, 1.85, z);
   put(K, new THREE.TorusGeometry(1.7, 0.2, 12, 40).rotateX(Math.PI / 2), steel, 0, 0.9, 5.2); flat(roundRect(3.3, 3, 1.2), 0.24, 0.06, steel, 2.6, 0.2, 7.6, 0.7); flat(roundRect(0.95, 5.2, 0.3), 0.24, 0.05, steel, 5.4, 0.2, 10.9, 0.7); for (let i = 0; i < 4; i++) flat(roundRect(0.5, 0.42, 0.1), 0.24, 0.03, steel, 5.6 + i * 0.52, 0.2, 10.2 + i * 0.72, 0.7);
@@ -226,7 +227,11 @@ function buildRue(rue, A) {
   patch(car, 0, 0.5, 0, 118, 262, 0x000000, 0.92);
   const beams = [patch(rue, AUTO.x + 60, -13, AUTO.z + 420, 170, 240, 0xffe2b4, 0.9, true)];
   const c = Math.cos(car.rotation.y), s = Math.sin(car.rotation.y), eye = (x, y, z) => [AUTO.x + x * c + z * s, y - 14, AUTO.z - x * s + z * c]; // a point of the car's frame, in the street's
-  const flare = halos([[...eye(-66, 71, -256), 150], [...eye(66, 71, -256), 150]], 0xffeccb, 1), core = halos([[...eye(-66, 71, -252), 21], [...eye(66, 71, -252), 21]], 0xfff4e0, 1); core.material.uniforms.uFlat.value = 1; rue.add(flare, core);
+  const flare = halos([[-66, 71, -256, 150], [66, 71, -256, 150]], 0xffeccb, 1), core = halos([[-66, 71, -252, 21], [66, 71, -252, 21]], 0xfff4e0, 1); core.material.uniforms.uFlat.value = 1; car.add(flare, core); // on the car: they turn with it
+  // what the headlights throw in through the door as the car pulls out: one long pool that crosses the table, over the key, and climbs the wall
+  const sweep = patch(rue, 0, 88.3, 62, 26, 70, 0xffe9c6, 0, true), onWall = patch(rue, -69.4, 130, 60, 60, 34, 0xffe2b4, 0, true); onWall.rotation.z = -Math.PI / 2;
+  sweep.material.vertexShader = "varying vec2 v; varying vec3 vW; void main() { v = uv * 2.0 - 1.0; vW = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * viewMatrix * vec4(vW, 1.0); }"; // on the table top only: past its edge it would hang in the air
+  sweep.material.fragmentShader = "uniform vec3 uC; uniform float uK; varying vec2 v; varying vec3 vW; void main() { if (vW.x > -14.6 || vW.x < -69.4 || vW.z < 18.6 || vW.z > 113.4) discard; float r = clamp(1.0 - dot(v, v), 0.0, 1.0); gl_FragColor = vec4(uC, uK * r * r); }";
   // the street lamp behind it, lit windows out of focus, the breath of the exhaust
   const pole = [218, -780]; tube(rue, dark, [pole[0], -14, pole[1]], [pole[0], 400, pole[1]], 5); tube(rue, dark, [pole[0], 398, pole[1]], [pole[0] - 70, 416, pole[1] + 20], 3.4); put(rue, box(50, 9, 20, 3), dark, pole[0] - 86, 416, pole[1] + 24); const lum = halos([[pole[0] - 86, 408, pole[1] + 26, 210]], AMBER, 1.1); rue.add(lum);
   const pg = new THREE.BufferGeometry(); pg.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array(10 * 3), 3)); pg.setAttribute("aI", new THREE.Float32BufferAttribute(Array.from({ length: 10 }, (_, i) => i / 10), 1)); const ex = eye(58, 26, 240);
@@ -234,7 +239,14 @@ function buildRue(rue, A) {
     vertexShader: `attribute float aI; uniform float uT; varying float vA; void main() { float a = fract(aI + uT * 0.22); vA = a; vec3 p = vec3(${ex.map((x) => x.toFixed(1)).join()}) + vec3(70.0 * a + 14.0 * sin(aI * 40.0), 95.0 * a, 18.0 * sin(aI * 23.0)); vec4 mv = modelViewMatrix * vec4(p, 1.0); gl_Position = projectionMatrix * mv; gl_PointSize = (50.0 + 130.0 * a) * 960.0 * projectionMatrix[1][1] / max(-mv.z, 1.0); }`,
     fragmentShader: "uniform float uK; varying float vA; void main() { float r = clamp(1.0 - length(gl_PointCoord - 0.5) * 2.0, 0.0, 1.0); gl_FragColor = vec4(vec3(0.62, 0.52, 0.42), uK * r * r * 0.3 * sin(3.14159 * vA)); }" })); puff.frustumCulled = false; puff.renderOrder = 3; rue.add(puff);
   const S = { drive: 0, dive: 0, lamps: 0, clamp: 0, spray: 0, xray: 0, driver: 0, pedalMark: 0, warn: 0, screen: 0, toggle: 0, headlamps: 0, explode: 0, seen: 0 };
-  return (p, time, px) => { S.headlamps = p.phares; V7.update(S, time, px); flare.material.uniforms.uK.value = 1.15 * p.phares; core.material.uniforms.uK.value = 1.6 * p.phares; beams[0].material.uniforms.uK.value = 0.32 * p.phares; puff.material.uniforms.uT.value = time; puff.material.uniforms.uK.value = p.phares; };
+  // phares 0 → 1: the lights come on; 1 → 2: the car pulls out and its beams sweep the hall
+  return (p, time, px) => {
+    const on = Math.min(1, p.phares), b = Math.max(0, p.phares - 1), yaw = AUTO.yaw + 0.48 * b, face = Math.exp(-(((b - 0.62) / 0.3) ** 2));
+    car.rotation.y = Math.PI + yaw; car.position.set(AUTO.x + 52 * b, -14, AUTO.z);
+    S.headlamps = on; S.drive = 0.95 * b; V7.update(S, time, px); flare.material.uniforms.uK.value = on * (1.0 + 0.5 * face); core.material.uniforms.uK.value = 1.6 * on; beams[0].material.uniforms.uK.value = 0.32 * on; beams[0].position.x = AUTO.x + 60 - 130 * b;
+    puff.material.uniforms.uT.value = time; puff.material.uniforms.uK.value = on;
+    sweep.position.x = -92 + 100 * b; sweep.material.uniforms.uK.value = 0.42 * on * Math.min(1, b * 5); onWall.position.z = 130 - 130 * b; onWall.material.uniforms.uK.value = 0.5 * on * Math.min(1, b * 4) * (1 - 0.8 * b);
+  };
 }
 
 export function buildChambre() {
@@ -265,7 +277,7 @@ export function buildChambre() {
       const l = stage.lights, n = p.nuit > 0.5, L = p.lampe; l.key.intensity = 0; l.fill.intensity = 0; stage.scene.fog.color.setHex(0x070a0c); stage.scene.fog.density = 0.00002; l.rim.color.setHex(0xffd9ae);
       if (p.set === SET.RUE) {
         l.hemi.intensity = 0.28; l.rim.intensity = 0.5; key(AUTO.x + 150, 520, AUTO.z + 230, AUTO.x, 30, AUTO.z + 60, 520000, 0xffcf96, 0.62);
-        at(SCR, AUTO.x - 60, 60, AUTO.z + 330, 16000 * p.phares, 0xfff0d8); at(CHEVET, -30, 122, 62, 5200 * (0.25 + 0.75 * p.cle), 0xffd3a4); at(ARB, AUTO.x - 210, 190, AUTO.z + 330, 30000, 0xffe2c0); at(SOL, 14, 130, 120, 5200 * p.cle, 0xffe9cf); return;
+        const on = Math.min(1, p.phares), b = Math.max(0, p.phares - 1), hit = Math.exp(-(((b - 0.58) / 0.22) ** 2)); at(SCR, AUTO.x - 60, 60, AUTO.z + 330, 16000 * on, 0xfff0d8); at(CHEVET, -30, 122, 62, 5200 * (0.25 + 0.75 * p.cle), 0xffd3a4); at(ARB, AUTO.x - 210, 190, AUTO.z + 330, 30000, 0xffe2c0); at(SOL, 14 - 50 * hit, 130 - 12 * hit, 120 - 60 * hit, 5200 * p.cle + 9000 * hit * on, 0xffe9cf); return;
       }
       if (n) { l.hemi.intensity = 0.12; l.rim.intensity = 0.55; key(-190, 215, 210, 0, 60, -10, 330000, 0xffe6c8, 0.2); at(SCR, 0, 118, -66, 0, 0xdfe9ea); at(CHEVET, 160, 80, 60, 0, 0xffb872); at(ARB, 116, 80, -2, 0, 0xffab58); at(SOL, -175, 34, 150, 16000, 0xffe9cf); return; }
       l.hemi.intensity = 0.05 + 0.13 * L; l.rim.intensity = 0.15 + 0.75 * L; key(-150, 226, 215, 0, 60, -10, 290000 * L, 0xffdfb8, 0.55);

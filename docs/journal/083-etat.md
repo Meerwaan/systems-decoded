@@ -41,3 +41,6 @@ L'image de sortie et l'image d'entrée de chaque raccord se voient bout à bout 
 - Planches : .cache/planches/083/ → image0.jpg et image0c.jpg (candidates), bande3.jpg (0 → 2 s), ouverture.jpg, plans.jpg, boucle.jpg.
 - check passe (71/71), quatre raccords égaux, voix intacte. camera ✗ à cause du seul plan de la rue (acte fin). Mouvement 0-0,5 s ≥ 3,8 : à mesurer au brouillon.
 - Reste : 5 actes (acte1, acte2, acte2b, acte3, fin ; lire docs/083-actes-maj.md d'abord ; quatre agents à la fois au plus, donc acte1/acte2/acte3/fin puis acte2b), monteur-son, relecture, brouillon, qa. Jauge 41 %, hebdo 42 %.
+- 7 h 20 : décors relus par la conversation principale, commit a5e277e, corrections ajoutées en bas de docs/083-actes-maj.md. EN FILE : actes à 8 h 53 (réveil programmé dans la conversation).
+- 8 h 54 : fenêtre à 0 %, hebdo 43 %. Chef ae592211f1dc96bf5 relancé pour actes, son, relecture, brouillon, qa, camera (pas de rendu final).
+- 15 h 58 : la conversation s'est fermée vers 9 h 04 et a coupé le chef et les actes. acte1, acte2, acte3, fin écrits (non validés) ; restent acte2b, son, relecture, brouillon, qa. Jauge 8 %, hebdo 45 %. Sauvegarde puis relance.

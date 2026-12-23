@@ -12,6 +12,9 @@
 
       /* le second compteur de l'en-tête (.hud__count est signal par défaut) */
       #hud-count { color: var(--ink); }
+      /* l'accroche : au plus bas de sa zone (≤ 1488), l'assise qui tombe se voit au-dessus */
+      #hook { height: 302px; }
+      #hook .hook { justify-content: flex-end; }
       .chip--live { opacity: 0; } /* rien à l'image 0 : chaque acte montre les siennes */
       /* les étiquettes : couleur fixée par identifiant (.chip--live est signal par défaut) */
       #chip-tube, #chip-piston, #chip-tige, #chip-manette { color: var(--ink); }
