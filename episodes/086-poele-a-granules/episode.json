@@ -69,6 +69,7 @@
     }
   },
   "sources": [
+    "« ton feu n'obéit plus » : la vis qui le nourrit et le ventilateur qui le tire sont électriques, sans courant ils s'arrêtent tous les deux et le feu finit seul ce qu'il a — contre-vérification du 21/12, point 1 [notices Englander, Lopi ; Selectra]. Il ne s'emballe pas : ne jamais le montrer hors du poêle",
     "jusqu'à 50 kilos de bois : réservoirs de 15 à 50 kg selon les modèles — ADEME, Installer et utiliser un poêle à granulés, mars 2023, p. 6 [P]",
     "la réserve dans le même corps que le feu, derrière lui — schéma ADEME p. 2 [P] ; « derrière » est la disposition de l'image, un poêle type",
     "un passage ouvert relie les deux : « le tube qui relie la trémie à la chambre de combustion » — notice Invicta OVE Plug-in, p. 26 [P]",
@@ -84,19 +85,19 @@
     "la scène (3 h du matin, quelqu'un dort) est un scénario reconstitué, pas un cas réel"
   ],
   "hookTitle": [
-    "Courant *coupé*,",
-    "poêle allumé"
+    "Ton poêle",
+    "n'*obéit* plus"
   ],
   "beats": [
     {
       "id": "accroche",
-      "derape": "le courant saute d'un coup dans son salon, la nuit : tout s'éteint sauf le feu, qui brûle contre la réserve de bois",
-      "text": "Ton courant *saute*. Ton feu, lui, brûle +encore+. Derrière, jusqu'à [50|cinquante] kilos de *bois*.",
-      "vo": "[tense] Ton courant saute. Ton feu, lui, brûle encore. Derrière, jusqu'à cinquante kilos de bois.",
+      "derape": "ton feu échappe à toute commande : le courant vient de sauter, tout s'éteint dans le salon sauf lui, devant la réserve de bois",
+      "text": "Ton feu n'*obéit* plus. Ton courant a sauté. Derrière, jusqu'à [50|cinquante] kilos de *bois*.",
+      "vo": "[tense] Ton feu n'obéit plus. Ton courant a sauté. Derrière, jusqu'à cinquante kilos de bois.",
       "voAlt": [
-        "[firm, matter-of-fact] Ton courant saute. Ton feu, lui, brûle encore. Derrière, jusqu'à cinquante kilos de bois."
+        "[firm, matter-of-fact] Ton feu n'obéit plus. Ton courant a sauté. Derrière, jusqu'à cinquante kilos de bois."
       ],
-      "voir": "Salon la nuit, caméra au ras du parquet, de trois quarts. IMAGE 1 : la coupure est en cours — la guirlande, la lampe, la box et l'afficheur du poêle s'éteignent l'un après l'autre en moins d'une demi-seconde, et il ne reste que le poêle, plein et peint, sur 40 % de la largeur, sa flamme vive et mouvante qui éclaire seule la pièce (sujet éclairé sur plus d'un quart de sa bande). Au premier plan, bas dans le cadre, quelqu'un dort sur le canapé, entier sous un plaid. Sur « derrière », le flanc passe aux rayons X : le réservoir plein de granulés clairs apparaît derrière la flamme, et le tas s'affaisse un peu. Aucune flamme hors du poêle."
+      "voir": "Salon la nuit, caméra au ras du parquet, de trois quarts. IMAGE 1 : la coupure est en cours — la guirlande, la lampe, la box et l'afficheur du poêle s'éteignent l'un après l'autre en moins d'une demi-seconde, et il ne reste que le poêle, plein et peint, sur 40 % de la largeur, sa flamme vive et mouvante, haute contre la vitre dès la première image, qui éclaire seule la pièce ; son afficheur s'éteint sur « obéit » (sujet éclairé sur plus d'un quart de sa bande). Au premier plan, bas dans le cadre, quelqu'un dort sur le canapé, entier sous un plaid. Sur « derrière », le flanc passe aux rayons X : le réservoir plein de granulés clairs apparaît derrière la flamme, et le tas s'affaisse un peu. Aucune flamme hors du poêle."
     },
     {
       "id": "promesse",
@@ -216,7 +217,7 @@
     ]
   },
   "cues": {
-    "choc": "accroche:saute",
+    "choc": "accroche:obéit",
     "tobench": "ouvre:on-0.14",
     "explode": "ouvre:on",
     "suis": "seuil:abonne",
