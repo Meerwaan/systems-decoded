@@ -1,0 +1,38 @@
+# 083 chaise de bureau : état (23/12, départ 6 h 35)
+
+Un film, DEUX sorties du même rendu : la longue (61,9 s, Instagram) et la courte (≈ 39,6 s, TikTok et Shorts), coupée dans le MP4 par `episode.json → courte.segments`. Voix intouchable (`audio/voix.wav`, md5 d91f97294f931d101657968b9a0c24e2) : jamais `voice` ni `sons`, `npm run build` suffit.
+
+## La courte : quatre morceaux, trois raccords
+
+| Morceau | Film | Dans la courte | Ce qu'on entend |
+| --- | --- | --- | --- |
+| 1 | 0 → 7,80 | 0 → 7,80 | accroche, « il porte tout ton poids. Peut-il exploser sous toi ? » |
+| 2 | 12,35 → 25,82 | 7,80 → 21,27 | « Alors… on l'ouvre », l'éclaté, « …le gaz pousse plus vers le haut » |
+| 3 | 27,53 → 30,95 | 21,27 → 24,69 | « Manette lâchée, une valve enferme le gaz du haut. Il te porte. » |
+| 4 | 34,61 → 49,46 | 24,69 → 39,54 | « Manette immobile. Un joint est usé » … « Tu descends », la chute, « Exploser ? C'est très rare… Ne l'ouvre jamais. » puis la boucle sur l'image 1 |
+
+L'image de sortie et l'image d'entrée de chaque raccord se voient bout à bout dans la courte. Elles s'écrivent comme UN raccord :
+
+- **7,80 → 12,35** : à 7,80 la caméra est sur la colonne aux rayons X ; la scène (8,09 → 12,3) finit sur la même colonne, même cadre, même lumière. « On l'ouvre » part de là.
+- **25,82 → 27,53** : la même coupe du tube, même pose, même mouvement de caméra ; le chiffre géant « ≈ 35 kg » entre APRÈS 25,82 et est sorti AVANT 27,53. Le siège est vide au principe et occupé au repos : la charge s'installe donc après 27,53, visible.
+- **30,95 → 34,61** : à 30,95 et à 34,61, même endroit (le bord du piston, le joint), même sens de caméra. Chevrons du seuil et nom allumé : éteints avant 34,61. Le « ZÉRO » du beat zero est parti de l'écran avant 34,61.
+- **49,46 → 0** : le tube refermé, intact, sous l'assise, cadré vers la première image. La carte de la question du commentaire n'entre qu'APRÈS 49,54.
+- À chaque raccord : aucun sous-titre à moitié affiché, aucun panneau ni étiquette coupé, aucun flou de mouvement fort, aucun son long qui saute. Le chrono de l'en-tête ne revient jamais en arrière et ne fait pas de bond visible (le tenir simple ; pas de compte à rebours en gros chiffres à cheval sur une coupe).
+
+## Consignes image (tous les agents)
+
+- **L'accident se voit à l'image 1, sans le son** : quelqu'un, entier, assis, s'enfonce avec sa chaise ; il bouge PAR LE SUJET, fort (mouvement 0–0,5 s ≥ 3,8 au `qa`), éclairé ≥ 25 %. Une descente ample et rapide dès l'image 1 (en ordre de grandeur 10 cm sur la première seconde), l'assise qui vient vers l'objectif, des roulettes énormes au premier plan. Titre-choc « Ta chaise peut *exploser* ? » en zone haute ; aucune explosion montrée, jamais.
+- Standard 064 : objet plein et peint (chaise de gamer reconnaissable), vraie lumière qui a un endroit, vrai lieu (chambre-bureau, sapin de Noël au fond, écran allumé, fenêtre sur la rue), rayons X seulement pour voir dedans.
+- **La personne** : jamais un membre sans corps, jamais une main ou une tête « pâte à modeler » en gros plan. Entière, habillée, de trois quarts dos ou en contre-jour ; rien de tenu à la main en gros plan.
+- « On l'ouvre » : le plan le plus soigné, comparé au 064 (`docs/standard/064-planche*.jpg`). Cascade nette, lisible à 270 px, sans traînées floues (faiblesse du 082).
+- Mécanisme exact : la tige et le piston sont FIXES au fond du pied, le tube et l'assise coulissent autour. La valve est en HAUT. Une seule pièce nommée par plan, étiquette simple (grand public). Le gaz en points serrés ; la fuite reste DANS le tube, rien ne sort.
+- `like` : aucun outil, aucune chaise démontée (le `voir` est corrigé). `principe` : le chiffre dit est 35.
+- `abo` : le panneau ne montre pas comment la voiture démarre (réponse du 084).
+- Acte 3 : le climax (≈ 37 → 41,7 s) est le plan le plus fort du film.
+- Son doux, rien d'agressif sous la voix ; les cinq sons du sujet sont dans la banque (`083-*.wav`).
+- Dossier partagé avec d'autres conversations : n'écrire que `episodes/083-*`, `docs/083-*`, `docs/journal/083-*`, `renders/083-*`. `kit/` interdit. Aucun commit, aucun changement de branche.
+- Leçons du 081 et du 082 : `cover` avec `--gpu` ; `snap` est un nom réservé GSAP ; recul flou et étage flou de l'ouverture repérés trop tard ; dossier de chaise sous le panneau `#next`.
+
+## Journal
+- 6 h 40 : `courte` écrite. Jauge 24 % (remise à zéro 8 h 50), hebdo 40 %.
+- Merwan dort, on avance sans lui. **L'accroche passe avant tout le reste** : image 0 et titre-choc comparés à ce qui a tenu à 3 s (`npm run -s accroches`), et les deux premières secondes regardées image par image avant les actes. Les commits sont faits par la conversation principale, pas par les agents.

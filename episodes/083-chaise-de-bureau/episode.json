@@ -135,7 +135,7 @@
       "id": "principe",
       "text": "La tige prend de la place en bas. À pression égale, le gaz pousse plus vers le +haut+. Environ [35|trente-cinq] kilos.",
       "vo": "[curious] La tige prend de la place en bas. [short pause] À pression égale, le gaz pousse plus vers le haut. Environ trente-cinq kilos.",
-      "voir": "La coupe en grand, siège vide : la valve s'ouvre en haut, en bas, la tige occupe le centre et prend sa place au gaz ; les points se répartissent, même densité dans les deux chambres ; la flèche du haut dépasse celle du bas et le tube remonte ; chiffre géant « ≈ 30 kg ».",
+      "voir": "La coupe en grand, siège vide : la valve s'ouvre en haut, en bas, la tige occupe le centre et prend sa place au gaz ; les points se répartissent, même densité dans les deux chambres ; la flèche du haut dépasse celle du bas et le tube remonte ; chiffre géant « ≈ 35 kg ».",
       "hold": 0.3
     },
     {
@@ -192,7 +192,7 @@
       "voAlt": [
         "[firm, matter-of-fact] Like : [short pause] pour celui qui voudrait l'ouvrir."
       ],
-      "voir": "La chaise retournée au sol, un tournevis posé à côté ; une main, avec son bras et son corps, repousse l'outil et remet la chaise sur ses roulettes. Aucun geste de démontage."
+      "voir": "La chaise debout, entière, tube refermé et intact, sous la même lumière ; quelqu'un, en entier, se rassoit dessus et la remonte à la manette. Aucun outil, aucun geste de démontage."
     },
     {
       "id": "abo",
@@ -208,6 +208,14 @@
       "voir": "De la fenêtre sur la rue, la caméra recule dans la pièce et redescend au ras du parquet, sous la chaise : le tube, le pied, la personne assise. Dernière image = première image."
     }
   ],
+  "courte": {
+    "segments": [
+      { "from": 0, "to": "promesse$+0.28" },
+      { "from": "ouvre-0.2", "to": "principe:environ-0.08" },
+      { "from": "repos-0.1", "to": "repos$+0.1" },
+      { "from": "zero:manette-0.1", "to": "comment:en-0.08" }
+    ]
+  },
   "cues": {
     "choc": "accroche:gaz",
     "tobench": "ouvre:on-0.14",
