@@ -211,10 +211,10 @@
   ],
   "courte": {
     "segments": [
-      { "from": 0, "to": "promesse$+0.28" },
-      { "from": "ouvre-0.2", "to": "principe:environ-0.08" },
-      { "from": "repos-0.1", "to": "repos$+0.1" },
-      { "from": "zero:manette-0.1", "to": "comment:en-0.08" }
+      { "from": "accroche", "to": "promesse$" },
+      { "from": "ouvre", "to": "principe:haut$" },
+      { "from": "seuil", "to": "comment:jamais$" },
+      { "from": "boucle", "to": "boucle$" }
     ]
   },
   "cues": {

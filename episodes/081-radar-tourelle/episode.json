@@ -207,9 +207,11 @@
   "courte": {
     "segments": [
       { "from": "accroche", "to": "promesse$" },
-      { "from": "ouvre", "to": "principe$" },
-      { "from": "zero:vous", "to": "reponse:si$" },
-      { "from": "chute", "to": "chute$" }
+      { "from": "ouvre", "to": "eclate:écho$" },
+      { "from": "principe", "to": "principe$" },
+      { "from": "seuil", "to": "reponse:si$" },
+      { "from": "chute", "to": "chute$+0.35" },
+      { "from": "boucle", "to": "boucle$" }
     ]
   },
   "cues": {

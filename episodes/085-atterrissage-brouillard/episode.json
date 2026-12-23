@@ -215,7 +215,8 @@
       { "from": "accroche", "to": "promesse:mètres$" },
       { "from": "promesse:un#2", "to": "promesse$" },
       { "from": "ouvre", "to": "principe$" },
-      { "from": "zero", "to": "comment:protègent$" }
+      { "from": "seuil", "to": "comment:protègent$" },
+      { "from": "boucle", "to": "boucle$" }
     ]
   },
   "cues": {

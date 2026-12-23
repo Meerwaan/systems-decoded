@@ -207,7 +207,8 @@
     "segments": [
       { "from": "accroche", "to": "promesse$" },
       { "from": "ouvre", "to": "principe$" },
-      { "from": "zero:l'appel", "to": "comment:rue$" }
+      { "from": "seuil", "to": "comment:rue$" },
+      { "from": "boucle", "to": "boucle$" }
     ]
   },
   "cues": {
