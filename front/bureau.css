@@ -902,3 +902,8 @@ body.is-locked .toast { bottom: calc(16px + env(safe-area-inset-bottom)); }
 .cutstat b { font: 800 34px/0.9 var(--display); }
 .cutstat small { font-size: 12.5px; color: var(--ink-3); }
 .kicker .cutline { display: block; margin-top: 3px; }
+.rk__n.is-good { color: var(--veille); }
+.prog.curve { margin-top: 12px; }
+.pill { font-variant-ligatures: none; }
+.holds .rk .rk__bar i { background: var(--ink-3); }
+.holds .rk .rk__bar i.is-good { background: var(--veille); }

@@ -449,7 +449,7 @@ function dossiers() {
 /** Everything the desk's page draws, read from the disk at this instant. */
 // caps.hours : le calendrier garde une heure (« 2026-12-27T22:00 ») ; caps.releves : les vues de metrics/vues-tiktok.json sont lues
 // caps.schedule : ce serveur sait garder un « programmé » (une plateforme datée dans le futur) ; un ancien ne le sait pas
-const desk = () => ({ profile: profile(), dossiers: withViews(dossiers()), accounts: true, essais: essais(), series: seriesNames(), caps: { schedule: true, hours: true, releves: true } });
+const desk = () => ({ profile: profile(), dossiers: withViews(dossiers()), accounts: true, essais: essais(), series: seriesNames(), caps: { schedule: true, hours: true, releves: true, hold: true } });
 
 function profile() {
   const p = readJson(path.join(BRAND, "profil.json")) ?? {};
@@ -591,6 +591,48 @@ async function essaiPost(req, res, day) {
 const VIEWS = path.join(ROOT, "metrics", "vues-par-film.json");
 const TIKTOK_VIEWS = path.join(ROOT, "metrics", "vues-tiktok.json"); // npm run releve: every video's public page, day by day
 
+const EXPORTS = path.join(ROOT, "metrics", "exports");
+let holdsCache = { key: "", holds: {} };
+/**
+ * Who is still there at 3 s and 10 s, film by film: { "070": { s3, s10, date } }, from the TikTok tables of every
+ * metrics/exports/<date>/releve.md, the latest figure winning. Same tables as scripts/accroches.mjs: « Film » first,
+ * then « Courbe » (% at 1, 2, 3, 5, 7, 10, 15, 20, 30, 45, 60 s) or « 3 s » and « 10 s ».
+ */
+function tiktokHolds() {
+  let files = [];
+  try {
+    files = fs.readdirSync(EXPORTS).sort().map((date) => ({ date, file: path.join(EXPORTS, date, "releve.md") })).filter((x) => fs.existsSync(x.file));
+  } catch {
+    return {};
+  }
+  const key = files.map((x) => `${x.date}:${fs.statSync(x.file).mtimeMs}`).join("|");
+  if (holdsCache.key === key) return holdsCache.holds;
+  const holds = {};
+  const nums = (cell = "") => cell.split(/\s+/).filter(Boolean).map((x) => Number(x.replace(",", "."))).filter(Number.isFinite);
+  for (const { date, file } of files) {
+    let header = null;
+    for (const line of fs.readFileSync(file, "utf8").split(/\r?\n/)) {
+      if (!line.startsWith("|")) {
+        header = null;
+        continue;
+      }
+      const c = line.split("|").slice(1, -1).map((x) => x.replace(/\*\*/g, "").trim());
+      if (c[0] === "Film" || c[0] === "Reel") {
+        header = c[0] === "Film" ? c : null;
+        continue;
+      }
+      const id = header && /^(\d{3}|[A-Z]{1,2}\d{2})(?=\s|$)/.exec(c[0])?.[1];
+      if (!id) continue;
+      const curve = nums(c[header.indexOf("Courbe")]);
+      const s3 = curve.length === 11 ? curve[2] : nums(c[header.indexOf("3 s")])[0];
+      const s10 = curve.length === 11 ? curve[5] : nums(c[header.indexOf("10 s")])[0];
+      if (Number.isFinite(s3)) holds[id] = { s3, s10: Number.isFinite(s10) ? s10 : (holds[id]?.s10 ?? null), date };
+    }
+  }
+  holdsCache = { key, holds };
+  return holds;
+}
+
 /** Each dossier's last TikTok count in metrics/vues-tiktok.json: { dir: { vues, likes, date, seconds } }. Posted twice: the newer video. */
 function tiktokReleves() {
   const videos = readJson(TIKTOK_VIEWS)?.videos;
@@ -611,6 +653,7 @@ function tiktokReleves() {
  * its date: a count of three weeks ago is not today's.
  */
 function withViews(list) {
+  const holds = tiktokHolds();
   const audience = readJson(AUDIENCE)?.episodes ?? {};
   const releves = isMap(readJson(VIEWS)?.releves) ? readJson(VIEWS).releves : {};
   const dates = Object.keys(releves).sort(); // oldest first: a newer relevé overwrites
@@ -631,7 +674,7 @@ function withViews(list) {
     const last = own(live, d.dir);
     if (last && !(views.tiktok && views.tiktok.date > last.date)) views.tiktok = last;
     const day = own(plan, d.dir);
-    return { ...d, views, planned: typeof day === "string" ? day : null };
+    return { ...d, views, hold: own(holds, d.id) ?? null, planned: typeof day === "string" ? day : null };
   });
 }
 

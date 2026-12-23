@@ -1058,7 +1058,9 @@
     const loop = Number.isFinite(d.seconds) && formatOf(d).id === "eclate" ? h("span", { class: "pill" }, `Boucle de ${oneDecimal.format(d.seconds)}${SP}s`) : null;
     const alert_ = cutAlert(d);
     const cutPill = alert_ ? h("span", { class: "pill pill--warn", text: alert_ }) : null;
-    const status = state_ || loop || cutPill ? h("span", { class: "pills" }, state_, loop, cutPill) : null;
+    const hold = holdOf(d);
+    const holdPill = hold ? h("span", { class: `pill${hold.s3 >= HOLD_GOAL ? " pill--ok" : ""}`, text: `${hold.s3} % à 3 s` }) : null;
+    const status = state_ || loop || cutPill || holdPill ? h("span", { class: "pills" }, state_, loop, cutPill, holdPill) : null;
     const card = h(
       "div",
       { class: `film__card${d.long ? " film__card--wide" : ""}` },
@@ -1572,6 +1574,7 @@
       root.replaceChildren(
         vhead("Publier", sch.length ? "Tout ce qui est prêt est programmé ou en ligne." : "Tout ce qui est prêt est en ligne.", [], "publier"),
         progLine(q),
+        curveLine(),
         essaiCard(),
         h("div", { class: "empty" }, h("b", { text: "Rien à publier" }), next ? `Le prochain, ${kindOf(next.d)} ${next.d.id} ${next.d.title}, est prévu ${relDay(next.day)} : ${wipWhy(next.d)}.` : "Aucun film en attente."),
         schedFold(sch),
@@ -1592,7 +1595,7 @@
       schedFold(schedFilms()),
       wipBlock(),
     );
-    root.replaceChildren(vhead(title, sub, [], "publier"), progLine(q), tonightStrip(q, d), h("div", { class: "pub" }, h("div", {}, essaiCard(), filmView(d)), aside));
+    root.replaceChildren(vhead(title, sub, [], "publier"), progLine(q), tonightStrip(q, d), curveLine(), h("div", { class: "pub" }, h("div", {}, essaiCard(), filmView(d)), aside));
   }
 
   /** Sur le PC : la file à gauche, jour par jour (à publier, puis en fabrication), le film choisi en grand à droite. */
@@ -1604,6 +1607,7 @@
       "aside",
       { class: "pubdesk__list", "aria-label": "La file" },
       progLine(q),
+      curveLine(),
       sh("À publier", plural(q.length, "film")),
       groupedList(q, { current: d.dir, onpick: pickFilm }),
       schedFold(sch, { current: d.dir, onpick: pickFilm }),
@@ -2070,8 +2074,8 @@
           { class: "rk", type: x.onclick ? "button" : null, onclick: x.onclick || null, href: x.href || null, target: x.href ? "_blank" : null, rel: x.href ? "noopener" : null },
           h("span", { class: `rk__img${x.tall ? " rk__img--tall" : ""}` }, x.img ? h("img", { src: x.img, alt: "", loading: "lazy", decoding: "async" }) : null),
           h("span", { class: "rk__t" }, x.tag ? h("span", { class: "kicker", text: x.tag }) : null, x.title),
-          h("span", { class: "rk__n", text: fmt(x.n) }),
-          h("span", { class: "rk__bar" }, h("i", { style: `width:${Math.max(2, (100 * (x.n || 0)) / top).toFixed(1)}%` })),
+          h("span", { class: `rk__n${x.good ? " is-good" : ""}`, text: x.text || fmt(x.n) }),
+          h("span", { class: "rk__bar" }, h("i", { class: x.good ? "is-good" : null, style: `width:${Math.max(2, (100 * (x.n || 0)) / top).toFixed(1)}%` })),
           x.meta ? h("span", { class: "rk__m", text: x.meta }) : null,
         ),
       ),
@@ -2214,9 +2218,52 @@
           const live = isLive(d, "tiktok");
           const x = v(d);
           const where = !live ? (day ? `prévu ${relDay(day)}` : "sans date") : wentShort(d) ? "sorti en courte" : "sorti en longue, hors du test";
-          return item(d, `${d.id} · ${where}`, h("span", { class: "pair__n" }, x ? fmt(x.vues) : "–", h("small", { text: x ? `relevé du ${stamp(x.date, { time: false })}` : live ? "à relever" : "" })));
+          return item(d, `${d.id} · ${where}${live && holdOf(d) ? ` · ${holdOf(d).s3} % à 3 s` : ""}`, h("span", { class: "pair__n" }, x ? fmt(x.vues) : "–", h("small", { text: x ? `relevé du ${stamp(x.date, { time: false })}` : live ? "à relever" : "" })));
         }),
       ),
+    );
+  }
+
+  /* L'accroche : la part des gens encore là à 3 s sur TikTok, recopiée des captures de TikTok Studio (metrics/exports). */
+  const HOLD_GOAL = 65; // % à 3 s : la médiane des films à 10 k vues et plus (npm run accroches, 23/12)
+  const holdOf = (d) => (d.hold && Number.isFinite(d.hold.s3) ? d.hold : null);
+  /** Les films sortis sur TikTok depuis un à dix jours dont la courbe n'est pas relevée, le plus récent d'abord. */
+  function missingCurves(days = 10) {
+    if (!(state.data.caps && state.data.caps.hold)) return [];
+    const at = (d) => postedOn(d).tiktok;
+    return all()
+      .filter((d) => !d.long && isLive(d, "tiktok") && typeof at(d) === "string" && !holdOf(d))
+      .filter((d) => at(d).slice(0, 10) < today() && at(d).slice(0, 10) >= addDays(today(), -days))
+      .sort((a, b) => at(b).localeCompare(at(a)));
+  }
+  function curveLine(days = 3) {
+    const list = missingCurves(days);
+    if (!list.length) return null;
+    const rest = list.slice(1).map((d) => d.id);
+    return h("div", { class: "prog curve" }, icon("chart"), h("p", {}, "Capture à envoyer dans la conversation : la courbe de rétention du ", h("b", { text: `${list[0].id} ${list[0].title}` }), ", dans TikTok Studio.", rest.length ? ` Il manque aussi : ${rest.join(", ")}.` : ""));
+  }
+  function holdBlock() {
+    const known = all().filter(holdOf);
+    if (!known.length) return null;
+    const views = (d) => (d.views && d.views.tiktok && d.views.tiktok.vues) || 0;
+    const row = (d) => {
+      const x = holdOf(d);
+      const t = thumbOf(d);
+      const meta = [Number.isFinite(x.s10) ? `${x.s10} % à 10 s` : "", views(d) ? `${fmt(views(d))} vues` : ""].filter(Boolean).join(" · ");
+      return { title: d.title, tag: d.id, n: x.s3, text: `${x.s3}${SP}%`, good: x.s3 >= HOLD_GOAL, img: t ? fresh(t) : null, tall: true, meta, onclick: () => openSheet(d.dir) };
+    };
+    const recent = [...known].sort((a, b) => (firstPosted(b) || "").localeCompare(firstPosted(a) || "")).slice(0, 5);
+    const ranked = [...known].sort((a, b) => holdOf(b).s3 - holdOf(a).s3 || views(b) - views(a));
+    const fold = h("details", { class: "fold", open: mem.get("holdOpen", false) ? true : null }, h("summary", {}, `Tous, du meilleur au moins bon · ${known.length}`, icon("down")), h("div", { class: "holds" }, rank(ranked.map(row))));
+    fold.addEventListener("toggle", () => mem.set("holdOpen", fold.open));
+    return h(
+      "section",
+      { class: "fmtsec" },
+      sh("L'accroche", "encore là à 3 s, TikTok"),
+      h("p", { class: "pari__h" }, "À viser : ", h("b", { text: `${HOLD_GOAL}${SP}% ou plus` }), ", le niveau de nos films à 10 k vues et plus. Les cinq derniers relevés :"),
+      h("div", { class: "holds" }, rank(recent.map(row))),
+      curveLine(10),
+      fold,
     );
   }
 
@@ -2273,6 +2320,7 @@
       h("div", { class: "hero-n" }, h("div", { class: "hero-n__n", text: some ? `${approx ? "≈ " : ""}${fmt(total)}` : "…" }), h("div", { class: "hero-n__l" }, h("p", { text: "abonnés sur les trois comptes" }))),
       h("div", { class: "accts" }, PLATFORMS.map(accountCard)),
       cutTestBlock(),
+      holdBlock(),
       formatsBlock(),
       h(
         "div",
