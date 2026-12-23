@@ -54,6 +54,10 @@ export function ecriture(ep, sched) {
   const first = plain(ep.beats[0]);
   const firstSentence = first.split(/(?<=[.?!…])\s+/)[0] ?? first;
   if (words(firstSentence).length > 8) warn(`première phrase : ${words(firstSentence).length} mots — huit au plus, elle finit sur le mot-choc`);
+  // since the 086 (study of 22/12): 071 → 079 opened on a thing at rest that works fine, median 403 views on TikTok.
+  // No list of words tells a calm hook from a strong one (012, 018, 050 read calm and took off): the writer says it.
+  if (/^\d{3}$/.test(String(ep.id)) && Number(ep.id) >= 86 && Number(ep.id) !== 90 && words(String(ep.beats[0].derape ?? "")).length < 4)
+    warn("accroche sans « derape » : une ligne qui dit ce qui déraille à l'image 1, et chez qui (docs/recette-script.md § 0) — si rien ne déraille, l'accroche est à refaire");
   const opening = ep.beats.slice(0, 2).map(plain).join(" ").split(/\s+/).slice(0, 10).join(" ");
   if (!YOU.test(opening)) warn("aucune 2ᵉ personne dans les dix premiers mots (ta, ton, tes, tu…)");
   if (ep.cues?.choc == null) warn('pas de repère "choc" : déclare le mot-choc de l\'accroche ("choc": "accroche:mot")');
@@ -80,10 +84,42 @@ export function ecriture(ep, sched) {
   if (at.includes(-1)) warn(`la fin attend ${END.join(" → ")} (manque : ${END.filter((id, i) => at[i] < 0).join(", ")})`);
   else if (at.some((x, i) => i > 0 && x < at[i - 1])) warn(`ordre de la fin : ${END.join(" → ")} (ici : ${ids.filter((id) => END.includes(id)).join(" → ")})`);
   const abo = beat("abo");
-  // since 03/11 (Merwan: « le abonne-toi en plein milieu… ça fait perdre les gens ») the subscribe call is asked
-  // once, at the end, with the next file — never in the middle of the film (films 008 to 035 had a "seuil" beat)
-  if (abo && !/abonne/i.test(plain(abo))) warn("prochain dossier : il commence par « Abonne-toi : » (la seule demande d'abonnement du film)");
-  for (const b of ep.beats) if (b.id !== "abo" && /abonne/i.test(plain(b))) warn(`${b.id} : « abonne-toi » au milieu du film — une seule demande, à la fin, avec le prochain dossier`);
+  const seuil = beat("seuil");
+  // 21/12 (Merwan: « bien calé, bien timé, que ça coupe pas dans la parole… que tu te dis pas c'est la fin de la vidéo…
+  // toujours bien amené dans le sujet »): from the 080 the subscribe call is asked ONCE, at the threshold of act 3, in
+  // the form of the longs ("Si tu veux voir ça… abonne-toi, on y arrive."): it starts from the subject, asks in the
+  // middle, and its last words send the film on. Never "Abonne-toi :" first (008 to 035: « trop brut », L01), never
+  // last. From 036 to 079 it was asked at the end only (03/11).
+  const withSeuil = !/^\d{3}$/.test(String(ep.id)) || Number(ep.id) >= 80;
+  if (withSeuil) {
+    if (!seuil) warn("pas de seuil : une phrase née du sujet, « abonne-toi » au milieu, une relance au bout, juste avant « zero » (depuis le 080)");
+    else {
+      const line = plain(seuil).trim();
+      const si = ids.indexOf("seuil");
+      if (ids[si + 1] !== "zero" || ids[si - 1] !== "repos") warn("seuil : entre le repos et « zero », collé aux deux — jamais au milieu d'une explication");
+      if (!/abonne-toi/i.test(line)) warn("seuil : « abonne-toi » n'est pas dit");
+      if (/^abonne/i.test(line)) warn("seuil : il commence par « Abonne-toi », trop brut — il part du sujet (« Si tu veux voir ce qui la retient… abonne-toi, on y arrive. »)");
+      if (/abonne-toi\s*[.!…]*$/i.test(line)) warn("seuil : il finit sur « abonne-toi », ça sonne comme la fin — ses derniers mots relancent le film (« on y arrive », « et regarde »)");
+      if (/(avant de partir|à la prochaine|merci|pour finir|n['’]oublie pas)/i.test(line)) warn("seuil : une formule de fin de vidéo — le film continue");
+      const n = words(line).length;
+      if (n < 8 || n > 18) warn(`seuil : ${n} mots — 8 à 18 (≈ 4 s)`);
+      if (/^\s*\[(tense|firm|serious|calm)/i.test(seuil.vo ?? "")) warn("seuil : il se dit complice, [conversational, curious] — ni tendu, ni posé comme une conclusion");
+      if (/\[(short |long )?pause\]/i.test(seuil.vo ?? "") || seuil.hold) warn("seuil : ni pause ni « hold » — le blanc fait croire à la fin");
+      if (!sched.estimated) {
+        const at = (id) => sched.beats.find((b) => b.id === id);
+        const [r, s, z] = [at("repos"), at("seuil"), at("zero")];
+        if (r && s && s.start - r.end > 0.35) warn(`seuil : ${(s.start - r.end).toFixed(2)} s de blanc avant — 0,35 au plus (\`node scripts/debit.mjs\`)`);
+        if (z && s && z.start - s.end > 0.35) warn(`seuil : ${(z.start - s.end).toFixed(2)} s de blanc après — 0,35 au plus, le danger enchaîne`);
+        const pos = s ? s.start / sched.duration : 0.5;
+        if (pos < 0.35 || pos > 0.62) warn(`seuil à ${s.start.toFixed(1)} s (${Math.round(pos * 100)} % du film) — entre 35 et 62 %, à la porte de l'acte 3`);
+      }
+    }
+    if (abo && /abonne/i.test(plain(abo))) warn("abo : la fin ne redemande pas l'abonnement (le seuil l'a dit) — « Prochain dossier : … », le panneau porte le bouton");
+    for (const b of ep.beats) if (!["seuil", "abo"].includes(b.id) && /abonne/i.test(plain(b))) warn(`${b.id} : « abonne-toi » ailleurs qu'au seuil — une seule demande par film`);
+  } else {
+    if (abo && !/abonne/i.test(plain(abo))) warn("prochain dossier : il commence par « Abonne-toi : » (la seule demande d'abonnement du film)");
+    for (const b of ep.beats) if (b.id !== "abo" && /abonne/i.test(plain(b))) warn(`${b.id} : « abonne-toi » au milieu du film — une seule demande, à la fin, avec le prochain dossier`);
+  }
 
   // 5. the principle (since 03/11): what the viewer learns — why it works, in plain words, with a number
   const principe = beat("principe");

@@ -200,7 +200,8 @@ function thumbnailsOf(dir, ep) {
     .filter(Boolean);
 }
 
-/** The folders of episodes/ that hold an episode.json: the only names a URL may use for a dossier. */
+/** The folders of episodes/ that hold an episode.json, or an eclate.json (an « On l'ouvre », E01…: same film, cover and
+ * post as a short, made by scripts/eclate.mjs): the only names a URL may use for a dossier. */
 function episodeDirs() {
   let dirs = [];
   try {
@@ -208,7 +209,7 @@ function episodeDirs() {
   } catch {
     // no episodes/ yet
   }
-  return dirs.filter((dir) => fs.existsSync(path.join(EPISODES, dir, "episode.json")));
+  return dirs.filter((dir) => fs.existsSync(path.join(EPISODES, dir, "episode.json")) || fs.existsSync(path.join(EPISODES, dir, "eclate.json")));
 }
 
 /** What a dossier is called. An episode.json caught half-written says nothing: the folder name ("002-airbag") does. */
@@ -248,6 +249,21 @@ function postedOf(dir, kept, audience, platforms = PLATFORMS) {
   return out;
 }
 
+/**
+ * A time a film is programmed for, as the page sends it: a local date and time to the minute, a real one,
+ * no more than 75 days ahead (Instagram's own limit, the longest of the three) nor 30 days behind (a film
+ * ticked late, at the hour it really went up).
+ */
+function programmable(at) {
+  const m = typeof at === "string" ? /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(at) : null;
+  if (!m) return false;
+  const [y, mo, d, h, mi] = m.slice(1).map(Number);
+  const when = new Date(y, mo - 1, d, h, mi);
+  if (when.getFullYear() !== y || when.getMonth() !== mo - 1 || when.getDate() !== d || when.getHours() !== h || when.getMinutes() !== mi) return false;
+  const day = 86400000;
+  return when.getTime() > Date.now() - 30 * day && when.getTime() < Date.now() + 75 * day;
+}
+
 /** Now, the way audience.json writes its dates: local time, to the minute. */
 function stamp() {
   const d = new Date();
@@ -256,10 +272,13 @@ function stamp() {
 }
 
 /**
- * Keep what the page ticked for one dossier — { platform: "now" | true | false } — and say what changed.
+ * Keep what the page ticked for one dossier — { platform: "now" | true | false | { at } } — and say what changed.
  * "now" is a film that has just gone up: it is dated. true is one that was already online (the ticks
- * a phone kept for itself before the PC did): no date is made up for it. Read, changed and written in
- * one go, without a pause in between: two ticks sent at once cannot cross.
+ * a phone kept for itself before the PC did): no date is made up for it. { at: "2026-12-19T20:00" } is a
+ * film programmed on the platform (TikTok Studio, Instagram, YouTube Studio): the date is the one it goes
+ * up at, so a date still to come reads « programmé », and « en ligne » once it has passed. A programmed
+ * date can be moved; a date already passed is never rewritten. Read, changed and written in one go,
+ * without a pause in between: two ticks sent at once cannot cross.
  */
 function keepPublication(dir, asked) {
   const file = readJson(PUBLICATION);
@@ -270,18 +289,28 @@ function keepPublication(dir, asked) {
   const written = postedOf(dir, {}, audience, platforms); // what audience.json says on its own
   const mine = { ...(isMap(own(all, dir)) ? all[dir] : {}) };
   const said = [];
+  const now = stamp();
   for (const [platform, on] of Object.entries(asked)) {
-    if (Boolean(before[platform]) === (on !== false)) continue; // already so: a date that is there is never rewritten
+    const was = before[platform];
+    const ahead = typeof was === "string" && was.length > 10 && was > now; // programmed, not up yet
+    if (isMap(on)) {
+      if (was && !ahead) continue; // already up: its date stays
+      if (was === on.at) continue;
+      mine[platform] = on.at;
+      said.push(`${platform} ${on.at > now ? `programmé ${on.at.replace("T", " à ")}` : `en ligne (${on.at.replace("T", " à ")})`}`);
+      continue;
+    }
+    if (Boolean(was) === (on !== false)) continue; // already so: a date that is there is never rewritten
     // unticked by mistake, ticked again: the date written down by hand comes back, rather than today's
     if (on !== false && written[platform]) delete mine[platform];
-    else mine[platform] = on === "now" ? stamp() : on;
-    said.push(`${platform} ${on === false ? "retiré" : "en ligne"}`);
+    else mine[platform] = on === "now" ? now : on;
+    said.push(`${platform} ${on === false ? (ahead ? "déprogrammé" : "retiré") : "en ligne"}`);
   }
   if (said.length === 0) return said;
   const kept = { ...all, [dir]: mine };
   if (Object.keys(mine).length === 0) delete kept[dir];
   const next = {
-    "//": "Ce qui est en ligne, plateforme par plateforme : tenu par le bureau de publication (npm run front), une case par plateforme. Une date = le moment où la case a été cochée (en postant : l'heure de la mise en ligne) ; true = en ligne, date inconnue ; false = décoché. Sans ligne ici, TikTok se lit dans audience.json (`publie`).",
+    "//": "Ce qui est en ligne, plateforme par plateforme : tenu par le bureau de publication (npm run front), une case par plateforme. Une date = le moment où la case a été cochée (en postant : l'heure de la mise en ligne) ; une date encore à venir = programmé pour cette heure-là sur la plateforme ; true = en ligne, date inconnue ; false = décoché. Sans ligne ici, TikTok se lit dans audience.json (`publie`).",
     dossiers: Object.fromEntries(Object.entries(kept).sort(([a], [b]) => a.localeCompare(b, "fr", { numeric: true }))),
   };
   // written beside, then swapped in: a page that reads at that instant never finds half a file
@@ -290,6 +319,32 @@ function keepPublication(dir, asked) {
   fs.writeFileSync(draft, `${JSON.stringify(next, null, 2)}\n`);
   fs.renameSync(draft, PUBLICATION);
   return said;
+}
+
+/**
+ * The format of a dossier, as kit/series.json names them: episode.json → "serie" when it says, else read off
+ * its id the way `npm run new` chooses it (E01 an « On l'ouvre », CR01 a Compte à rebours, L01 a long…).
+ * The page draws, schedules and reminds by format: a new format is a line in kit/series.json and one in front/bureau.js.
+ */
+function serieOf(dir, ep) {
+  if (typeof ep.serie === "string" && /^[a-z-]+$/.test(ep.serie)) return ep.serie;
+  if (/^E\d/.test(dir)) return "eclate";
+  if (/^CR\d/.test(dir)) return "compte-a-rebours";
+  if (/^HS\d/.test(dir)) return "hors-serie";
+  if (/^B\d/.test(dir)) return "boutique";
+  if (/^C\d/.test(dir)) return "compilation";
+  if (isLong(dir)) return "long";
+  return "dossier";
+}
+
+/** What kit/series.json calls each series in public ({ eclate: { tag: "On l'ouvre", numero: "N°" } }): the page reads the names there, never its own copy. */
+function seriesNames() {
+  const all = readJson(path.join(ROOT, "kit", "series.json"));
+  const out = {};
+  for (const [key, s] of Object.entries(isMap(all) ? all : {})) {
+    if (isMap(s) && typeof s.tag === "string") out[key] = { tag: s.tag, numero: typeof s.numero === "string" ? s.numero : "" };
+  }
+  return out;
 }
 
 /** Is this dossier a long (16:9)? Read off its page, the way cover.mjs reads it. */
@@ -305,7 +360,7 @@ function dossiers() {
   return episodeDirs()
     .map((dir) => {
       // an episode.json caught half-written must not take the desk down: fall back on the folder name
-      const ep = readJson(path.join(EPISODES, dir, "episode.json")) ?? {};
+      const ep = readJson(path.join(EPISODES, dir, "episode.json")) ?? readJson(path.join(EPISODES, dir, "eclate.json")) ?? {};
       if (isLong(dir)) {
         // a long: the 16:9 film (≈ 1 Go, played in byte ranges), its three thumbnails, its subtitles
         const thumbnails = thumbnailsOf(dir, ep);
@@ -314,6 +369,7 @@ function dossiers() {
         return {
           ...named(ep, dir),
           dir,
+          serie: serieOf(dir, ep),
           long: true,
           platforms: LONG_PLATFORMS,
           post: postOf(ep.post),
@@ -331,18 +387,23 @@ function dossiers() {
         phone: rendered(`${dir}-iphone.mp4`), // the copy under 30 Mio (npm run phone): what the page plays, when it is the same film
         tiktok: rendered(`${dir}-tiktok.mp4`), // the film stopped on the comment question (npm run coupe): what goes on TikTok
         mute: rendered(`${dir}-apercu-muet.mp4`), // a film waiting for its voice
+        draft: rendered(`${dir}-draft.mp4`), // the draft (render --draft, eclate film --draft): what the page plays while the film is not rendered
       };
       if (files.cover) files.thumb = { url: `/vignette/${encodeURIComponent(dir)}`, mtime: files.cover.mtime };
+      const serie = serieOf(dir, ep);
       return {
         ...named(ep, dir),
         dir,
+        serie,
         long: false,
         platforms: PLATFORMS,
         post: postOf(ep.post),
         files,
         ready: files.video !== null,
         posted: postedOf(dir, kept, audience),
-        voiced: fs.existsSync(path.join(EPISODES, dir, "audio", "vo.json")),
+        // an « On l'ouvre » keeps its take as audio/voix.json (eclate voix), a dossier as audio/vo.json (npm run voice)
+        voiced: fs.existsSync(path.join(EPISODES, dir, "audio", serie === "eclate" ? "voix.json" : "vo.json")),
+        seconds: Number.isFinite(ep.duration) ? ep.duration : null, // an « On l'ouvre » says how long its loop is
         booth: boothOf(dir) !== null, // a voice comped phrase by phrase: its recordings can be compared on /voix.html
       };
     })
@@ -350,7 +411,8 @@ function dossiers() {
 }
 
 /** Everything the desk's page draws, read from the disk at this instant. */
-const desk = () => ({ profile: profile(), dossiers: withViews(dossiers()), accounts: true, essais: essais() });
+// caps.schedule : ce serveur sait garder un « programmé » (une plateforme datée dans le futur) ; un ancien ne le sait pas
+const desk = () => ({ profile: profile(), dossiers: withViews(dossiers()), accounts: true, essais: essais(), series: seriesNames(), caps: { schedule: true } });
 
 function profile() {
   const p = readJson(path.join(BRAND, "profil.json")) ?? {};
@@ -393,7 +455,7 @@ function keepPlanned(dir, date) {
   if (date === null) delete all[dir];
   else all[dir] = date;
   const next = {
-    "//": "Le jour de sortie prévu de chaque dossier, fixé sur le bureau (onglet Calendrier). Sans ligne ici, le bureau propose un jour (un court par jour à 20 h, les longs mardi, jeudi et samedi) sans rien écrire.",
+    "//": "Le jour de sortie prévu de chaque dossier, fixé sur le bureau (onglet Calendrier). Sans ligne ici, le bureau propose un jour (un court par jour à 20 h, un « On l'ouvre » par jour à 22 h, les longs mardi, jeudi et samedi) sans rien écrire.",
     dossiers: Object.fromEntries(Object.entries(all).sort(([a], [b]) => a.localeCompare(b, "fr", { numeric: true }))),
   };
   const draft = `${CALENDAR}.${process.pid}.tmp`;
@@ -973,14 +1035,18 @@ async function postedJson(req, dir, stranger) {
   }
 }
 
-/** POST /api/publication/<dossier>: { platform: "now" | true | false } — tick or untick, then answer with the desk as it now stands. */
+/** POST /api/publication/<dossier>: { platform: "now" | true | false | { at: "AAAA-MM-JJTHH:MM" } } — tick, untick or program, then answer with the desk as it now stands. */
 async function publicationPost(req, res, dir) {
   const asked = await postedJson(req, dir, "Origine refusée : seule la page du bureau peut cocher un dossier");
   const platforms = platformsOf(dir);
-  if (!isMap(asked) || Object.keys(asked).length === 0) throw refuse(400, `Corps attendu : { ${platforms.join(" | ")} : "now", true ou false }`);
+  if (!isMap(asked) || Object.keys(asked).length === 0) throw refuse(400, `Corps attendu : { ${platforms.join(" | ")} : "now", true, false ou { at } }`);
   for (const [platform, on] of Object.entries(asked)) {
     if (!platforms.includes(platform)) throw refuse(400, `Plateforme inconnue pour ce dossier : ${shown(platform)}`);
-    if (on !== "now" && on !== true && on !== false) throw refuse(400, `Valeur refusée pour ${platform} : "now", true ou false`);
+    if (isMap(on)) {
+      if (!programmable(on.at)) throw refuse(400, `Heure de programmation refusée pour ${platform} : AAAA-MM-JJTHH:MM, au plus 30 jours en arrière et 75 jours devant`);
+      continue;
+    }
+    if (on !== "now" && on !== true && on !== false) throw refuse(400, `Valeur refusée pour ${platform} : "now", true, false ou { at }`);
   }
   let said;
   try {
