@@ -46,3 +46,9 @@
 - Rendu 1 et ses sources gardés dans `.cache/087-rendu-1/`. Merwan n'a pas encore validé le film ni écouté ses sons.
 - `episode.json → courte` écrit : 4 morceaux, ≈ 31,7 s, « on l'ouvre » à 6,4 s, contacts ouverts vers 24,5 s, « tu débranches » gardé, fin sur « Son aimant le lâche ». Essai : `.cache/087-courte-essai.mp4` (script `.cache/087-courte-essai.mjs`). « Zéro » et le seuil sont retirés : leurs sous-titres débordaient sur la coupe.
 - À 8 h 57 (jauge remise à zéro, 083 et éclatés d'abord) : retoucheur sur la première seconde (fumée, personne entière avec un couteau montré comme l'erreur, ≥ 3,8 au qa, boucle), puis check, camera, rendu, qa, coupe, phone, cover si l'image change.
+
+## 23/12, 16 h 55 : nouvelle accroche rendue
+- Film rendu avec la nouvelle accroche (fumée épaisse, quelqu'un approche un couteau) : `renders/087-grille-pain.mp4`, 63,5 s. `check`, `camera` et `qa` passent ; mouvement 0-0,5 s 4,0 (avant 2,9), éclairé 56 % (avant 38 %).
+- Courte : `renders/087-grille-pain-tiktok.mp4`, 37,1 s, quatre raccords et la boucle regardés. Copies téléphone et couverture refaites.
+- Boucle : `D.loop({ fromD })` ne se joue pas pareil au rendu et sur les planches `look` (au rendu, la distance saute tout de suite à l'arrivée). Retiré dans `fin.js` du 087. Les 084, 085 et 086 l'emploient aussi : regarder leur boucle dans le MP4, pas seulement sur les planches.
+- Reste : l'écoute de Merwan (sons et raccords de la courte). Ancien film : `.cache/087-rendu-1/`.

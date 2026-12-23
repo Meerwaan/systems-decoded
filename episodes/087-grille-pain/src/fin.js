@@ -57,5 +57,5 @@ export default function fin({ D }) {
   // 6 — the glow of the stove is the glow in the slot; one move, no stop, back to the first frame
   const s0 = { ...VIEW.slot, d: 38, az: 34, el: 50, dof: 0 };
   cut(t.toloop, SET.CUISINE, s0, { ...FIRST, fils: 0.45 });
-  D.loop({ at: t.toloop, fromD: s0.d, ease: "sine.inOut" });
+  D.loop({ at: t.toloop, ease: "sine.inOut" });
 }
