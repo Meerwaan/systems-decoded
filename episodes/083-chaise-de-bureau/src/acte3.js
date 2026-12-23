@@ -6,7 +6,7 @@ import { SET, VIEW, BENCHED, STAGED, RACCORD, passe, secousse } from "./world.js
 
 const P = { shift: 0, side: 0, roll: 0, drift: 0, dof: 0 };
 /** The tube, open, from the piston to the valve, in the lit room · the whole sitter from the floor, the column in the middle */
-const TUBE_OUVERT = { ...P, tx: 0, ty: 33, tz: 0, d: 62, az: -40, el: -6, fov: 50, shift: 40 };
+const TUBE_OUVERT = { ...P, tx: 0, ty: 33, tz: 0, d: 62, az: -82, el: -6, fov: 50, shift: 40 };
 const CORPS = { ...P, tx: 0, ty: 63, tz: -10, d: 182, az: -66, el: -14, fov: 70, shift: -30 };
 
 export default function acte3({ D }) {
@@ -26,7 +26,7 @@ export default function acte3({ D }) {
 
   /* 2 · the top thins out, the weight wins, the fall: no cut */
   cut(coupe, SET.CHAMBRE, TUBE_OUVERT, { ...STAGED, coupe: 1, usure: 1, fy: 55, fs: 100, descente: 0.03 });
-  path([[coupe, TUBE_OUVERT], [t.baisse, { az: -49, d: 58 }], [t.poids - 0.2, { az: -54, d: 62 }], [tombe - 0.1, CORPS], [butee, { az: -70, ty: 67 }], [t.toverdict, { az: -84, d: 166, ty: 63 }]]); // the aim goes UP while he falls
+  path([[coupe, TUBE_OUVERT], [t.haut + 0.5, { az: -77, d: 60 }], [t.baisse + 0.1, { az: -73, d: 74, ty: 37, shift: 30 }], [t.poids, { az: -69, d: 118, ty: 49, fov: 58, el: -10, shift: 0 }], [tombe - 0.06, CORPS], [butee, { az: -70, ty: 67 }], [t.toverdict, { az: -84, d: 166, ty: 63 }]]); // the aim goes UP while he falls
   tl.set("#captions", { y: 78 }, t.poids - 0.04); tl.set("#captions", { y: 0 }, t.toverdict); // the words under the piston, never on it
   st(t.haut, t.poids - t.haut, { descente: 0.1 }, "sine.in"); st(t.baisse - 0.25, 0.8, { gaz: 0.15 }, "sine.inOut");
   // it slips once: the body is late, the hands leave the desk…

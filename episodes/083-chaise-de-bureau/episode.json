@@ -86,7 +86,7 @@
     "« Ne l'ouvre jamais » : un ressort à gaz ne doit pas être ouvert par un profane — Wikipédia DE Gasdruckfeder [S]",
     "Épinglé : norme EN 16955:2017, essais de résistance et de durabilité du tube des vérins de sièges — DIN Media [P]",
     "Aucun chiffre de pression n'est dit : les sources ne concordent pas.",
-    "L'image est une maquette : tube élargi et course de l'assise (18 cm) choisis pour la lisibilité, aucune cote affichée sauf la tige ; quand la valve est ouverte, le gaz passe par un canal entre deux parois, comme au brevet US 6 234 461 B1. Le chrono de l'en-tête est un compte à rebours mis en scène, sans valeur de mesure."
+    "L'image est une maquette : tube élargi et course de l'assise (18 cm) choisis pour la lisibilité, aucune cote affichée sauf la tige ; quand la valve est ouverte, le gaz passe par un canal entre deux parois, comme au brevet US 6 234 461 B1. Le chrono de l'en-tête est un compte à rebours mis en scène, sans valeur de mesure. La vitesse de la descente et les réactions de la personne sont mises en scène : un joint usé laisse en général l'assise descendre plus lentement."
   ],
   "beats": [
     {
@@ -230,6 +230,7 @@
     "toloop": "boucle-0.12",
     "rewind": "boucle:pendant"
   },
+  "ton": "lowshelf=f=160:g=2:t=s:w=0.7,highshelf=f=3000:g=-7:t=s:w=0.7,lowpass=f=8500:p=2",
   "bedVolume": 0.8,
   "sons": [
     {
@@ -264,120 +265,29 @@
     }
   ],
   "sfx": [
-    {
-      "type": "space",
-      "mix": 0.18
-    },
-    {
-      "type": "sample",
-      "file": "amb-tension.wav",
-      "loop": true,
-      "from": 0,
-      "gain": -16,
-      "curve": [
-        [
-          0,
-          0.8
-        ],
-        [
-          "explode",
-          0.5
-        ],
-        [
-          "tozero",
-          0.9
-        ],
-        [
-          "trigger",
-          1
-        ],
-        [
-          "toverdict",
-          0.45
-        ],
-        [
-          "tocta",
-          0.4
-        ],
-        [
-          "rewind",
-          0.8
-        ]
-      ]
-    },
-    {
-      "type": "sample",
-      "file": "sig-dossier.wav",
-      "at": 0.02,
-      "gain": -8,
-      "bus": "main"
-    },
-    {
-      "type": "sample",
-      "file": "aspiration.wav",
-      "at": "ouvre-0.7",
-      "to": "ouvre-0.04",
-      "offset": 0.6,
-      "gain": -18
-    },
-    {
-      "type": "hush",
-      "from": "ouvre",
-      "to": "ouvre$+0.02",
-      "depth": -90
-    },
-    {
-      "type": "sample",
-      "file": "sig-ouverture.wav",
-      "at": "ouvre$+0.16",
-      "dur": 0.3,
-      "gain": -5,
-      "bus": "main"
-    },
-    {
-      "type": "sample",
-      "file": "sig-ouverture.wav",
-      "at": "ouvre$+0.38",
-      "offset": 1.75,
-      "gain": -2,
-      "bus": "main",
-      "dur": 0.55,
-      "fade": 0.2
-    },
-    {
-      "type": "sample",
-      "file": "riser.wav",
-      "at": "tozero-2",
-      "to": "tozero",
-      "offset": 1.5,
-      "gain": -22
-    },
-    {
-      "type": "sample",
-      "file": "impact-lourd.wav",
-      "at": "tozero",
-      "gain": -17,
-      "bus": "main"
-    },
-    {
-      "type": "sample",
-      "file": "impact-lourd.wav",
-      "at": "trigger",
-      "gain": -15,
-      "bus": "main"
-    },
-    {
-      "type": "sample",
-      "file": "impact-sec.wav",
-      "at": "verdict",
-      "gain": -15
-    },
-    {
-      "type": "sample",
-      "file": "sig-boucle.wav",
-      "at": "rewind",
-      "gain": -8,
-      "offset": 0.6
-    }
+    {"type": "space", "mix": 0.14},
+    {"type": "sample", "file": "amb-interieur-nuit.wav", "loop": true, "from": 0, "gain": -19, "passe_bas": 2000, "curve": [[0, 0.6], ["scene", 0.9], ["explode", 0.5], ["seuil", 0.6], ["tozero", 0.9], ["toverdict", 0.6], ["tocta", 0.7], ["abo", 0.4], ["toloop", 0.6]]},
+    {"type": "sample", "file": "sig-dossier.wav", "bus": "main", "at": 0.02, "dur": 0.5, "fade": 0.4, "gain": -18, "passe_bas": 2800},
+    {"type": "sample", "file": "083-siege-descend.wav", "bus": "fx", "at": 0, "dur": 0.6, "fade": 0.35, "gain": -3, "passe_bas": 3000},
+    {"type": "sample", "file": "083-siege-descend.wav", "bus": "fx", "at": "accroche:gaz+0.08", "offset": 0.85, "dur": 0.5, "fade": 0.3, "gain": -6, "passe_bas": 2800, "demi_tons": -1},
+    {"type": "sample", "file": "083-siege-descend.wav", "bus": "fx", "at": "accroche:descend+0.08", "offset": 0.3, "dur": 0.5, "fade": 0.3, "gain": -6, "passe_bas": 2800, "demi_tons": -2},
+    {"type": "sample", "file": "083-siege-descend.wav", "bus": "fx", "at": "accroche:toute+0.08", "offset": 1.6, "dur": 0.6, "fade": 0.3, "gain": -6, "passe_bas": 2800, "demi_tons": -3},
+    {"type": "sample", "file": "083-siege-descend.wav", "bus": "fx", "at": "scene:bureau-0.4", "offset": 0.85, "dur": 0.45, "fade": 0.3, "gain": -8, "passe_bas": 2800, "demi_tons": -1},
+    {"type": "sample", "file": "083-siege-descend.wav", "bus": "fx", "at": "scene:menton+0.06", "offset": 1.6, "dur": 0.6, "fade": 0.35, "gain": -8, "passe_bas": 2800, "demi_tons": -3},
+    {"type": "sample", "file": "aspiration.wav", "bus": "fx", "at": "ouvre-0.7", "to": "ouvre-0.04", "offset": 0.6, "gain": -3, "passe_bas": 1300},
+    {"type": "hush", "from": "ouvre", "to": "ouvre$+0.02", "depth": -90},
+    {"type": "sample", "file": "sig-ouverture.wav", "bus": "main", "at": "ouvre$+0.16", "dur": 0.3, "gain": -3, "passe_bas": 3000},
+    {"type": "sample", "file": "doux-whoosh-long.wav", "bus": "fx", "at": "ouvre$+0.2", "dur": 0.7, "fade": 0.35, "gain": -10, "passe_bas": 2500},
+    {"type": "sample", "file": "083-siege-descend.wav", "bus": "fx", "at": "eclate:monte-0.1", "offset": 0.6, "dur": 1.1, "fade": 0.4, "gain": -10, "passe_bas": 2500, "demi_tons": 2},
+    {"type": "sample", "file": "doux-pousse.wav", "bus": "fx", "at": "principe:pousse-0.1", "gain": -18, "passe_bas": 2500},
+    {"type": "sample", "file": "083-assise-grince.wav", "bus": "fx", "at": "repos+0.2", "gain": -5, "passe_bas": 3500},
+    {"type": "sample", "file": "083-manette-valve.wav", "bus": "fx", "at": "repos:lâchée+0.24", "offset": 0.26, "gain": -4, "passe_bas": 3500},
+    {"type": "sample", "file": "083-gaz-faufile.wav", "bus": "fx", "loop": true, "from": "reponse-0.3", "to": "reponse:piston$+0.25", "fade": 0.35, "gain": -14, "passe_bas": 2200},
+    {"type": "hush", "from": "reponse:gagne$+0.02", "to": "trigger-0.08", "depth": -16},
+    {"type": "sample", "file": "083-siege-descend.wav", "bus": "fx", "at": "trigger-0.06", "offset": 1.6, "dur": 0.36, "fade": 0.06, "gain": -2, "passe_bas": 3000},
+    {"type": "sample", "file": "083-butee-basse.wav", "bus": "main", "at": "trigger+0.28", "offset": 0.18, "gain": -4, "passe_bas": 3500},
+    {"type": "sample", "file": "083-manette-valve.wav", "bus": "fx", "at": "comment:rare-0.05", "offset": 0.26, "gain": -4, "passe_bas": 3500},
+    {"type": "sample", "file": "084-voiture-part.wav", "bus": "fx", "loop": true, "from": "abo:démarre", "to": "toloop", "fade": 0.3, "gain": -19, "passe_bas": 1800, "curve": [["abo:démarre", 1], ["abo:alors", 0.8], ["toloop", 0.3]]},
+    {"type": "sample", "file": "sig-boucle.wav", "bus": "main", "at": "boucle$+0.05", "offset": 1.3, "gain": -19, "passe_bas": 2000}
   ]
 }

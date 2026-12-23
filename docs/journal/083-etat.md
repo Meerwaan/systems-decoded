@@ -44,3 +44,13 @@ L'image de sortie et l'image d'entrée de chaque raccord se voient bout à bout 
 - 7 h 20 : décors relus par la conversation principale, commit a5e277e, corrections ajoutées en bas de docs/083-actes-maj.md. EN FILE : actes à 8 h 53 (réveil programmé dans la conversation).
 - 8 h 54 : fenêtre à 0 %, hebdo 43 %. Chef ae592211f1dc96bf5 relancé pour actes, son, relecture, brouillon, qa, camera (pas de rendu final).
 - 15 h 58 : la conversation s'est fermée vers 9 h 04 et a coupé le chef et les actes. acte1, acte2, acte3, fin écrits (non validés) ; restent acte2b, son, relecture, brouillon, qa. Jauge 8 %, hebdo 45 %. Sauvegarde puis relance.
+- 15 h 57 : reprise. acte1, acte2, acte3, fin rendus. acte2b lancé ; puis son, relecture, brouillon.
+- 16 h 15 : COURTE CHANGÉE (commit 78ffbd9, session « Versions courtes ») : elle garde le seuil et la boucle, 41,0 s. Remplace la table des raccords plus haut. Sortie 7,70 → entrée 12,47 ; sortie 25,87 → entrée 31,10 ; sortie 49,50 → entrée 59,97 ; fin = dernière image du film. Le repos n'y est plus. À chacun de ces six instants : aucune étiquette ni panneau à cheval. Après le rendu : `npm run coupe -- 083`, puis regarder `.cache/coupe/083-…-raccords-N.jpg`.
+- Son : remarques de la session « Bruitages » dans docs/journal/son-2026-12-23.md, transmises au chef pour le monteur-son. La courte repose les sons sur son propre temps : ils peuvent traverser une coupe. Son seul changé après rendu : npm run sfx -- 083 --film.
+- 16 h 17 : acte2b rendu. monteur-son lancé, relecture en cours. La courte a changé : 7,70→12,47 ; 25,87→31,10 ; 49,50→59,97.
+- 16 h 24 : son posé (18 sons, oreille sans ✗). Brouillon 1 lancé.
+- 16 h 56 : brouillon 1 + qa : voix calée, -14,02 LUFS, 1 parasite 61,87 s, mouvement 0-0,5 s 1,8. retoucheur rendu (a3106aea952b036fe) : 7 points faits, mouvement mesuré 4,7. Brouillon 2 lancé.
+- 17 h 01 : brouillon 2 + qa : aucun parasite, mouvement 4,7, camera ✓, voix ✓. Reste à moi : zoom 1,7→3,9 s qui annule la descente (acte1), roues isolées à 12,47 (acte2).
+- 17 h 02 : acte1 (caméra 1,6-3,6 s) et acte2 (12,5 s) retouchés par le chef ; brouillon 3 lancé.
+- 17 h 08 : BROUILLON 3 CONTRÔLÉ (renders/083-chaise-de-bureau-draft.mp4). qa : aucun parasite, voix calée 0 ms, -14,02 LUFS, mouvement 0-0,5 s 4,7, éclairé 49 %, oreille ✓. camera ✓ 1 %. check ✓. Planches d3-accroche.jpg, d3-suite.jpg, d-ouverture.jpg, d-fin.jpg, d-raccords.jpg. Pas de rendu final. Jauge 31 %, hebdo 48 %.
+- Reste : écoute (083-son), montage de la courte à contrôler, rendu, qa, cover --gpu, textes.

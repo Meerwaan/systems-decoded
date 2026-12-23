@@ -3,7 +3,7 @@ import { retitle, likeCall, nextFile, duelCall } from "@kit/blocks.js";
 import { SET, VIEW, STAGED, BENCHED, FIRST, POSE0, RACCORD, passe, aim } from "./world.js";
 
 export default function fin({ D }) {
-  const { tl, st, now, cut, path } = D;
+  const { tl, st, cut, path } = D;
   const t = D.times({ toverdict: "toverdict", chute: "chute", vide: "verdict", change: "chute:changé", tocta: "tocta", rare: "comment:rare", ouvre: "comment:l'ouvre", en: "comment:en", tient: "comment:tient", descend: "comment:descend", like: "like", likeEnd: "like$", abo: "abo", voiture: "abo:voiture", demarre: "abo:démarre", alors: "abo:alors", cle: "abo:clé", aboEnd: "abo$", toloop: "toloop" });
   const L = RACCORD.D;
 
@@ -24,10 +24,10 @@ export default function fin({ D }) {
   st(t.rare + 0.1, t.ouvre - 0.35 - t.rare, { descente: FIRST.descente }, "sine.inOut");
   st(t.ouvre - 0.3, 0.12, { manette: 0 }); st(t.ouvre - 0.2, 0.3, { leve: 0 }); st(t.ouvre - 0.1, 0.55, { geste: 0 });
   st(L.t[0] - 0.24, 0.22, { elan: FIRST.elan, leve: FIRST.leve }, "sine.in"); // the state of the first frame, at 49.467
-  /* …and the question: the seat does not move, two marks say where it was */
+  /* …and the question: the seat does not move */
   const question = { ...VIEW.profil, tx: 0, ty: 84, tz: -8, d: 402, az: -88, el: 2, fov: 36, shift: -222 };
   path([[t.tocta, calme], [t.rare + 0.2, { ...calme, az: -58, d: 296, ty: 68 }], ...passe(POSE0, L.v, L.t[0]), [t.tient, { ...question, az: -80, d: 384 }], [t.like - 0.12, question]]);
-  st(t.en + 0.02, 0.45, { elan: 0, leve: 0 }); st(t.en + 0.3, 0.4, { trait: 1 }); now(t.en, { traitY: FIRST.descente });
+  st(t.en + 0.02, 0.45, { elan: 0, leve: 0 });
   duelCall(tl, { from: t.en + 0.2, aAt: t.tient, bAt: t.descend, to: t.like - 0.42, toneA: "veille", toneB: "signal" });
 
   /* THE LIKE — someone sits down on it, whole, and takes the seat up by the lever. No tool, nothing open. */
@@ -45,9 +45,9 @@ export default function fin({ D }) {
   nextFile(tl, { showAt: t.voiture - 0.1, factAt: t.cle - 0.1, hideAt: t.toloop - 0.38, railFrom: t.abo + 0.1, railTo: t.aboEnd + 0.15 });
 
   /* THE LOOP — the same street from the bedroom window; back round the sitter, wide, down to the floor: the first frame, at the speed it leaves at */
-  const T = D.tEnd - 0.01;
+  const T = D.tEnd; // the way back ends ON the hand-over (never before: the kit's last move, 0.01 s long, came out as a ghost of another pose in the render)
   cut(t.toloop, SET.CHAMBRE, VIEW.fenetre, { ...STAGED, descente: FIRST.descente });
   st(T - 0.26, 0.24, { elan: FIRST.elan, leve: FIRST.leve }, "sine.in");
-  path([[t.toloop, VIEW.fenetre], [t.toloop + 0.7, aim([50, 128, -86], [-172, 136, -6], { fov: 44, shift: -90 })], [t.toloop + 1.3, aim([16, 94, -36], [-246, 82, 42], { fov: 47, shift: -195 })], ...passe(POSE0, L.v, T, { only: "out" })]);
-  D.loop({ at: t.toloop, rewindAt: T });
+  path([[t.toloop, VIEW.fenetre], [t.toloop + 0.55, aim([40, 140, -95], [-150, 185, -10], { fov: 44, shift: -70 })], [t.toloop + 1.15, aim([10, 100, -45], [-265, 130, 50], { fov: 48, shift: -190 })], ...passe(POSE0, L.v, T, { only: "out" })]);
+  D.loop({ at: t.toloop, rewindAt: T }); window.SD.stage.cut(T); // the shutter opens after it: the last two frames are the first one
 }

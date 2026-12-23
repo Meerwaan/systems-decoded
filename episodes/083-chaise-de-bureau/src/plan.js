@@ -48,15 +48,15 @@ export const D0 = 0; //                                        FIRST.descente: t
 export const E0 = 0.35; //                                     FIRST.elan: the hands have just left the desk
 export const LEVE0 = 1; //                                     FIRST.leve: the hips 6.5 cm off the foam (the seat has gone from under them)
 export const OUVERTURE = {
-  /** The seat drops 4 cm in 0.14 s, from the very first frame, and catches. [seconds, value, ease] */
-  descente: [[0.14, 0.22, "power1.out"]],
+  /** The seat drops 4 cm in 0.16 s, from the very first frame, then keeps sinking: it never rests. [seconds, value, ease] */
+  descente: [[0.16, 0.24, "power1.out"], [0.5, 0.3, "sine.out"], [1.0, 0.33, "none"]],
   /** The hips fall after it, and further (10.5 cm in all): the body goes DOWN… */
   leve: [[0.42, 0, "power1.in"]],
   /** …while the hands go UP: that opposition is what reads as a fall. They come down on the edge of the desk, and never leave it again. */
-  corps: [[0, E0], [0.2, 1], [0.46, 0.9], [0.95, 0.16]],
-  agrippe: [0.5, 0.9],
-  /** Then it lets go again, three times, on the words of the voice (acte1.js › accoup): 4.3 cm each, never a way back up. */
-  crans: [0.46, 0.7, 0.94],
+  corps: [[0, E0], [0.2, 1.15], [0.5, 1], [0.95, 0.4]],
+  agrippe: [0.55, 1.0],
+  /** Then it lets go again, four times (acte1.js › accoup): once on « tube », then on the words that hit, 2 to 3.4 cm each, never a way back up. */
+  crans: [0.44, 0.61, 0.78, 0.94],
 };
 export function ouverture(D) {
   let t = 0; for (const [to, v, ease] of OUVERTURE.descente) { D.st(t, to - t, { descente: v }, ease); t = to; }
