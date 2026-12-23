@@ -210,6 +210,14 @@
       "voir": "La vitre du poêle se couvre de buée blanche, le blanc remplit l'image et devient la nappe de brouillard ; l'avion la perce droit sur nous : dernière image = première image."
     }
   ],
+  "courte": {
+    "segments": [
+      { "from": "accroche", "to": "promesse:mètres$" },
+      { "from": "promesse:un#2", "to": "promesse$" },
+      { "from": "ouvre", "to": "principe$" },
+      { "from": "zero", "to": "comment:protègent$" }
+    ]
+  },
   "cues": {
     "choc": "accroche:piste",
     "tobench": "ouvre:on-0.14",

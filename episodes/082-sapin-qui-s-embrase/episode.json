@@ -211,6 +211,13 @@
     ],
     "until": 3.25
   },
+  "courte": {
+    "segments": [
+      { "from": "accroche", "to": "promesse$" },
+      { "from": "ouvre", "to": "principe$" },
+      { "from": "zero:un", "to": "chute$" }
+    ]
+  },
   "cues": {
     "choc": "accroche:feu",
     "tobench": "ouvre-0.2",

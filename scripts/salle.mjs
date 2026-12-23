@@ -5,6 +5,7 @@
 import fs from "node:fs";
 import { resolveEpisode, loadEpisode, schedule } from "./lib/episode.mjs";
 import { ecriture, mesures } from "./lib/ecriture.mjs";
+import { courtePlan } from "./lib/courte.mjs";
 import { planVoice, estimateVoice } from "./voice.mjs";
 import { devisSons, ligneSons } from "./sons.mjs";
 import { logFile, verbose } from "./lib/log.mjs";
@@ -50,6 +51,10 @@ async function dossier(arg) {
     r.warnings = [`contrôles d'écriture indisponibles : ${err.message}`];
   }
 
+  try {
+    r.courte = courtePlan(ep, sched);
+  } catch {} // the reason is already among the warnings
+
   // the sound quote (12/11): the film's own sounds to make, plus its reserve — in the same message as the voice
   try {
     const d = devisSons(ep);
@@ -85,6 +90,7 @@ function lines(r, detail) {
   out.push(`    « ${r.hook} »`);
   const choc = r.choc ? `mot-choc « ${r.choc.word} »${r.choc.t != null ? ` à ${fr(r.choc.t, 2)} s${r.estimated ? " (estimé)" : ""}` : ""}` : "pas de mot-choc déclaré";
   out.push(`    mots dits : film ${r.words.film} · accroche ${r.words.accroche} · scène ${r.words.scene ?? "—"} · ${choc}`);
+  if (r.courte) out.push(`    courte (TikTok, Shorts) : ${fr(r.courte.duration, 1)} s · « on l'ouvre » à ${fr(r.courte.ouvre ?? 0, 1)} s · réponse à ${fr(r.courte.reponse ?? 0, 1)} s · ${r.courte.issues.length ? `⚠ ${r.courte.issues.join(" · ")}` : "✓"}`);
   if (r.voice) {
     if (r.voice.estimate > 0) out.push(`    voix : À enregistrer : ${r.voice.what} ≈ ${fr(r.voice.estimate)} crédits ElevenLabs (avec l'accord de Merwan : --budget ${Math.ceil(r.voice.estimate / 50) * 50})`);
     else out.push(`    voix : rien à enregistrer (déjà sur le disque)${r.voice.fresh != null ? ` · une prise neuve coûterait ≈ ${fr(r.voice.fresh)} crédits` : ""}`);

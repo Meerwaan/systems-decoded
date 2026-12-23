@@ -3,6 +3,7 @@
 // against docs/recette-promo.md. Warnings only: nothing is blocked, nothing is written.
 import fs from "node:fs";
 import { plainText, core, directions } from "./episode.mjs";
+import { courtePlan, printCourte } from "./courte.mjs";
 
 const words = (s) => s.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w));
 const norm = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").replace(/[’`]/g, "'").toLowerCase();
@@ -36,7 +37,10 @@ export function ecriture(ep, sched) {
   if (!sched.estimated && sched.duration < 60) warn(`${sched.duration.toFixed(1)} s de voix : jamais sous 60 s`);
   // 070 obus (14/12): 16 % still there at the end of the chute (71 s), 2 % ten seconds later: after the chute, 12 s at most to the last frame
   { const ch = sched.beats.find((b) => b.id === "chute"); if (!sched.estimated && ch && sched.duration - ch.end > 12.5) warn(`${(sched.duration - ch.end).toFixed(1)} s après la chute : 12 au plus (commentaire ≈ 5, like ≈ 2, abonnement ≈ 4, boucle ≈ 1) — sur le 070, la moitié de ceux qui restaient part entre 70 et 80 s`); }
-  if (hookWords < 26 || hookWords > 32) warn(`accroche (${hook.map((b) => b.id).join(" + ")}) : ${hookWords} mots — 26 à 32, finis avant 10 s`);
+  // since 23/12 (two outputs): « on l'ouvre » is said before 9 s in the short cut, so a tighter hook is right (084: 24 words → 8.5 s)
+  const least = ep.courte ? 20 : 26;
+  if (hookWords < least || hookWords > 32) warn(`accroche (${hook.map((b) => b.id).join(" + ")}) : ${hookWords} mots — ${least} à 32, finis avant 10 s`);
+  for (const m of courteChecks(ep, sched)) warn(m);
   const hookEnd = sched.beats.find((b) => b.id === hook.at(-1)?.id)?.end;
   if (!sched.estimated && hookEnd > 10.5) warn(`l'accroche finit à ${hookEnd.toFixed(1)} s : A·B·C avant 10 s`);
   const scene = beat("scene");
@@ -208,6 +212,20 @@ export function ecriture(ep, sched) {
   }
   if ((/^B\d/.test(ep.id) || Number(ep.id) >= 43)) for (const m of sonsDuSujet(ep)) warn(m);
   return out;
+}
+
+/** 23/12: one film, one voice, one render, two outputs — the short one (TikTok, Shorts) is a list of passages (docs/recette-script.md § 6 bis). */
+export function courteChecks(ep, sched) {
+  if (!/^\d{3}$/.test(String(ep.id)) || Number(ep.id) < 81 || ep.id === "090") return []; // 090: outside the plan
+  if (!ep.courte?.segments?.length) return ["pas de version courte : `courte.segments` dans episode.json (docs/recette-script.md § 6 bis)"];
+  try {
+    const out = courtePlan(ep, sched).issues.map((m) => `courte : ${m}`);
+    const choc = sched.cues?.choc;
+    if (Number(ep.id) >= 86 && !sched.estimated && choc > 2.05) out.push(`courte : le mot-choc à ${choc.toFixed(1)} s — l'accident se dit et se voit avant 2 s`);
+    return out;
+  } catch (err) {
+    return [`courte : ${err.message}`];
+  }
 }
 
 /** 12/11 (« si on met un ding sur un coup de pistolet, ça marche pas ») : the film lists the real objects its picture shows,
@@ -1003,6 +1021,10 @@ export function printEcriture(ep, sched) {
   if (long) printLongMap(ep, sched);
   const out = ecriture(ep, sched);
   if (!out) return;
+  try {
+    const plan = courtePlan(ep, sched);
+    if (plan) printCourte({ ...plan, issues: [] }); // its warnings are in the list below
+  } catch {}
   const recipe = long ? "docs/recette-long.md" : /^HS\d{2}$/.test(String(ep.id)) ? "docs/recette-promo.md" : /^CR\d{2}$/.test(String(ep.id)) ? "docs/recette-compte-a-rebours.md" : "docs/recette-script.md";
   if (!out.length) console.log(`  Écriture : rien à signaler (${recipe})\n`);
   else console.log(`  Écriture (${recipe}) — ${out.length} avertissement${out.length > 1 ? "s" : ""} :\n${out.map((m) => `    · ${m}`).join("\n")}\n`);

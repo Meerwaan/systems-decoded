@@ -203,6 +203,13 @@
     }
   ],
   "hookTitle": ["Voiture *volée*", "clé chez toi"],
+  "courte": {
+    "segments": [
+      { "from": "accroche", "to": "promesse$" },
+      { "from": "ouvre", "to": "principe$" },
+      { "from": "zero:l'appel", "to": "comment:rue$" }
+    ]
+  },
   "cues": {
     "choc": "accroche:sans",
     "tobench": "ouvre:on-0.14",

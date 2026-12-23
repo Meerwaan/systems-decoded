@@ -204,6 +204,14 @@
     "Radar tourelle",
     "flashé : *135 €*"
   ],
+  "courte": {
+    "segments": [
+      { "from": "accroche", "to": "promesse$" },
+      { "from": "ouvre", "to": "principe$" },
+      { "from": "zero:vous", "to": "reponse:si$" },
+      { "from": "chute", "to": "chute$" }
+    ]
+  },
   "cues": {
     "choc": "accroche:flasher",
     "tobench": "ouvre-0.2",

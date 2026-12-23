@@ -78,7 +78,7 @@ export function loudness(file, filters = "") {
 export const VOICE = { lufs: -23, peak: -9.5 };
 const voiceBody = (pre) => `volume=${pre.toFixed(2)}dB,highpass=f=70,acompressor=threshold=-21dB:ratio=2.5:attack=4:release=140:knee=5`;
 // `latency`: the limiter looks a few ms ahead; it gives them back, so nothing shifts against the picture
-const ceiling = (db) => `alimiter=limit=${lin(db)}:attack=3:release=70:level=false:latency=true`;
+export const ceiling = (db) => `alimiter=limit=${lin(db)}:attack=3:release=70:level=false:latency=true`;
 
 /**
  * Master one voice recording to a lossless file. Returns { i, tp, lra, pre, post }, or null without ffmpeg.

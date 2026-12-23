@@ -37,7 +37,7 @@
   },
   "post": {
     "keyword": "Poêle à granulés",
-    "caption": "Poêle à granulés, ou poêle à pellets : la réserve de bois est dans le même meuble que le feu, et un passage les relie. Ce qui se joue dedans quand le courant saute en pleine nuit. Poêle allumé, tu dors… ou tu l'éteins ?",
+    "caption": "Poêle à granulés, ou poêle à pellets : la réserve de bois est dans le même meuble que le feu, et un passage les relie. Ce qui se joue dedans quand le courant saute en pleine nuit… et pourquoi l'entretien annuel compte. Poêle allumé, tu dors… ou tu l'éteins ?",
     "hashtags": [
       "#poeleagranules",
       "#granules",
@@ -101,15 +101,15 @@
     {
       "id": "promesse",
       "hold": 0.3,
-      "text": "Un passage +ouvert+ relie les deux, c'est voulu. Qu'est-ce qui empêche la flamme d'y *remonter* ?",
-      "vo": "[firm, matter-of-fact] Un passage ouvert relie les deux, c'est voulu. [short pause] Qu'est-ce qui empêche la flamme d'y remonter ?",
-      "voir": "La caméra glisse le long du flanc aux rayons X, du tas de granulés au feu : un conduit incliné s'éclaire entre les deux. Sur « remonter », la flamme se dresse et lèche vers la bouche du conduit, sans y entrer. On ne montre pas encore l'écart en gros plan."
+      "text": "Un passage +ouvert+ les relie. Qui *retient* la flamme ?",
+      "vo": "[firm, matter-of-fact] Un passage ouvert les relie. [short pause] Qui retient la flamme ?",
+      "voir": "La caméra glisse le long du flanc aux rayons X, du tas de granulés au feu : un conduit incliné s'éclaire entre les deux. Sur « retient », la flamme se dresse et lèche vers la bouche du conduit, sans y entrer. On ne montre pas encore l'écart en gros plan."
     },
     {
       "id": "scene",
       "hold": 0.3,
-      "text": "[3|Trois] heures du matin, tu +dors+. Ton poêle à granulés s'arrête. Pas ses *braises*.",
-      "vo": "[tense] Trois heures du matin, tu dors. Ton poêle à granulés s'arrête. Pas ses braises.",
+      "text": "[3|Trois] heures du matin, tu +dors+. Dans ton poêle à granulés, le ventilateur s'arrête. Pas les *braises*.",
+      "vo": "[tense] Trois heures du matin, tu dors. Dans ton poêle à granulés, le ventilateur s'arrête. Pas les braises.",
       "voir": "Même salon, même coupure, le chrono se cale sur 03:00:00. Il ne reste que la lueur orange du poêle sur le dormeur, qui n'a pas bougé. On avance vers la vitre : les pales du ventilateur s'arrêtent, les braises rougeoient, le réservoir plein se devine juste derrière."
     },
     {
@@ -157,16 +157,16 @@
     {
       "id": "zero",
       "hold": 0.2,
-      "text": "*Zéro*. La vis se fige. Plus un granulé ne tombe.",
-      "vo": "[firm, matter-of-fact] Zéro. La vis se fige. Plus un granulé ne tombe.",
+      "text": "*Zéro*. Sans courant, la vis se *fige*. Plus un granulé ne tombe.",
+      "vo": "[firm, matter-of-fact] Zéro. Sans courant, la vis se fige. Plus un granulé ne tombe.",
       "voir": "Coupe du poêle dans le noir, chrono à 03:00:00 : le filet de la vis s'arrête net, un granulé reste en équilibre au bord ; le dernier parti touche le creuset. L'écart, vide, est au centre du cadre."
     },
     {
       "id": "reponse",
       "hold": 0.3,
-      "text": "Le ventilateur s'arrête. La flamme mange ce qui lui reste. Elle a *faim*… elle +s'éteint+.",
-      "vo": "[tense] Le ventilateur s'arrête. La flamme mange ce qui lui reste. Elle a faim... elle s'éteint.",
-      "voir": "CLIMAX, un seul cadre en grand : en haut la réserve pleine et immobile, au milieu le vide, en bas le feu. Les pales du ventilateur ralentissent, les derniers granulés se creusent et s'affaissent, la flamme baisse, se dresse une dernière fois vers la vis sans l'atteindre, retombe ; un filet de fumée, les braises passent de l'orange au gris. Le granulé du bord n'a pas bougé."
+      "text": "La flamme mange ce qui lui reste. Elle a *faim*… elle +s'éteint+.",
+      "vo": "[tense] La flamme mange ce qui lui reste. Elle a faim... elle s'éteint.",
+      "voir": "CLIMAX, un seul cadre en grand : en haut la réserve pleine et immobile, au milieu le vide, en bas le feu. Les derniers granulés se creusent et s'affaissent, la flamme baisse, se dresse une dernière fois vers la vis sans l'atteindre, retombe ; un filet de fumée, les braises passent de l'orange au gris. Le granulé du bord n'a pas bougé."
     },
     {
       "id": "chute",
@@ -208,6 +208,13 @@
       "voir": "Retour dans le salon encore éclairé, au ras du parquet, une seconde avant la coupure : la première lampe s'éteint, dernière image identique à la première. (Boucle provisoire : à raccorder à l'annonce du 087.)"
     }
   ],
+  "courte": {
+    "segments": [
+      { "from": "accroche", "to": "promesse$" },
+      { "from": "ouvre", "to": "principe$" },
+      { "from": "zero:sans", "to": "chute$" }
+    ]
+  },
   "cues": {
     "choc": "accroche:saute",
     "tobench": "ouvre:on-0.14",
@@ -237,7 +244,7 @@
     },
     {
       "id": "086-ventilateur-ralentit",
-      "image": "le ventilateur des fumées privé de courant ralentit jusqu'au silence (scène « s'arrête », réponse « ralentit »)",
+      "image": "le ventilateur des fumées privé de courant ralentit jusqu'au silence (scène « s'arrête »)",
       "duree": 4,
       "prompt": "Small household stove exhaust fan losing power: soft low airflow hum slowing down smoothly to silence over three seconds, light bearing whisper at the end, one metre away, night interior, no whine, isolated, no music"
     }

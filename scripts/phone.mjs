@@ -14,8 +14,9 @@ import { tool } from "./lib/ffmpeg.mjs";
 const LIMIT = 30 * 1024 * 1024; // what one file may weigh on its way to the phone
 const TARGET = 29.2 * 1024 * 1024; // room for the container, and for a rate control that overshoots a little
 
-export function phone(dir) {
-  const name = path.basename(dir);
+/** `suffix`: another cut of the same film (« -tiktok », the short version). */
+export function phone(dir, { suffix = "" } = {}) {
+  const name = path.basename(dir) + suffix;
   const src = path.join(ROOT, "renders", `${name}.mp4`);
   const out = path.join(ROOT, "renders", `${name}-iphone.mp4`);
   if (!fs.existsSync(src)) throw new Error(`Rendu introuvable : ${src} (npm run render -- ${name.slice(0, 3)})`);

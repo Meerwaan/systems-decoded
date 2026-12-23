@@ -133,7 +133,7 @@ const HELP = `
   npm run cover   -- <ep> [--alt 2|3]   (un long : renders/<ep>-miniature[-2|-3].png, depuis thumb, thumb2, thumb3)
   npm run cover   -- <ep>                        couverture de grille (PNG 1080×1920 dans renders/)
   npm run phone   -- <ep>                        copie du film sous 30 Mio (renders/<ep>-iphone.mp4) : ce que l'app Claude peut envoyer au téléphone hors du Wi-Fi
-  npm run coupe   -- <ep> [--apres comment] [--marge 0.6]   version TikTok : le film arrêté sur la question du commentaire (renders/<ep>-tiktok.mp4)
+  npm run coupe   -- <ep> [--plan] [--out f.mp4]   version courte (TikTok, Shorts) : les passages de « courte » (episode.json) → renders/<ep>-tiktok.mp4 ; --plan : le calcul seul. Sans ce champ : le film arrêté sur la question du commentaire
   npm run brand                                  exporte la photo de profil (brand/avatar.svg → .png)
   npm run chrono  -- <ep> <étape> | stop | agent <nom> --jetons N | jauge --session N --hebdo N   le chronomètre de la fabrication
   npm run metrics [-- <ep>]                      ce que coûte un dossier (temps, jetons, calcul) et ce qu'il rapporte (audience)
@@ -347,7 +347,9 @@ try {
       const opts = {};
       if (flags.apres) opts.apres = String(flags.apres);
       if (flags.marge != null) opts.marge = Number(flags.marge);
-      coupe(resolveEpisode(args[0]), opts);
+      if (flags.plan) opts.plan = true;
+      if (flags.out) opts.out = String(flags.out);
+      await coupe(resolveEpisode(args[0]), opts);
       break;
     }
     case "reel-essai": {
