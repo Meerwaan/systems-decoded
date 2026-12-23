@@ -773,3 +773,115 @@ body.is-locked .toast { bottom: calc(16px + env(safe-area-inset-bottom)); }
 .essai__pick .chip .i { width: 12px; height: 12px; color: var(--veille); }
 .essai__pick .chip.is-done { color: var(--ink-4); }
 .essai__pick .chip.is-on { color: var(--ink); background: var(--l2); border-color: var(--ink-3); }
+
+/* ================================================================== plusieurs formats (18/12)
+   Le dossier de 20 h et l'« On l'ouvre » de 22 h sortent le même soir : la page dit l'heure et le format
+   de chaque film, groupe la file jour par jour, compte le stock de chaque format, filtre Films par format. */
+
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* Publier, sur l'iPhone : ce soir, heure par heure — une ligne par sortie, le film montré en surbrillance */
+.tonight { margin: -6px 0 18px; }
+.tonight__h { font: 600 13px/1 var(--display); text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink-3); padding: 0 4px 9px; }
+.tonight__row { display: grid; border-radius: var(--r-lg); background: var(--l1); border: 0.5px solid var(--hair); overflow: hidden; }
+.tn { position: relative; display: grid; grid-template-columns: 50px minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 12px; row-gap: 3px; align-items: center; min-height: 58px; padding: 9px 14px; text-align: left; transition: background 0.15s; }
+.tn + .tn::before { content: ""; position: absolute; top: 0; left: 14px; right: 0; height: 0.5px; background: var(--hair); }
+.tn:hover { background: var(--l2); }
+.tn__h { grid-column: 1; grid-row: 1 / span 2; font: 800 24px/0.95 var(--display); color: var(--ink); }
+.tn__h.is-late { font-size: 13px; line-height: 1.2; letter-spacing: 0.04em; text-transform: uppercase; color: var(--signal); }
+.tn__k { grid-column: 2; grid-row: 1; font: 500 10.5px/1.25 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tn__t { grid-column: 2; grid-row: 2; font: 800 17px/1.05 var(--display); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tn .dots { grid-column: 3; grid-row: 1 / span 2; }
+.tn.is-current { background: var(--l3); }
+.tn.is-current::after { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 0 3px 3px 0; background: var(--veille); }
+.tn.is-done .tn__h, .tn.is-done .tn__t { color: var(--ink-3); }
+@media (min-width: 1024px) { .tonight { display: none; } }
+
+/* la file, jour par jour */
+.dgroup + .dgroup { margin-top: 14px; }
+.dgroup__h { font: 500 10.5px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); padding: 0 4px 8px; }
+.dgroup__h.is-late { color: var(--signal); }
+
+/* Calendrier : le stock de chaque format, et ses soirs sans film */
+.stock { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: -4px 0 20px; }
+.stk { display: grid; gap: 6px; align-content: start; padding: 12px 14px 13px; border-radius: var(--r); background: var(--l1); border: 0.5px solid var(--hair); text-align: left; transition: background 0.15s, border-color 0.15s; }
+.stk:hover { background: var(--l2); border-color: var(--hair-2); }
+.stk__k { font: 500 10.5px/1.2 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+.stk__n { font: 600 15px/1 var(--display); text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-2); }
+.stk__n b { font: 800 36px/0.85 var(--display); margin-right: 5px; color: var(--signal); }
+.stk.is-ok .stk__n b { color: var(--veille); }
+.stk__m { font-size: 12.5px; line-height: 1.35; color: var(--ink-3); }
+@media (min-width: 900px) { .stock { grid-template-columns: repeat(auto-fill, minmax(240px, 300px)); } }
+.day__soft { padding: 2px 4px; font: 500 11px/1.3 var(--mono); letter-spacing: 0.03em; color: var(--ink-4); }
+.cell7__miss { margin-top: auto; padding: 5px 2px 0; border-top: 0.5px dashed var(--hair-2); font: 500 9.5px/1.25 var(--mono); letter-spacing: 0.03em; text-transform: uppercase; color: var(--ink-4); }
+
+/* Films : le format, sous l'état */
+.segs--fmt { grid-column: 1 / -1; }
+.seg--fmt { height: 30px; padding: 0 12px; font-size: 13px; background: transparent; color: var(--ink-3); }
+.seg--fmt[aria-pressed="true"] { background: var(--l3); color: var(--ink); border-color: var(--ink-4); }
+.seg--fmt[aria-pressed="true"] b { color: var(--ink-3); }
+
+/* Chiffres : par format, et le pari de l'« On l'ouvre » */
+.fmts { display: grid; border-radius: var(--r-lg); background: var(--l1); border: 0.5px solid var(--hair); overflow: hidden; }
+.fmt { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name n" "best best"; gap: 8px 14px; padding: 14px 16px; text-align: left; transition: background 0.15s; }
+.fmt + .fmt { border-top: 0.5px solid var(--hair); }
+.fmt:hover { background: var(--l2); }
+.fmt__name { grid-area: name; display: grid; gap: 6px; font: 800 21px/1 var(--display); text-transform: uppercase; }
+.fmt__n { grid-area: n; display: grid; gap: 6px; justify-items: end; font: 800 26px/0.9 var(--display); }
+.fmt__name small, .fmt__n small { font: 400 12.5px/1.2 var(--text); text-transform: none; color: var(--ink-3); }
+.fmt__n .dash { color: var(--ink-4); }
+.fmt__best { grid-area: best; display: flex; gap: 8px; align-items: baseline; min-width: 0; }
+.fmt__bt { font-size: 13.5px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (min-width: 900px) {
+  .fmt { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.8fr) minmax(0, 1.5fr); grid-template-areas: "name n best"; align-items: center; padding: 14px 20px; }
+  .fmt__n { justify-items: start; }
+  .fmt__best { display: grid; gap: 5px; }
+}
+.pari { margin-top: 16px; }
+.pari__h { padding: 0 4px 10px; font-size: 13.5px; line-height: 1.5; color: var(--ink-3); }
+.pari__h b { color: var(--ink-2); font-weight: 600; }
+.pair .item__end { gap: 12px; }
+.pair__n { display: grid; gap: 3px; justify-items: end; font: 800 20px/1 var(--display); color: var(--ink); }
+.pair__n small { font: 400 11.5px/1.2 var(--text); color: var(--ink-3); }
+.dgroup .item__body .kicker { letter-spacing: 0.05em; }
+.fmtsec { margin: 30px 0; }
+
+/* ---------------------------------------------------------------- programmer d'avance (18/12) */
+/* Merwan : « j'arrive pas à être régulier ». Un film programmé sur la plateforme part à l'heure sans lui :
+   la page donne l'heure à taper, garde la case « Programmé » et dit jusqu'où les soirs tiennent. */
+.dots i.is-sched { border-color: var(--veille); background: radial-gradient(circle, var(--veille) 0 1.4px, transparent 1.9px); }
+.k-sched { border: 1.5px solid var(--veille); background: radial-gradient(circle, var(--veille) 0 1.6px, transparent 2.2px); }
+.ev--sched { background: transparent; border-color: var(--veille-3); }
+.ev--sched .ev__t { color: var(--ink); }
+.pp.is-sched { background: var(--l2); border-color: var(--veille-3); color: var(--veille); }
+.pp.is-sched i { border: 0; color: var(--veille); }
+.pp.is-sched i .i { width: 15px; height: 15px; stroke-width: 2.2; opacity: 1; }
+.plat.is-sched .plat__check { background: transparent; color: var(--veille); }
+.plat.is-sched .plat__check .i { width: 18px; height: 18px; stroke-width: 2.2; }
+
+.sched { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; margin: 2px 0 14px; padding: 10px 10px 10px 14px; border-radius: var(--r); background: var(--l2); border: 0.5px dashed var(--hair-2); font-size: 13px; line-height: 1.45; color: var(--ink-3); }
+.sched > .i { width: 18px; height: 18px; color: var(--veille); }
+.sched b { color: var(--ink-2); font-weight: 600; }
+.sched .sched__at { font: 500 12.5px/1 var(--mono); color: var(--ink); white-space: nowrap; letter-spacing: 0.02em; }
+.sched .btn { min-height: 38px; padding: 0 16px; font-size: 14px; }
+.sched.is-later { grid-template-columns: auto minmax(0, 1fr); border-style: solid; border-color: var(--hair); background: transparent; }
+.sched.is-later > .i { color: var(--ink-4); }
+@media (max-width: 639px) {
+  .sched { grid-template-columns: auto minmax(0, 1fr); }
+  .sched .btn { grid-column: 1 / -1; }
+}
+
+.schedall { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; margin-top: 14px; padding: 12px 12px 12px 16px; border-radius: var(--r-lg); border: 0.5px dashed var(--veille-3); }
+.schedall .hint { margin: 0; flex: 1 1 220px; }
+.schedall .hint b { color: var(--ink); font-weight: 600; }
+.schedall .btn { flex: none; }
+
+.prog { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; margin: 0 0 18px; padding: 11px 14px; border-radius: var(--r-lg); background: var(--l1); border: 0.5px solid var(--hair); font-size: 13.5px; line-height: 1.45; color: var(--ink-3); }
+.prog > .i { width: 18px; height: 18px; margin-top: 1px; color: var(--ink-3); }
+.prog b { color: var(--ink); font-weight: 600; }
+.prog.is-ok { border-color: var(--veille-3); background: linear-gradient(180deg, var(--veille-2), transparent 160%), var(--l1); }
+.prog.is-ok > .i { color: var(--veille); }
+.pubdesk__list .prog { margin-bottom: 20px; }
+
+.stk__p { display: flex; align-items: center; gap: 6px; font-size: 12.5px; line-height: 1.35; color: var(--veille); }
+.stk__p .i { width: 13px; height: 13px; flex: none; }

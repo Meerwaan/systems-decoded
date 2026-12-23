@@ -5,6 +5,9 @@
 //   Chiffres    les trois comptes en direct (lus par le PC) et ce que font les films
 //   Films       tous les dossiers, cherchables, triables, avec leurs vues
 // Toucher un film, où qu'il soit, ouvre sa fiche en feuille par-dessus l'onglet : on ne perd jamais sa place.
+// Plusieurs formats sortent le même soir (le dossier de 20 h, l'« On l'ouvre » de 22 h…) : chacun est une ligne de
+// FORMATS, qui dit son nom, son heure, ses jours et ce qu'on lui rappelle au moment de poster. Un format de plus =
+// une ligne ici (et son nom public dans kit/series.json).
 // Le PC dit ce qui est sur le disque (/api/dossiers) et ce que disent les comptes (/api/comptes) ; une
 // case cochée (/api/publication/<dossier>) ou une date fixée (/api/calendrier/<dossier>) repart vers lui,
 // pour que l'iPhone et le PC disent la même chose.
@@ -22,10 +25,56 @@
   const HOUR = 20; // l'heure fixe de sortie (docs/plan-scale-novembre.md)
   const LONG_DAYS = [2, 4, 6]; // mardi, jeudi, samedi : les longs (docs/plan-rush-youtube.md)
   const CR_DAYS = [3, 0]; // mercredi, dimanche : les Comptes à rebours, en plus du court (règle du 05/11)
-  const CR_HOUR = 22; // deux heures après le court (docs/scale/1M-30j/plan.md, 18/11 : rien avant 19 h, jamais deux sorties TikTok à moins de deux heures)
   const EARLIEST = 19; // avant 19 h, médiane 2,1 k vues contre 18 k après (diagnostic du 18/11)
   const LATEST = 23; // les films qui ont percé sont sortis entre 19 h et 23 h
-  const hourOf = (d) => (/^CR[0-9]/.test(d.id) ? CR_HOUR : HOUR);
+  // le second créneau du soir, deux heures après le court (docs/scale/1M-30j/plan.md, 18/11 : rien avant 19 h, jamais deux
+  // sorties TikTok à moins de deux heures) : un Compte à rebours le mercredi et le dimanche, sinon un « On l'ouvre » (18/12)
+  const LATE_HOUR = 22;
+
+  // Les formats, dans l'ordre où le bureau les reconnaît (CR avant C). `slot` dit comment le calendrier les place :
+  //   short   un par jour à 20 h (le dossier, le film boutique)
+  //   late    le second créneau, 22 h : un par soir, le Compte à rebours d'abord ses jours, sinon l'« On l'ouvre »
+  //   long    YouTube, mardi, jeudi, samedi
+  //   promo   le jour de son long
+  // `daily` : un film par jour attendu, le calendrier compte son stock et ses jours vides.
+  // `tiktok`, `instagram`, `youtube` : ce qu'on rappelle au moment de poster sur cette plateforme.
+  const FORMATS = [
+    {
+      id: "eclate",
+      label: "On l'ouvre",
+      plural: "On l'ouvre",
+      fromSeries: true, // son nom public n'existe qu'à un endroit : kit/series.json → eclate.tag (le PC le donne)
+      test: (id) => /^E\d/.test(id),
+      slot: "late",
+      hour: LATE_HOUR,
+      daily: true,
+      tiktok: ["Couverture", "Son tendance très bas", "Contenu généré par l'IA", "Importer en HD", "Playlist « {nom} »"],
+      instagram: ["Même couverture que TikTok. Un son tendance ", { b: "très bas" }, " : la voix et les déclics du film restent devant."],
+      youtube: ["Playlist « {nom} »"],
+    },
+    { id: "compte-a-rebours", label: "Compte à rebours", plural: "Comptes à rebours", test: (id) => /^CR\d/.test(id), slot: "late", hour: LATE_HOUR, days: CR_DAYS },
+    { id: "hors-serie", label: "Hors-série", plural: "Hors-séries", test: (id) => /^HS\d/.test(id), slot: "promo", hour: HOUR },
+    { id: "boutique", label: "Boutique", plural: "Boutique", test: (id) => /^B\d/.test(id), slot: "short", hour: HOUR },
+    { id: "compilation", label: "Compilation", plural: "Compilations", test: (id) => /^C\d/.test(id), slot: "long", hour: HOUR },
+    { id: "long", label: "Vidéo longue", plural: "Longs", test: (id, d) => Boolean(d && d.long), slot: "long", hour: HOUR },
+    { id: "dossier", label: "Dossier", plural: "Dossiers", test: () => true, slot: "short", hour: HOUR, daily: true },
+  ];
+  const FORMAT_BY_ID = Object.fromEntries(FORMATS.map((f) => [f.id, f]));
+  const DEFAULT_STEPS = {
+    tiktok: ["Couverture", "Contenu généré par l'IA", "Importer en HD"],
+    instagram: ["Même couverture que TikTok. Pense à la story ", { b: "« ce soir sur TikTok »" }, "."],
+  };
+  /** Le format d'un film : celui que le PC lit dans son dossier, sinon celui que dit son identifiant. */
+  function formatOf(d) {
+    if (!d) return FORMAT_BY_ID.dossier;
+    if (d._format) return d._format;
+    const said = d.serie && FORMAT_BY_ID[d.serie];
+    const f = said || FORMATS.find((x) => x.test(String(d.id || ""), d)) || FORMAT_BY_ID.dossier;
+    Object.defineProperty(d, "_format", { value: f, enumerable: false });
+    return f;
+  }
+  const isEssaiId = (d) => /^[A-Z]+9\d\b/.test(d.id); // CR90, E90… : un essai, il n'a de jour que si on lui en donne un
+  const hourOf = (d) => formatOf(d).hour || HOUR;
   const MEM_KEY = "sd.bureau.v2";
   const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const WIDE = window.matchMedia("(min-width: 900px)");
@@ -65,6 +114,7 @@
     right: '<path d="M9 6l6 6-6 6"/>',
     copy: '<rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7.5a2 2 0 002 2h2.5"/>',
     check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
     x: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
     ext: '<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4.5a1.5 1.5 0 01-1.5 1.5h-11A1.5 1.5 0 014 18.5v-11A1.5 1.5 0 015.5 6H10"/>',
     search: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
@@ -266,7 +316,8 @@
     sheet: null, // le dossier ouvert en feuille
     pick: null, // sur le PC : le film choisi dans la file de « Publier »
     open: new Set(), // plateformes publiées qu'on a rouvertes : "dir:platform"
-    filter: mem.get("filter", "all"),
+    filter: mem.get("filter", "all") === "long" ? "all" : mem.get("filter", "all"), // « Longs » est passé dans les formats
+    format: mem.get("filter", "all") === "long" ? "long" : mem.get("format", "all"),
     query: "",
     sort: mem.get("sort2", { key: "auto", dir: 1 }),
     month: null,
@@ -297,9 +348,60 @@
   const waiting = (d) => platformsOf(d).filter((p) => !isOn(d, p.id));
   const onlineSomewhere = (d) => platformsOf(d).some((p) => isOn(d, p.id));
   const fullyOnline = (d) => waiting(d).length === 0;
-  const kindOf = (d) => (/^HS\d/.test(d.id) ? "Hors-série" : /^CR\d/.test(d.id) ? "Compte à rebours" : /^C\d/.test(d.id) ? "Compilation" : d.long ? "Vidéo longue" : "Dossier");
+  // « Programmé » : une plateforme dont la date de sortie est encore à venir. Le PC garde l'heure qu'on a programmée
+  // sur TikTok Studio, Instagram ou YouTube Studio ; passée, elle se lit « en ligne ». isOn dit « fait » (en ligne ou programmé).
+  /** Maintenant, comme le PC écrit ses dates : heure locale, à la minute ("2026-12-19T20:00"). */
+  const nowStamp = () => `${key(new Date())}T${hhmm(new Date())}`;
+  const schedAt = (d, p) => {
+    const v = postedOn(d)[p];
+    return typeof v === "string" && v.length > 10 && v > nowStamp() ? v : null;
+  };
+  const isLive = (d, p) => isOn(d, p) && !schedAt(d, p);
+  const liveSomewhere = (d) => platformsOf(d).some((p) => isLive(d, p.id));
+  const schedSomewhere = (d) => platformsOf(d).some((p) => schedAt(d, p.id));
+  const firstSched = (d) => platformsOf(d).map((p) => schedAt(d, p.id)).filter(Boolean).sort()[0] || null;
+  /** « vendredi à 20:00 » d'une heure programmée. */
+  const schedLabel = (at) => `${relDay(at.slice(0, 10))} à ${at.slice(11, 16)}`;
+  /** « 19/12/2026 · 20:00 » : comme on la tape dans TikTok Studio, Instagram ou YouTube Studio. */
+  const schedTyped = (at) => `${at.slice(8, 10)}/${at.slice(5, 7)}/${at.slice(0, 4)} · ${at.slice(11, 16)}`;
+  /** Le PC sait garder un « programmé » (un ancien serveur prendrait l'heure pour celle d'une mise en ligne). */
+  const canSchedule = () => Boolean(state.data && state.data.caps && state.data.caps.schedule);
+  // Jusqu'où chaque plateforme programme d'avance : TikTok Studio 10 jours, Instagram 75 ; YouTube, pas de limite connue.
+  const AHEAD = { tiktok: 10, instagram: 75 };
+  const HOW_TO = {
+    tiktok: ["sur le PC, dans ", { b: "TikTok Studio" }],
+    instagram: ["dans l'appli, ", { b: "Paramètres avancés" }],
+    youtube: ["dans ", { b: "YouTube Studio" }, ", Visibilité"],
+  };
+  /** L'heure où programmer un film : son jour au calendrier, à l'heure de son format ; rien si elle est passée ou à moins de 15 min (le minimum de TikTok). */
+  function slotAt(d) {
+    const day = state.cal && state.cal.dayOf.get(d.dir);
+    if (!day || !d.ready) return null;
+    const at = `${day}T${two(hourOf(d))}:00`;
+    const soon = new Date(Date.now() + 15 * 60000);
+    return at > `${key(soon)}T${hhmm(soon)}` ? at : null;
+  }
+  /** Le premier jour où une plateforme accepte de programmer cette heure-là (null : dès maintenant). */
+  function schedFrom(p, at) {
+    const days = AHEAD[p];
+    if (!days) return null;
+    const from = addDays(at.slice(0, 10), -days);
+    return from > today() ? from : null;
+  }
+  /** « Dossiers », « On l'ouvre », « Longs » (avec les compilations) : le nom d'un format dans une liste. */
+  const pluralOf = (f) => (f.id === "long" ? "Longs" : f.plural === f.label ? labelOf(f) : f.plural);
+  /** Le nom d'un format tel que le public le lit : kit/series.json quand le PC le donne (« On l'ouvre »), sinon le nôtre. */
+  function labelOf(f) {
+    const named = f.fromSeries && state.data && state.data.series && state.data.series[f.id];
+    return named && named.tag ? named.tag : f.label;
+  }
+  const kindOf = (d) => labelOf(formatOf(d));
+  /** « 22 h · On l'ouvre E01 » : ce qui sort, à quelle heure, sous quel nom. */
+  const slotLine = (d) => `${hourOf(d)}${SP}h · ${kindOf(d)} ${d.id}`;
+  /** Une phrase avec ses morceaux en gras ({ b: "…" }) et le nom du format ({nom}). */
+  const rich = (parts, f) => parts.map((p) => (typeof p === "string" ? p.replace("{nom}", labelOf(f)) : h("b", { text: p.b.replace("{nom}", labelOf(f)) })));
   const thumbOf = (d) => d.files.thumb || d.files.cover || null;
-  const wipWhy = (d) => (d.voiced ? "rendu manquant" : "voix pas enregistrée");
+  const wipWhy = (d) => (d.voiced ? (d.files.draft ? "brouillon seulement" : "rendu manquant") : "voix pas enregistrée");
   function firstPosted(d) {
     const dates = platformsOf(d)
       .map((p) => postedOn(d)[p.id])
@@ -310,19 +412,23 @@
 
   /* ---------------------------------------------------------------- le calendrier, calculé */
 
-  // Un court par jour ; les longs (L, compilations) le mardi, le jeudi, le samedi ; une promo (HS) le
-  // jour de son long ; un Compte à rebours le mercredi et le dimanche à 22 h, en plus du court. Un numéro
-  // de 90 à 99 (CR90…) est un essai : il n'a de jour que si on lui en donne un.
-  const slotOf = (d) => (/^[A-Z]+9\d\b/.test(d.id) ? "essai" : /^CR\d/.test(d.id) ? "cr" : /^HS\d/.test(d.id) ? "promo" : d.long || /^C\d/.test(d.id) ? "long" : "short");
+  // Un court par jour à 20 h ; à 22 h, un Compte à rebours le mercredi et le dimanche, sinon un « On l'ouvre »
+  // (jamais deux sorties TikTok à moins de deux heures, jamais plus de deux par soir) ; les longs (L, compilations)
+  // le mardi, le jeudi, le samedi ; une promo (HS) le jour de son long. Un numéro de 90 à 99 (CR90, E90…) est un
+  // essai : il n'a de jour que si on lui en donne un.
+  const slotOf = (d) => (isEssaiId(d) ? "essai" : formatOf(d).slot);
+  const onTikTokSlot = (d) => ["short", "late", "promo"].includes(slotOf(d)) && (d.platforms || ["tiktok"]).includes("tiktok");
+  /** Les formats dont on attend un film par jour et qui existent : ceux dont le calendrier compte le stock. */
+  const dailyFormats = () => FORMATS.filter((f) => f.daily && all().some((d) => formatOf(d) === f && !isEssaiId(d))).sort((a, b) => a.hour - b.hour); // dans l'ordre de la soirée
 
   function computeCalendar() {
     const t = today();
     const events = []; // { day, d, status: done|ready|wip, how: posted|fixed|proposed }
-    const taken = { short: new Set(), long: new Set(), cr: new Set() };
+    const taken = { short: new Set(), long: new Set(), late: new Set() };
     const dayOf = new Map();
     const howOf = new Map();
     const push = (day, d, how) => {
-      const status = how === "posted" ? "done" : d.ready ? "ready" : "wip";
+      const status = how === "posted" || how === "scheduled" ? "done" : d.ready ? "ready" : "wip";
       events.push({ day, d, status, how });
       dayOf.set(d.dir, day);
       howOf.set(d.dir, how);
@@ -332,23 +438,26 @@
     const unplaced = [];
     for (const d of all()) {
       const first = firstPosted(d);
-      if (first) push(first, d, "posted");
+      if (first) push(first, d, liveSomewhere(d) ? "posted" : "scheduled");
       else if (onlineSomewhere(d)) continue; // en ligne, jour inconnu (les premiers films)
       else if (d.planned) push(d.planned, d, "fixed");
     }
     const rest = all()
       .filter((d) => !dayOf.has(d.dir) && !onlineSomewhere(d))
       .sort((a, b) => Number(b.ready) - Number(a.ready) || a.id.localeCompare(b.id, "fr", { numeric: true }));
-    const firstFree = (slot) => {
+    const firstFree = (d) => {
+      const slot = slotOf(d);
+      const days = formatOf(d).days || (slot === "long" ? LONG_DAYS : null);
       for (let i = 0, day = t; i < 180; i++, day = addDays(day, 1)) {
-        if (slot === "long" && !LONG_DAYS.includes(parseDay(day).getDay())) continue;
-        if (slot === "cr" && !CR_DAYS.includes(parseDay(day).getDay())) continue;
+        if (days && !days.includes(parseDay(day).getDay())) continue;
         if (!taken[slot].has(day)) return day;
       }
       return null;
     };
-    for (const d of rest.filter((x) => taken[slotOf(x)])) {
-      const day = firstFree(slotOf(d));
+    // les courts d'abord, puis les longs, puis le créneau de 22 h : le Compte à rebours prend ses jours, l'« On l'ouvre » les autres
+    const order = (d) => ({ short: 0, long: 1, late: formatOf(d).days ? 2 : 3 })[slotOf(d)];
+    for (const d of rest.filter((x) => taken[slotOf(x)]).sort((a, b) => order(a) - order(b))) {
+      const day = firstFree(d);
       if (day) push(day, d, "proposed");
       else unplaced.push(d);
     }
@@ -365,25 +474,46 @@
       if (!byDay.has(e.day)) byDay.set(e.day, []);
       byDay.get(e.day).push(e);
     }
-    const rank = (e) => ({ short: 0, cr: 1, long: 2, promo: 3, essai: 4 })[slotOf(e.d)]; // dans l'ordre de la soirée : le court à 20 h, le Compte à rebours à 22 h
+    // dans l'ordre de la soirée : le court à 20 h, puis le créneau de 22 h (Compte à rebours ou « On l'ouvre ») ; les essais à la fin
+    const rank = (e) => (slotOf(e.d) === "essai" ? 999 : hourOf(e.d) * 10 + ({ short: 0, promo: 1, long: 2, late: 3 })[slotOf(e.d)]);
     for (const list of byDay.values()) list.sort((a, b) => rank(a) - rank(b));
     // les jours à venir sans court prêt : ce qu'il ne faut pas découvrir le soir même
-    const gaps = [];
-    for (let i = 0, day = t; i < 35; i++, day = addDays(day, 1)) {
-      const shorts = (byDay.get(day) || []).filter((e) => slotOf(e.d) === "short");
-      if (!shorts.some((e) => e.status !== "wip")) gaps.push(day);
-    }
-    return { events, byDay, dayOf, howOf, unplaced, gaps };
+    // un créneau tenu par un film prêt de son créneau : un soir de Compte à rebours n'attend pas d'« On l'ouvre »
+    const covered = (day, f) => (byDay.get(day) || []).some((e) => e.status !== "wip" && slotOf(e.d) === f.slot);
+    const gapsOf = (f) => {
+      const out = [];
+      for (let i = 0, day = t; i < 35; i++, day = addDays(day, 1)) if (!covered(day, f)) out.push(day);
+      return out;
+    };
+    const gaps = gapsOf(FORMAT_BY_ID.dossier);
+    // le stock de chaque format attendu chaque jour : combien sont prêts, et jusqu'à quel soir ça tient
+    const stock = dailyFormats().map((f) => {
+      const holes = f === FORMAT_BY_ID.dossier ? gaps : gapsOf(f);
+      let until = null;
+      for (let day = t; !holes.includes(day) && day < addDays(t, 35); day = addDays(day, 1)) until = day;
+      const ready = all().filter((d) => formatOf(d) === f && d.ready && !onlineSomewhere(d) && !isEssaiId(d)).length;
+      // tenu sans rien faire : en ligne ou programmé, soir après soir depuis ce soir
+      let held = null;
+      let sched = 0;
+      for (let day = t; day < addDays(t, 76); day = addDays(day, 1)) {
+        const ev = (byDay.get(day) || []).find((e) => e.status === "done" && slotOf(e.d) === f.slot);
+        if (!ev) break;
+        held = day;
+        if (ev.how === "scheduled") sched++;
+      }
+      return { f, ready, until, holes, held: sched ? held : null };
+    });
+    return { events, byDay, dayOf, howOf, unplaced, gaps, stock, covered };
   }
 
   /** La file : ce qui a commencé à sortir d'abord, puis les prêts dans l'ordre du calendrier. */
   function queue() {
     const cal = state.cal;
     const started = all()
-      .filter((d) => d.ready && onlineSomewhere(d) && !fullyOnline(d))
+      .filter((d) => d.ready && liveSomewhere(d) && !fullyOnline(d))
       .sort((a, b) => (firstPosted(a) || "").localeCompare(firstPosted(b) || ""));
     const next = all()
-      .filter((d) => d.ready && !onlineSomewhere(d))
+      .filter((d) => d.ready && !liveSomewhere(d) && !fullyOnline(d))
       .sort((a, b) => (cal.dayOf.get(a.dir) || "9999").localeCompare(cal.dayOf.get(b.dir) || "9999") || hourOf(a) - hourOf(b) || a.id.localeCompare(b.id, "fr", { numeric: true }));
     return [...started, ...next];
   }
@@ -461,25 +591,50 @@
     take(await res.text());
   }
 
-  /** Cocher ou décocher une plateforme. Montré tout de suite, confirmé par le PC, repris s'il refuse. */
+  /** Cocher, décocher ou programmer ({ at }) une plateforme. Montré tout de suite, confirmé par le PC, repris s'il refuse. */
   async function setPosted(d, platform, on, { quiet = false } = {}) {
     const before = d.posted;
     const wasFull = fullyOnline(d);
-    d.posted = { ...before, [platform]: on ? new Date().toISOString().slice(0, 16) : false };
+    const at = on && typeof on === "object" ? on.at : null;
+    const wasSched = schedAt(d, platform);
+    d.posted = { ...before, [platform]: at || (on ? nowStamp() : false) };
     if (on) state.open.delete(`${d.dir}:${platform}`);
     state.raw = "";
     render();
     const name = PLATFORMS.find((p) => p.id === platform).name;
     try {
-      await post(`/api/publication/${encodeURIComponent(d.dir)}`, { [platform]: on ? "now" : false });
+      await post(`/api/publication/${encodeURIComponent(d.dir)}`, { [platform]: at ? { at } : on ? "now" : false });
       if (quiet) return;
       const now = find(d.dir);
-      if (!on) return say(`${name} décoché`);
+      if (!on) return say(wasSched ? `${name} déprogrammé` : `${name} décoché`);
       const undo = () => setPosted(find(d.dir), platform, false, { quiet: true }).then(() => say(`${name} décoché`));
+      if (at && !(now && fullyOnline(now) && !wasFull)) return say(`${name} programmé ${schedLabel(at)}`, { action: "Annuler", run: undo });
       if (now && fullyOnline(now) && !wasFull) {
-        say(`${now.id} est en ligne partout`, { action: "Annuler", run: undo });
+        say(schedSomewhere(now) ? `${now.id} est programmé partout · ${schedLabel(firstSched(now))}` : `${now.id} est en ligne partout`, { action: "Annuler", run: undo });
         if (state.tab === "publier" && !state.sheet) window.scrollTo({ top: 0, behavior: "smooth" });
       } else say(`${name} coché · reste ${waiting(now).map((p) => p.name).join(", ")}`, { action: "Annuler", run: undo });
+    } catch (err) {
+      const now = find(d.dir);
+      if (now) now.posted = before;
+      state.raw = "";
+      render();
+      say(`Pas enregistré : ${err.message}`, { ok: false });
+    }
+  }
+
+  /** Programmé sur toutes ses plateformes à la même heure : une seule case après la séance de programmation. */
+  async function fileAsScheduled(d, at) {
+    const before = d.posted;
+    const set = platformsOf(d).filter((p) => !isOn(d, p.id)).map((p) => p.id);
+    d.posted = { ...before, ...Object.fromEntries(set.map((p) => [p, at])) };
+    state.raw = "";
+    render();
+    try {
+      await post(`/api/publication/${encodeURIComponent(d.dir)}`, Object.fromEntries(set.map((p) => [p, { at }])));
+      say(`${d.id} programmé partout · ${schedLabel(at)}`, {
+        action: "Annuler",
+        run: () => post(`/api/publication/${encodeURIComponent(d.dir)}`, Object.fromEntries(set.map((p) => [p, false]))).then(() => say(`${d.id} déprogrammé`)),
+      });
     } catch (err) {
       const now = find(d.dir);
       if (now) now.posted = before;
@@ -530,11 +685,12 @@
   });
   /** Ce que la page lit : une copie légère quand c'est le même rendu, sinon le fichier lui-même. */
   function filmOf(d) {
-    const { video, phone, preview, mute } = d.files;
+    const { video, phone, preview, mute, draft } = d.files;
     if (video) {
       const light = [phone, preview].find((f) => f && f.mtime >= video.mtime);
       return light ? { file: light, note: "Copie allégée pour la lecture : le fichier à poster, c'est « Télécharger la vidéo »." } : { file: video, note: "" };
     }
+    if (draft) return { file: draft, note: "Brouillon : le film final n'est pas encore rendu.", draft: true };
     return mute ? { file: mute, note: "Aperçu muet : la voix n'est pas encore posée.", mute: true } : null;
   }
   function playFilm(d) {
@@ -732,7 +888,8 @@
     return h("span", { class: `thumb${d.long ? " thumb--wide" : ""}` }, t ? h("img", { src: fresh(t), alt: "", loading: "lazy", decoding: "async" }) : d.id);
   }
   function dots(d) {
-    return h("span", { class: "dots", "aria-label": platformsOf(d).map((p) => `${p.name} ${isOn(d, p.id) ? "publié" : "à publier"}`).join(", ") }, platformsOf(d).map((p) => h("i", { class: isOn(d, p.id) ? "is-on" : "" })));
+    const on = (p) => (schedAt(d, p.id) ? "is-sched" : isOn(d, p.id) ? "is-on" : "");
+    return h("span", { class: "dots", "aria-label": platformsOf(d).map((p) => `${p.name} ${schedAt(d, p.id) ? "programmé" : isOn(d, p.id) ? "publié" : "à publier"}`).join(", ") }, platformsOf(d).map((p) => h("i", { class: on(p) })));
   }
   /** Une ligne de film : la toucher ouvre sa fiche. */
   function item(d, kicker, end, { onclick = null, current = false } = {}) {
@@ -748,6 +905,7 @@
   /* ---------------------------------------------------------------- la fiche d'un film (onglet ou feuille) */
 
   function when(d) {
+    if (!liveSomewhere(d) && schedSomewhere(d)) return { label: `Programmé ${schedLabel(firstSched(d))}`, editable: false };
     const posted = firstPosted(d);
     if (posted) return { label: relDay(posted) === dayLabel(posted) ? `Sorti le ${dayLabel(posted)}` : `Sorti ${relDay(posted)}`, editable: false };
     const day = state.cal.dayOf.get(d.dir);
@@ -764,7 +922,13 @@
       cover ? h("img", { src: fresh(cover), alt: "" }) : h("span", { class: "cover__none", text: d.id }),
       film ? h("span", { class: "cover__play" }, h("span", {}, icon("play"))) : null,
     );
-    const status = !d.ready ? h("span", { class: "pill pill--warn" }, `Pas prêt · ${wipWhy(d)}`) : fullyOnline(d) ? h("span", { class: "pill pill--ok" }, "En ligne partout") : null;
+    const state_ = !d.ready
+      ? h("span", { class: "pill pill--warn" }, `Pas prêt · ${wipWhy(d)}`)
+      : fullyOnline(d)
+        ? h("span", { class: "pill pill--ok" }, schedSomewhere(d) ? `Programmé · ${schedLabel(firstSched(d))}` : "En ligne partout")
+        : null;
+    const loop = Number.isFinite(d.seconds) && formatOf(d).id === "eclate" ? h("span", { class: "pill" }, `Boucle de ${oneDecimal.format(d.seconds)}${SP}s`) : null;
+    const status = state_ || loop ? h("span", { class: "pills" }, state_, loop) : null;
     const card = h(
       "div",
       { class: `film__card${d.long ? " film__card--wide" : ""}` },
@@ -774,7 +938,7 @@
         {},
         inSheet ? null : h("p", { class: "kicker", text: `${kindOf(d)} ${d.id}` }),
         inSheet ? null : h("h2", { class: "film__title", text: d.title }),
-        h("div", { class: "progress" }, platformsOf(d).map((p) => h("span", { class: `pp${isOn(d, p.id) ? " is-on" : ""}` }, h("i", {}, icon("check")), p.name))),
+        h("div", { class: "progress" }, platformsOf(d).map((p) => h("span", { class: `pp${schedAt(d, p.id) ? " is-sched" : isOn(d, p.id) ? " is-on" : ""}` }, h("i", {}, icon(schedAt(d, p.id) ? "clock" : "check")), p.name))),
         status ? h("div", { style: "margin-top:10px" }, status) : null,
       ),
     );
@@ -782,7 +946,7 @@
     // ce qu'on fait du fichier
     const rows = [];
     const v = d.files.video;
-    if (film) rows.push(h("button", { type: "button", class: "row", onclick: () => playFilm(d) }, h("span", { class: "row__ico" }, icon("play")), h("span", { class: "row__t", text: film.mute ? "Voir l'aperçu muet" : "Regarder le film" }), h("span", { class: "row__v" }, icon("chev"))));
+    if (film) rows.push(h("button", { type: "button", class: "row", onclick: () => playFilm(d) }, h("span", { class: "row__ico" }, icon("play")), h("span", { class: "row__t", text: film.mute ? "Voir l'aperçu muet" : film.draft ? "Voir le brouillon" : "Regarder le film" }), h("span", { class: "row__v" }, icon("chev"))));
     const tk = tiktokFile(d);
     if (v) rows.push(h("a", { class: "row", href: `${v.url}?dl=1`, download: `${d.dir}.mp4` }, h("span", { class: "row__ico row__ico--go" }, icon("download")), h("span", { class: "row__t" }, tk ? "Télécharger la vidéo complète" : "Télécharger la vidéo", tk ? h("small", { text: "Instagram, Facebook, YouTube" }) : IOS ? h("small", { text: "Puis dans Fichiers : Partager › Enregistrer la vidéo" }) : null), h("span", { class: "row__v" }, h("b", { text: size(v.bytes) }))));
     if (tk) rows.push(tiktokRow(d, tk));
@@ -794,6 +958,8 @@
       if (d.planned) rows.push(h("button", { type: "button", class: "row", onclick: () => setPlanned(d, null) }, h("span", { class: "row__ico" }, icon("refresh")), h("span", { class: "row__t", text: "Revenir à la date proposée" }), h("span", { class: "row__v" })));
     } else rows.push(h("div", { class: "row" }, h("span", { class: "row__ico" }, icon("calendar")), h("span", { class: "row__t", text: "Sortie" }), h("span", { class: "row__v" }, h("b", { text: w.label }))));
     if (d.booth && !onlineSomewhere(d)) rows.push(h("a", { class: "row", href: `/voix.html?ep=${encodeURIComponent(d.dir)}` }, h("span", { class: "row__ico" }, icon("mic")), h("span", { class: "row__t" }, "Cabine voix", h("small", { text: "Écouter et choisir les prises" })), h("span", { class: "row__v" }, icon("chev"))));
+    // le même objet dans un autre format (l'« On l'ouvre » E01 et le dossier 079) : on passe de l'un à l'autre
+    for (const x of twinsOf(d)) rows.push(h("button", { type: "button", class: "row", onclick: () => openSheet(x.dir) }, h("span", { class: "row__ico" }, icon("grid")), h("span", { class: "row__t" }, "Même objet", h("small", { text: x.title })), h("span", { class: "row__v" }, h("b", { text: `${kindOf(x)} ${x.id}` }), icon("chev"))));
 
     const side = h("div", { class: `film__side${d.long ? " is-wide" : ""}` }, card, h("div", { class: "group" }, rows));
     const done = platformsOf(d).filter((p) => isOn(d, p.id)).length;
@@ -802,9 +968,30 @@
       { class: "film__main" },
       sh("Publier", `${done}${SP}/${SP}${platformsOf(d).length}`),
       h("div", { class: `plats${platformsOf(d).length === 1 ? " is-single" : ""}` }, platformsOf(d).map((p) => platCard(d, p))),
+      schedAllBlock(d),
       d.ready && !onlineSomewhere(d) ? h("div", { style: "margin-top:14px;text-align:center" }, h("button", { type: "button", class: "btn btn--quiet", onclick: () => fileAsOnline(d) }, "Déjà en ligne partout ? Le ranger sans date")) : null,
     );
     return h("div", { class: "film" }, side, main);
+  }
+
+  /** Programmé sur les trois d'un coup, à l'heure de son créneau : la case unique d'une séance de programmation. */
+  function schedAllBlock(d) {
+    const at = canSchedule() && !liveSomewhere(d) && !fullyOnline(d) ? slotAt(d) : null;
+    if (!at || platformsOf(d).length < 2) return null;
+    const tooFar = platformsOf(d).map((p) => p.id).filter((p) => schedFrom(p, at));
+    if (tooFar.length) return null; // TikTok ne le prend pas encore : une plateforme à la fois
+    return h(
+      "div",
+      { class: "schedall" },
+      h("p", { class: "hint" }, "Programmé sur ", platformsOf(d).map((p) => p.name).join(", ").replace(/, ([^,]*)$/, " et $1"), " pour ", h("b", { text: schedLabel(at) }), " ?"),
+      h("button", { type: "button", class: "btn", onclick: () => fileAsScheduled(d, at) }, icon("clock"), "Programmé partout"),
+    );
+  }
+
+  /** Les films d'un autre format sur le même objet (même slug) : l'« On l'ouvre » qui donne envie, le dossier qui raconte. */
+  function twinsOf(d) {
+    if (!d.slug) return [];
+    return all().filter((x) => x !== d && x.slug === d.slug && formatOf(x) !== formatOf(d) && !isEssaiId(x) && (formatOf(d).id === "eclate" || formatOf(x).id === "eclate"));
   }
 
   function dateInput(d, value) {
@@ -869,11 +1056,13 @@
 
   function platCard(d, p) {
     const done = isOn(d, p.id);
+    const sched = schedAt(d, p.id);
     const k = `${d.dir}:${p.id}`;
     const open = state.open.has(k);
     const posted = postedOn(d)[p.id];
-    const card = h("section", { class: `plat${done ? " is-done" : ""}${open ? " is-open" : ""}`, "aria-label": p.name });
-    const kids = [h("span", { class: "plat__check" }, icon("check")), h("h3", { class: "plat__name", text: p.name }), h("span", { class: "plat__state", text: done ? (typeof posted === "string" ? `Publié le ${stamp(posted)}` : "Publié") : "À publier" }), h("span", { class: "plat__chev" }, icon("down"))];
+    const card = h("section", { class: `plat${done ? " is-done" : ""}${sched ? " is-sched" : ""}${open ? " is-open" : ""}`, "aria-label": p.name });
+    const said = sched ? `Programmé ${schedLabel(sched)}` : done ? (typeof posted === "string" ? `Publié le ${stamp(posted)}` : "Publié") : "À publier";
+    const kids = [h("span", { class: "plat__check" }, icon(sched ? "clock" : "check")), h("h3", { class: "plat__name", text: p.name }), h("span", { class: "plat__state", text: said }), h("span", { class: "plat__chev" }, icon("down"))];
     let head;
     if (done) {
       head = h("button", { type: "button", class: "plat__head", "aria-expanded": String(open) }, kids);
@@ -889,12 +1078,13 @@
     const tail = last && last.classList && last.classList.contains("steps") ? words.pop() : null;
     const body = h("div", { class: "plat__body" }, words);
     body.append(
+      done ? null : schedRow(d, p),
       h(
         "div",
         { class: "plat__foot" },
         tail,
         done
-          ? h("button", { type: "button", class: "btn btn--quiet", onclick: () => setPosted(d, p.id, false) }, `Pas encore sur ${p.name} : décocher`)
+          ? h("button", { type: "button", class: "btn btn--quiet", onclick: () => setPosted(d, p.id, false) }, sched ? `Pas programmé sur ${p.name} : décocher` : `Pas encore sur ${p.name} : décocher`)
           : h("button", { type: "button", class: "btn btn--go btn--full", "aria-disabled": d.ready ? null : "true", onclick: () => setPosted(d, p.id, true) }, icon("check"), `Publié sur ${p.name}`),
       ),
     );
@@ -902,11 +1092,28 @@
     return card;
   }
 
+  /** Programmer plutôt que publier à l'heure : où le faire, l'heure à taper, et la case. */
+  function schedRow(d, p) {
+    const at = canSchedule() ? slotAt(d) : null;
+    if (!at) return null;
+    const from = schedFrom(p.id, at);
+    const how = rich(HOW_TO[p.id] || [], formatOf(d));
+    if (from) return h("div", { class: "sched is-later" }, icon("clock"), h("p", {}, `${p.name} programme ${AHEAD[p.id]} jours d'avance : à partir de `, h("b", { text: relDay(from) }), "."));
+    return h(
+      "div",
+      { class: "sched" },
+      icon("clock"),
+      h("p", {}, "Ou programme-le pour ", h("b", { class: "sched__at", text: schedTyped(at) }), " : ", how, "."),
+      h("button", { type: "button", class: "btn", "aria-label": `Programmé sur ${p.name} ${schedLabel(at)}`, onclick: () => setPosted(d, p.id, { at }) }, "Programmé"),
+    );
+  }
+
   const missing = (what) => h("p", { class: "hint" }, `${what} pas encore écrit. Sur le PC : `, h("b", { text: "node scripts/posts.mjs" }), ".");
   const steps = (lead, items, after) => h("div", { class: "steps" }, lead, items.map((x) => h("span", { class: "pill", text: x })), after);
 
   function platWords(d, platform) {
     const post = d.post || {};
+    const f = formatOf(d);
     const out = [];
     if (platform === "tiktok") {
       const tk = tiktokFile(d);
@@ -915,13 +1122,13 @@
       if (post.caption || tags) out.push(field("Légende + hashtags", post.caption || "", { tags }));
       else out.push(missing("La légende TikTok"));
       if (post.pinned) out.push(field("Commentaire à épingler", post.pinned));
-      out.push(steps("Avant de publier :", ["Couverture", "Contenu généré par l'IA", "Importer en HD"], post.pinned ? " puis épingle le commentaire." : null));
+      out.push(steps("Avant de publier :", rich(f.tiktok || DEFAULT_STEPS.tiktok, f), post.pinned ? " puis épingle le commentaire." : null));
       return out;
     }
     if (platform === "instagram") {
       const ig = post.instagram || {};
       if (!ig.caption) return [missing("La légende Instagram")];
-      return [field("Légende + hashtags", ig.caption, { tags: (ig.hashtags || []).join(" ") }), h("p", { class: "hint" }, "Même couverture que TikTok. Pense à la story ", h("b", { text: "« ce soir sur TikTok »" }), ".")];
+      return [field("Légende + hashtags", ig.caption, { tags: (ig.hashtags || []).join(" ") }), h("p", { class: "hint" }, rich(f.instagram || DEFAULT_STEPS.instagram, f))];
     }
     const yt = post.youtube || {};
     if (!yt.title) return [missing("Le titre YouTube")];
@@ -944,7 +1151,10 @@
       if (yt.pinned) out.push(field("Commentaire à épingler", yt.pinned));
       if (yt.endScreen) out.push(h("p", { class: "hint" }, h("b", { text: "Écran de fin : " }), yt.endScreen));
       out.push(steps("Dans Studio :", ["3 miniatures en test", "Sous-titres", "Écran de fin"], yt.pinned ? " puis épingle le commentaire." : null));
-    } else out.push(relatedBlock(d));
+    } else {
+      out.push(relatedBlock(d));
+      if (f.youtube) out.push(steps("Dans Studio :", rich(f.youtube, f), null));
+    }
     return out;
   }
 
@@ -980,7 +1190,7 @@
     const yt = (d.post && d.post.youtube) || {};
     let pair = null;
     if (yt.related) pair = [yt.related, yt.relatedWhy || "Choisi dans le dossier."];
-    else if (/^HS\d+/.test(d.id)) pair = [`L${d.id.slice(2)}`, "C'est la promo de ce long : le Short donne l'envie, le long la réponse."];
+    else if (formatOf(d).id === "hors-serie") pair = [`L${d.id.slice(2)}`, "C'est la promo de ce long : le Short donne l'envie, le long la réponse."];
     else pair = RELATED[d.id] || null;
     if (!pair) return null;
     const long = longById(pair[0]);
@@ -1009,17 +1219,21 @@
    *  (deux heures entre deux sorties). Il ne prend jamais la place d'un autre film : s'il y a déjà un court à 20 h, c'est 22 h. */
   function catchUp(d) {
     const now = new Date();
-    const onTikTok = (e) => e.d !== d && ["short", "cr", "promo"].includes(slotOf(e.d)) && (e.d.platforms || ["tiktok"]).includes("tiktok");
+    const onTikTok = (e) => e.d !== d && onTikTokSlot(e.d);
+    // un « On l'ouvre » à la date proposée cède sa place : il suit la file et sort le soir d'après
+    const movable = (e) => e.how === "proposed" && formatOf(e.d).id === "eclate";
+    const hours = hourOf(d) === LATE_HOUR ? [LATE_HOUR, HOUR] : [HOUR, LATE_HOUR];
     for (let i = 0; i < 14; i++) {
       const day = addDays(today(), i);
       if (i === 0 && now.getHours() >= LATEST) continue;
-      const taken = [...new Set((state.cal.byDay.get(day) || []).filter(onTikTok).map((e) => hourOf(e.d)))];
-      const hour = [HOUR, CR_HOUR].find((x) => !taken.includes(x));
+      const there = (state.cal.byDay.get(day) || []).filter(onTikTok);
+      const taken = [...new Set(there.filter((e) => !movable(e)).map((e) => hourOf(e.d)))];
+      const hour = hours.find((x) => !taken.includes(x));
       if (hour == null) continue;
       const nowOk = i === 0 && now.getHours() >= Math.max(hour, EARLIEST);
       // posté maintenant, il peut tomber à moins de deux heures d'une sortie de ce soir : elle attend
       const mins = now.getHours() * 60 + now.getMinutes();
-      const clash = nowOk && taken.some((x) => x * 60 >= mins && x * 60 - mins < 120);
+      const clash = nowOk && there.some((e) => hourOf(e.d) * 60 >= mins && hourOf(e.d) * 60 - mins < 120);
       return { day, hour, now: nowOk, clash };
     }
     return null;
@@ -1030,14 +1244,16 @@
     if (!slot) return [`${rule}, jamais deux sorties TikTok à moins de deux heures.`];
     if (slot.now) return [h("b", { text: "Poste-le maintenant" }), `, avant ${LATEST}${SP}h.`, slot.clash ? " Ce qui sort ensuite ce soir attend deux heures." : ""];
     const when = `${slot.day === today() ? "ce soir" : relDay(slot.day)} à ${slot.hour}${SP}h`;
-    return [`${rule} : `, h("b", { text: when }), slot.hour === CR_HOUR && !/^CR[0-9]/.test(d.id) ? ", deux heures après le court." : "."];
+    return [`${rule} : `, h("b", { text: when }), slot.hour === LATE_HOUR && hourOf(d) !== LATE_HOUR ? ", deux heures après le court." : "."];
   }
 
   /** Le titre de l'onglet : où en est le film du jour. */
   function publierHead(d) {
     const day = state.cal.dayOf.get(d.dir);
     if (!d.ready) return ["En fabrication", [`${d.id} : ${wipWhy(d)}`, day ? [" · prévu ", h("b", { text: relDay(day) })] : null, "."]];
+    if (fullyOnline(d) && schedSomewhere(d)) return ["Programmé", [`${d.id} part `, h("b", { text: schedLabel(firstSched(d)) }), "."]];
     if (fullyOnline(d)) return ["En ligne", [`${d.id} est en ligne partout.`]];
+    if (!liveSomewhere(d) && schedSomewhere(d)) return ["Programmé en partie", ["Reste ", h("b", { text: waiting(d).map((p) => p.name).join(", ") }), ` pour ${d.id}.`]];
     if (onlineSomewhere(d)) return ["En cours", ["Reste ", h("b", { text: waiting(d).map((p) => p.name).join(", ") }), ` pour ${d.id}.`]];
     if (day === today()) {
       const left = untilTonight(hourOf(d));
@@ -1138,56 +1354,139 @@
     return card;
   }
 
+  /** Le film montré dans Publier : celui qu'on a touché (dans la file, ou en fabrication sur le PC), sinon le premier de la file. */
+  function picked(q, pool = q) {
+    return (state.pick && pool.find((x) => x.dir === state.pick)) || q[0] || null;
+  }
+  const pickFilm = (x) => () => {
+    state.pick = x.dir;
+    drawPublier();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  /** Où en est un film de la file, en un mot : le titre de son groupe. */
+  function groupOf(x) {
+    if (liveSomewhere(x)) return "En cours";
+    const day = state.cal.dayOf.get(x.dir);
+    if (!day) return "Sans date";
+    if (day < today()) return "En retard";
+    return cap(relDay(day));
+  }
+  /** La file, jour par jour : « Aujourd'hui » (20 h le dossier, 22 h l'« On l'ouvre »), « Demain »… */
+  function groupedList(films, { current = null, end = dots, onpick = null } = {}) {
+    const groups = [];
+    for (const x of films) {
+      const label = groupOf(x);
+      let g = groups.find((y) => y.label === label);
+      if (!g) groups.push((g = { label, films: [] }));
+      g.films.push(x);
+    }
+    return groups.map((g) =>
+      h(
+        "div",
+        { class: "dgroup" },
+        h("p", { class: `dgroup__h${g.label === "En retard" ? " is-late" : ""}`, text: g.label }),
+        h("div", { class: "list" }, g.films.map((x) => item(x, state.cal.dayOf.get(x.dir) ? slotLine(x) : `${kindOf(x)} ${x.id}`, end(x), { onclick: onpick ? onpick(x) : null, current: current === x.dir }))),
+      ),
+    );
+  }
+
+  /** Sur l'iPhone, en tête de Publier : ce qui sort ce soir (et ce qui est en retard), heure par heure ; le toucher l'ouvre ici. */
+  function tonightStrip(q, d) {
+    const t = today();
+    const due = q.filter((x) => liveSomewhere(x) || (state.cal.dayOf.get(x.dir) || "9999") <= t);
+    const done = (state.cal.byDay.get(t) || []).filter((e) => e.status === "done" && !due.includes(e.d)).map((e) => e.d);
+    const reel = essaisOn(t)[0] || null;
+    if (due.length + done.length + (reel ? 1 : 0) < 2) return null; // un seul film ce soir : le titre de l'onglet suffit
+    // dans l'ordre de la soirée : ce qui est en retard d'abord, puis heure par heure (20 h, le réel d'essai à 21 h, 22 h)
+    const chips = [...due, ...done].map((x) => {
+      const late = !onlineSomewhere(x) && (state.cal.dayOf.get(x.dir) || t) < t;
+      const el = h(
+        "button",
+        { type: "button", class: `tn${x === d ? " is-current" : ""}${fullyOnline(x) && !schedSomewhere(x) ? " is-done" : ""}`, "aria-current": x === d ? "true" : null, onclick: fullyOnline(x) ? () => openSheet(x.dir) : pickFilm(x) },
+        h("span", { class: `tn__h${late ? " is-late" : ""}`, text: late ? "Retard" : `${hourOf(x)}${SP}h` }),
+        h("span", { class: "tn__k", text: `${kindOf(x)} ${x.id}` }),
+        h("span", { class: "tn__t", text: x.title }),
+        dots(x),
+      );
+      return { at: late ? -1 : hourOf(x), el };
+    });
+    if (reel)
+      chips.push({
+        at: reel.hour,
+        el: h(
+          "button",
+          { type: "button", class: `tn tn--essai${reel.posted ? " is-done" : ""}`, onclick: () => ((state.essaiPick = reel.day), drawPublier()) },
+          h("span", { class: "tn__h", text: `${reel.hour}${SP}h` }),
+          h("span", { class: "tn__k", text: `Réel d'essai IG ${reel.id}` }),
+          h("span", { class: "tn__t", text: reel.title }),
+          h("span", { class: "dots" }, h("i", { class: reel.posted ? "is-on" : "" })),
+        ),
+      });
+    chips.sort((a, b) => a.at - b.at);
+    return h("div", { class: "tonight", role: "group", "aria-label": "Ce soir" }, h("p", { class: "tonight__h", text: "Au programme" }), h("div", { class: "tonight__row" }, chips.map((c) => c.el)));
+  }
+
   function drawPublier() {
     const root = $("#publier");
     const q = queue();
-    const d = q[0] || null;
+    const d = picked(q);
     if (!d) {
       const next = state.cal.events.filter((e) => e.day >= today() && e.status === "wip").sort((a, b) => a.day.localeCompare(b.day))[0];
+      const sch = schedFilms();
       root.replaceChildren(
-        vhead("Publier", "Tout ce qui est prêt est en ligne.", [], "publier"),
+        vhead("Publier", sch.length ? "Tout ce qui est prêt est programmé ou en ligne." : "Tout ce qui est prêt est en ligne.", [], "publier"),
+        progLine(q),
         essaiCard(),
-        h("div", { class: "empty" }, h("b", { text: "Rien à publier" }), next ? `Le prochain, ${next.d.id} ${next.d.title}, est prévu ${relDay(next.day)} : ${wipWhy(next.d)}.` : "Aucun film en attente."),
+        h("div", { class: "empty" }, h("b", { text: "Rien à publier" }), next ? `Le prochain, ${kindOf(next.d)} ${next.d.id} ${next.d.title}, est prévu ${relDay(next.day)} : ${wipWhy(next.d)}.` : "Aucun film en attente."),
+        schedFold(sch),
         wipBlock(),
       );
       return;
     }
     if (DESK.matches) return drawPublierDesk(root, q);
     const [title, sub] = publierHead(d);
-    const others = q.slice(1);
+    const others = q.filter((x) => x !== d);
     const aside = h(
       "aside",
       { class: "pub__aside" },
       sh("Ensuite", others.length ? plural(others.length, "film prêt", "films prêts") : "rien d'autre de prêt"),
       others.length
-        ? h("div", { class: "list" }, others.map((x) => item(x, [x.id, state.cal.dayOf.get(x.dir) ? ` · ${relDay(state.cal.dayOf.get(x.dir))}` : ""], dots(x))))
+        ? groupedList(others)
         : h("p", { class: "hint", style: "padding:0 4px" }, "Le film suivant n'est pas encore rendu. ", h("a", { href: "#calendrier", style: "text-decoration:underline", onclick: (e) => (e.preventDefault(), go("calendrier")) }, "Voir le calendrier")),
+      schedFold(schedFilms()),
       wipBlock(),
     );
-    root.replaceChildren(vhead(title, sub, [], "publier"), h("div", { class: "pub" }, h("div", {}, essaiCard(), filmView(d)), aside));
+    root.replaceChildren(vhead(title, sub, [], "publier"), progLine(q), tonightStrip(q, d), h("div", { class: "pub" }, h("div", {}, essaiCard(), filmView(d)), aside));
   }
 
-  /** Sur le PC : la file à gauche (à publier, puis en fabrication), le film choisi en grand à droite. */
+  /** Sur le PC : la file à gauche, jour par jour (à publier, puis en fabrication), le film choisi en grand à droite. */
   function drawPublierDesk(root, q) {
-    const wip = all()
-      .filter((x) => !x.ready)
-      .sort((a, b) => (state.cal.dayOf.get(a.dir) || "9999").localeCompare(state.cal.dayOf.get(b.dir) || "9999") || a.id.localeCompare(b.id, "fr", { numeric: true }));
-    const pool = [...q, ...wip];
-    const d = (state.pick && pool.find((x) => x.dir === state.pick)) || q[0];
-    const pick = (x) => () => {
-      state.pick = x.dir;
-      drawPublier();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    };
-    const when = (x) => (state.cal.dayOf.get(x.dir) ? ` · ${relDay(state.cal.dayOf.get(x.dir))}` : "");
+    const wip = wipFilms();
+    const sch = schedFilms();
+    const d = picked(q, [...q, ...sch, ...wip]);
     const list = h(
       "aside",
       { class: "pubdesk__list", "aria-label": "La file" },
+      progLine(q),
       sh("À publier", plural(q.length, "film")),
-      h("div", { class: "list" }, q.map((x) => item(x, [x.id, when(x)], dots(x), { onclick: pick(x), current: x.dir === d.dir }))),
-      wip.length ? wipFold(wip.map((x) => item(x, [x.id, when(x)], h("span", { class: "pill pill--warn", text: x.voiced ? "rendu" : "voix" }), { onclick: pick(x), current: x.dir === d.dir })), !d.ready) : null,
+      groupedList(q, { current: d.dir, onpick: pickFilm }),
+      schedFold(sch, { current: d.dir, onpick: pickFilm }),
+      wip.length ? wipFold(wipItems(wip, { current: d.dir, onpick: pickFilm }), !d.ready) : null,
     );
     root.replaceChildren(deskHead(d), h("div", { class: "pubdesk" }, list, h("div", { class: "pubdesk__main" }, essaiCard(), filmView(d))));
+  }
+
+  const wipFilms = () =>
+    all()
+      .filter((x) => !x.ready)
+      .sort((a, b) => (state.cal.dayOf.get(a.dir) || "9999").localeCompare(state.cal.dayOf.get(b.dir) || "9999") || hourOf(a) - hourOf(b) || a.id.localeCompare(b.id, "fr", { numeric: true }));
+  /** Les films en fabrication : leur format, leur jour, ce qui leur manque. */
+  function wipItems(films, { current = null, onpick = null } = {}) {
+    return films.map((x) => {
+      const day = state.cal.dayOf.get(x.dir);
+      return item(x, [`${kindOf(x)} ${x.id}`, day ? ` · ${relDay(day)}` : ""], h("span", { class: "pill pill--warn", text: !x.voiced ? "voix" : x.files.draft ? "brouillon" : "rendu" }), { onclick: onpick ? onpick(x) : null, current: current === x.dir });
+    });
   }
 
   /** Sur le PC, le titre est celui de l’onglet ; l’état du film choisi passe dessous. */
@@ -1198,7 +1497,8 @@
 
   /** Le compte à rebours du titre (« dans 2 h 14 ») avance sans redessiner la fiche. */
   function tickPublierHead() {
-    const d = state.data && ((DESK.matches && state.pick && find(state.pick)) || queue()[0]);
+    const q = state.data ? queue() : [];
+    const d = state.data && ((DESK.matches && state.pick && find(state.pick)) || picked(q));
     const old = $("#publier > .vhead");
     if (!d || !old) return;
     if (DESK.matches) return old.replaceWith(deskHead(d));
@@ -1207,11 +1507,58 @@
   }
 
   function wipBlock() {
-    const wip = all()
-      .filter((d) => !d.ready)
-      .sort((a, b) => (state.cal.dayOf.get(a.dir) || "9999").localeCompare(state.cal.dayOf.get(b.dir) || "9999") || a.id.localeCompare(b.id, "fr", { numeric: true }));
+    const wip = wipFilms();
     if (!wip.length) return null;
-    return wipFold(wip.map((d) => item(d, [d.id, state.cal.dayOf.get(d.dir) ? ` · prévu ${relDay(state.cal.dayOf.get(d.dir))}` : ""], h("span", { class: "pill pill--warn", text: d.voiced ? "rendu" : "voix" }))));
+    return wipFold(wipItems(wip));
+  }
+
+  /** Les films programmés partout, dans l'ordre où ils partent : on les retrouve (et on les déprogramme) ici. */
+  const schedFilms = () =>
+    all()
+      .filter((x) => fullyOnline(x) && schedSomewhere(x))
+      .sort((a, b) => firstSched(a).localeCompare(firstSched(b)));
+  function schedFold(films, { current = null, onpick = null } = {}) {
+    if (!films.length) return null;
+    const fold = h(
+      "details",
+      { class: "fold", open: mem.get("schedOpen", false) ? true : null },
+      h("summary", {}, `Programmés · ${films.length}`, icon("down")),
+      h("div", { class: "list" }, films.map((x) => item(x, [`${schedLabel(firstSched(x))} · `, `${kindOf(x)} ${x.id}`], dots(x), { onclick: onpick ? onpick(x) : null, current: current === x.dir }))),
+    );
+    fold.addEventListener("toggle", () => mem.set("schedOpen", fold.open));
+    return fold;
+  }
+  /** Le premier soir dont le dossier n'est ni en ligne ni programmé. */
+  function firstOpen() {
+    const t = today();
+    let day = t;
+    while (day < addDays(t, 76) && (state.cal.byDay.get(day) || []).some((e) => e.status === "done" && slotOf(e.d) === "short")) day = addDays(day, 1);
+    return day;
+  }
+  /** Jusqu'où les soirs tiennent sans toi : ce qui est programmé, et ce qui peut l'être tout de suite. */
+  function progLine(q) {
+    if (!canSchedule()) return null;
+    const st = state.cal.stock.find((x) => x.f === FORMAT_BY_ID.dossier);
+    const held = st && st.held;
+    const now = q.filter((x) => !onlineSomewhere(x) && slotAt(x));
+    const onTikTok = now.filter((x) => !schedFrom("tiktok", slotAt(x)));
+    const sch = schedFilms();
+    if (!held && !now.length && !sch.length) return null;
+    const can = now.length
+      ? [
+          " ",
+          h("b", { text: plural(now.length, "film prêt", "films prêts") }),
+          now.length > 1 ? " peuvent l'être maintenant" : " peut l'être maintenant",
+          onTikTok.length < now.length ? ` (TikTok : ${onTikTok.length}, il programme 10 jours d'avance)` : "",
+          ".",
+        ]
+      : null;
+    const head = held
+      ? ["Dossiers programmés jusqu'à ", h("b", { text: relDay(held) }), "."]
+      : sch.length
+        ? [h("b", { text: plural(sch.length, "film programmé", "films programmés") }), ` (le premier ${schedLabel(firstSched(sch[0]))}), mais ${firstOpen() === today() ? "ce soir" : relDay(firstOpen())} reste à publier.`]
+        : [h("b", { text: "Rien de programmé." })];
+    return h("div", { class: `prog${held ? " is-ok" : ""}` }, icon("clock"), h("p", {}, head, can));
   }
 
   /** Les films en fabrication, repliés par défaut : on ouvre quand on en a besoin. */
@@ -1231,16 +1578,18 @@
   function evButton(e, { drag = false } = {}) {
     const d = e.d;
     const what =
-      e.status === "done"
+      e.how === "scheduled"
+        ? `Programmé · ${firstSched(d) ? firstSched(d).slice(11, 16) : `${hourOf(d)}${SP}h`}`
+        : e.status === "done"
         ? `En ligne · ${platformsOf(d).filter((p) => isOn(d, p.id)).map((p) => p.short).join(" ")}`
         : e.status === "wip"
           ? `Pas prêt · ${wipWhy(d)}`
           : `Prêt · ${hourOf(d)}${SP}h${e.how === "proposed" ? " · proposé" : ""}`;
-    const k = e.status === "done" ? "k-done" : e.status === "wip" ? "k-wip" : e.how === "proposed" ? "k-prop" : "k-ready";
+    const k = e.how === "scheduled" ? "k-sched" : e.status === "done" ? "k-done" : e.status === "wip" ? "k-wip" : e.how === "proposed" ? "k-prop" : "k-ready";
     const kind = kindOf(d);
     const b = h(
       "button",
-      { type: "button", class: `ev ev--${e.status}${e.how === "proposed" ? " ev--prop" : ""}`, title: `${d.id} · ${d.title}`, onclick: () => openSheet(d.dir) },
+      { type: "button", class: `ev ev--${e.status}${e.how === "proposed" ? " ev--prop" : ""}${e.how === "scheduled" ? " ev--sched" : ""}`, title: `${d.id} · ${d.title}`, onclick: () => openSheet(d.dir) },
       thumb(d),
       h("span", { class: "ev__body" }, h("span", { class: "ev__t", text: `${d.id} · ${d.title}` }), h("span", { class: "ev__m", text: `${kind === "Dossier" ? "" : `${kind} · `}${what}` })),
       h("i", { class: `k ${k}` }),
@@ -1283,6 +1632,7 @@
       "div",
       { class: "legend" },
       h("span", {}, h("i", { class: "k k-done" }), "Sorti"),
+      canSchedule() ? h("span", {}, h("i", { class: "k k-sched" }), "Programmé") : null,
       h("span", {}, h("i", { class: "k k-ready" }), "Prêt, date fixée"),
       h("span", {}, h("i", { class: "k k-prop" }), "Prêt, date proposée"),
       h("span", {}, h("i", { class: "k k-wip" }), "Pas encore prêt"),
@@ -1320,6 +1670,9 @@
     const sub = gaps7.length
       ? [h("span", { class: "warn", text: plural(gaps7.length, "jour") }), " sans court prêt dans les 7 prochains jours."]
       : [h("span", { class: "ok", text: "Un court prêt chaque jour" }), ` jusqu'à ${relDay(lastGood)}.`];
+    // les formats d'un film par jour, à part le court : leur jour sans film se signale sans alarme
+    const soft = state.cal.stock.filter((s) => s.f !== FORMAT_BY_ID.dossier);
+    const softMiss = (day) => day >= t && day <= addDays(t, 6) && soft.filter((s) => s.holes.includes(day)).map((s) => labelOf(s.f));
 
     // iPhone : la barre de la semaine, puis l'agenda jour par jour
     if (!state.week) state.week = mondayOf(t);
@@ -1372,6 +1725,7 @@
             list.map((e) => evButton(e)),
             essaisOn(day).map(essaiChip),
             !hasShort && day >= t && day <= addDays(t, 13) ? h("div", { class: "day__none" }, icon("alert"), "Aucun court prévu ce jour-là") : null,
+            (softMiss(day) || []).map((name) => h("p", { class: "day__soft", text: `Pas d'${name} prêt à ${LATE_HOUR}${SP}h` })),
             !list.length && !essaisOn(day).length && day < t ? h("p", { class: "day__quiet", text: "Rien de sorti" }) : null,
             !list.length && !essaisOn(day).length && day > addDays(t, 13) ? h("p", { class: "day__quiet", text: "Rien de prévu" }) : null,
           ),
@@ -1403,6 +1757,7 @@
         h("div", { class: "cell7__n" }, h("span", { text: String(dd.getDate()) }), gap ? h("small", { text: "Aucun court" }) : null),
         list.map((e) => evButton(e, { drag: true })),
         essaisOn(day).map(essaiChip),
+        (softMiss(day) || []).map((name) => h("p", { class: "cell7__miss", text: `${LATE_HOUR}${SP}h · pas d'${name}` })),
       );
       if (day >= t) {
         cell.addEventListener("dragover", (ev) => {
@@ -1444,6 +1799,7 @@
     const unplaced = state.cal.unplaced;
     root.replaceChildren(
       vhead("Calendrier", sub, [], "calendrier"),
+      stockBar(),
       agendaWrap,
       month,
       unplaced.length
@@ -1458,7 +1814,43 @@
             ),
           )
         : null,
-      h("p", { class: "note" }, `La règle : un court par jour à ${HOUR}${SP}h ; un Compte à rebours en plus le mercredi et le dimanche à ${CR_HOUR}${SP}h ; les longs et les compilations le mardi, le jeudi et le samedi ; une promo le jour de son long. Rien sur TikTok avant ${EARLIEST}${SP}h, jamais deux sorties à moins de deux heures : un film qui a manqué son soir prend le prochain créneau libre, il ne sort pas le lendemain midi. Une date proposée suit la file toute seule ; une date que tu fixes ne bouge plus.`),
+      h("p", { class: "note" }, `La règle : un court par jour à ${HOUR}${SP}h ; à ${LATE_HOUR}${SP}h, un ${labelOf(FORMAT_BY_ID.eclate)} chaque soir, sauf le mercredi et le dimanche s'il y a un Compte à rebours (deux sorties TikTok par soir au plus) ; les longs et les compilations le mardi, le jeudi et le samedi ; une promo le jour de son long. Rien sur TikTok avant ${EARLIEST}${SP}h, jamais deux sorties à moins de deux heures : un film qui a manqué son soir prend le prochain créneau libre, il ne sort pas le lendemain midi. Une date proposée suit la file toute seule ; une date que tu fixes ne bouge plus.`),
+    );
+  }
+
+  /** Le stock, format par format : combien de films prêts, et jusqu'à quel soir ça tient. Toucher un format ouvre ses films. */
+  function stockBar() {
+    const t = today();
+    const stock = state.cal.stock;
+    if (stock.length < 2) return null; // un seul format quotidien : l'en-tête le dit déjà
+    return h(
+      "div",
+      { class: "stock", role: "list", "aria-label": "Le stock" },
+      stock.map((s) => {
+        const days = s.until ? Math.round((parseDay(s.until) - parseDay(t)) / 86400000) + 1 : 0;
+        const tone = days >= 3 ? "is-ok" : days >= 1 ? "is-low" : "is-out";
+        return h(
+          "button",
+          {
+            type: "button",
+            role: "listitem",
+            class: `stk ${tone}`,
+            title: `Voir les ${s.f.plural}`,
+            onclick: () => {
+              state.format = s.f.id;
+              state.filter = "all";
+              mem.set("format", s.f.id);
+              mem.set("filter", "all");
+              drawFilmsList();
+              go("films");
+            },
+          },
+          h("span", { class: "stk__k", text: `${labelOf(s.f)} · ${s.f.hour}${SP}h` }),
+          h("span", { class: "stk__n" }, h("b", { text: String(days) }), days > 1 ? " soirs" : " soir"),
+          h("span", { class: "stk__m", text: s.until ? `couvert jusqu'à ${relDay(s.until)} · ${plural(s.ready, "prêt")}` : s.ready ? `${plural(s.ready, "prêt")}, aucun ce soir` : "aucun de prêt" }),
+          s.held ? h("span", { class: "stk__p" }, icon("clock"), `programmé jusqu'à ${relDay(s.held)}`) : null,
+        );
+      }),
     );
   }
 
@@ -1564,6 +1956,83 @@
     return (d.views && d.views[platform]) || null;
   }
 
+  /**
+   * Chaque format court sur TikTok : combien sont en ligne, la médiane de ses 7 dernières sorties relevées, son meilleur.
+   * Puis le pari de l'« On l'ouvre » (metrics/iterations.md) : chacun contre le dossier de 20 h du même soir.
+   */
+  function formatsBlock() {
+    const views = (d) => (d.views && d.views.tiktok) || null;
+    const rows = MENU.map((id) => FORMAT_BY_ID[id])
+      .filter((f) => f.slot !== "long")
+      .map((f) => {
+        const films = all().filter((d) => formatOf(d) === f && !isEssaiId(d));
+        const seen = films.filter((d) => firstPosted(d) && views(d)).sort((a, b) => firstPosted(b).localeCompare(firstPosted(a)));
+        const last = seen.slice(0, 7).map((d) => views(d).vues).sort((a, b) => a - b);
+        const best = [...seen].sort((a, b) => views(b).vues - views(a).vues)[0] || null;
+        return { f, n: films.length, online: films.filter(liveSomewhere).length, median: last.length ? last[Math.floor((last.length - 1) / 2)] : null, measured: last.length, best };
+      })
+      .filter((r) => r.n > 0);
+    if (rows.length < 2) return null;
+    const table = h(
+      "div",
+      { class: "fmts" },
+      rows.map((r) =>
+        h(
+          "button",
+          {
+            type: "button",
+            class: "fmt",
+            onclick: () => {
+              state.format = r.f.id === "compilation" ? "long" : r.f.id;
+              state.filter = "all";
+              drawFilmsList();
+              go("films");
+            },
+          },
+          h("span", { class: "fmt__name" }, pluralOf(r.f), h("small", { text: `${plural(r.online, "en ligne", "en ligne")} · ${r.n}${SP}au total` })),
+          h("span", { class: "fmt__n" }, r.median == null ? h("span", { class: "dash", text: "–" }) : fmt(r.median), h("small", { text: r.measured ? `médiane TikTok · ${plural(r.measured, "film")}` : "pas encore relevé" })),
+          h("span", { class: "fmt__best" }, r.best ? [h("span", { class: "kicker", text: `Meilleur · ${r.best.id}` }), h("span", { class: "fmt__bt", text: `${r.best.title} · ${fmt(views(r.best).vues)}` })] : null),
+        ),
+      ),
+    );
+    // le pari de l'« On l'ouvre » : contre le dossier sorti le même soir
+    const E = FORMAT_BY_ID.eclate;
+    const eclates = all().filter((d) => formatOf(d) === E && !isEssaiId(d));
+    let pari = null;
+    if (eclates.length) {
+      const pairs = eclates
+        .filter((d) => liveSomewhere(d) && firstPosted(d))
+        .sort((a, b) => firstPosted(b).localeCompare(firstPosted(a)))
+        .map((d) => ({ d, day: firstPosted(d), twin: all().find((x) => formatOf(x).slot === "short" && firstPosted(x) === firstPosted(d)) || null }));
+      pari = h(
+        "div",
+        { class: "pari" },
+        h("p", { class: "pari__h" }, h("b", { text: `Le pari ${labelOf(E)}` }), ` : chacun contre le dossier de ${HOUR}${SP}h du même soir. Vues, partages, revisionnage, abonnés pour 1${SP}000 vues : relevés 3 jours après.`),
+        pairs.length
+          ? h(
+              "div",
+              { class: "list" },
+              pairs.map(({ d, day, twin }) => {
+                const a = views(d);
+                const b = twin && views(twin);
+                const due = addDays(day, 3);
+                const ratio = a && b ? oneDecimal.format(a.vues >= b.vues ? a.vues / Math.max(1, b.vues) : b.vues / Math.max(1, a.vues)) : null;
+                const verdict = ratio ? `${ratio}${SP}× ${a.vues >= b.vues ? "plus" : "moins"}` : due > today() ? `relevé ${relDay(due)}` : "à relever";
+                return h(
+                  "button",
+                  { type: "button", class: "item pair", onclick: () => openSheet(d.dir) },
+                  thumb(d),
+                  h("span", { class: "item__body" }, h("span", { class: "kicker", text: `${d.id} · ${stamp(day, { time: false })}${twin ? ` · contre ${twin.id}` : " · pas de dossier ce soir-là"}` }), h("span", { class: "item__t", text: d.title })),
+                  h("span", { class: "item__end" }, h("span", { class: "pair__n" }, a ? fmt(a.vues) : "–", h("small", { text: b ? `contre ${fmt(b.vues)}` : "" })), h("span", { class: `pill${a && b ? (a.vues >= b.vues ? " pill--ok" : " pill--warn") : ""}`, text: verdict })),
+                );
+              }),
+            )
+          : h("p", { class: "hint", style: "padding:0 4px" }, `Aucun ${labelOf(E)} en ligne pour l'instant : le premier relevé tombe 3 jours après sa sortie.`),
+      );
+    }
+    return h("section", { class: "fmtsec" }, sh("Par format", "TikTok, d'après les relevés"), table, pari);
+  }
+
   function drawChiffres() {
     const root = $("#chiffres");
     if (!state.data) return;
@@ -1616,6 +2085,7 @@
       vhead("Chiffres", sub, [refresh], "chiffres"),
       h("div", { class: "hero-n" }, h("div", { class: "hero-n__n", text: some ? `${approx ? "≈ " : ""}${fmt(total)}` : "…" }), h("div", { class: "hero-n__l" }, h("p", { text: "abonnés sur les trois comptes" }))),
       h("div", { class: "accts" }, PLATFORMS.map(accountCard)),
+      formatsBlock(),
       h(
         "div",
         { class: "stats-cols" },
@@ -1664,15 +2134,24 @@
   const FILTERS = [
     { id: "all", label: "Tous", test: () => true },
     { id: "todo", label: "À publier", test: (d) => d.ready && !fullyOnline(d) },
-    { id: "done", label: "En ligne", test: (d) => onlineSomewhere(d) },
+    { id: "sched", label: "Programmés", test: (d) => schedSomewhere(d) },
+    { id: "done", label: "En ligne", test: (d) => liveSomewhere(d) },
     { id: "wip", label: "En fabrication", test: (d) => !d.ready },
-    { id: "long", label: "Longs", test: (d) => d.long || /^C\d/.test(d.id) },
+  ];
+  /** Le filtre de format : tous, ou un seul (les longs et les compilations vont ensemble : ce sont les vidéos YouTube). */
+  const formatTest = (id) => (id === "all" ? () => true : id === "long" ? (d) => formatOf(d).slot === "long" : (d) => formatOf(d).id === id);
+  const MENU = ["dossier", "eclate", "long", "compte-a-rebours", "hors-serie", "boutique"]; // l'ordre des filtres : le format du soir d'abord
+  const formatChoices = () => [
+    { id: "all", label: "Tous les formats" },
+    ...MENU.map((id) => FORMAT_BY_ID[id])
+      .filter((f) => all().some(formatTest(f.id)))
+      .map((f) => ({ id: f.id, label: pluralOf(f) })),
   ];
   // « auto » : d'abord ce qui est à publier (le plus proche en tête), puis les sorties (la plus récente en tête), puis la fabrication
   const autoRank = (d) => {
     const posted = firstPosted(d);
     const day = state.cal.dayOf.get(d.dir) || "9999-99-99";
-    if (d.ready && !fullyOnline(d)) return `0 ${onlineSomewhere(d) ? "0000" : day}`;
+    if (d.ready && !fullyOnline(d)) return `0 ${onlineSomewhere(d) ? "0000" : day} ${two(hourOf(d))}`; // le même soir : 20 h avant 22 h
     if (posted || onlineSomewhere(d)) return `1 ${String(99999999 - Number((posted || "0000-00-00").replace(/-/g, "")))}`;
     return `2 ${day}`;
   };
@@ -1712,12 +2191,17 @@
         searchInput.dispatchEvent(new Event("input"));
         searchInput.focus();
       });
-      root.replaceChildren(h("div", { id: "films-head" }), h("div", { class: "tools" }, h("div", { class: "search" }, icon("search"), searchInput, kbd, clear), h("div", { class: "segs", id: "film-segs", role: "group", "aria-label": "Filtrer" })), h("div", { id: "film-list" }));
+      root.replaceChildren(
+        h("div", { id: "films-head" }),
+        h("div", { class: "tools" }, h("div", { class: "search" }, icon("search"), searchInput, kbd, clear), h("div", { class: "segs", id: "film-segs", role: "group", "aria-label": "Filtrer par état" }), h("div", { class: "segs segs--fmt", id: "film-fmts", role: "group", "aria-label": "Filtrer par format" })),
+        h("div", { id: "film-list" }),
+      );
     }
     const n = all().length;
-    const on = all().filter(onlineSomewhere).length;
+    const on = all().filter(liveSomewhere).length;
+    const sch = all().filter(schedSomewhere).length;
     const wip = all().filter((d) => !d.ready).length;
-    $("#films-head").replaceChildren(vhead("Films", `${plural(n, "dossier")} · ${on} en ligne · ${wip} en fabrication`, [], "films"));
+    $("#films-head").replaceChildren(vhead("Films", `${plural(n, "film")} · ${on} en ligne${sch ? ` · ${sch} programmé${sch > 1 ? "s" : ""}` : ""} · ${wip} en fabrication`, [], "films"));
     drawFilmsList();
   }
 
@@ -1728,6 +2212,7 @@
   }
 
   function dateCell(d) {
+    if (!liveSomewhere(d) && schedSomewhere(d)) return h("span", { class: "t-date is-plan", text: `Programmé ${schedLabel(firstSched(d))}` });
     const posted = firstPosted(d);
     if (posted) return h("span", { class: "t-date", text: dayLabel(posted) });
     const day = state.cal.dayOf.get(d.dir);
@@ -1738,10 +2223,16 @@
 
   function drawFilmsList() {
     const segs = $("#film-segs");
+    const fmts = $("#film-fmts");
     const list = $("#film-list");
     if (!segs || !list || !state.data) return;
     const q = norm(state.query);
     const match = (d) => !q || norm(`${d.id} ${d.title} ${d.slug} ${kindOf(d)}`).includes(q);
+    const choices = formatChoices();
+    if (!choices.some((c) => c.id === state.format)) state.format = "all";
+    const inFormat = formatTest(state.format);
+    const filter = FILTERS.find((f) => f.id === state.filter) || FILTERS[0];
+    // les deux rangées se comptent l'une l'autre : « À publier 4 » dans le format choisi, « On l'ouvre 1 » dans l'état choisi
     segs.replaceChildren(
       ...FILTERS.map((f) =>
         h(
@@ -1757,15 +2248,33 @@
             },
           },
           f.label,
-          h("b", { text: String(all().filter(f.test).length) }),
+          h("b", { text: String(all().filter((d) => f.test(d) && inFormat(d)).length) }),
         ),
       ),
     );
-    const filter = FILTERS.find((f) => f.id === state.filter) || FILTERS[0];
+    fmts.replaceChildren(
+      ...choices.map((c) =>
+        h(
+          "button",
+          {
+            type: "button",
+            class: "seg seg--fmt",
+            "aria-pressed": String(state.format === c.id),
+            onclick: () => {
+              state.format = c.id;
+              mem.set("format", c.id);
+              drawFilmsList();
+            },
+          },
+          c.label,
+          h("b", { text: String(all().filter((d) => filter.test(d) && formatTest(c.id)(d)).length) }),
+        ),
+      ),
+    );
     const { key: sk, dir } = state.sort;
     const val = SORTS[sk] || SORTS.date;
     const films = all()
-      .filter((d) => filter.test(d) && match(d))
+      .filter((d) => filter.test(d) && inFormat(d) && match(d))
       .sort((a, b) => {
         const x = val(a);
         const y = val(b);
@@ -1822,7 +2331,7 @@
       films.map((d) => {
         const posted = firstPosted(d);
         const day = state.cal.dayOf.get(d.dir);
-        const kicker = [d.id, posted ? ` · ${stamp(posted, { time: false })}` : !d.ready ? h("span", { class: "warn", text: " · en fabrication" }) : day ? h("em", { text: ` · prévu ${relDay(day)}` }) : ""];
+        const kicker = [formatOf(d).id === "eclate" ? `${kindOf(d)} ${d.id}` : d.id, !liveSomewhere(d) && schedSomewhere(d) ? h("em", { text: ` · programmé ${schedLabel(firstSched(d))}` }) : posted ? ` · ${stamp(posted, { time: false })}` : !d.ready ? h("span", { class: "warn", text: " · en fabrication" }) : day ? h("em", { text: ` · prévu ${relDay(day)}` }) : ""];
         return h(
           "button",
           { type: "button", class: "item", onclick: () => openSheet(d.dir) },

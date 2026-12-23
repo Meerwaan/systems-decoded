@@ -34,12 +34,13 @@
     ]
   },
   "eclate": {
-    "//": "Le format court « éclaté » (Enn, depuis le 17/12) : 20 à 25 s en boucle parfaite, l objet seul, sans voix ni mise en situation ; il s ouvre en 3D, quelques étiquettes de schéma montrent le vrai fonctionnement, il se referme sur sa première image. Pièces Sculta, rendu Blender (schéma), étiquettes en page. TikTok et YouTube Shorts, en plus du film de 20 h. docs/recette-eclate.md.",
-    "tag": "Éclaté",
+    "//": "Le format court « éclaté » (Enn, depuis le 17/12) : 20 à 25 s en boucle parfaite, l objet seul, sans voix ni mise en situation ; il s ouvre en 3D, quelques étiquettes de schéma montrent le vrai fonctionnement, il se referme sur sa première image. Pièces Sculta, rendu Blender (schéma), étiquettes en page. TikTok et YouTube Shorts, en plus du film de 20 h. docs/recette-eclate.md. Le 18/12, son nom public : « On l'ouvre » (couverture, légendes, playlist) ; « éclaté » reste le nom de travail. Le changer ici le change partout.",
+    "tag": "On l'ouvre",
     "acts": [
       "01 Fermé",
       "02 Ouvert",
       "03 En marche"
-    ]
+    ],
+    "numero": "N°"
   }
 }

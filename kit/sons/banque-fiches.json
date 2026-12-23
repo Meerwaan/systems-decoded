@@ -1439,5 +1439,229 @@
     "annonce": 11,
     "fait": "2026-12-14T16:06",
     "prompt": "Car wiper stalk pushed down by hand: two small firm plastic detent clicks of a steering column switch, close-mic inside a quiet car, isolated, no music"
+  },
+  "080-poignee-tient": {
+    "duree": 1,
+    "lufs": -22.44,
+    "crete": -1,
+    "annonce": 11,
+    "fait": "2026-12-21T17:33",
+    "prompt": "Hand pulling the plastic door handle of a locked front-loading washing machine: a short plastic creak and one dull thud as the locked door holds, close-mic, small laundry room, isolated, no music"
+  },
+  "080-tambour-ralentit": {
+    "duree": 4.15,
+    "lufs": -19.65,
+    "crete": -1,
+    "annonce": 55,
+    "fait": "2026-12-21T17:33",
+    "prompt": "Front-loading washing machine drum coasting down after a spin cycle: low soft rumble of the steel drum slowing steadily, damp laundry tumbling, then a gentle stop, close distance, no motor whine, isolated, no music"
+  },
+  "080-verrou-clac": {
+    "duree": 0.67,
+    "lufs": -19.22,
+    "crete": -1,
+    "annonce": 11,
+    "fait": "2026-12-21T17:33",
+    "prompt": "Washing machine door interlock releasing: one crisp but soft plastic and metal clack of a small sliding bolt snapping back inside a plastic housing, close-mic, dry, isolated, no music"
+  },
+  "080-hublot-ouvre": {
+    "duree": 0.65,
+    "lufs": -19.28,
+    "crete": -1,
+    "annonce": 22,
+    "fait": "2026-12-21T17:33",
+    "prompt": "Round glass door of a front-loading washing machine opening: latch pops, the rubber gasket peels away softly, light hinge creak, close-mic, small laundry room, isolated, no music"
+  },
+  "080-fiche-debranche": {
+    "duree": 0.44,
+    "lufs": -21.65,
+    "crete": -1,
+    "annonce": 11,
+    "fait": "2026-12-21T17:33",
+    "prompt": "Household electrical plug pulled out of a wall socket: short plastic friction and one soft pop, close-mic, quiet room, isolated, no music"
+  },
+  "081-deux-voitures": {
+    "duree": 3.85,
+    "lufs": -12.64,
+    "crete": -1,
+    "annonce": 44,
+    "fait": "2026-12-21T18:32",
+    "prompt": "two passenger cars driving past side by side on dry asphalt at highway speed, soft tyre roar rising then fading, recorded from the roadside at a few metres, dusk, no horn, isolated, no music"
+  },
+  "081-clignotant": {
+    "duree": 2,
+    "lufs": -28.28,
+    "crete": -1,
+    "annonce": 22,
+    "fait": "2026-12-21T18:32",
+    "prompt": "car turn signal relay ticking inside a cabin, four soft regular clicks, close, dry, isolated, no music"
+  },
+  "081-obturateur": {
+    "duree": 0.31,
+    "lufs": null,
+    "crete": -1,
+    "annonce": 11,
+    "fait": "2026-12-21T18:32",
+    "prompt": "single industrial camera shutter actuation inside a metal housing, short soft mechanical click, close, isolated, no music"
+  },
+  "081-enveloppe": {
+    "duree": 1.04,
+    "lufs": -30.91,
+    "crete": -1,
+    "annonce": 22,
+    "fait": "2026-12-21T18:32",
+    "prompt": "paper envelope dropped on a wooden table then torn open by hand, close, soft paper texture, isolated, no music"
+  },
+  "082-eau-pied": {
+    "duree": 2.6,
+    "lufs": -12.2,
+    "crete": -1,
+    "annonce": 33,
+    "fait": "2026-12-21T18:33",
+    "prompt": "Small watering can pouring a gentle stream of water into a half-full plastic Christmas tree stand, soft low gurgle, close-mic, quiet living room, isolated, no music"
+  },
+  "082-flamme-meurt": {
+    "duree": 1.77,
+    "lufs": -12.2,
+    "crete": -1,
+    "annonce": 22,
+    "fait": "2026-12-21T18:33",
+    "prompt": "Small flame touching damp green fir needles, a faint soft sizzle of moisture, then the flame gently dying out to silence, close-mic, indoors, isolated, no music"
+  },
+  "082-aiguille-casse": {
+    "duree": 0.4,
+    "lufs": -22.95,
+    "crete": -1,
+    "annonce": 11,
+    "fait": "2026-12-21T18:33",
+    "prompt": "One dry fir needle snapped between two fingers: a single tiny crisp dry woody snap, very close-mic, quiet room, isolated, no music"
+  },
+  "083-siege-descend": {
+    "duree": 2.41,
+    "lufs": -18.19,
+    "crete": -1,
+    "annonce": 33,
+    "fait": "2026-12-21T18:35",
+    "prompt": "Office chair gas lift slowly sinking under a seated person: soft smooth sliding of a steel tube in a plastic guide sleeve, faint low air sigh, close distance, quiet room, isolated, no music"
+  },
+  "083-assise-grince": {
+    "duree": 0.54,
+    "lufs": -21.24,
+    "crete": -1,
+    "annonce": 17,
+    "fait": "2026-12-21T18:35",
+    "prompt": "Person settling into a padded faux-leather gaming chair: soft leather creak and gentle foam compression, close-mic, quiet bedroom, isolated, no music"
+  },
+  "083-manette-valve": {
+    "duree": 0.49,
+    "lufs": -23.45,
+    "crete": -1,
+    "annonce": 11,
+    "fait": "2026-12-21T18:35",
+    "prompt": "Office chair height lever released: one short soft plastic and metal click of the lever returning, tiny muffled valve tick inside the column, close-mic, dry, isolated, no music"
+  },
+  "083-gaz-faufile": {
+    "duree": 2.88,
+    "lufs": -15.17,
+    "crete": -1,
+    "annonce": 33,
+    "fait": "2026-12-21T18:35",
+    "prompt": "Gas slowly seeping past a worn rubber seal inside a closed steel cylinder: very soft muffled low airy whisper, no sharp hiss, contact-mic feel, isolated, no music"
+  },
+  "083-butee-basse": {
+    "duree": 0.62,
+    "lufs": -17.48,
+    "crete": -1,
+    "annonce": 11,
+    "fait": "2026-12-21T18:35",
+    "prompt": "Office chair seat reaching the bottom of its travel: one soft padded thud with a slight plastic rattle of the base, close distance, wooden floor, isolated, no music"
+  },
+  "084-voiture-part": {
+    "duree": 3.6,
+    "lufs": -14.02,
+    "crete": -1,
+    "annonce": 44,
+    "fait": "2026-12-21T18:36",
+    "prompt": "Modern petrol car pulling away gently from a kerb on a quiet residential street at night: soft engine, tyres rolling on dry asphalt, passing and fading into the distance, medium distance, no screech, isolated, no music"
+  },
+  "084-coque-ouvre": {
+    "duree": 0.76,
+    "lufs": -27.31,
+    "crete": -1,
+    "annonce": 11,
+    "fait": "2026-12-21T18:36",
+    "prompt": "Small plastic car key fob shell being unclipped: two light plastic snaps, then the halves separating softly, close-mic, dry, quiet room, isolated, no music"
+  },
+  "084-verrous-portes": {
+    "duree": 0.81,
+    "lufs": -17.81,
+    "crete": -1,
+    "annonce": 11,
+    "fait": "2026-12-21T18:36",
+    "prompt": "Car central locking unlocking all doors: one soft muffled double clunk of door lock actuators, heard from just outside a parked car at night, isolated, no beep, no music"
+  },
+  "084-pochette-ferme": {
+    "duree": 1.86,
+    "lufs": -21.42,
+    "crete": -1,
+    "annonce": 22,
+    "fait": "2026-12-21T18:36",
+    "prompt": "Car key slid into a small fabric-lined pouch, light plastic rustle against cloth, then the flap pressed shut with a soft velcro touch, close-mic, quiet room, isolated, no music"
+  },
+  "085-avion-approche": {
+    "duree": 4.98,
+    "lufs": -12.25,
+    "crete": -1,
+    "annonce": 55,
+    "fait": "2026-12-21T18:39",
+    "prompt": "Twin-engine airliner on final approach passing low overhead in thick fog: soft muffled turbofan whistle at low thrust and rushing air over the extended landing gear, slowly growing, outdoors, isolated, no music"
+  },
+  "085-nez-ouvre": {
+    "duree": 1.88,
+    "lufs": -22.66,
+    "crete": -1,
+    "annonce": 28,
+    "fait": "2026-12-21T18:39",
+    "prompt": "Aircraft nose radome being opened in a quiet hangar: a few metal latches released one after another, then a large light composite cone swinging away and an electronics box sliding out on metal rails, close-mic, soft, isolated, no music"
+  },
+  "085-deux-notes": {
+    "duree": 4,
+    "lufs": -4.71,
+    "crete": -1,
+    "annonce": 44,
+    "fait": "2026-12-21T18:39",
+    "prompt": "Two steady low electronic hum tones, one at 90 hertz and one at 150 hertz, heard together through an aviation radio headset: first one louder, then the other, then both perfectly balanced, soft, clean, isolated, no music"
+  },
+  "085-roues-touchent": {
+    "duree": 1.94,
+    "lufs": -12.39,
+    "crete": -1,
+    "annonce": 22,
+    "fait": "2026-12-21T18:39",
+    "prompt": "Airliner main wheels touching down gently on a wet concrete runway: two short soft tyre chirps, then a low steady rolling rumble, medium distance, outdoors, isolated, no music"
+  },
+  "087-tartine-fume": {
+    "duree": 3.36,
+    "lufs": -20.46,
+    "crete": -1,
+    "annonce": 44,
+    "fait": "2026-12-23T00:38",
+    "prompt": "Thick slice of bread slowly scorching inside a kitchen toaster: very soft dry sizzle and a few faint tiny crackles of toasting crumbs, gentle and low, close-mic, quiet kitchen, isolated, no music"
+  },
+  "087-levier-baisse": {
+    "duree": 0.86,
+    "lufs": -17.84,
+    "crete": -1,
+    "annonce": 17,
+    "fait": "2026-12-23T00:38",
+    "prompt": "Toaster lever pushed down by hand: short metal carriage slide with light spring tension, ending in one soft catch click at the bottom, close-mic, quiet kitchen, isolated, no music"
+  },
+  "087-pain-monte": {
+    "duree": 1.48,
+    "lufs": -19.84,
+    "crete": -1,
+    "annonce": 17,
+    "fait": "2026-12-23T00:38",
+    "prompt": "Kitchen toaster popping up: soft release click, quick spring-driven metal carriage rise and a small muffled clunk at the top with a light spring rattle, close-mic, isolated, no music"
   }
 }
