@@ -1,31 +1,68 @@
-// 01 · MENACE — from the first frame to "Alors…". The hook A · B · C, the scene, what happens if nothing acts.
-// The whole act in ONE move if it can be (the cuts are kept for act 3, where they make the tension):
-// each shot is born from the one before — follow the part that moves, back away from the detail just shown.
-// Every sentence has its demonstration: what it says happens on screen while it says it.
+// 01 · MENACE — accroche, promesse, scene (0 → `tobench`). docs/087-actes.md › acte1.js
+//   yours smokes, low, against the window: round it to the jammed slice, the lever still down, up with the smoke · CUT into the slot, 600 ·
+//   CUT someone, whole, reaches for the shut drawer · CUT the cord, to the wall · CUT « Stop »: the arm stops dead, draws back · CUT the smoke
+//   hits the cabinet · CUT the shell turns to glass on the dying wires, then solid again: act 2 takes the portrait where this one leaves it.
+// Every shot is a D.path that enters and leaves moving. The wires stay dying (`fils` 0.18, in the slot too: there the room's light shows them) the whole act: is the current cut? nobody says.
 import { setAct } from "@kit/overlay.js";
-import { POSE0, VIEW } from "./world.js";
+import { keyFigure } from "@kit/blocks.js";
+import { VIEW, SET, STAGED, POSE0 } from "./world.js";
 
-export default function acte1({ D, world }) {
-  const { tl, st, shot, chip } = D;
-  const t = D.times({ promesse: "promesse", scene: "scene", tard: "scene:trop", seule: "scene:Une", tobench: "tobench" });
+export default function acte1({ D }) {
+  const { tl, st, cut, path } = D;
+  const t = D.times({
+    fume: "choc", coincee: "accroche:coincée", temps: "accroche:temps", encore: "accroche:encore", promesse: "promesse", six: "promesse:600", tu: "promesse:tu", couteau: "promesse:couteau",
+    le: "promesse:courant", coupe: "promesse:coupé", scene: "scene", rien: "scene:rien", fumee: "scene:fumée", placard: "scene:placard", ces: "scene:ces", tension: "scene:tension", tobench: "tobench",
+  });
   setAct(tl, 1, 0);
-
-  // A — the camera moves before the first half-second, toward what the hook names (frame 1 already moving: a speed ramp,
-  // glide(s0, s1) from @kit/direct.js, if the subject stays in the frame — docs/recette-actes.md, « La grille »)
-  shot(0, t.promesse, { d: 300, az: -30, el: 10 }, "sine.inOut", POSE0.d);
-  // the words marked *…* / +…+ in the script land bigger on the captions, and settle
   D.captionStyle({ hit: 0.25 });
-  // THE WORD THAT HITS — on the word a sentence turns on, one a sentence at most, never on a cut, never two within a
-  // second: D.punch(t.mot, 0.06), with a "hit" in episode.json → sfx in the breath after the word
-  chip("chip-toi", world.hero.A.top, -44, -130, 0, 0.55);
-  // B · C — …
-  shot(t.promesse, t.scene - t.promesse, { d: 190, az: -26, el: 14, fov: 34 }, "sine.inOut", 300);
+  // the cuts, each in the breath before its sentence
+  const c1 = t.promesse - 0.16, c2 = t.tu - 0.1, c3 = t.le - 0.28, c4 = t.scene - 0.18, c5 = t.fumee - 0.2, c6 = t.ces - 0.14;
 
-  // the scene: the danger grows, the clock runs. The stake the voice puts in a number (a speed, a distance, a mass)
-  // stands giant in the top slot while it is said — keyFigure(tl, { at, hideAt, value, unit, kicker, tone: "signal" })
-  // from @kit/blocks.js: 3 to 5 in a film, one at a time, gone before the cut; the subject framed under it.
-  st(t.scene, t.tard - t.scene + 0.4, { threat: 1 }, "sine.in");
-  // …and the camera closes on the one thing that can stop it: act 2 cuts to the bench from VIEW.system
-  shot(t.seule - 0.2, t.tobench - t.seule + 0.2, VIEW.system, "sine.inOut", 190);
-  st(t.seule - 0.2, t.tobench - t.seule + 0.2, { fs: 9 }, "sine.inOut");
+  // 1 — « Ton grille-pain fume. Ta tartine est coincée. Temps écoulé… elle fume encore. »
+  path([
+    [0, POSE0],
+    [t.fume + 0.1, { ...POSE0, tx: 0, ty: 18.5, tz: 1, d: 61, az: 59, el: 0, shift: -85, side: -10 }],
+    [t.coincee + 0.1, { ...POSE0, tx: -2, ty: 20, tz: 2, d: 48, az: 46, el: 6, shift: -100, side: 0 }], // the slice, askew between its grids
+    [t.temps + 0.35, { ...POSE0, tx: 1, ty: 17.5, tz: 1, d: 58, az: 57, el: 3, shift: -85, side: 70 }], //  the lever, still down
+    [t.encore, { ...POSE0, tx: -1, ty: 23, tz: 2, d: 62, az: 48, el: -4, shift: -60, side: 20 }],
+    [c1, { ...POSE0, tx: -1, ty: 27, tz: 2, d: 65, az: 41, el: -8, shift: -60, side: 0 }], // up with the smoke
+  ]);
+  st(0, t.coincee, { char: 0.8, fumee: 1, nappe: 0.5 }, "none"); st(t.coincee, c1 - t.coincee, { char: 0.88, nappe: 0.75 }, "none");
+  D.punch(t.fume, 0.06); D.punch(t.encore, 0.05, { hold: 0.1, down: 0.25 });
+
+  // 2 — « Dedans, des fils peuvent dépasser 600 degrés. » : down over the burnt slice, its crumb still brown; the rear slot open beside it, ribbon under ribbon; the kitchen dimmed, dark behind the figure
+  const S0 = { ...VIEW.slot, dof: 0, tx: -4.5, ty: 17, tz: -4.8, d: 48, az: -42, el: 48, shift: -115 };
+  cut(c1, SET.CUISINE, S0, { ...STAGED, char: 0.62, fumee: 0.18, fils: 0.18, tremble: 0.4, room: 0.7, sun: 0 }); // thin smoke: it would veil the wires
+  path([[c1, S0], [t.six, { ...S0, d: 44, az: -35, el: 50, shift: -125 }], [c2, { ...S0, d: 41, az: -29, el: 51, shift: -130 }]]);
+  keyFigure(tl, { at: t.six - 0.12, hideAt: c2 - 0.26, value: 600, from: 0, count: 0.3, unit: "degrés", kicker: "Ces fils peuvent dépasser", tone: "signal" });
+
+  // 3 — « Tu cherches un couteau. » : someone, whole, against the window; the arm goes to the drawer, which stays shut
+  cut(c2, SET.CUISINE, VIEW.room, { ...STAGED, who: 1, geste: 0.2 });
+  path([[c2, VIEW.room], [c3, { ...VIEW.room, tx: -48, d: 238, az: 80, el: 6, shift: -105 }]]);
+  st(c2, c3 - c2, { geste: 0.72 }, "sine.out");
+
+  // 4 — « Le courant est coupé ? » : along the cord, up to the plug
+  const K0 = { ...VIEW.cord, tx: 12, ty: 12, tz: -18, d: 64, az: 47, el: 14, shift: 0 };
+  cut(c3, SET.CUISINE, K0, STAGED);
+  path([[c3, K0], [t.coupe, { ...K0, tx: 8, ty: 17, tz: -25, d: 47, az: 37, el: 12 }], [c4, { ...K0, tx: 6.5, ty: 19.5, tz: -28, d: 34, az: 28, el: 9, shift: 20, dof: 5 }]]);
+
+  // 5 — « Stop. N'y mets rien. » : the arm stops dead on the word, draws back on « rien »
+  const R1 = { ...VIEW.room, tx: -50, ty: -11, tz: 43, d: 230, az: 78, el: 4, shift: -110 };
+  cut(c4, SET.CUISINE, R1, { ...STAGED, who: 1, geste: 0.74 });
+  path([[c4, R1], [t.rien, { ...R1, tx: -52, d: 219, az: 82, shift: -125 }], [c5, { ...R1, tx: -53, d: 214, az: 85, shift: -130 }]]);
+  st(c4, t.scene + 0.08 - c4, { geste: 1 }, "none"); st(t.rien - 0.12, 0.42, { geste: 0.45 }, "sine.inOut");
+
+  // 6 — « La fumée touche le placard. » : from below, the column hits the cabinet and spreads
+  const F0 = { ...VIEW.smoke, d: 94, az: 54, el: -12, shift: 0 };
+  cut(c5, SET.CUISINE, F0, { ...STAGED, char: 0.9, fumee: 1, nappe: 0.3 });
+  path([[c5, F0], [t.placard, { ...F0, ty: 40, d: 82, az: 44, el: -15 }], [c6, { ...F0, ty: 42, d: 74, az: 37, el: -18 }]]);
+  st(c5, t.placard + 0.25 - c5, { nappe: 1 }, "sine.in");
+
+  // 7 — « Ces fils sont peut-être sous tension. » : glass for one sentence; solid again in the breath; act 2's first pose is this last one
+  const G1 = { ...VIEW.whole, d: 90, az: 44, el: 11 };
+  const G0 = { ...G1, tx: 1, ty: 11, d: 104, az: 30, el: 6, shift: 40 };
+  cut(c6, SET.CUISINE, G0, { ...STAGED, char: 0.85, nappe: 0.8 });
+  path([[c6, G0], [t.tension, { ...G0, d: 93, az: 38, el: 9, shift: 55 }], [t.tobench, G1]]);
+  st(c6, 0.35, { xray: 1 }); st(t.tension + 0.25, t.tobench - t.tension - 0.27, { xray: 0 });
+  D.punch(t.tension, 0.05, { hold: 0.1, down: 0.3 });
 }

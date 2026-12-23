@@ -17,22 +17,23 @@
     "language": "fr"
   },
   "cover": {
-    "at": "eclate$",
+    "at": "accroche:temps",
     "title": [
       "Ton grille-pain",
       "fume ?"
     ],
     "cam": {
-      "tx": 0,
-      "ty": 8,
+      "tx": 1,
+      "ty": 17,
       "tz": 0,
-      "d": 120,
-      "az": -40,
-      "el": 14,
+      "d": 100,
+      "az": 62,
+      "el": 7,
+      "fov": 44,
       "shift": -430,
       "side": 0,
-      "fov": 28,
-      "roll": 0
+      "roll": 0,
+      "dof": 0
     }
   },
   "post": {
@@ -81,7 +82,10 @@
     "Débrancher, laisser refroidir, jamais de métal, pince en bois (légendes) — Electrical Safety First [P]",
     "Le grille-pain ne lance pas le pain : son aimant le lâche, un ressort pousse — brevet US6429407 (Hamilton Beach/Proctor-Silex) [P]",
     "Épinglé : les miettes sèches du fond peuvent s'enflammer au contact des éléments chauds — London Fire Brigade, Avery Hill 2023, résumé [S] ; vider souvent le tiroir — Electrical Safety First [P]",
-    "Annonce : poêle à granulés, réservoir et feu dans la même enveloppe — ADEME, « Installer et utiliser un poêle à granulés », mars 2023, schéma p. 2 [P] (docs/faits/086-poele-a-granules.md)"
+    "Annonce : poêle à granulés, réservoir et feu dans la même enveloppe — ADEME, « Installer et utiliser un poêle à granulés », mars 2023, schéma p. 2 [P] (docs/faits/086-poele-a-granules.md)",
+    "Image reconstituée : grille-pain générique, aucune marque ; aimant, lames et ressort dessinés ≈ 1,4 fois trop grands, puis agrandis encore dans la vue éclatée ; le jeu de la commande (étrier autour du collier du chariot) montre le principe du brevet US6429407, pas son dessin exact ; la vitesse des gestes suit la voix",
+    "Le second grille-pain est un modèle fictif (principe du brevet US5385082) : ses contacts restent fermés tant que le pain est coincé en bas",
+    "L'en-tête (T+ secondes depuis la fin du temps) est celui du scénario, aucune durée mesurée"
   ],
   "beats": [
     {
@@ -188,7 +192,7 @@
       "voAlt": [
         "[firm, matter-of-fact] Like, et envoie ça à celui qui pêche sa tartine au couteau."
       ],
-      "voir": "Quelqu'un, entier, à la table du petit-déjeuner, repose son couteau dans le tiroir et le referme ; loin de là, le grille-pain froid, fiche posée sur le plan de travail, bien visible."
+      "voir": "Quelqu'un, entier, à contre-jour devant la fenêtre, repousse le tiroir à couverts et le referme (aucun couteau visible, ni dans la main ni dans le tiroir) ; loin de là, au premier plan, le grille-pain froid, sa fiche posée sur le plan de travail, bien visible."
     },
     {
       "id": "abo",
@@ -206,8 +210,8 @@
   ],
   "cues": {
     "choc": "accroche:fume",
-    "tobench": "ouvre:on-0.14",
-    "explode": "ouvre:on",
+    "tobench": "ouvre-0.3",
+    "explode": "ouvre:ouvre",
     "suis": "seuil:abonne",
     "tozero": "zero-0.12",
     "trigger": "reponse:ouvrent-0.05",
@@ -243,62 +247,115 @@
       "image": "la main tire la fiche de la prise (réponse « débranches », comment)"
     }
   ],
+  "ton": "lowshelf=f=160:g=2:t=s:w=0.7,highshelf=f=3000:g=-7:t=s:w=0.7,lowpass=f=8500:p=2",
   "sfx": [
     {
       "type": "space",
-      "mix": 0.18
+      "mix": 0.14
     },
     {
       "type": "sample",
-      "file": "amb-tension.wav",
+      "file": "amb-interieur-nuit.wav",
       "loop": true,
       "from": 0,
-      "gain": -16,
+      "gain": -21,
+      "passe_bas": 2000,
       "curve": [
         [
           0,
-          0.8
+          0.6
+        ],
+        [
+          "scene",
+          0.9
         ],
         [
           "explode",
           0.5
         ],
         [
+          "seuil",
+          0.6
+        ],
+        [
           "tozero",
           0.9
         ],
         [
-          "trigger",
-          1
-        ],
-        [
           "toverdict",
-          0.45
+          0.6
         ],
         [
           "tocta",
+          0.7
+        ],
+        [
+          "abo",
           0.4
         ],
         [
-          "rewind",
-          0.8
+          "toloop",
+          0.6
         ]
       ]
     },
     {
       "type": "sample",
       "file": "sig-dossier.wav",
+      "bus": "main",
       "at": 0.02,
-      "gain": -8,
-      "bus": "main"
+      "dur": 0.5,
+      "fade": 0.4,
+      "gain": -16,
+      "passe_bas": 2800
     },
     {
       "type": "sample",
-      "file": "aspiration.wav",
-      "at": "ouvre-0.7",
-      "to": "ouvre-0.04",
-      "offset": 0.6,
-      "gain": -18
+      "file": "087-tartine-fume.wav",
+      "bus": "fx",
+      "loop": true,
+      "from": 0,
+      "to": "accroche:temps-0.1",
+      "fade": 0.15,
+      "gain": -5,
+      "passe_bas": 2800,
+      "curve": [
+        [
+          0,
+          1
+        ],
+        [
+          "accroche:tartine",
+          0.8
+        ]
+      ]
+    },
+    {
+      "type": "sample",
+      "file": "087-tartine-fume.wav",
+      "bus": "fx",
+      "loop": true,
+      "from": "scene:fumée-0.2",
+      "to": "scene:ces-0.05",
+      "fade": 0.3,
+      "gain": -5,
+      "passe_bas": 2800
+    },
+    {
+      "type": "sample",
+      "file": "doux-whoosh.wav",
+      "bus": "fx",
+      "at": "scene:rien$+0.01",
+      "gain": -15,
+      "passe_bas": 3500
+    },
+    {
+      "type": "sample",
+      "file": "doux-aspire.wav",
+      "bus": "fx",
+      "at": "ouvre-0.59",
+      "gain": -17,
+      "passe_bas": 3500
     },
     {
       "type": "hush",
@@ -308,56 +365,193 @@
     },
     {
       "type": "sample",
+      "file": "doux-whoosh-long.wav",
+      "bus": "fx",
+      "at": "ouvre$+0.04",
+      "gain": -16,
+      "passe_bas": 3500
+    },
+    {
+      "type": "sample",
       "file": "sig-ouverture.wav",
+      "bus": "main",
       "at": "ouvre$+0.16",
       "dur": 0.3,
-      "gain": -5,
-      "bus": "main"
+      "gain": -9,
+      "passe_bas": 2800
     },
     {
       "type": "sample",
-      "file": "sig-ouverture.wav",
-      "at": "ouvre$+0.38",
-      "offset": 1.75,
-      "gain": -2,
+      "file": "doux-tic.wav",
+      "bus": "fx",
+      "at": "ouvre$+0.44",
+      "gain": -18,
+      "demi_tons": 1,
+      "passe_bas": 4000
+    },
+    {
+      "type": "sample",
+      "file": "doux-tic.wav",
+      "bus": "fx",
+      "at": "ouvre$+0.6",
+      "gain": -18,
+      "demi_tons": -2,
+      "passe_bas": 4000
+    },
+    {
+      "type": "sample",
+      "file": "087-levier-baisse.wav",
+      "bus": "fx",
+      "at": "eclate:chariot$+0.01",
+      "offset": 0.07,
+      "dur": 0.35,
+      "fade": 0.2,
+      "gain": -7,
+      "passe_bas": 3000
+    },
+    {
+      "type": "sample",
+      "file": "doux-toc.wav",
+      "bus": "fx",
+      "at": "principe:aimant-0.05",
+      "gain": -11,
+      "passe_bas": 3500
+    },
+    {
+      "type": "sample",
+      "file": "087-pain-monte.wav",
+      "bus": "fx",
+      "at": "repos:monte-0.11",
+      "dur": 0.5,
+      "fade": 0.3,
+      "gain": -8,
+      "passe_bas": 3000
+    },
+    {
+      "type": "sample",
+      "file": "087-pain-monte.wav",
+      "bus": "fx",
+      "at": "zero:lâche-0.07",
+      "dur": 0.12,
+      "fade": 0.06,
+      "gain": -11,
+      "passe_bas": 3000
+    },
+    {
+      "type": "sample",
+      "file": "doux-ressort.wav",
+      "bus": "fx",
+      "at": "zero:pousse-0.04",
+      "gain": -14,
+      "demi_tons": -2,
+      "passe_bas": 3000
+    },
+    {
+      "type": "sample",
+      "file": "doux-toc-grave.wav",
+      "bus": "fx",
+      "at": "zero:résiste-0.06",
+      "gain": -9,
+      "passe_bas": 3000
+    },
+    {
+      "type": "hush",
+      "from": "zero$+0.1",
+      "to": "trigger-0.12",
+      "depth": -12
+    },
+    {
+      "type": "sample",
+      "file": "relais.wav",
       "bus": "main",
-      "dur": 0.55,
-      "fade": 0.2
+      "at": "trigger-0.02",
+      "dur": 0.14,
+      "fade": 0.06,
+      "gain": -10,
+      "passe_bas": 3500
     },
     {
       "type": "sample",
-      "file": "riser.wav",
-      "at": "tozero-2",
-      "to": "tozero",
-      "offset": 1.5,
-      "gain": -22
+      "file": "080-fiche-debranche.wav",
+      "bus": "fx",
+      "at": "reponse:débranches-0.03",
+      "offset": 0.1,
+      "dur": 0.3,
+      "fade": 0.15,
+      "gain": -9,
+      "passe_bas": 3500
     },
     {
       "type": "sample",
-      "file": "impact-lourd.wav",
-      "at": "tozero",
-      "gain": -17,
-      "bus": "main"
+      "file": "087-pain-monte.wav",
+      "bus": "fx",
+      "at": "chute:lâche-0.07",
+      "dur": 0.5,
+      "fade": 0.3,
+      "gain": -7,
+      "passe_bas": 3000
     },
     {
       "type": "sample",
-      "file": "impact-lourd.wav",
-      "at": "trigger",
+      "file": "080-fiche-debranche.wav",
+      "bus": "fx",
+      "at": "comment:refroidir-0.07",
+      "offset": 0.1,
+      "dur": 0.3,
+      "fade": 0.15,
+      "gain": -10,
+      "passe_bas": 3500
+    },
+    {
+      "type": "sample",
+      "file": "feu.wav",
+      "bus": "fx",
+      "loop": true,
+      "offset": 1.2,
+      "from": "abo-0.24",
+      "to": "toloop",
+      "fade": 0.25,
       "gain": -15,
-      "bus": "main"
+      "passe_bas": 2200,
+      "curve": [
+        [
+          "abo",
+          0.6
+        ],
+        [
+          "abo:feu",
+          1
+        ]
+      ]
     },
     {
       "type": "sample",
-      "file": "impact-sec.wav",
-      "at": "verdict",
-      "gain": -15
+      "file": "087-tartine-fume.wav",
+      "bus": "fx",
+      "loop": true,
+      "from": "toloop",
+      "fade": 0.05,
+      "gain": -5,
+      "passe_bas": 2800,
+      "curve": [
+        [
+          "toloop",
+          0.8
+        ],
+        [
+          "rewind",
+          1
+        ]
+      ]
     },
     {
       "type": "sample",
       "file": "sig-boucle.wav",
-      "at": "rewind",
-      "gain": -8,
-      "offset": 0.6
+      "bus": "main",
+      "at": "boucle$+0.05",
+      "offset": 1.3,
+      "gain": -19,
+      "passe_bas": 2000
     }
   ],
   "hookTitle": [

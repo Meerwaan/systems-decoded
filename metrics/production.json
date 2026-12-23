@@ -18784,7 +18784,28 @@
         },
         {
           "nom": "decors",
-          "debut": "2026-12-23T00:39:44.431Z"
+          "debut": "2026-12-23T00:39:44.431Z",
+          "fin": "2026-12-23T01:21:29.160Z"
+        },
+        {
+          "nom": "actes",
+          "debut": "2026-12-23T01:21:29.160Z",
+          "fin": "2026-12-23T01:37:58.747Z"
+        },
+        {
+          "nom": "relecture",
+          "debut": "2026-12-23T01:37:58.747Z",
+          "fin": "2026-12-23T02:04:52.615Z"
+        },
+        {
+          "nom": "brouillon",
+          "debut": "2026-12-23T02:04:52.615Z",
+          "fin": "2026-12-23T02:12:07.774Z"
+        },
+        {
+          "nom": "passe",
+          "debut": "2026-12-23T02:12:07.774Z",
+          "fin": "2026-12-23T02:59:27.743Z"
         }
       ],
       "agents": [
@@ -18807,6 +18828,123 @@
           "nom": "contre-verif",
           "genre": "autre",
           "jetons": 106806
+        },
+        {
+          "nom": "architecte",
+          "genre": "architecte",
+          "modele": "session",
+          "jetons": 330645,
+          "minutes": 16,
+          "outils": 39,
+          "images": 41
+        },
+        {
+          "nom": "grillepain",
+          "genre": "decor",
+          "modele": "session",
+          "jetons": 209255,
+          "minutes": 18,
+          "outils": 30,
+          "images": 44
+        },
+        {
+          "nom": "personne-cuisine",
+          "genre": "decor",
+          "modele": "session",
+          "jetons": 202997,
+          "minutes": 13,
+          "outils": 30,
+          "images": 51
+        },
+        {
+          "nom": "tranche",
+          "genre": "decor",
+          "modele": "session",
+          "jetons": 161772,
+          "minutes": 9,
+          "outils": 26,
+          "images": 46
+        },
+        {
+          "nom": "systemes",
+          "genre": "decor",
+          "modele": "session",
+          "jetons": 211931,
+          "minutes": 14,
+          "outils": 25,
+          "images": 30
+        },
+        {
+          "nom": "acte1",
+          "genre": "acte",
+          "modele": "session",
+          "jetons": 162276,
+          "minutes": 5,
+          "outils": 23,
+          "images": 27
+        },
+        {
+          "nom": "acte2",
+          "genre": "acte",
+          "modele": "session",
+          "jetons": 170794,
+          "minutes": 7,
+          "outils": 25,
+          "images": 46
+        },
+        {
+          "nom": "acte2b",
+          "genre": "acte",
+          "modele": "session",
+          "jetons": 162669,
+          "minutes": 6,
+          "outils": 21,
+          "images": 27
+        },
+        {
+          "nom": "acte3",
+          "genre": "acte",
+          "modele": "session",
+          "jetons": 177407,
+          "minutes": 7,
+          "outils": 28,
+          "images": 36
+        },
+        {
+          "nom": "fin",
+          "genre": "acte",
+          "modele": "session",
+          "jetons": 166638,
+          "minutes": 7,
+          "outils": 23,
+          "images": 26
+        },
+        {
+          "nom": "son",
+          "genre": "monteur-son",
+          "modele": "session",
+          "jetons": 134307,
+          "minutes": 16,
+          "outils": 21
+        },
+        {
+          "nom": "retoucheur",
+          "genre": "retoucheur",
+          "modele": "session",
+          "jetons": 163747,
+          "minutes": 28,
+          "outils": 46,
+          "images": 84
+        },
+        {
+          "nom": "retoucheur2",
+          "genre": "autre",
+          "jetons": 161900
+        },
+        {
+          "nom": "chef-de-production",
+          "genre": "autre",
+          "jetons": 283233
         }
       ],
       "jauges": [
@@ -18821,6 +18959,12 @@
           "quoi": "",
           "session": 14,
           "hebdo": 32
+        },
+        {
+          "t": "2026-12-23T02:59:26.970Z",
+          "quoi": "",
+          "session": 1,
+          "hebdo": 37
         }
       ]
     }

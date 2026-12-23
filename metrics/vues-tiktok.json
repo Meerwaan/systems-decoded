@@ -1,6 +1,22 @@
 {
  "//": "Vues, j'aime, commentaires, partages, enregistrements de chaque vidéo TikTok, lus sur sa page publique par `npm run releve`. `publie` : l'heure exacte de mise en ligne (heure de Paris). `releves` : un relevé par jour, le dernier de la journée gagne. La tenue à 3 et 10 s n'est que dans TikTok Studio.",
  "videos": {
+  "7722254645678132513": {
+   "ep": "E03-chasse-d-eau",
+   "publie": "2026-12-22T23:12",
+   "duree": 22,
+   "legende": "Chasse d'eau qui fuit : tu ne l'entends pas, et ça peut aller jusqu'à 600 litres par jour, environ 1 000 € par an. Le test est à la fin : il se fait ce soir, avec un truc de ta cuisine. Tu le fais, ou tu préfères ne pas savoir ? #chassedeau #plomberie #fuitedeau #wc #bricolage",
+   "releves": {
+    "2026-12-23": {
+     "heure": "05:50",
+     "vues": 285,
+     "likes": 14,
+     "commentaires": 0,
+     "partages": 0,
+     "enregistrements": 3
+    }
+   }
+  },
   "7722171854865075495": {
    "ep": "080-porte-lave-linge",
    "publie": "2026-12-22T17:50",
@@ -10,6 +26,14 @@
     "2026-12-22": {
      "heure": "23:05",
      "vues": 238,
+     "likes": 13,
+     "commentaires": 0,
+     "partages": 0,
+     "enregistrements": 1
+    },
+    "2026-12-23": {
+     "heure": "05:50",
+     "vues": 245,
      "likes": 13,
      "commentaires": 0,
      "partages": 0,
@@ -30,6 +54,14 @@
      "commentaires": 0,
      "partages": 0,
      "enregistrements": 2
+    },
+    "2026-12-23": {
+     "heure": "05:50",
+     "vues": 495,
+     "likes": 24,
+     "commentaires": 0,
+     "partages": 0,
+     "enregistrements": 2
     }
    }
   },
@@ -42,6 +74,14 @@
     "2026-12-22": {
      "heure": "23:05",
      "vues": 334,
+     "likes": 13,
+     "commentaires": 0,
+     "partages": 0,
+     "enregistrements": 0
+    },
+    "2026-12-23": {
+     "heure": "05:50",
+     "vues": 339,
      "likes": 13,
      "commentaires": 0,
      "partages": 0,
@@ -62,6 +102,14 @@
      "commentaires": 1,
      "partages": 1,
      "enregistrements": 2
+    },
+    "2026-12-23": {
+     "heure": "05:50",
+     "vues": 1590,
+     "likes": 26,
+     "commentaires": 1,
+     "partages": 1,
+     "enregistrements": 2
     }
    }
   },
@@ -74,6 +122,14 @@
     "2026-12-22": {
      "heure": "23:05",
      "vues": 515,
+     "likes": 12,
+     "commentaires": 0,
+     "partages": 0,
+     "enregistrements": 0
+    },
+    "2026-12-23": {
+     "heure": "05:50",
+     "vues": 516,
      "likes": 12,
      "commentaires": 0,
      "partages": 0,
@@ -94,6 +150,14 @@
      "commentaires": 2,
      "partages": 1,
      "enregistrements": 2
+    },
+    "2026-12-23": {
+     "heure": "05:50",
+     "vues": 642,
+     "likes": 24,
+     "commentaires": 2,
+     "partages": 1,
+     "enregistrements": 2
     }
    }
   },
@@ -106,6 +170,14 @@
     "2026-12-22": {
      "heure": "23:05",
      "vues": 583,
+     "likes": 18,
+     "commentaires": 0,
+     "partages": 4,
+     "enregistrements": 3
+    },
+    "2026-12-23": {
+     "heure": "05:50",
+     "vues": 585,
      "likes": 18,
      "commentaires": 0,
      "partages": 4,
@@ -126,6 +198,14 @@
      "commentaires": 1,
      "partages": 2,
      "enregistrements": 8
+    },
+    "2026-12-23": {
+     "heure": "05:50",
+     "vues": 2476,
+     "likes": 55,
+     "commentaires": 1,
+     "partages": 2,
+     "enregistrements": 8
     }
    }
   },
@@ -138,6 +218,14 @@
     "2026-12-22": {
      "heure": "23:05",
      "vues": 384,
+     "likes": 20,
+     "commentaires": 0,
+     "partages": 2,
+     "enregistrements": 2
+    },
+    "2026-12-23": {
+     "heure": "05:50",
+     "vues": 385,
      "likes": 20,
      "commentaires": 0,
      "partages": 2,
@@ -158,6 +246,14 @@
      "commentaires": 2,
      "partages": 0,
      "enregistrements": 1
+    },
+    "2026-12-23": {
+     "heure": "05:50",
+     "vues": 380,
+     "likes": 23,
+     "commentaires": 2,
+     "partages": 0,
+     "enregistrements": 1
     }
    }
   },
@@ -170,6 +266,14 @@
     "2026-12-22": {
      "heure": "23:05",
      "vues": 406,
+     "likes": 24,
+     "commentaires": 0,
+     "partages": 2,
+     "enregistrements": 2
+    },
+    "2026-12-23": {
+     "heure": "05:50",
+     "vues": 407,
      "likes": 24,
      "commentaires": 0,
      "partages": 2,
@@ -190,6 +294,14 @@
      "commentaires": 2,
      "partages": 2,
      "enregistrements": 14
+    },
+    "2026-12-23": {
+     "heure": "05:50",
+     "vues": 10100,
+     "likes": 92,
+     "commentaires": 2,
+     "partages": 2,
+     "enregistrements": 14
     }
    }
   },
@@ -202,6 +314,14 @@
     "2026-12-22": {
      "heure": "23:05",
      "vues": 267,
+     "likes": 8,
+     "commentaires": 0,
+     "partages": 0,
+     "enregistrements": 1
+    },
+    "2026-12-23": {
+     "heure": "05:50",
+     "vues": 268,
      "likes": 8,
      "commentaires": 0,
      "partages": 0,
@@ -222,6 +342,14 @@
      "commentaires": 14,
      "partages": 19,
      "enregistrements": 50
+    },
+    "2026-12-23": {
+     "heure": "05:50",
+     "vues": 19400,
+     "likes": 462,
+     "commentaires": 14,
+     "partages": 19,
+     "enregistrements": 50
     }
    }
   },
@@ -233,6 +361,14 @@
    "releves": {
     "2026-12-22": {
      "heure": "23:05",
+     "vues": 14000,
+     "likes": 309,
+     "commentaires": 1,
+     "partages": 21,
+     "enregistrements": 94
+    },
+    "2026-12-23": {
+     "heure": "05:50",
      "vues": 14000,
      "likes": 309,
      "commentaires": 1,
@@ -254,6 +390,14 @@
      "commentaires": 2,
      "partages": 1,
      "enregistrements": 4
+    },
+    "2026-12-23": {
+     "heure": "05:50",
+     "vues": 3136,
+     "likes": 103,
+     "commentaires": 2,
+     "partages": 1,
+     "enregistrements": 4
     }
    }
   },
@@ -266,6 +410,14 @@
     "2026-12-22": {
      "heure": "23:05",
      "vues": 594,
+     "likes": 53,
+     "commentaires": 2,
+     "partages": 3,
+     "enregistrements": 3
+    },
+    "2026-12-23": {
+     "heure": "05:50",
+     "vues": 595,
      "likes": 53,
      "commentaires": 2,
      "partages": 3,
@@ -286,6 +438,14 @@
      "commentaires": 0,
      "partages": 1,
      "enregistrements": 0
+    },
+    "2026-12-23": {
+     "heure": "05:50",
+     "vues": 347,
+     "likes": 18,
+     "commentaires": 0,
+     "partages": 1,
+     "enregistrements": 0
     }
    }
   },
@@ -298,6 +458,14 @@
     "2026-12-22": {
      "heure": "23:05",
      "vues": 1698,
+     "likes": 42,
+     "commentaires": 1,
+     "partages": 0,
+     "enregistrements": 6
+    },
+    "2026-12-23": {
+     "heure": "05:50",
+     "vues": 1703,
      "likes": 42,
      "commentaires": 1,
      "partages": 0,
@@ -318,6 +486,14 @@
      "commentaires": 0,
      "partages": 3,
      "enregistrements": 13
+    },
+    "2026-12-23": {
+     "heure": "05:50",
+     "vues": 3868,
+     "likes": 115,
+     "commentaires": 0,
+     "partages": 3,
+     "enregistrements": 13
     }
    }
   },
@@ -330,6 +506,14 @@
     "2026-12-22": {
      "heure": "23:05",
      "vues": 1040,
+     "likes": 48,
+     "commentaires": 0,
+     "partages": 3,
+     "enregistrements": 2
+    },
+    "2026-12-23": {
+     "heure": "05:50",
+     "vues": 1042,
      "likes": 48,
      "commentaires": 0,
      "partages": 3,
@@ -350,6 +534,14 @@
      "commentaires": 1,
      "partages": 1,
      "enregistrements": 2
+    },
+    "2026-12-23": {
+     "heure": "05:50",
+     "vues": 891,
+     "likes": 78,
+     "commentaires": 1,
+     "partages": 1,
+     "enregistrements": 2
     }
    }
   },
@@ -361,6 +553,14 @@
    "releves": {
     "2026-12-22": {
      "heure": "23:05",
+     "vues": 473,
+     "likes": 32,
+     "commentaires": 0,
+     "partages": 3,
+     "enregistrements": 3
+    },
+    "2026-12-23": {
+     "heure": "05:50",
      "vues": 473,
      "likes": 32,
      "commentaires": 0,
