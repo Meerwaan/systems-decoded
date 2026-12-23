@@ -20,7 +20,7 @@ export default function acte2b({ D }) {
   const k0 = { ...VIEW.dial, d: 33, az: 54, el: 11 };
   cut(c2, SET.CUISINE, k0, { ...BENCHED, ...HELD, dore: 0.15, arc: 1 });
   path([[c2, k0], [t.decide, { ...k0, d: 28, az: 64, el: 9 }], [c3, { ...k0, d: 27, az: 76, el: 8 }]]);
-  st(t.bouton - 0.05, t.quand + 0.15 - t.bouton, { dore: 0.9 }, "sine.inOut"); chip("chip-dorure", null, 96, 470, t.bouton - 0.02, c3 - 0.14);
+  st(t.bouton - 0.05, t.quand + 0.15 - t.bouton, { dore: 0.9 }, "sine.inOut"); chip("chip-dorure", null, 96, 470, t.bouton - 0.02, c3 - 0.25);
 
   // 3 — a normal cycle, the golden slice: the blades part, the wires die, then the bread comes up
   const n0 = { ...VIEW.meca, tx: 4, ty: 9, tz: 1, d: 62, az: 58, el: 14, shift: 60 };

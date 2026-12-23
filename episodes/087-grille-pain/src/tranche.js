@@ -159,7 +159,7 @@ function breadMaterial(uNoise, H, tone) {
 /* ───────────────────────────────────────────── the smoke */
 
 const SMOKE = /* glsl */ `
-  uniform sampler3D uNoise; uniform float uTime, uK, uN, uLie; uniform vec4 uO; // uO: the black edge, x y z, and its slope along x
+  uniform sampler3D uNoise; uniform float uTime, uK, uN, uLie, uE; uniform vec4 uO; // uO: the black edge, x y z, and its slope along x
   vec4 N3(vec3 p) { return texture(uNoise, p); }
   float FAR() { return smoothstep(115.0, 190.0, distance(cameraPosition, vec3(0.0, 30.0, 0.0))); }`; // seen from across the kitchen (0 → 1): a soft veil, its clumps melted;
 /** From the black edge: a sheet as wide as the slice, that narrows, winds on itself, frays, and leans back to the cabinet's underside. */
@@ -174,12 +174,13 @@ const COLUMN = /* glsl */ `
     vec2 a = p.xz - uO.xz - c + w * (0.8 + 11.0 * u);
     float turn = far * (0.085 * h + 1.15 * sin(h * 0.12 - t * 1.9) + 0.5 * sin(h * 0.05 - t * 0.83)), cs = cos(turn), sn = sin(turn); a = mat2(cs, -sn, sn, cs) * a;
     float s = mix(0.42, 1.0, uK), W = mix(5.6, 3.6, smoothstep(0.0, 0.32, u)) + 4.4 * u * u, T = 1.0 + 1.5 * smoothstep(0.0, 0.3, u) + 3.6 * u * u;
+    W *= 1.0 + uE * mix(0.35, 1.5, smoothstep(0.0, 0.5, u)); T *= 1.0 + uE * mix(0.5, 1.7, smoothstep(0.0, 0.5, u));
     float r = length(a / (vec2(W, T) * s));
     if (r > 1.9) return 0.0;
     float away = FAR(), n = (N3(q * vec3(0.062, 0.042, 0.062) + 0.2).r - 0.5) * (1.0 - 0.6 * away), d = 1.0 - r + n * (0.35 + 1.8 * smoothstep(0.0, 0.8, u));
     if (fine > 0.5) d += (N3(q * vec3(0.165, 0.105, 0.165)).g - 0.5) * (0.32 + 0.7 * u) * (1.0 - away);
     float b = smoothstep(0.0, mix(0.75, 0.4, u) + 0.5 * away, d) * (1.0 - 0.5 * away * u);
-    return b * smoothstep(-0.4, 1.4, h) * mix(0.62, 0.30, smoothstep(0.0, 0.7, u)) * uK;
+    return b * smoothstep(-0.4, 1.4, h) * mix(0.62, 0.30, smoothstep(0.0, 0.7, u)) * uK * (1.0 + 0.9 * uE);
   }`;
 /** Under the cabinet: a layer that spreads from where the column strikes, its front thick and rolling, and that curls up over the edge. */
 const LAYER = /* glsl */ `
@@ -253,7 +254,7 @@ export function buildTranche() {
   const crumbs = [], cm = solid(0x9a5f2c, { rough: 0.95 }); cm.userData.finish = false;
   for (let i = 0; i < 3; i++) { const g = new THREE.IcosahedronGeometry([0.34, 0.25, 0.29][i], 1), P = g.attributes.position; for (let j = 0; j < P.count; j++) { const k = 1 + 0.35 * Math.sin(P.getX(j) * 31 + i) * Math.cos(P.getY(j) * 27 + P.getZ(j) * 19); P.setXYZ(j, P.getX(j) * k, P.getY(j) * k * 0.8, P.getZ(j) * k); } g.computeVertexNormals(); const q = new THREE.Mesh(g, cm); q.castShadow = true; group.add(q); crumbs.push(q); }
 
-  const U = { uNoise, uTime: { value: 0 }, uK: { value: 0 }, uN: { value: 0 }, uLie: { value: 0 }, uO: { value: new THREE.Vector4() }, uRoom: { value: 1 } };
+  const U = { uNoise, uTime: { value: 0 }, uK: { value: 0 }, uN: { value: 0 }, uLie: { value: 0 }, uE: { value: 0 }, uO: { value: new THREE.Vector4() }, uRoom: { value: 1 } };
   const layer = sliced(U, new THREE.Vector3(12, 58, -8), new THREE.Vector3(60, 17, 23), LAYER, 11), column = sliced(U, new THREE.Vector3(), new THREE.Vector3(15, 20, 15), COLUMN, 12);
   const box = column.material.uniforms;
   group.add(layer, column);
@@ -277,9 +278,9 @@ export function buildTranche() {
       }
       // the smoke
       const on = p.slice > 0.5 ? 1 : 0, K = p.fumee * on, O = U.uO.value;
-      U.uTime.value = time; U.uK.value = K; U.uN.value = p.nappe * on; U.uRoom.value = 0.35 + 0.65 * p.room;
+      U.uTime.value = time * (1 + 1.5 * p.epais); U.uE.value = p.epais; U.uK.value = K; U.uN.value = p.nappe * on; U.uRoom.value = 0.35 + 0.65 * p.room;
       if (lying) O.set(SLICE.side[0], SLICE.t - 0.4, SLICE.side[2], 0); else O.set(SLICE.x - sin * YOURS.h * 0.46, y + lift + cos * YOURS.h * 0.465, SLICE.z + 0.1, sin / cos);
-      const top = CEIL, bot = O.y - 2.2; box.uC.value.set(O.x - 1, (top + bot) / 2, O.z - 5); box.uB.value.set(16, (top - bot) / 2, lying ? 17 : 15);
+      const top = CEIL, bot = O.y - 2.2; box.uC.value.set(O.x - 1, (top + bot) / 2, O.z - 5); box.uB.value.set(16 + 14 * p.epais, (top - bot) / 2, (lying ? 17 : 15) + 12 * p.epais);
       column.visible = K > 0.01; layer.visible = U.uN.value > 0.01 && on > 0;
     },
   };

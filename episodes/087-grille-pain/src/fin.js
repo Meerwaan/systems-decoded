@@ -17,7 +17,7 @@ export default function fin({ D }) {
   st(t.lache - 0.12, 0.12, { aimant: 0 });
   st(t.lache, 0.32, { levier: 0, chariot: 0, contact: 0 }, "back.out(1.5)");
   st(t.lache + 0.05, 0.5, { fils: 0 }, "power1.out");
-  retitle(tl, { showAt: t.chute + 0.05, strikeAt: t.pas, swapAt: t.aimant - 0.05, hideAt: c1 - 0.36 });
+  retitle(tl, { showAt: t.chute + 0.05, strikeAt: t.pas, swapAt: t.aimant - 0.05, hideAt: c1 - 0.57 });
   D.verdict(t.pas);
 
   // 2 — both: one grey, one red; then both unplugged, the red dies

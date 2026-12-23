@@ -27,17 +27,18 @@ export function aim([tx, ty, tz], [cx, cy, cz], extra = {}) {
 }
 
 // The first frame (four candidates: docs/087-actes.md). Provisional, set on stubs: this is B.
-export const POSE0 = { ...P, tx: 1, ty: 17, tz: 0, d: 72, az: 66, el: -2, fov: 50, shift: -70, side: -20 };
+export const POSE0 = { ...P, tx: -8, ty: 26.5, tz: 10, d: 114, az: 75, el: -2, fov: 50 };
 
 export const FIRST = {
   set: SET.CUISINE,
   // the place (cuisine.js) — `room` the kitchen's light (0.4: the autopsy, it steps back) · `sun` the patch, the window, the dust · `tiroir` the cutlery drawer 0 shut → 1 pulled
   room: 1, sun: 1, tiroir: 0,
   // someone (personne.js) — `who` 0 nobody · 1 toward the drawer · 2 shuts it · `geste` 0 → 1 the arm reaches
-  who: 0, geste: 0,
+  // · 3 (act 1 and the loop) beside the toaster, the table knife in hand: `geste` 0 held back → 1 it stops short of the bread (personne.js HOOK)
+  who: 3, geste: 0.4,
   // the bread, the smoke (tranche.js) — `slice` 0 none · 1 yours, jammed · 2 yours, out, on the worktop · `thin` the golden one of a normal cycle
-  // · `char` golden → black · `tremble` · `strain` it bends under the push · `fumee` it smokes · `nappe` the smoke under the cabinet
-  slice: 1, thin: 0, char: 0.7, tremble: 2, strain: 0.5, fumee: 0.8, nappe: 0.35,
+  // · `char` golden → black · `tremble` · `strain` it bends under the push · `fumee` it smokes · `nappe` the smoke under the cabinet · `epais` 0 the column of the film → 1 the thick, fast one of the hook (constant within a shot)
+  slice: 1, thin: 0, char: 0.8, tremble: 2, strain: 0.5, fumee: 1, nappe: 0.5, epais: 1,
   // THE MECHANISM (grillepain.js) — THREE numbers: `levier` its piece, `chariot` the bread's, 1 down … 0 up · `contact` 1 the blades touch … 0 apart.
   // jammed: chariot STUCK, levier FREE, contact 0 · held: 1, 1, 1 · up: 0, 0, 0. `aimant` the coil fed · `fils` the wires' glow (0.18 dying, 1 heating)
   // `courant` the current seen from the contacts to the wires · `dore` the dorure knob 0 → 1 · `arc` the green arc of time around it, seen or not
@@ -92,7 +93,7 @@ export const VIEW = {
 };
 
 const QUIET = {
-  tiroir: 0, who: 0, geste: 0, thin: 0, strain: 0, tremble: 0, nappe: 0, courant: 0, dore: 0.6, arc: 0, explode: 0, coupe: 0, xray: 0, aimant: 0,
+  tiroir: 0, who: 0, geste: 0, thin: 0, strain: 0, tremble: 0, nappe: 0, epais: 0, courant: 0, dore: 0.6, arc: 0, explode: 0, coupe: 0, xray: 0, aimant: 0,
   hiLevier: 0, hiChariot: 0, hiAimant: 0, hiRessort: 0, hiContacts: 0, hiFils: 0, second: 0, fils2: 0, courant2: 0, plugA: 0, plugB: 0, feu: 0, mood: 0, gel: 0, fx: 0, fy: 10, fz: 0, fs: SIZE,
 };
 /** Your slice jammed, the time over: the magnet has let go, the lever's piece has taken its play, the blades are apart, the wires die. */

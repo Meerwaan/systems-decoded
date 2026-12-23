@@ -2,12 +2,13 @@
 // thick socks, hair still on end. Seen in profile from behind, never close, the face in the shade. docs/087-decors.md › personne.js
 //   buildPersonne() → { group, A, update(p, time) }
 //     p   who     0 nobody · 1 reaches for the cutlery drawer (shut) · 2 pushes it shut (the hand follows `tiroir`)
+//                 3 beside the toaster, the table knife ahead (HOOK): geste 0 held back → 1 its tip stops short of the bread
 //         geste   0 the arm hangs → 1 the hand is over the drawer (who 1); the weight goes with the arm
 //         tiroir, sun, room
 //     A   main (the right hand) tete
 // HOW IT IS MADE: the 080 child's way (080/src/enfant.js), adult measures: one skeleton of 23 bones and, around it, continuous skins —
 // gown, trousers, head and neck, hands, socks — each the surface of ONE distance field, drawn once at build time in a rest posture, bent
-// by the graphics card. No knife, ever, in the hand nor in the drawer. Nothing is allocated in update().
+// by the graphics card. The table knife is seen in act 1 only (who 3), as the mistake: it never touches bread nor toaster, never comes over the slot; none in the drawer. Nothing is allocated in update().
 import * as THREE from "three";
 import { solid, anchor } from "@kit/build3d.js";
 import { rng } from "@kit/rng.js";
@@ -168,16 +169,37 @@ function polygonise(f, lo, hi, h) {
   return { pos, nor, index };
 }
 
+/** Where one skin leaves for two bones (the armpit), its weights are spread along the cloth, neighbour to neighbour: raised, the arm draws a
+ *  web of folds, it no longer tears the gown open. `where(x, y, z)` 0 → 1 : how freely a point takes its neighbours' weights. */
+function relaxed(all, pos, index, where, turns = 90) {
+  const n = pos.length / 3, on = [], slot = new Int32Array(n).fill(-1), m = new Float32Array(n);
+  for (let q = 0; q < n; q++) { m[q] = where(pos[q * 3], pos[q * 3 + 1], pos[q * 3 + 2]); if (m[q] > 0.01) { slot[q] = on.length; on.push(q); } }
+  const near = on.map(() => new Set());
+  for (let t = 0; t < index.length; t += 3) for (let a = 0; a < 3; a++) { const i = index[t + a], j = index[t + ((a + 1) % 3)]; if (slot[i] >= 0) near[slot[i]].add(j); if (slot[j] >= 0) near[slot[j]].add(i); }
+  const list = near.map((s) => [...s]), next = new Float32Array(on.length * N);
+  for (let it = 0; it < turns; it++) {
+    for (let k = 0; k < on.length; k++) { const q = on[k], L = list[k]; for (let b = 0; b < N; b++) { let v = 0; for (const j of L) v += all[j * N + b]; next[k * N + b] = mix(all[q * N + b], v / L.length, m[q] * 0.8); } }
+    for (let k = 0; k < on.length; k++) for (let b = 0; b < N; b++) all[on[k] * N + b] = next[k * N + b];
+  }
+}
+
 /** `weigh(x, y, z, W)` fills W[bone] with a distance (small = its own); the skin follows the nearest, softly over `tau` cm. */
-function skinned(f, lo, hi, h, weigh, tau, paint, around) {
+function skinned(f, lo, hi, h, weigh, tau, paint, around, relax = null) {
   const { pos, nor, index } = polygonise(f, lo, hi, h), n = pos.length / 3;
   const si = new Uint16Array(n * 4), sw = new Float32Array(n * 4), col = new Float32Array(n * 3), W = new Float64Array(N), c = [1, 1, 1], u = [0, 0], weave = new Float32Array(n * 2);
+  const all = new Float32Array(n * N);
   for (let q = 0; q < n; q++) {
-    const x = pos[q * 3], y = pos[q * 3 + 1], z = pos[q * 3 + 2];
-    W.fill(1e3); weigh(x, y, z, W);
+    W.fill(1e3); weigh(pos[q * 3], pos[q * 3 + 1], pos[q * 3 + 2], W);
     let best = 1e3, sum = 0;
     for (let b = 0; b < N; b++) best = Math.min(best, W[b]);
-    for (let b = 0; b < N; b++) W[b] = Math.exp(-(W[b] - best) / tau);
+    for (let b = 0; b < N; b++) sum += W[b] = Math.exp(-(W[b] - best) / tau);
+    for (let b = 0; b < N; b++) all[q * N + b] = W[b] / sum;
+  }
+  if (relax) relaxed(all, pos, index, relax);
+  for (let q = 0; q < n; q++) {
+    const x = pos[q * 3], y = pos[q * 3 + 1], z = pos[q * 3 + 2];
+    let sum = 0;
+    for (let b = 0; b < N; b++) W[b] = all[q * N + b];
     for (let s = 0; s < 4; s++) { let m = 0; for (let b = 1; b < N; b++) if (W[b] > W[m]) m = b; si[q * 4 + s] = m; sw[q * 4 + s] = Math.max(0, W[m]); sum += sw[q * 4 + s]; W[m] = -1; }
     for (let s = 0; s < 4; s++) sw[q * 4 + s] /= sum;
     // what stands close above the skin shades it (hollows, armpits, hems)
@@ -344,7 +366,7 @@ function sculpt(R) {
   const all = (x, y, z) => Math.min(top(x, y, z), pants(x, y, z));
   const room = (pts, m) => { const b = new THREE.Box3().setFromPoints(pts).expandByScalar(m); return [b.min.toArray(), b.max.toArray()]; };
   const parts = {
-    top: skinned(top, ...room([V(-22, 47, 18), V(22, 147, -19), ...L.flatMap((l) => [l.up.a, l.up.b, l.fo.b])], 9), 0.8, wTop, 2.6, pTop, all),
+    top: skinned(top, ...room([V(-22, 47, 18), V(22, 147, -19), ...L.flatMap((l) => [l.up.a, l.up.b, l.fo.b])], 9), 0.8, wTop, 2.6, pTop, all, (x, y, z) => 1 - ss(8, 15, hyp(Math.abs(x) - 16.5, (y - 121) * 0.75, z - 1.5))),
     pants: skinned(pants, ...room(L.flatMap((l) => [l.th.a, l.th.b, l.sh.b]), 13), 0.9, wPants, 3, pPants, all),
     head: skinned(head, [-11, 138, -15], [11, 173, 13], 0.44, wHead, 1.8, pHead, head),
   };
@@ -437,19 +459,38 @@ const POSE = {
   reach: [-0.6, 90.1, -3.4, 17, -3, -7, 5, -19, -12, 3], // the weight has gone with the arm
   open: [0.5, 90.2, 13.5, 11, -1, -5, 3, -22, -4, 2], //      the drawer is out, one step back
   push: [-0.4, 89, 6.5, 15, -7, -17, 6, -20, -2, 3], //   leaning on it
+  arme: [0, 89, -1, 4, -5, -13, -4, -22, -6, 0], //       the knife in hand, held back from the smoke
+  vers: [0.4, 88.5, -4, 4, -9, -23, 2, -30, -4, -2], //    leaning toward the toaster, the knife ahead
 };
-const FEET = { 1: [[-9.5, 2.5, 10], [10.5, -4, -8]], 2: [[-9, 21, 10], [10, 6, -7]] }; // ankle x, z, yaw (degrees)
+const FEET = { 1: [[-9.5, 2.5, 10], [10.5, -4, -8]], 2: [[-9, 21, 10], [10, 6, -7]], 3: [[-10, -3, 10], [10, 5, -10]] }; // ankle x, z, yaw (degrees)
 
 /** Every slow movement comes back to its start at the end of the film: the last frame is the first one. */
 const DUR = (typeof window !== "undefined" && window.__EPISODE?.duration) || 62;
 const cyc = (rate) => (Math.round((rate * DUR) / (2 * Math.PI)) * 2 * Math.PI) / DUR;
-const BREATH = cyc(1.55), SWAY = cyc(0.85), NOD = cyc(0.62), FING = cyc(1.9);
+const BREATH = cyc(1.55), SWAY = cyc(0.85), NOD = cyc(0.62), FING = cyc(1.9), TREM = cyc(17), TREM2 = cyc(26);
+
+/** THE TABLE KNIFE (the hook only): an ordinary one, all steel, round-ended. Drawn along +y, its grip at the origin, its tip at GRIP.tip. */
+const GRIP = { x: 0.56, y: 0.83, tip: 16.5, at: V(0.2, 6.2, 2.3), m: new THREE.Matrix4() };
+{ const k = V(GRIP.x, GRIP.y, 0).normalize(), z = V(0, 0, 1); GRIP.m.makeBasis(V().crossVectors(k, z), k, z).setPosition(GRIP.at); }
+function buildKnife() {
+  const s = new THREE.Shape(); // the outline: handle, neck, blade (its back straight, its edge a little full), round tip
+  s.moveTo(-0.95, -6); s.quadraticCurveTo(0, -6.9, 0.95, -6); s.quadraticCurveTo(0.85, -1, 0.55, 3.4); s.lineTo(0.5, 4.4); s.quadraticCurveTo(1.25, 4.8, 1.3, 6.4); s.quadraticCurveTo(1.35, 12, 1.1, 15); s.quadraticCurveTo(0.8, 16.6, -0.1, 16.5); s.quadraticCurveTo(-0.7, 16.3, -0.75, 15); s.lineTo(-0.7, 5); s.lineTo(-0.5, 4.4); s.lineTo(-0.55, 3.4); s.quadraticCurveTo(-0.85, -1, -0.95, -6);
+  const g = new THREE.ExtrudeGeometry(s, { depth: 0.12, bevelEnabled: true, bevelThickness: 0.16, bevelSize: 0.14, bevelSegments: 3, curveSegments: 14 }).translate(0, 0, -0.06);
+  const P = g.attributes.position; for (let i = 0; i < P.count; i++) { const y = P.getY(i), h = 1 - ss(2.6, 4.6, y); P.setZ(i, P.getZ(i) * mix(0.45, 2.6, h)); }
+  g.computeVertexNormals();
+  const steel = solid(0xf2f3f2, { rough: 0.26, metal: 0.8, coat: 0.2, env: 3.2 }); steel.userData.finish = false; steel.emissive.set(0x34322c); // the window on the blade
+  const m = new THREE.Mesh(g, steel); m.castShadow = m.receiveShadow = true; m.matrixAutoUpdate = false; m.frustumCulled = false;
+  return m;
+}
+/** `who` 3 — THE MISTAKE: beside the toaster, the knife ahead. `geste` 0 held back, at the chest → 1 its tip stops about 5 cm short of the bread. It never touches
+ *  bread nor toaster, never comes over the slot. In the kitchen's frame: where they stand, the tip and the direction of the blade at 0 and at 1. */
+const HOOK = { at: [-36, WHO.at[1], 54.5], yaw: -25, tip: [V(-9, 33, 22), V(-4, 31, 10.5)], dir: [V(0.2, 0.12, -0.95), V(0.15, -0.3, -0.93)], palm: V(-1, -0.5, 0) };
 
 export function buildPersonne() {
   const group = new THREE.Group(); group.position.set(...WHO.at);
   const REST = restRig(), rig = makeRig(), p = posture(), uSun = { value: 1 };
   const skin = sunMat("skin", 0xb98a6c, { rough: 0.62, sheen: 0.3, edge: 1.5, crease: 0 }, uSun), sock = sunMat("sock", 0xb9b3a5, { edge: 0.8 }, uSun);
-  const mats = { top: sunMat("gown", 0x8f897e, { edge: 3.4 }, uSun), pants: sunMat("pants", 0x59636c, { edge: 1.8 }, uSun), head: skin, hand0: skin, hand1: skin, sock0: sock, sock1: sock };
+  const mats = { top: sunMat("gown", 0x8f897e, { edge: 3.4, double: true }, uSun), pants: sunMat("pants", 0x59636c, { edge: 1.8 }, uSun), head: skin, hand0: skin, hand1: skin, sock0: sock, sock1: sock };
   const hairMat = sunMat("hair", 0x35261c, { rough: 0.9, sheen: 0, edge: 0.07, crease: 0, double: true }, uSun);
 
   // the bones are not in the scene: their matrices are written by hand, in the group's frame
@@ -466,23 +507,26 @@ export function buildPersonne() {
   const dark = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, toneMapped: false }), under = [0, 1, 2].map((i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(...(i < 2 ? [24, 40] : [120, 62])).rotateX(-Math.PI / 2), dark); m.position.y = 0.25 + i * 0.05; group.add(m); return m; });
   under[2].position.x = 30;
 
+  const knife = buildKnife(); group.add(knife);
   const A = { main: anchor(group, 0, 0, 0), tete: anchor(group, 0, 178, 0) };
-  const now = new Float64Array(10), dir = V(), thumb = V(), goal = V(), hang = V(), hangQ = new THREE.Quaternion(), goQ = new THREE.Quaternion(), yawQ = new THREE.Quaternion(), UP = V(0, 1, 0);
+  const now = new Float64Array(10), dir = V(), thumb = V(), goal = V(), hang = V(), hangQ = new THREE.Quaternion(), goQ = new THREE.Quaternion(), tip = V(), kd = V(), palm = V(), yawQ = new THREE.Quaternion(), UP = V(0, 1, 0);
   const local = (v, a) => v.set(a[0] + 8 - WHO.at[0], a[1] - WHO.at[1], a[2] - WHO.at[2]), over = local(V(), WHO.hand.over), pull = local(V(), WHO.hand.pull);
   return {
     group, A,
     update(s, time) {
       group.visible = s.who > 0.5;
       if (!group.visible) return;
-      uSun.value = clamp(s.sun) * clamp(s.room, 0, 1.2);
-      const two = s.who > 1.5, g = clamp(s.geste), body = ss(0, 1, g), k = two ? 1 - clamp(s.tiroir) : body, a = two ? POSE.open : POSE.still, b = two ? POSE.push : POSE.reach;
+      uSun.value = clamp(s.sun) * clamp(s.room, 0, 1.2) * (s.who > 2.5 ? 0.12 : 1);
+      const three = s.who > 2.5, H = HOOK;
+      if (three) { group.position.set(...H.at); group.rotation.y = H.yaw * DEG; } else { group.position.set(...WHO.at); group.rotation.y = 0; }
+      const two = s.who > 1.5 && !three, g = clamp(s.geste), body = ss(0, 1, g), k = two ? 1 - clamp(s.tiroir) : three ? 0.4 * body : body, a = three ? POSE.arme : two ? POSE.open : POSE.still, b = three ? POSE.vers : two ? POSE.push : POSE.reach;
       for (let i = 0; i < 10; i++) now[i] = mix(a[i], b[i], k);
       const breath = Math.sin(time * BREATH), sway = Math.sin(time * SWAY), calm = 1 - 0.6 * k;
       p.hips.set(now[0] + 0.8 * calm * sway, now[1] - 0.2 * Math.abs(sway) * calm, now[2] + 0.5 * calm * Math.sin(time * NOD + 1));
       p.yaw = now[3] * DEG; p.pelvis = now[4] * DEG; p.chest = (now[5] + 0.6 * breath) * DEG; p.roll = (-1.1 * calm * sway + 0.8) * DEG; p.twist = now[6] * DEG;
       p.headPitch = (now[7] + 1.6 * calm * Math.sin(time * NOD)) * DEG; p.headYaw = (now[8] + 2.5 * calm * Math.sin(time * NOD + 2)) * DEG; p.headRoll = (now[9] + 0.8 * sway) * DEG;
       p.shrug = 0.25 * breath + 0.8 * k; p.protract = 2.2 * k;
-      const F = FEET[two ? 2 : 1];
+      const F = FEET[three ? 3 : two ? 2 : 1];
       for (let i = 0; i < 2; i++) { p.ankle[i].set(F[i][0], ANK, F[i][1]); turn(p.footQ[i], F[i][2] * DEG, 0, 0); p.knee[i].set((i ? 1 : -1) * 0.16, 0.1, -1); under[i].position.x = F[i][0] + 2; under[i].position.z = F[i][1] - 4; }
       under[2].position.z = (F[0][1] + F[1][1]) / 2;
       rig.trunk(p);
@@ -493,17 +537,28 @@ export function buildPersonne() {
         const sd = i ? 1 : -1;
         hang.set(sd * 5.4, -53, -3.5 + 0.8 * sway - (i ? 0 : 2.5 * k)).applyQuaternion(yawQ).add(rig.shoulder[i]);
         handFrame(hangQ, i, dir.set(-sd * 0.06, -1, -0.2).applyQuaternion(yawQ), thumb.set(-sd * 0.3, 0, -1).applyQuaternion(yawQ));
-        const reach = i ? (two ? 1 : body) : 0;
-        if (reach > 0) {
+        const reach = i ? (two || three ? 1 : body) : 0;
+        if (three && i) {
+          // the knife leads: its tip and its direction (kitchen's frame), the hand behind it, then the arm
+          const q = 0.16 * (Math.sin(time * TREM) + 0.6 * Math.sin(time * TREM2 + 1)); // the hand is not sure of itself
+          tip.lerpVectors(H.tip[0], H.tip[1], g); tip.y += q; tip.x += 0.5 * q; tip.sub(group.position).applyAxisAngle(UP, -group.rotation.y);
+          kd.lerpVectors(H.dir[0], H.dir[1], g).normalize(); kd.y += 0.02 * q; kd.normalize().applyAxisAngle(UP, -group.rotation.y);
+          palm.copy(H.palm).applyAxisAngle(UP, -group.rotation.y); palm.addScaledVector(kd, -palm.dot(kd)).normalize();
+          e1.crossVectors(palm, kd); thumb.copy(kd).multiplyScalar(GRIP.x).addScaledVector(e1, -GRIP.y); dir.copy(kd).multiplyScalar(GRIP.y).addScaledVector(e1, GRIP.x);
+          handFrame(p.handQ[i], i, dir, thumb);
+          p.wrist[i].copy(GRIP.at).applyQuaternion(p.handQ[i]).negate().add(tip).addScaledVector(kd, -GRIP.tip);
+        } else if (reach > 0) {
           if (two) { goal.copy(pull); goal.z += s.tiroir * DRAWER.out; dir.set(-0.12, -0.3, -1); thumb.set(-1, 0.1, 0); } else { goal.copy(over); dir.set(-0.1, -0.22, -1); thumb.set(-1, 0.35, 0); }
           handFrame(goQ, i, dir, thumb); goal.addScaledVector(dir.normalize(), two ? -14.5 : -8); if (two) goal.y += 2.5; // from the fingers back to the wrist
           p.wrist[i].copy(hang).lerp(goal, reach); p.wrist[i].z -= 5 * Math.sin(Math.PI * reach); p.handQ[i].copy(hangQ).slerp(goQ, ss(0.1, 0.9, reach));
         } else { p.wrist[i].copy(hang); p.handQ[i].copy(hangQ); }
-        p.elbow[i].set(sd * mix(0.3, 0.55, reach), -0.25, 1).applyQuaternion(yawQ);
+        p.elbow[i].set(sd * (three && i ? 0.25 : mix(0.3, 0.55, reach)), three && i ? -1 : -0.25, three && i ? 0.5 : 1).applyQuaternion(yawQ);
       }
       const op = two ? 0 : body;
       p.curlA = mix(20 + 3 * Math.sin(time * FING), 9, op) * DEG; p.curlB = mix(38 + 5 * Math.sin(time * FING + 0.7), 20, op) * DEG;
+      if (three) { p.curlA = 62 * DEG; p.curlB = 88 * DEG; p.thumb.set(0.34, 0.66, 0.67).normalize(); } else p.thumb.copy(THUMB_REST);
       rig.limbs(p);
+      knife.visible = three; if (three) { knife.matrix.multiplyMatrices(rig.M[HAN + 1], GRIP.m); knife.matrixWorldNeedsUpdate = true; }
       hairMesh.matrix.multiplyMatrices(rig.M[HEA], headInv); hairMesh.matrixWorldNeedsUpdate = true;
       A.main.position.set(0, 8, 3).applyMatrix4(rig.M[HAN + 1]); A.tete.position.set(0, 24, 0).applyMatrix4(rig.M[HEA]);
     },
