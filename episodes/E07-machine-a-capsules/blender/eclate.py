@@ -567,10 +567,14 @@ def lathe(name, mat, prof, loc, seg=72, turn=2 * math.pi, place=True):
 
 ZT = -7.85
 CUP = [(0, 0), (1.7, 0), (1.9, 0.25), (2.55, 1.6), (2.85, 4.3), (2.62, 4.3), (2.32, 1.75), (1.6, 0.5), (0, 0.45)]
-incut(lathe("tasse_coupe", M.paint("tasse", (0.075, 0.17, 0.34), rough=0.25, coat=0.4), CUP, (1.42, 0.0, ZT), turn=math.pi, place=False), T_T1 - 0.1, 15.5)
+tas = lathe("tasse_coupe", M.paint("tasse", (0.075, 0.17, 0.34), rough=0.25, coat=0.4), CUP, (1.42, 0.0, ZT), turn=math.pi, place=False); incut(tas, 12.70, 15.95)   # it slides in and out from below: shown at once, it flashed (23/12)
 caf = lathe("cafe_tasse", soft("cafe_tasse", (0.040, 0.017, 0.007), 0.10, ((0, 1), (D, 1)), trans=0.0), [(0, 0), (1.55, 0), (2.20, 1.25), (2.36, 2.3), (0, 2.3)], (1.42, 0.03, ZT + 0.5), turn=math.pi, place=False)
-incut(caf, T_TASSE, 15.5)
+incut(caf, T_TASSE, 15.95)
 for t, v in ((0, 0.03), (T_TASSE, 0.03), (15.5, 0.80)): k(caf, "scale", 2, F(t), v, "LINEAR")
+for o_ in (tas, caf):
+    z_ = o_.location.z
+    for f in range(F(12.65), F(15.95) + 2):
+        t = f / FPS; k(o_, "location", 2, f, z_ - 11.0 * CM * (1 - smooth((t - 12.70) / 0.65) + smooth((t - 15.40) / 0.52)), "LINEAR")
 for f in range(F(T_TASSE), F(15.5) + 1):                         # its surface keeps to the cup's wall as it rises
     lv = 2.3 * (0.03 + 0.77 * (f - F(T_TASSE)) / (F(15.5) - F(T_TASSE)))
     for i in (0, 1): k(caf, "scale", i, f, min(1.6 + 0.72 * lv / 1.25, 2.36) / 2.36, "LINEAR")

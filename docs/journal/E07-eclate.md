@@ -100,3 +100,6 @@ Puis : capot rouge → bleu (l'orange de « poignardes » s'y perdait), sujet re
 
 ## Lames, retouche de l'orchestrateur (23/12)
 Acier mat (rugosité 0,36, plus de lueur dans la cuisine) : elles ne ressemblent plus à du verre. Vu en pleine résolution à 0 et 0,47 s.
+
+## Scintillement, 23/12 soir
+Brouillon animé mesuré : la tasse apparaissait et disparaissait d'un coup (13,1 et 15,5 s), deux éclairs d'une image. Elle glisse maintenant depuis le bas ; écart global 7,6 → 3,0 et 6,5 → sous le seuil des huit plus forts.
