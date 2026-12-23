@@ -6,19 +6,19 @@ import { OUVERTURE, accoup, secousse } from "./plan.js";
 export default function acte1({ D }) {
   const { tl, st, cut, path } = D;
   const t = D.times({ gaz: "accroche:gaz", descend: "accroche:descend", toute: "accroche:toute", promesse: "promesse", porte: "promesse:porte", poids: "promesse:poids", peut: "promesse:peut", exploser: "promesse:exploser", scene: "scene", bureau: "scene:bureau", menton: "scene:menton", lache: "scene:lâche" });
-  const { A } = RACCORD, [c0, c1, c2, c3] = OUVERTURE.crans;
+  const { A } = RACCORD, [, c1, c2, c3] = OUVERTURE.crans;
   setAct(tl, 1, 0);
   D.captionStyle({ hit: 0.25 });
 
-  // THE FALL: there at once (plan.js), caught by the edge of the desk; then it lets go four more times, on the words, and never comes back
+  // THE FALL: there at once (plan.js), caught by the edge of the desk; then it lets go three more times, on the words, and never comes back
   ouverture(D);
   st(0, 0.1, { hiTube: 1 }, "none"); // the glint on the gas tube (frame 0 stays FIRST: the loop)
-  st(1.04, 0.15, { descente: c0 }, "power2.in"); secousse(D, 1.04, [[0, 0], [0.14, 0.9], [0.44, 0.35]]); accoup(D, t.gaz - 0.09, c1, 1.15); accoup(D, t.descend, c2); accoup(D, t.toute, c3, 1.15);
-  D.punch(t.gaz + 0.12, 0.05);
+  secousse(D, 1.04, [[0, 0], [0.14, 0.7], [0.44, 0.35]]); accoup(D, t.gaz - 0.09, c1, 1.15); accoup(D, t.descend, c2); accoup(D, t.toute, c3, 1.15);
   const room = t.peut - 0.16; // the breath before « Peut-il »
-  // the camera climbs and closes in while the body falls: it slides down the picture, and the arc sets the desk and the tree moving behind it
-  path([[0, POSE0], [0.5, { ty: 91, d: 290, az: -65, el: -4 }], [0.9, { ty: 97, d: 275, az: -60, el: -2 }], [1.6, { ty: 99, d: 250, az: -55, el: -1 }], [2.4, { ty: 99, d: 243, az: -51, el: -0.5 }], [t.toute, { ty: 100, d: 236, az: -46, el: 0.5 }],
-    [t.promesse, { tz: -10, ty: 70, d: 192, az: -48.5, el: 1.5, fov: 46, shift: -125 }], [t.promesse + 0.75, { tz: -4, ty: 46, d: 168, az: -48, el: 2.5, fov: 42, shift: -10 }], [t.poids, { tz: 0, ty: 27, d: 146, az: -47, el: 3, fov: 38, shift: 100 }], [room, { ...A.pose, ty: 19, d: 124, az: -44, shift: 100 }]]);
+  // it stays in PROFILE, on the side of frame 0: the lens goes down to the column for « tube de gaz » and is there BEFORE the notch, then it only draws back: the seat falls in a still picture
+  const bas = { tx: 0, ty: 60, tz: -8, d: 218, az: -70, el: -9, fov: 50, shift: 90 }, descend = { ty: 63, d: 250, az: -70, el: -8, shift: 45 }, toute = { ty: 65, d: 266, az: -70, el: -7.5, shift: 10 };
+  path([[0, POSE0], [0.5, { ty: 91, d: 290, az: -65, el: -4 }], [0.6, { ty: 92.7, d: 286.2, az: -63.7, el: -3.5 }], [1.0, { ty: 77, tz: -12, d: 252, az: -66.5, el: -6, shift: -80 }], [1.44, bas], [t.gaz + 0.4, { ...bas, d: 219 }], [t.descend - 0.05, descend], [t.descend + 0.35, { ...descend, d: 251.5, shift: 42 }], [t.toute - 0.05, toute],
+    [t.promesse, { ...toute, d: 265, az: -69.5 }], [t.promesse + 0.75, { tz: -4, ty: 44, d: 194, az: -59, el: -1.5, fov: 44, shift: 55 }], [t.poids, { tz: 0, ty: 27, d: 148, az: -48.5, el: 2.5, fov: 38, shift: 100 }], [room, { ...A.pose, ty: 19, d: 124, az: -44, shift: 100 }]]);
   // the room stays: the shell alone turns to glass, from the headrest down, and the tube opens
   st(t.promesse, 0.9, { lampe: 0.45, ecran: 0.5 }, "sine.inOut"); st(t.promesse, t.poids - t.promesse, { xray: 1 }, "sine.inOut"); st(t.porte, 0.7, { coupe: 1, hiTube: 0 }, "sine.inOut"); st(t.promesse, 0.4, { fy: 30, fs: 60 }, "none");
   st(t.poids, 0.18, { descente: A.etat.descente }, "power2.in");

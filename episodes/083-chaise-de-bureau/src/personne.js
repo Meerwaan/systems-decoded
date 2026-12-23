@@ -349,7 +349,7 @@ function headset(bone) {
     const turn = (p, m) => put(c, new THREE.LatheGeometry(p.map(([r, y]) => new THREE.Vector2(r, y)), 44), m).scale.set(1.16, 1, 0.94); // the lathe's axis is out of the ear
     turn([[0, -1.6], [3.4, -1.6], [4.6, -1.2], [4.95, -0.2], [4.7, 0.8], [4.2, 1.1]], mousse); turn([[4.4, 0.6], [4.75, 0.9], [4.8, 1.7], [4.4, 2.5], [3.5, 3], [0, 3.1]], coque); turn([[3.95, 2.75], [3.98, 3.15], [3.2, 3.35], [3, 3]], filet);
   }
-  return g;
+  g.userData.coque = coque; return g;
 }
 
 export function buildPersonne() {
@@ -401,6 +401,7 @@ export function buildPersonne() {
     group, A,
     update(p, time) {
       const n = p.personne; show(n * (1 - p.xray), n * p.xray); if (!group.visible) return;
+      { const k = time < 6.36 ? p.agrippe : 0, c = casque.userData.coque; c.roughness = 0.38 + 0.47 * k; c.envMapIntensity = 1.2 - 0.9 * k; c.color.setHex(0x4b5054).multiplyScalar(1 - 0.72 * k); } // the hook only: bent over the desk, the cup would throw the screen's light back at the lens
       pose(p, time); rig.pose(J);
       A.tete.position.copy(J.H); A.menton.position.set(J.H.x, J.H.y - 10, J.H.z - 8); A.cul.position.set(0, J.P.y - 9, J.P.z);
     },

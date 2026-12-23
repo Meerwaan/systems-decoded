@@ -253,7 +253,8 @@ export function buildChambre() {
   const chambre = new THREE.Group(), stuff = new THREE.Group(), rue = new THREE.Group(), rig = new THREE.Group(), A = {}; chambre.add(stuff);
   const wood = parquet(), floor = put(chambre, new THREE.PlaneGeometry(672, 660).rotateX(-Math.PI / 2), wood, 0, 0, 60), U = wood.userData.U; floor.castShadow = false;
   const M = buildPiece(stuff, A), street = buildRue(rue, A);
-  const tree = buildSapin(); tree.sec.visible = false; tree.vert.position.set(SAPIN.x, 0, SAPIN.z); tree.vert.scale.setScalar(SAPIN.k); stuff.add(tree.vert); tree.vert.traverse((o) => { o.castShadow = false; }); patch(stuff, SAPIN.x, 0.35, SAPIN.z, 58, 58, 0x000000, 0.7);
+  let star; // out of the picture until the cut of 6.38 (acte1.js): in profile it hangs beside the sitter's head
+  const tree = buildSapin(); tree.sec.visible = false; tree.vert.position.set(SAPIN.x, 0, SAPIN.z); tree.vert.scale.setScalar(SAPIN.k); stuff.add(tree.vert); tree.vert.traverse((o) => { o.castShadow = false; if (o.isMesh && o.position.z === -1.5 && o.position.y > 100) star = o; }); patch(stuff, SAPIN.x, 0.35, SAPIN.z, 58, 58, 0x000000, 0.7);
   // the autopsy's glow, behind the chair wherever the camera is: a warm wall lost in the dark, that meets the floor in the dark
   const glowM = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: { uK: { value: 1 }, uX: { value: 0 } }, vertexShader: "varying vec3 vW; void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }",
     fragmentShader: "uniform float uK, uX; varying vec3 vW; void main() { vec2 c = normalize(-cameraPosition.xz + 1e-4), f = normalize(vW.xz); float a = acos(clamp(dot(c, f), -1.0, 1.0)), y = (vW.y - 70.0) / 180.0, r = a * a * 3.6 + y * y; gl_FragColor = vec4((vec3(0.34, 0.243, 0.152) * mix(1.0, 0.55, uX) * exp(-r * 2.2) + vec3(0.085, 0.066, 0.046) * exp(-r * 0.7)) * uK * smoothstep(-60.0, 80.0, vW.y) + vec3(0.010, 0.011, 0.011), 1.0); }" });
@@ -269,7 +270,7 @@ export function buildChambre() {
     chambre, rue, rig, A,
     update(p, time = 0, px) {
       const night = p.nuit > 0.5; stuff.visible = !night; halo.visible = night; glowM.uniforms.uK.value = Math.min(1, p.nuit * 2 - 1); glowM.uniforms.uX.value = p.xray; U.uFade.value = 1 - 0.55 * p.xray; U.uNuit.value = night ? 1 : 0; U.uScr.value = 0.9 * p.ecran; U.uLamp.value = p.lampe;
-      if (chambre.visible && !night) { tree.update(ARBRE, time, px); M.scr.uniforms.uT.value = time; M.scr.uniforms.uK.value = 0.04 + 0.86 * p.ecran; M.shade.value = 1.25 * p.lampe; M.pools[0].material.uniforms.uK.value = 0.26 * p.ecran; M.pools[1].material.uniforms.uK.value = 0.5 * p.lampe; M.disc.material.color.setHex(0xffc98a).multiplyScalar(0.1 + 1.3 * p.lampe); }
+      if (chambre.visible && !night) { tree.update(ARBRE, time, px); star.visible = time >= 6.36; M.scr.uniforms.uT.value = time; M.scr.uniforms.uK.value = 0.04 + 0.86 * p.ecran; M.shade.value = 1.25 * p.lampe; M.pools[0].material.uniforms.uK.value = 0.26 * p.ecran; M.pools[1].material.uniforms.uK.value = 0.5 * p.lampe; M.disc.material.color.setHex(0xffc98a).multiplyScalar(0.1 + 1.3 * p.lampe); }
       line.visible = p.trait > 0.01; lineM.opacity = p.trait; line.position.y = assiseY(p.traitY) + 1;
       if (rue.visible) street(p, time, px);
     },

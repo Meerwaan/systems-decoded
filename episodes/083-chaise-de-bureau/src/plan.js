@@ -55,8 +55,8 @@ export const OUVERTURE = {
   /** …while the hands go UP: that opposition is what reads as a fall. They come down on the edge of the desk, and never leave it again. */
   corps: [[0, E0], [0.2, 1.15], [0.5, 1], [0.95, 0.4]],
   agrippe: [0.55, 1.0],
-  /** Then it lets go again, four times (acte1.js › accoup): once on « tube », then on the words that hit, 2 to 3.4 cm each, never a way back up. */
-  crans: [0.44, 0.61, 0.78, 0.94],
+  /** Then it lets go again, three times (acte1.js › accoup), on the words that hit, 3.4 to 4.3 cm each, never a way back up. */
+  crans: [0.33, 0.57, 0.76, 0.95],
 };
 export function ouverture(D) {
   let t = 0; for (const [to, v, ease] of OUVERTURE.descente) { D.st(t, to - t, { descente: v }, ease); t = to; }
