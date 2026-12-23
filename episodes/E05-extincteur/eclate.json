@@ -19,7 +19,8 @@
     "text": "Et après ?"
    },
    "out": 3.05,
-   "in": "voix:Devant un feu"
+   "in": "voix:Devant un feu",
+   "enjeu": "Le feu monte. Rien ne *sort*."
   },
   "blocs": [
    {
@@ -283,7 +284,8 @@
   "AGRANDI : robinetterie et cadran (Ø 3,8 cm pour ≈ 3), paroi de la cuve, course de la soupape (4 mm).",
   "ACCÉLÉRÉ / RALENTI : l'ouverture, la montée et le jet se suivent presque aussitôt en vrai ; ici étalés sur 3 s pour se lire. Le niveau baisse de moitié en 6 s à l'image ; un 6 L se vide en une demi-minute à une minute (INRS 51 s, Que Choisir ≈ 40 s). Les points orange (gaz) et verts (eau) sont des repères de schéma.",
   "Le feu : une corbeille à papier (classe A). Ni huile, ni appareil électrique. Appareil debout, tenu à la verticale.",
-  "REPÈRE DE SCHÉMA : les vagues orange qui descendent sur l'eau (9,3 → 11,1 s) figurent la poussée du gaz ; en vrai, la pression est constante et rien ne bouge tant que la poignée n'est pas serrée."
+  "REPÈRE DE SCHÉMA : les vagues orange qui descendent sur l'eau (9,3 → 11,1 s) figurent la poussée du gaz ; en vrai, la pression est constante et rien ne bouge tant que la poignée n'est pas serrée.",
+  "L’accident de l’image 0, RECONSTITUÉ (23/12) : le feu est passé de la corbeille au fauteuil, la goupille est arrachée et rien ne part ; c’est la vérité de la pièce (la goupille ne libère rien, INRS ED 6054, § 2.2 et 2.3). La taille du feu est une mise en scène : l’extincteur sert sur un départ de feu, jamais sur une pièce embrasée."
  ],
  "//sources": "Une ligne par fait que dit l'écran ou la voix, avec sa source (docs/faits/E05-*.md), et ce que l'image agrandit ou reconstitue. `check` en demande trois au moins.",
  "post": {
@@ -331,6 +333,14 @@
   "raison": "notre musique (scripts/musique-fond.mjs) : très bas, pour que le film ne sonne pas vide entre les gestes"
  },
  "sons": [
+  {
+   "ev": "goupille_tiree",
+   "at": "fin",
+   "id": "doux-tic",
+   "db": -15,
+   "passe_bas": 4500,
+   "raison": "la goupille finit de sortir : clic, et rien ne part"
+  },
   {
    "ev": "devissage",
    "id": "doux-cliquet",
@@ -502,5 +512,6 @@
    "face au *feu* ?"
   ],
   "//": "L'image 0 (le salon, la corbeille en feu) en plein cadre : overlay/etiquettes.html, copie de la page du kit, seule la couverture y change. Quatre titres rendus (docs/journal/E05-eclate.md)."
- }
+ },
+ "derape": "Chez toi : le fauteuil brûle, tu arraches la goupille, et rien ne sort de l’extincteur."
 }

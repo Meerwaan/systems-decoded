@@ -28,3 +28,10 @@ Dans `eclate.json → sources` : intérieur de la robinetterie reconstitué ; ro
 - 9,3 → 11,1 s : trois vagues orange descendent sur l'eau (« le gaz pousse ») ; repère de schéma, dit dans `sources`.
 - Couverture : image 0 en plein cadre, avec le feu. `overlay/etiquettes.html` est une copie de la page du kit ; n'y changent que la couverture plein cadre, l'encre des sur-titres et le chemin de `brand.css`. À reporter dans le kit (`window.cover`) pour les suivants, puis supprimer la copie.
 - Carte des organes : bulles ② et ③ déplacées, caméra remontée à la fermeture (le cadran passait sur le titre).
+
+## Reprise du 23/12 : l'accident à l'image 0
+- Avant : une corbeille en feu, l'extincteur posé devant. Maintenant : le fauteuil brûle, la goupille est déjà en train de sortir, et rien ne part (la phrase d'Eric). Voix inchangée, aucun crédit.
+- Quatre images 0 comparées (`E05_CAND` A à D) : A gardée, le fauteuil entier en flammes et l'extincteur entier. Un premier essai en plein jour rendait le feu terne (« carton ») : flamme refaite (dégradé de chaleur, contour net), pièce en demi-jour.
+- La caméra garde le feu dans le cadre jusqu'à 1,3 s. `hook.enjeu` : « Le feu monte. Rien ne *sort*. »
+- Images 0 à 85 et 569 à 659 refaites ; `check` : prêt.
+- Limite : la voix existante fait entrer dans la coupe à 5,55 s, pas avant 5 s. Version d'avant : `.cache/garantie/`.

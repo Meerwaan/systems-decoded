@@ -121,6 +121,19 @@ for f in range(CUT, N + 1):
     q = min(q, 0.8)
     kvec(s, "location", f, s0 + Vector((2.6 * q, -5.0 * q, -0.5 * 300 * q * q + 14 * q)) * CM)
     k(s, "rotation_euler", 1, f, 5.0 * q); k(s, "rotation_euler", 0, f, 3.0 * q)
+# 23/12, the accident: at image 0 the pin is ALREADY being pulled, the armchair burns — and nothing comes out. It slides to the
+# place the opening gives it, hangs there, and starts sliding again as the loop closes
+ev("goupille_tiree", 0.0, fin=0.6, note="à l'image 0, on arrache la goupille : rien ne part")
+ev("goupille_reprise", 21.3, fin=D, note="on la tire de nouveau : la boucle")
+def tire(t): return (0.16 + 0.84 * smooth((t + 0.1) / 0.75)) - 0.84 * smooth(0.1 / 0.75) * (1 - min(1, max(0, t / 0.2))) if t < 3 else 0.16 * smooth((t - 21.3) / 0.7)
+_land = F(2.75)
+for o_, rest_ in ((g, g0), (s, s0)):
+    tgt = Vector([min((kv for kv in E.TRK[(o_, "location", i)] if kv[0] >= _land), key=lambda kv: kv[0])[1] for i in range(3)])
+    for f in [*range(0, _land + 1), *range(F(21.3), N + 1)]:
+        t = f / FPS; x = tire(t)
+        if o_ is s: x = smooth((t - 0.05) / 0.7) if t < 3 else 0.0
+        kvec(o_, "location", f, rest_.lerp(tgt, x))
+        k(o_, "rotation_euler", 1, f, -math.radians(24) * math.sin(math.pi * min(1, x)) * (1 if t < 3 else 1))
 for o, a, b in ((g, PEND + 0.7, BACK - 0.35), (s, SNAP + 0.8, HOME - 0.65)):
     E.khide(o, 0, False); E.khide(o, F(a), True); E.khide(o, F(b), False)
 
@@ -318,7 +331,7 @@ for n, lo in (("cle", 0.42), ("contre", 0.30), ("douche", 0.3)):   # in the room
     for f, v in ((0, e * lo), (F(IN0), e * lo), (F(IN1), e), (F(OUT0), e), (F(OUT1), e * lo)): k(L, "energy", 0, f, v)
 _bg = next(n for n in E.sc.world.node_tree.nodes if n.type == "BACKGROUND" and n.outputs[0].is_linked and n.inputs["Color"].is_linked)
 _p = _bg.inputs["Strength"].path_from_id() + ".default_value"
-for f, v in ((0, 0.10), (F(IN0), 0.10), (F(IN1), 0.24), (F(OUT0), 0.24), (F(OUT1), 0.10)): k(E.sc.world.node_tree, _p, 0, f, v)
+for f, v in ((0, 0.15), (F(IN0), 0.15), (F(IN1), 0.24), (F(OUT0), 0.24), (F(OUT1), 0.15)): k(E.sc.world.node_tree, _p, 0, f, v)
 
 # ───────── 5 · the place: a living room, a waste-paper basket on fire (class A), an armchair ─────────
 FL = -46.5                                                   # the floor
@@ -338,12 +351,12 @@ def boxo(name, mat, size, loc, rz=0.0, bevel=0.0):
 
 
 floor = fade_scan("P_parquet", "wood_floor", scale=1.5, tint=(0.62, 0.5, 0.42), rough_mul=0.75, normal=0.6)
-wallm = fade_scan("P_mur", "painted_plaster_wall", scale=1.2, tint=(0.24, 0.235, 0.24), normal=0.5)
+wallm = fade_scan("P_mur", "painted_plaster_wall", scale=1.2, tint=(0.27, 0.32, 0.34), normal=0.5)
 blancm = E.place_mat("P_plinthe", (0.5, 0.45, 0.39), 0.45, noise=0.04)
 boxo("sol", floor, (700, 520, 2), (0, 60, FL - 1.0))
 boxo("mur", wallm, (700, 6, 300), (0, WALL + 3, FL + 150))
 boxo("plinthe", blancm, (700, 2, 12), (0, WALL - 1, FL + 6), bevel=0.4)
-tissu = E.place_mat("P_tissu", (0.16, 0.075, 0.035), 0.85, noise=0.05)
+tissu = E.place_mat("P_tissu", (0.022, 0.12, 0.15), 0.85, noise=0.05)
 AX, AY, AR = -52.0, 150.0, math.radians(20)                  # the armchair, just behind the basket: the next thing to burn
 
 
@@ -397,16 +410,17 @@ def flame(name, x, y, z, w, h, seed, gain):
     prof = M.math(nt, "MULTIPLY", M.math(nt, "POWER", M.math(nt, "SUBTRACT", 1.0, v, clamp=True), 0.75), M.math(nt, "MULTIPLY_ADD", M.math(nt, "MINIMUM", M.math(nt, "MULTIPLY", v, 4.0), 1.0), 0.32, 0.42))
     core = M.math(nt, "SUBTRACT", 1.0, M.math(nt, "DIVIDE", M.math(nt, "ABSOLUTE", ux), M.math(nt, "ADD", prof, 0.001)))
     core = M.math(nt, "SUBTRACT", core, M.math(nt, "MULTIPLY", n2, M.math(nt, "MULTIPLY_ADD", v, 1.25, 0.12)))
-    core = M.math(nt, "MULTIPLY", core, 2.4, clamp=True)
+    body_ = M.math(nt, "MULTIPLY", core, 3.4, clamp=True)          # the outline, sharp; inside, the heat keeps its gradient
+    core = M.math(nt, "MULTIPLY", core, 1.45, clamp=True)
     core = M.math(nt, "MULTIPLY", core, M.math(nt, "MULTIPLY", v, 7.0, clamp=True))
     cr = M.node(nt, "ShaderNodeValToRGB", (-200, 0)); el = cr.color_ramp.elements
-    el[0].position = 0.0; el[0].color = (0.75, 0.035, 0.002, 1); el[1].position = 1.0; el[1].color = (1.0, 0.46, 0.09, 1)
-    e2 = el.new(0.45); e2.color = (1.0, 0.15, 0.008, 1)
+    el[0].position = 0.0; el[0].color = (0.75, 0.05, 0.0, 1); el[1].position = 1.0; el[1].color = (1.0, 0.74, 0.16, 1)
+    e2 = el.new(0.40); e2.color = (1.0, 0.20, 0.004, 1); e3 = el.new(0.72); e3.color = (1.0, 0.46, 0.02, 1)
     nt.links.new(core, cr.inputs[0])
     vis = val(nt, "vis", [(0, 1.0), (F(IN0), 1.0), (F(IN1) - 2, 0.0), (F(OUT0), 0.0), (F(OUT1), 1.0), (N, 1.0)])
-    al = M.math(nt, "MULTIPLY", M.math(nt, "MULTIPLY", core, 1.7, clamp=True), vis)
+    al = M.math(nt, "MULTIPLY", M.math(nt, "MULTIPLY", M.math(nt, "MULTIPLY", body_, 1.15, clamp=True), M.math(nt, "MULTIPLY", v, 7.0, clamp=True)), vis)
     em = M.node(nt, "ShaderNodeEmission", (500, 0)); nt.links.new(cr.outputs[0], em.inputs["Color"])
-    nt.links.new(M.math(nt, "MULTIPLY_ADD", core, gain, gain * 0.25), em.inputs["Strength"])
+    nt.links.new(M.math(nt, "MULTIPLY_ADD", M.math(nt, "POWER", core, 1.6), gain * 3.6, gain * 0.8), em.inputs["Strength"])
     show_mix(nt, em, al)
     me = bpy.data.meshes.new(name); me.from_pydata([(-w / 2, 0, 0), (w / 2, 0, 0), (w / 2, 0, h), (-w / 2, 0, h)], [], [(0, 1, 2, 3)])
     uv = me.uv_layers.new(name="UVMap")
@@ -417,7 +431,10 @@ def flame(name, x, y, z, w, h, seed, gain):
 
 
 for i, (dx, dy, w, h, gn) in enumerate(((0, 4, 44, 68, 1.5), (-9, 0, 34, 50, 1.3), (10, -2, 34, 56, 1.3), (2, -7, 30, 36, 1.7), (-3, 8, 48, 52, 0.9))):
-    flame(f"l{i}", BX + dx, BY + dy, FL + 24, w, h, 4.3 * i + 1.7, gn)
+    flame(f"l{i}", BX + dx, BY + dy, FL + 24, w, h * 1.15, 4.3 * i + 1.7, gn)
+for i, (x_, y_, z_, w, h, gn) in enumerate(((-60, 128, 34, 50, 95, 1.2), (-38, 124, 30, 44, 78, 1.4), (-50, 120, 40, 40, 62, 1.7), (-74, 132, 46, 46, 104, 1.1), (-30, 150, 58, 40, 100, 1.1),
+                                            (-54, 168, 84, 62, 96, 1.0), (-82, 122, 20, 34, 60, 1.4), (-20, 118, 24, 30, 56, 1.3))):
+    flame(f"f{i}", x_, y_, FL + z_, w, h, 3.1 * i + 20.3, gn)
 E.place_done()
 
 
@@ -431,7 +448,8 @@ def fire_light(name, loc, e, size):
 
 fire_light("feu", (BX, BY - 12, FL + 62), 26.0, 0.10)
 fire_light("feu_rasant", (-34.0, 22.0, 4.0), 8.0, 0.07)       # the same fire, brought near: it rakes the tank and the head
-E.place_light("nuit", "AREA", (1.7, 0.2, 0.9), Vector((-0.2, 1.4, 0.0)), 14.0, (0.55, 0.72, 1.0), 0.9)   # a window, on the right: the night, cold against the fire
+fire_light("feu_fauteuil", (-48.0, 112.0, FL + 80), 60.0, 0.16)
+E.place_light("jour", "AREA", (1.7, 0.2, 0.9), Vector((-0.2, 1.4, 0.0)), 30.0, (0.93, 0.96, 1.0), 1.1)   # a window, on the right: full day
 
 # a mark where the pin sits: the balloon ① stays on the holes when the pin has gone
 _me = bpy.data.meshes.new("trou"); _me.from_pydata([Vector(GP) + Vector(v) * 0.2 for v in ((-1, -8, -1), (1, -8, 1), (1, -8, -1))], [], [(0, 1, 2)])
@@ -439,12 +457,12 @@ O["trou"] = bpy.data.objects.new("trou", _me); E.sc.collection.objects.link(O["t
 
 # ───────── 6 · the camera ─────────
 CANDS = {   # the first image: (centre, direction, frame height at the subject, subject on screen, lens mm) — a board of four (E05_CAND)
-    "A": ((0.0, 0, 1.0), (-0.04, -0.99, -0.06), 46, (690, 850), 24),
-    "B": ((0.0, 0, 1.0), (0.24, -0.96, -0.08), 44, (690, 850), 24),
-    "C": ((0.0, 0, 2.0), (0.10, -0.97, -0.20), 40, (680, 860), 20),
+    "A": ((0.0, 0, -4.0), (0.24, -0.96, 0.10), 66, (700, 800), 22),          # wide: the armchair in flames, the whole object
+    "B": ((1.0, 0, 5.0), (0.20, -0.97, -0.10), 34, (640, 720), 20),          # low and close on the head, the fire above it
+    "C": ((1.5, 0, 6.0), (0.30, -0.95, 0.06), 30, (620, 640), 24),           # the pin, big, the fire behind it
     "D": ((0.0, 0, 0.0), (0.16, -0.97, 0.12), 50, (690, 840), 28),
 }
-C0 = CANDS[os.environ.get("E05_CAND", "D")]; LP = C0[4]
+C0 = CANDS[os.environ.get("E05_CAND", "A")]; LP = C0[4]
 LENS_K = [(0.0, LP), (1.0, 36.0), (1.8, 50.0), (20.3, 50.0), (21.0, 36.0), (22.0, LP)]
 
 
@@ -461,7 +479,7 @@ def pose(t, c, d, hh, sp):
 
 E.camera([
     pose(0.0, *C0[:4]),
-    pose(1.0, (1.0, 0, 5.0), (-0.28, -0.95, 0.0), 34, (560, 820)),
+    pose(1.0, (0.6, 0, 2.6), (0.17, -0.98, 0.05), 43, (670, 800)),
     pose(1.9, (1.6, 0, 7.4), (-0.38, -0.91, 0.08), 33, (500, 740)),       # close: the pin goes, the cap and the gauge unscrew
     pose(2.8, (0.8, 0, 10.4), (-0.44, -0.88, 0.13), 39, (480, 735)),      # the heart rises: spring, valve, seat, cap
     pose(3.7, (2.6, 0, 10.6), (-0.36, -0.92, 0.16), 51, (540, 740)),      # the whole stack
@@ -480,7 +498,7 @@ E.camera([
     pose(16.8, (-6.5, 0, -2.5), (-0.24, -0.95, 0.15), 59, (520, 790)),     # the rain, the level, the needle: the answer
     pose(19.0, (-6.5, 0, -2.5), (-0.14, -0.97, 0.14), 57, (520, 790)),
     pose(20.2, (0.4, 0, 3.5), (-0.20, -0.97, 0.06), 38, (540, 810)),
-    pose(21.0, (0.4, 0, 3.0), (-0.16, -0.97, -0.04), 38, (600, 820)),
+    pose(21.0, (0.4, 0, 2.0), (0.10, -0.98, 0.03), 44, (660, 810)),
     pose(22.0, *C0[:4]),                                                  # = image 0
 ], drift=(4.0, 1.0))
 for f in range(N + 1):

@@ -8,6 +8,7 @@ Piste : -27.2 LUFS intégrés, crête vraie -4.1 dBTP, limiteur 0.0 dB au plus (
 
 | instant (ms) | événement · pièce | son | calé sur | joue (ms) | niveau | pourquoi |
 | ---: | --- | --- | --- | --- | --- | --- |
+| 600 | goupille_tiree | `doux-tic` | attaque (0 ms dans l'extrait) | 600 → 670 | -15 dB | la goupille finit de sortir : clic, et rien ne part |
 | 1700 | devissage · bouchon | `doux-cliquet` -2 dt | debut (0 ms dans l'extrait) | 1700 → 2329 | -16 dB | le bouchon et le cadran se dévissent : un petit cliquetis |
 | 2640 | ressort_libere · ressort_soupape | `doux-ressort` | attaque (1 ms dans l'extrait) | 2639 → 3139 | -17 dB | le ressort, libéré, rebondit |
 | 4940 | pose · soupape | `doux-tic` | attaque (0 ms dans l'extrait) | 4940 → 5010 | -18 dB | chaque pièce du cœur se pose à sa place |
@@ -42,3 +43,4 @@ Piste : -27.2 LUFS intégrés, crête vraie -4.1 dBTP, limiteur 0.0 dB au plus (
 - `eau_passe_le_niveau` : rien ne l'entend
 - `aiguille_revient` : rien ne l'entend
 - `goupille_revient` : rien ne l'entend
+- `goupille_reprise` : rien ne l'entend

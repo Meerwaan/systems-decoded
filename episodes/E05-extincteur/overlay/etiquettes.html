@@ -40,6 +40,8 @@
       .accroche .big { margin-top: 14px; font: 800 112px/0.9 var(--display); letter-spacing: 0.004em; text-transform: uppercase; color: var(--ink); text-shadow: var(--sh); }
       .accroche .big span, .ans .big span { display: block; }
       .accroche .sub, .ans .sub { margin-top: 18px; font: 700 56px/1 var(--display); letter-spacing: 0.01em; text-transform: uppercase; color: var(--ink); text-shadow: var(--sh); }
+      /* hook.enjeu : le chiffre qui inquiète, à la place de la sous-ligne, dès l'image 0 et jusqu'à ce qu'elle arrive (22/12) */
+      .accroche .enjeu { position: absolute; left: 0; bottom: 0; font: 700 56px/1 var(--display); letter-spacing: 0.01em; text-transform: uppercase; color: var(--ink); text-shadow: var(--sh); }
       .ans .big { margin-top: 14px; font: 800 104px/0.9 var(--display); letter-spacing: 0.004em; text-transform: uppercase; color: var(--ink); text-shadow: var(--sh); }
 
       /* une étape : la bulle et le nom de l'organe, puis UNE ligne qui dit ce qu'on voit */
@@ -123,9 +125,9 @@
         // "habillage": false: no texts at all, the signature alone
         if (!X) return document.fonts.ready.then(() => true);
         const H = X.hook;
-        const hk = el("div", "blk accroche", '<div class="k">' + esc(H.kicker) + '</div><div class="big">' + H.lines.map((l) => "<span>" + marks(l) + "</span>").join("") + '</div><div class="sub">' + marks(H.sub.text) + "</div>");
+        const hk = el("div", "blk accroche", '<div class="k">' + esc(H.kicker) + '</div><div class="big">' + H.lines.map((l) => "<span>" + marks(l) + "</span>").join("") + '</div><div class="sub">' + marks(H.sub.text) + "</div>" + (H.enjeu ? '<div class="enjeu">' + marks(H.enjeu) + "</div>" : ""));
         $("card").appendChild(hk);
-        BLK.push({ kind: "hook", e: hk, sub: hk.querySelector(".sub") });
+        BLK.push({ kind: "hook", e: hk, sub: hk.querySelector(".sub"), enjeu: hk.querySelector(".enjeu") });
         for (const b of X.blocs) {
           let e;
           if (b.liste) {
@@ -158,6 +160,7 @@
             // whole at image 0 (= the last image); fades at H.out; comes back from H.in. Its sub line only on the way out.
             show(B.e, t < H.out ? [1, clamp((H.out - t) / 0.3)] : t >= H.in ? [easeOut((t - H.in) / 0.5), 1] : [0, 0], 18);
             show(B.sub, t < H.out ? life(t, H.sub.at, H.out, 0.26, 0.3) : [0, 0], 12);
+            if (B.enjeu) B.enjeu.style.opacity = t >= H.in ? 1 : clamp((H.sub.at - t) / 0.14);
             continue;
           }
           const b = B.b, v = life(t, b.from, b.to);
@@ -241,21 +244,21 @@
         // the object: as large as it fits between the top of the grid (y 250) and the title, centred, never blown up past c.max
         const top = 250, bottom = root.querySelector(".lock").getBoundingClientRect().top - 50;
         const [x0, y0, x1, y1] = c.box, bw = x1 - x0, bh = y1 - y0;
-        const s = Math.min(912 / bw, (bottom - top) / bh, c.max ?? 1.15);
-        const tx = 540 - (x0 + bw / 2) * s, ty = (top + bottom) / 2 - (y0 + bh / 2) * s;
-        // E05 : when the 3D fills the frame (the room, the fire), it stays full bleed: the object framed by the room, never a picture in a box
+        // when the 3D fills the frame (the real place, image 0), it stays full bleed, never a picture in a box (from the E05; in the kit since the E03, 22/12)
         if (bw > 1060 && bh > 1880) {
-          img.style.transform = "translate(0px,-60px) scale(" + 1.0625 + ")"; img.style.marginLeft = "-34px";
+          img.style.transform = "translate(0px,-60px) scale(1.0625)"; img.style.marginLeft = "-34px";
           root.querySelector(".shade").style.background = "linear-gradient(to top, rgba(7,10,12,0.97) 0, rgba(7,10,12,0.93) 24%, rgba(7,10,12,0.55) 36%, rgba(7,10,12,0) 48%)";
           return { echelle: 1.063, titre: Math.round(Math.min(widest, 912)), objet: [0, 0, 1080, 1920] };
         }
+        const s = Math.min(912 / bw, (bottom - top) / bh, c.max ?? 1.15);
+        const tx = 540 - (x0 + bw / 2) * s, ty = (top + bottom) / 2 - (y0 + bh / 2) * s;
         img.style.transform = "translate(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px) scale(" + s.toFixed(4) + ")";
         return { echelle: +s.toFixed(3), titre: Math.round(Math.min(widest, 912)), objet: [Math.round(x0 * s + tx), Math.round(y0 * s + ty), Math.round(x1 * s + tx), Math.round(y1 * s + ty)] };
       };
 
       // for the checks: the box of every visible text, in px (scripts/eclate.mjs → planche --boites)
       window.boxes = () => [...document.querySelectorAll(".blk, .bal")].filter((e) => getComputedStyle(e).display !== "none" && +getComputedStyle(e).opacity > 0.02)
-        .flatMap((e) => [...e.querySelectorAll(".k, .big span, .sub, .ph span, .it, .badge")].filter((x) => +getComputedStyle(x).opacity > 0.02).map((x) => { const r = x.getBoundingClientRect(); return [x.className || x.tagName, Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom), x.textContent]; }));
+        .flatMap((e) => [...e.querySelectorAll(".k, .big span, .sub, .enjeu, .ph span, .it, .badge")].filter((x) => +getComputedStyle(x).opacity > 0.02).map((x) => { const r = x.getBoundingClientRect(); return [x.className || x.tagName, Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom), x.textContent]; }));
     </script>
   </body>
 </html>
