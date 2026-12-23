@@ -6,6 +6,8 @@
 // The moving effects (whoosh, riser, rewind, bursts of ticks) sit in the consonant band: they step
 // back further under a spoken phrase ("duckFx", in dB) and play at their written level in the silences.
 import fs from "node:fs";
+import { spawnSync } from "node:child_process";
+import crypto from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadEpisode, schedule, hashOf } from "./lib/episode.mjs";
@@ -49,8 +51,29 @@ const SOURCE = hashOf(fs.readFileSync(fileURLToPath(import.meta.url), "utf8")); 
 
 /* THE SOUND BANK (2026-10-23): recorded sounds, kept as WAV under kit/sons/ — read once, at 44.1 kHz stereo. */
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const bankPath = (file) => path.resolve(ROOT, file.includes("/") ? file : path.join("kit", "sons", file));
+const bankPath = (file) => (path.isAbsolute(file) ? file : path.resolve(ROOT, file.includes("/") ? file : path.join("kit", "sons", file)));
 const sampleCache = new Map();
+/** THE SOFT MODEL (18/12, recette-eclate.md → « Le son doit être doux »): a sample may carry `passe_bas`, `passe_haut`
+ *  (Hz) and `demi_tons` (−3 … +2). The bank file is passed once through ffmpeg into .cache/sons-filtres/ and read
+ *  from there; the bank itself is never touched. */
+function filtered(file, { passe_bas, passe_haut, demi_tons } = {}) {
+  const src = bankPath(file);
+  const head = fs.readFileSync(src).subarray(0, 200);
+  const fmtAt = head.indexOf("fmt ");
+  const bits = fmtAt >= 0 ? head.readUInt16LE(fmtAt + 22) : 16; // the « doux » family is 24-bit: read through ffmpeg
+  if (!passe_bas && !passe_haut && !demi_tons && bits !== 24) return file;
+  const r = 2 ** ((demi_tons || 0) / 12);
+  const af = [r !== 1 && `asetrate=${Math.round(SR * r)},aresample=${SR}`, passe_haut && `highpass=f=${passe_haut}`, passe_bas && `lowpass=f=${passe_bas}`].filter(Boolean).join(",") || "anull";
+  const st = fs.statSync(src);
+  const key = crypto.createHash("sha1").update([src, st.size, Math.round(st.mtimeMs), af].join("|")).digest("hex").slice(0, 12);
+  const out = path.join(ROOT, ".cache", "sons-filtres", `${path.basename(file, ".wav")}-${key}.wav`);
+  if (!fs.existsSync(out)) {
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    const t = spawnSync("ffmpeg", ["-v", "error", "-y", "-i", src, "-af", af, "-ar", String(SR), "-ac", "2", "-c:a", "pcm_f32le", out]);
+    if (t.status !== 0) throw new Error(`sfx: filtre de ${file} : ${t.stderr}`);
+  }
+  return out;
+}
 function sampleStamp(file) {
   const p = bankPath(file);
   if (!fs.existsSync(p)) throw new Error(`sfx: son introuvable ${p}`);
@@ -172,7 +195,7 @@ export function sfx(dir, { ep = loadEpisode(dir), sched = schedule(ep), force = 
   const tame = ep.tame ?? -9; // the bed's highs under a phrase (dB), see "THE EAR" below
   // a recorded sound changed on disk re-renders the bed (only when the list has one: the other beds keep their stamp)
   const samples = list.filter((x) => x.type === "sample").map((x) => sampleStamp(x.file));
-  const stamp = hashOf(JSON.stringify([SOURCE, list, duck, duckFx, tame, sched.duration, sched.cues, sched.beats.map((b) => b.words.map((w) => [w.s, w.e])), ...(samples.length ? [samples] : [])]));
+  const stamp = hashOf(JSON.stringify([SOURCE, ep.ton ?? null, list, duck, duckFx, tame, sched.duration, sched.cues, sched.beats.map((b) => b.words.map((w) => [w.s, w.e])), ...(samples.length ? [samples] : [])]));
   if (!list.length) return false;
   if (!force && fs.existsSync(out)) {
     try {
@@ -1181,8 +1204,8 @@ export function sfx(dir, { ep = loadEpisode(dir), sched = schedule(ep), force = 
     // `bus`: "fx" (steps back under a phrase, the default for a shot), "under" (under the voice, the default for a
     // loop) or "main" (never ducked). `offset`: start that many seconds into the file (a generated sound often opens
     // on a silence).
-    sample({ file, at: ref, from, to, dur, loop = false, gain = -18, pan = 0, fade, curve, bus, offset = 0 }) {
-      const whole = loadSample(file);
+    sample({ file, at: ref, from, to, dur, loop = false, gain = -18, pan = 0, fade, curve, bus, offset = 0, passe_bas, passe_haut, demi_tons }) {
+      const whole = loadSample(filtered(file, { passe_bas, passe_haut, demi_tons }));
       const skip = Math.min(whole.L.length - 1, Math.max(0, Math.round(offset * SR)));
       const src = skip ? { L: whole.L.subarray(skip), R: whole.R.subarray(skip) } : whole;
       const g = db(gain);
@@ -1405,6 +1428,17 @@ export function sfx(dir, { ep = loadEpisode(dir), sched = schedule(ep), force = 
         ch[i] = x - (1 - g) * (x - lp);
       }
     }
+  }
+
+  // THE WARM OUTPUT (18/12, the soft model of the éclaté): episode.json → "ton", an ffmpeg filter on the whole bed,
+  // e.g. "lowshelf=f=160:g=2:t=s:w=0.7,highshelf=f=3000:g=-7:t=s:w=0.7,lowpass=f=8500:p=2". The voice is not in the bed.
+  if (ep.ton) {
+    const inter = new Float32Array(N * 2);
+    for (let i = 0; i < N; i++) { inter[2 * i] = L[i]; inter[2 * i + 1] = R[i]; }
+    const t = spawnSync("ffmpeg", ["-v", "error", "-f", "f32le", "-ar", String(SR), "-ac", "2", "-i", "-", "-af", ep.ton, "-f", "f32le", "-ac", "2", "-ar", String(SR), "-"], { input: Buffer.from(inter.buffer), maxBuffer: 1 << 30 });
+    if (t.status !== 0) throw new Error(`sfx: ton : ${t.stderr}`);
+    const o = new Float32Array(t.stdout.buffer, t.stdout.byteOffset, Math.floor(t.stdout.length / 4));
+    for (let i = 0; i < N; i++) { L[i] = o[2 * i] ?? 0; R[i] = o[2 * i + 1] ?? 0; }
   }
 
   // gentle ceiling, then 16-bit stereo WAV

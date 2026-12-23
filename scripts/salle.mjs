@@ -8,6 +8,7 @@ import { ecriture, mesures } from "./lib/ecriture.mjs";
 import { planVoice, estimateVoice } from "./voice.mjs";
 import { devisSons, ligneSons } from "./sons.mjs";
 import { logFile, verbose } from "./lib/log.mjs";
+import { etat } from "./lib/vues.mjs";
 
 const fr = (x, d = 0) => Number(x).toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
 const SIGNATURE = /on l['’]ouvre/i;
@@ -107,6 +108,7 @@ export async function salle(args) {
   const head = [`\n  Salle d'écriture · ${rows.length} dossier${rows.length > 1 ? "s" : ""} · tarif lu aujourd'hui : ${rates.join(", ") || "—"}\n`];
   const tail = [
     "",
+    ...etat().map((l) => `  ${l}`),
     `  Total voix : ≈ ${fr(total)} crédits ElevenLabs à enregistrer (${toPay.length} dossier${toPay.length > 1 ? "s" : ""}${toPay.length ? ` : ${toPay.map((r) => r.name.slice(0, 3)).join(", ")}` : ""}) — rien n'a été enregistré`,
     `  Total sons : ≈ ${fr(rows.reduce((n, r) => n + (r.sons?.credits ?? 0), 0))} crédits, réserves comprises (npm run sons -- <dossier>) — rien n'a été fabriqué`,
     `  Verdict : ${errors ? `✗ ${errors} erreur${errors > 1 ? "s" : ""} à corriger avant le devis` : "✓ prêt pour le message à Merwan"} · ${warnings} ⚠ d'écriture (docs/recette-script.md)`,

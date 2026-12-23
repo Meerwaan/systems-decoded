@@ -57,7 +57,7 @@ function when(at) {
 }
 
 export function chrono(ep, what, name, flags) {
-  if (!/^(\d{3}|L\d{2}|HS\d{2}|CR\d{2}|C\d{2}|B\d{2})$/.test(ep ?? "") || !what) throw new Error("Usage : npm run chrono -- 012 <étape> | stop | agent <nom> --jetons … | jauge --session … --hebdo …");
+  if (!/^(\d{3}|L\d{2}|HS\d{2}|CR\d{2}|C\d{2}|B\d{2}|E\d{2})$/.test(ep ?? "") || !what) throw new Error("Usage : npm run chrono -- 012 <étape> | stop | agent <nom> --jetons … | jauge --session … --hebdo …");
   const data = readJson(FILES.prod, { cibles: { minutes: 120, jetons: 1500000, imagesParAgent: 30 }, episodes: {} });
   const e = (data.episodes[ep] ??= {});
   e.etapes ??= [];
@@ -200,11 +200,16 @@ export function report(only) {
       const rendered = fs.readdirSync(path.join(ROOT, "episodes")).find((d) => d.startsWith(ep));
       const hasFilm = rendered && fs.existsSync(path.join(ROOT, "renders", `${rendered}.mp4`));
       const tick = ticked[rendered]?.tiktok;
-      const since = a.publie ?? (typeof tick === "string" ? tick : null);
-      const online = Boolean(a.publie) || Boolean(tick);
-      if (!online && hasFilm) stock++;
+      // une date encore à venir : programmé sur TikTok Studio, pas encore en ligne (le bureau, depuis le 18/12)
+      const two = (n) => String(n).padStart(2, "0");
+      const now = new Date();
+      const nowStamp = `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}T${two(now.getHours())}:${two(now.getMinutes())}`;
+      const ahead = !a.publie && typeof tick === "string" && tick.length > 10 && tick > nowStamp ? tick : null;
+      const since = a.publie ?? (typeof tick === "string" && !ahead ? tick : null);
+      const online = Boolean(a.publie) || (Boolean(tick) && !ahead);
+      if (!online && !ahead && hasFilm) stock++;
       if (!a.vues) {
-        say(`  ${pad(`${ep} ${a.titre ?? ""}`.slice(0, 21), 22)}${since ? `   en ligne depuis le ${String(since).slice(0, 10)} — chiffres à demander` : online ? "   en ligne (coché au bureau, date inconnue) — chiffres à demander" : hasFilm ? "   rendu, pas en ligne (ou pas coché au bureau)" : "   en préparation"}`);
+        say(`  ${pad(`${ep} ${a.titre ?? ""}`.slice(0, 21), 22)}${ahead ? `   programmé pour le ${ahead.slice(0, 10)} à ${ahead.slice(11, 16)}` : since ? `   en ligne depuis le ${String(since).slice(0, 10)} — chiffres à demander` : online ? "   en ligne (coché au bureau, date inconnue) — chiffres à demander" : hasFilm ? "   rendu, pas en ligne (ou pas coché au bureau)" : "   en préparation"}`);
         continue;
       }
       const at = (s) => {
