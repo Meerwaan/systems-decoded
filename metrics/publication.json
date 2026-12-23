@@ -1,5 +1,5 @@
 {
-  "//": "Ce qui est en ligne, plateforme par plateforme : tenu par le bureau de publication (npm run front), une case par plateforme. Une date = le moment où la case a été cochée (en postant : l'heure de la mise en ligne) ; true = en ligne, date inconnue ; false = décoché. Sans ligne ici, TikTok se lit dans audience.json (`publie`).",
+  "//": "Ce qui est en ligne, plateforme par plateforme : tenu par le bureau de publication (npm run front), une case par plateforme. Une date = le moment où la case a été cochée (en postant : l'heure de la mise en ligne) ; une date encore à venir = programmé pour cette heure-là sur la plateforme ; true = en ligne, date inconnue ; false = décoché. Sans ligne ici, TikTok se lit dans audience.json (`publie`).",
   "dossiers": {
     "001-detecteur-fumee": {
       "instagram": true,
@@ -375,6 +375,26 @@
       "tiktok": "2026-12-17T21:46",
       "instagram": "2026-12-17T21:46"
     },
+    "077-chargeur-qui-siffle": {
+      "tiktok": "2026-12-18T20:03",
+      "youtube": "2026-12-18T20:04",
+      "instagram": "2026-12-18T20:06"
+    },
+    "078-essuie-glace-auto": {
+      "tiktok": "2026-12-21T00:07",
+      "instagram": "2026-12-21T00:07",
+      "youtube": "2026-12-21T00:07"
+    },
+    "079-groupe-de-securite": {
+      "tiktok": "2026-12-21T19:54",
+      "instagram": "2026-12-21T19:54",
+      "youtube": "2026-12-21T20:03"
+    },
+    "080-porte-lave-linge": {
+      "tiktok": "2026-12-22T17:50",
+      "instagram": "2026-12-22T18:02",
+      "youtube": "2026-12-22T18:06"
+    },
     "B01-booster": {
       "instagram": "2026-12-13T04:28",
       "youtube": "2026-12-13T04:28",
@@ -413,6 +433,20 @@
       "tiktok": "2026-11-25T21:54",
       "instagram": "2026-11-25T21:58",
       "youtube": "2026-11-26T18:28"
+    },
+    "E01-serrure": {
+      "tiktok": "2026-12-18T22:00",
+      "instagram": "2026-12-18T22:00",
+      "youtube": "2026-12-18T22:00"
+    },
+    "E02-enrouleur-ceinture": {
+      "tiktok": "2026-12-21T21:36",
+      "instagram": "2026-12-22T03:31",
+      "youtube": "2026-12-22T03:33"
+    },
+    "E03-chasse-d-eau": {
+      "tiktok": "2026-12-22T23:12",
+      "instagram": "2026-12-22T23:16"
     },
     "HS01-pare-brise": {
       "tiktok": "2026-10-16T17:37",

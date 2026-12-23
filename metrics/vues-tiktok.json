@@ -1,0 +1,1493 @@
+{
+ "//": "Vues, j'aime, commentaires, partages, enregistrements de chaque vidéo TikTok, lus sur sa page publique par `npm run releve`. `publie` : l'heure exacte de mise en ligne (heure de Paris). `releves` : un relevé par jour, le dernier de la journée gagne. La tenue à 3 et 10 s n'est que dans TikTok Studio.",
+ "videos": {
+  "7722171854865075495": {
+   "ep": "080-porte-lave-linge",
+   "publie": "2026-12-22T17:50",
+   "duree": 61,
+   "legende": "Porte de machine à laver bloquée : ton enfant tire dessus en plein essorage, et derrière, ça tourne à mille tours par minute.  La tienne : elle s'ouvre tout de suite… ou elle te fait attendre ? #machinealaver #lavelinge #electromenager #reparateur #buanderie",
+   "releves": {
+    "2026-12-22": {
+     "heure": "23:05",
+     "vues": 238,
+     "likes": 13,
+     "commentaires": 0,
+     "partages": 0,
+     "enregistrements": 1
+    }
+   }
+  },
+  "7721858875653262631": {
+   "ep": "E02-enrouleur-ceinture",
+   "publie": "2026-12-21T21:36",
+   "duree": 22,
+   "legende": "Ceinture de sécurité : tire doucement, elle te suit ; tire d'un coup, elle se fige. L'enrouleur caché au pied du montant, ouvert en 3D. Quand tu te penches vite, ta ceinture bloque : ça te rassure… ou ça t'énerve ? #ceinturedesecurite #mecanique #automobile #voiture #securiteroutiere",
+   "releves": {
+    "2026-12-22": {
+     "heure": "23:05",
+     "vues": 489,
+     "likes": 24,
+     "commentaires": 0,
+     "partages": 0,
+     "enregistrements": 2
+    }
+   }
+  },
+  "7721825251478326550": {
+   "ep": "079-groupe-de-securite",
+   "publie": "2026-12-21T19:25",
+   "duree": 68,
+   "legende": "Groupe de sécurité, le tuyau qui goutte sous le chauffe-eau : ce n'est pas une fuite.  Ton ballon recrache l'eau que la chauffe fait gonfler, par une seule sortie.  Et chez toi : sous ton chauffe-eau, ça goutte… ou c'est sec ? #chauffeeau #plomberie #plombier #groupedesecurite #chauffagiste",
+   "releves": {
+    "2026-12-22": {
+     "heure": "23:05",
+     "vues": 334,
+     "likes": 13,
+     "commentaires": 0,
+     "partages": 0,
+     "enregistrements": 0
+    }
+   }
+  },
+  "7721485610367618337": {
+   "ep": "078-essuie-glace-auto",
+   "publie": "2026-12-20T21:27",
+   "duree": 66,
+   "legende": "Essuie-glace automatique, le capteur de pluie : tes balais partent seuls, même sous les rouleaux du lavage. Derrière ton rétroviseur, un boîtier fait courir une lumière que tu ne vois pas. Ta manette est sur Auto… ou sur Off ? #essuieglace #capteurdepluie #lavageauto #voiture #garagiste",
+   "releves": {
+    "2026-12-22": {
+     "heure": "23:05",
+     "vues": 1588,
+     "likes": 26,
+     "commentaires": 1,
+     "partages": 1,
+     "enregistrements": 2
+    }
+   }
+  },
+  "7720722828038884630": {
+   "ep": "E01-serrure",
+   "publie": "2026-12-18T21:45",
+   "duree": 22,
+   "legende": "Serrure : ta clé entre, cinq goupilles montent, le rotor tourne. Et la clé du voisin, presque la même, bute. Ouvert en 3D. Sur ta clé : cinq crans… ou six ? #serrure #serrurier #cylindre #portedentree #bricolage",
+   "releves": {
+    "2026-12-22": {
+     "heure": "23:05",
+     "vues": 515,
+     "likes": 12,
+     "commentaires": 0,
+     "partages": 0,
+     "enregistrements": 0
+    }
+   }
+  },
+  "7720721622814100738": {
+   "ep": "077-chargeur-qui-siffle",
+   "publie": "2026-12-18T20:03",
+   "duree": 65,
+   "legende": "Chargeur qui siffle, le « coil whine » : ce sifflement aigu, la nuit, près de ton lit, quand ton téléphone est presque plein.  Tu penses au feu ?  Ce bruit-là est souvent le mode économie du chargeur, pas une panne. Un signe, lui, doit te le faire débrancher.  Toi, ton chargeur seul dans la prise : il siffle… ou rien ? #chargeur #electricien #electronique #smartphone #coilwhine",
+   "releves": {
+    "2026-12-22": {
+     "heure": "23:05",
+     "vues": 639,
+     "likes": 24,
+     "commentaires": 2,
+     "partages": 1,
+     "enregistrements": 2
+    }
+   }
+  },
+  "7720331186630937878": {
+   "ep": "076-mitigeur-thermostatique",
+   "publie": "2026-12-17T18:48",
+   "duree": 68,
+   "legende": "Mitigeur thermostatique, la douche à température fixe : quelqu'un tire la chasse, le réservoir boit ton eau froide… et derrière ta manette, c'est un bloc de cire qui décide si tu te brûles.  Ce soir, tourne ta manette d'un bout à l'autre : elle glisse… ou accroche ? #plombier #plomberie #chauffagiste #salledebain #douche",
+   "releves": {
+    "2026-12-22": {
+     "heure": "23:05",
+     "vues": 583,
+     "likes": 18,
+     "commentaires": 0,
+     "partages": 4,
+     "enregistrements": 3
+    }
+   }
+  },
+  "7719947212242816295": {
+   "ep": "075-etincelle-prise",
+   "publie": "2026-12-16T17:58",
+   "duree": 73,
+   "legende": "Étincelle prise : quand tu débranches, un petit éclair… et ta prise n'est pas cassée.  Ce qui se joue entre ta broche et une pince à ressort, ralenti et ouvert.  Toi, autour de tes prises : propre… ou noir ? #electricien #electricite #prise #bricolage #maison",
+   "releves": {
+    "2026-12-22": {
+     "heure": "23:05",
+     "vues": 2473,
+     "likes": 55,
+     "commentaires": 1,
+     "partages": 2,
+     "enregistrements": 8
+    }
+   }
+  },
+  "7719557732952558870": {
+   "ep": "074-vitre-electrique",
+   "publie": "2026-12-15T16:46",
+   "duree": 70,
+   "legende": "Vitre électrique anti-pincement : ton doigt est coincé, et la vitre redescend toute seule.  Pourtant, rien sur la glace ne sent ton doigt.  Ton bouton de vitre : tu le tires… ou tu le pousses ? #vitreelectrique #voiture #mecanique #mecanicien #parents",
+   "releves": {
+    "2026-12-22": {
+     "heure": "23:05",
+     "vues": 384,
+     "likes": 20,
+     "commentaires": 0,
+     "partages": 2,
+     "enregistrements": 2
+    }
+   }
+  },
+  "7719251909692902678": {
+   "ep": "073-siphon",
+   "publie": "2026-12-14T20:59",
+   "duree": 72,
+   "legende": "Siphon, la garde d'eau : sous tes WC, ni clapet ni porte vers l'égout.  Ce qui les ferme tient dans un coude de porcelaine.  Ta douche la moins utilisée : siphon plein… ou sec ? #plomberie #plombier #salledebain #bricolage #maison",
+   "releves": {
+    "2026-12-22": {
+     "heure": "23:05",
+     "vues": 379,
+     "likes": 23,
+     "commentaires": 2,
+     "partages": 0,
+     "enregistrements": 1
+    }
+   }
+  },
+  "7718949136057388310": {
+   "ep": "072-feu-rouge",
+   "publie": "2026-12-14T01:25",
+   "duree": 89,
+   "legende": "Feu rouge : la nuit, il passe au vert pile quand tu arrives.  Un fil sous la route te sent. À ton feu, tu t'arrêtes sur le rectangle… ou juste avant ? #feurouge #voiture #velo #codedelaroute #permisdeconduire",
+   "releves": {
+    "2026-12-22": {
+     "heure": "23:05",
+     "vues": 406,
+     "likes": 24,
+     "commentaires": 0,
+     "partages": 2,
+     "enregistrements": 2
+    }
+   }
+  },
+  "7718625168658058518": {
+   "ep": "B01-booster",
+   "publie": "2026-12-13T04:28",
+   "duree": 95,
+   "legende": "Booster batterie, le démarreur de poche : un matin de gel, ta batterie est morte… et pourtant elle n'est pas vide.  Une boîte qui tient dans ta main lance ton moteur : on l'a ouverte, des pinces jusqu'aux cellules.  Dans ton coffre, ce soir : de quoi redémarrer… ou rien ? #boosterbatterie #batterievoiture #mecanique #garagiste #depannage",
+   "releves": {
+    "2026-12-22": {
+     "heure": "23:05",
+     "vues": 9972,
+     "likes": 92,
+     "commentaires": 2,
+     "partages": 2,
+     "enregistrements": 14
+    }
+   }
+  },
+  "7718540820948749590": {
+   "ep": "071-bouilloire",
+   "publie": "2026-12-12T23:00",
+   "duree": 89,
+   "legende": "Bouilloire électrique : elle s'éteint pile quand l'eau bout, sans thermomètre.  Elle écoute la vapeur.  Toi, tu la lances couvercle fermé… ou ouvert ? #bouilloire #maison #science #cuisine #electromenager",
+   "releves": {
+    "2026-12-22": {
+     "heure": "23:05",
+     "vues": 267,
+     "likes": 8,
+     "commentaires": 0,
+     "partages": 0,
+     "enregistrements": 1
+    }
+   }
+  },
+  "7718125117695331623": {
+   "ep": "070-obus",
+   "publie": "2026-12-11T20:07",
+   "duree": 95,
+   "legende": "Obus de 14-18 : il peut encore partir, cent ans après.  L'obus sur la cheminée de ton grand-père, tu le gardes… ou tu appelles les démineurs ? #histoire #premiereguerremondiale #agriculture #1418 #deminage",
+   "releves": {
+    "2026-12-22": {
+     "heure": "23:05",
+     "vues": 19400,
+     "likes": 461,
+     "commentaires": 14,
+     "partages": 19,
+     "enregistrements": 50
+    }
+   }
+  },
+  "7717718306043596071": {
+   "ep": "069-coup-de-belier",
+   "publie": "2026-12-10T17:48",
+   "duree": 93,
+   "legende": "Coup de bélier : ton mur cogne quand la machine coupe l'eau.  Derrière ta machine, sur le robinet, un petit cylindre de laiton… ou rien ? #plomberie #maison #bricolage #plombier #lavelinge",
+   "releves": {
+    "2026-12-22": {
+     "heure": "23:05",
+     "vues": 14000,
+     "likes": 309,
+     "commentaires": 1,
+     "partages": 21,
+     "enregistrements": 94
+    }
+   }
+  },
+  "7717356419804056854": {
+   "ep": "068-ravitaillement",
+   "publie": "2026-12-09T18:24",
+   "duree": 92,
+   "legende": "Ravitaillement en vol : le plein à 500 km/h, dans un panier que rien ne tient. Tu le rates : tu insistes… ou tu recules ? ▸ Un dossier par soir, 20 h #rafale #aviation #armeedelair #avionsdechasse #pilotedechasse",
+   "releves": {
+    "2026-12-22": {
+     "heure": "23:05",
+     "vues": 3136,
+     "likes": 103,
+     "commentaires": 2,
+     "partages": 1,
+     "enregistrements": 4
+    }
+   }
+  },
+  "7717013747360861479": {
+   "ep": "067-freinage-urgence",
+   "publie": "2026-12-08T20:14",
+   "duree": 89,
+   "legende": "Freinage d'urgence automatique, l'AEB  Dans le menu de ta voiture, l'aide au freinage d'urgence : activée… ou coupée ? #commentcamarche #voiture #freinage #securiteroutiere",
+   "releves": {
+    "2026-12-22": {
+     "heure": "23:05",
+     "vues": 594,
+     "likes": 53,
+     "commentaires": 2,
+     "partages": 3,
+     "enregistrements": 3
+    }
+   }
+  },
+  "7716691541858831655": {
+   "ep": "066-pneus-hiver",
+   "publie": "2026-12-07T23:24",
+   "duree": 88,
+   "legende": "Pneus hiver ou pneus été :  sur la neige, à cinquante, la voiture en pneus hiver est déjà arrêtée… et la tienne roule encore à environ trente kilomètres-heure.  Trente mètres contre près de cinquante.  On a ouvert la bande de roulement : pavés, lamelles, gomme.  Sur tes pneus : le flocon dans la montagne… ou rien ? #apprendresurtiktok #commentcamarche #pneushiver #loimontagne #voiture",
+   "releves": {
+    "2026-12-22": {
+     "heure": "23:05",
+     "vues": 345,
+     "likes": 18,
+     "commentaires": 0,
+     "partages": 1,
+     "enregistrements": 0
+    }
+   }
+  },
+  "7716290699909401889": {
+   "ep": "065-antivol",
+   "publie": "2026-12-06T21:28",
+   "duree": 94,
+   "legende": "Portique antivol, l'alarme à la sortie du magasin :  tu as payé, et ça sonne quand même. Le portique ne cherche pas un voleur. Il appelle… et quelque chose, dans ton sac, lui répond.  Le portique sonne : tu t'arrêtes… ou tu continues ? #apprendresurtiktok #commentcamarche #antivol #magasin #noel",
+   "releves": {
+    "2026-12-22": {
+     "heure": "23:05",
+     "vues": 1698,
+     "likes": 42,
+     "commentaires": 1,
+     "partages": 0,
+     "enregistrements": 6
+    }
+   }
+  },
+  "7715980473951980833": {
+   "ep": "064-autorotation",
+   "publie": "2026-12-06T01:25",
+   "duree": 77,
+   "legende": "Autorotation, l'hélicoptère sans moteur :  quand la turbine lâche en plein vol, le rotor, lui, continue de tourner.  Et le pilote a une à deux secondes pour faire le geste que personne ne ferait.  Toi, après ça : tu remontes en hélico… ou plus jamais ? #apprendresurtiktok #commentcamarche #helicoptere #aviation #pilote",
+   "releves": {
+    "2026-12-22": {
+     "heure": "23:05",
+     "vues": 3867,
+     "likes": 115,
+     "commentaires": 0,
+     "partages": 3,
+     "enregistrements": 13
+    }
+   }
+  },
+  "7715491129017290017": {
+   "ep": "063-distributeur",
+   "publie": "2026-12-04T17:46",
+   "duree": 93,
+   "legende": "Distributeur de billets, le DAB : certains se défendent seuls.  Quand on les attaque, ils tachent d'encre l'argent qu'on leur arrache, sans personne pour appuyer.  Et ces billets-là peuvent finir en caisse. Ta monnaie, tu la vérifies… ou jamais ? #apprendresurtiktok #commentcamarche #distributeur #argent #billet",
+   "releves": {
+    "2026-12-22": {
+     "heure": "23:05",
+     "vues": 1040,
+     "likes": 48,
+     "commentaires": 0,
+     "partages": 3,
+     "enregistrements": 2
+    }
+   }
+  },
+  "7715136190424517911": {
+   "ep": "062-appel-112",
+   "publie": "2026-12-03T18:48",
+   "duree": 89,
+   "legende": "Appel au 112, la géolocalisation des secours : tu es sonné, la tête en bas, et tu ne sais pas dire où tu es.  Ton téléphone, lui, a vingt secondes pour le trouver, sans que tu touches à rien. À condition d'appuyer sur le bon bouton.  Sous ton pouce, le bouton vert, c'est le téléphone… ou WhatsApp ? #apprendresurtiktok #commentcamarche #112 #securiteroutiere #smartphone",
+   "releves": {
+    "2026-12-22": {
+     "heure": "23:05",
+     "vues": 890,
+     "likes": 78,
+     "commentaires": 1,
+     "partages": 1,
+     "enregistrements": 2
+    }
+   }
+  },
+  "7714805071153810727": {
+   "ep": "061-sirene",
+   "publie": "2026-12-02T21:23",
+   "duree": 92,
+   "legende": "Sirène d'alerte, la sirène du premier mercredi : demain, à midi ou autour, elle sonne pour un test. Le jour où c'est la vraie, elle a exactement le même son. À Rouen, en 2019, les sirènes ont hurlé environ cinq heures après le début de l'incendie. Demain, chez toi : tu l'entends… ou rien ? #pomier #mairie #sirene #alerte #securite",
+   "releves": {
+    "2026-12-22": {
+     "heure": "23:05",
+     "vues": 473,
+     "likes": 32,
+     "commentaires": 0,
+     "partages": 3,
+     "enregistrements": 3
+    }
+   }
+  },
+  "7714413396849954087": {
+   "ep": "HS08-lentille-de-contact",
+   "publie": "2026-12-01T20:04",
+   "duree": 71,
+   "legende": "Lentilles de contact : un liquide de chez toi ne doit jamais les toucher.  Tu le croises tous les jours… ou presque jamais ? #lentillesdecontact #lentilles #commentcestfait #fabrication #apprendresurtiktok",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:43",
+     "vues": 1539,
+     "likes": 32,
+     "commentaires": 0,
+     "partages": 4,
+     "enregistrements": 7
+    }
+   }
+  },
+  "7714383631816379681": {
+   "ep": "060-heures-creuses",
+   "publie": "2026-12-01T18:08",
+   "duree": 79,
+   "legende": "Heures creuses, le contacteur jour-nuit : ce clac dans ton tableau, ce n'est pas toi qui le déclenches. Dès décembre, Enedis déplace à distance les heures creuses de 9,3 millions de foyers, et ton chauffe-eau suit sans que tu touches à rien. On a ouvert le compteur, le contact sec et la bobine. Sur ton contacteur, la manette est sur auto… ou en marche forcée ? #enedis #commentcamarche #heurescreuses #electricien #electricite ",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:43",
+     "vues": 4322,
+     "likes": 111,
+     "commentaires": 2,
+     "partages": 3,
+     "enregistrements": 16
+    }
+   }
+  },
+  "7714012956094172438": {
+   "ep": "059-canon-a-neige",
+   "publie": "2026-11-30T18:10",
+   "duree": 78,
+   "legende": "Canon à neige, l'enneigeur des stations : à plus deux degrés, il fabrique de la neige sur une piste encore verte. Et par une nuit à moins deux, il peut s'arrêter net, sans être en panne. Tu préfères la neige du canon… ou celle du ciel ? #apprendresurtiktok #commentcamarche #canonaneige #ski #montagne",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:31",
+     "vues": 8804,
+     "likes": 280,
+     "commentaires": 1,
+     "partages": 8,
+     "enregistrements": 27
+    }
+   }
+  },
+  "7713365921162693927": {
+   "ep": "058-hors-jeu",
+   "publie": "2026-11-29T00:19",
+   "duree": 96,
+   "legende": "Hors-jeu semi-automatique, la VAR du hors-jeu : avec l'ancienne marge, ce but comptait.  #apprendresurtiktok #commentcamarche #horsjeu #football #var",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 804,
+     "likes": 20,
+     "commentaires": 0,
+     "partages": 0,
+     "enregistrements": 1
+    }
+   }
+  },
+  "7712895779807038759": {
+   "ep": "057-machine-a-laver",
+   "publie": "2026-11-27T17:54",
+   "duree": 76,
+   "legende": "Machine à laver, le lave-linge : environ vingt-cinq kilos de béton sont vissés sur sa cuve, posés exprès. Et pourtant, le premier soir après un déménagement, elle peut taper et avancer sur le carrelage. Derrière ta machine, les boulons de transport : retirés… ou encore là ? #apprendresurtiktok #commentcamarche #machinealaver #lavelinge #demenagement",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 3733,
+     "likes": 125,
+     "commentaires": 3,
+     "partages": 5,
+     "enregistrements": 19
+    }
+   }
+  },
+  "7712534070881783073": {
+   "ep": "056-canadair",
+   "publie": "2026-11-26T18:31",
+   "duree": 90,
+   "legende": "Canadair, l'avion bombardier d'eau : il touche la mer à cent trente kilomètres-heure, et il ne se pose pas. En douze secondes, environ six tonnes d'eau entrent dans son ventre. Par où ? Un Canadair peut aspirer un plongeur : vrai… ou faux ? #apprendresurtiktok #commentcamarche #canadair #pompiers #avion",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 2943,
+     "likes": 135,
+     "commentaires": 6,
+     "partages": 0,
+     "enregistrements": 15
+    }
+   }
+  },
+  "7712214969613323553": {
+   "ep": "CR05-air-transat",
+   "publie": "2026-11-25T21:53",
+   "duree": 156,
+   "legende": "Air Transat 236, le vol Toronto-Lisbonne du 24 août 2001 : à 6 h 26, au-dessus de l'Atlantique, le deuxième moteur de l'Airbus s'éteint. Il n'a rien : l'avion n'a plus de carburant. La nuit minute par minute, d'après l'enquête officielle. Toi : un seul message, déséquilibre… tu ouvres le crossfeed, ou tu cherches une fuite ? #airtransat #aviation #avion #comptearebours #apprendresurtiktok",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 1371,
+     "likes": 65,
+     "commentaires": 1,
+     "partages": 1,
+     "enregistrements": 5
+    }
+   }
+  },
+  "7712174079133977889": {
+   "ep": "055-roulette-dentiste",
+   "publie": "2026-11-25T19:14",
+   "duree": 84,
+   "legende": "Roulette du dentiste, la turbine dentaire : quand elle mord ta dent, le danger n'est pas là où tu crois. Pas de moteur, quatre cent mille tours par minute à vide, et trois jets d'eau autour de la fraise. Son sifflement : il te glace… ou il te laisse froid ? #apprendresurtiktok #commentcamarche #dentiste #dents #science",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 722,
+     "likes": 11,
+     "commentaires": 0,
+     "partages": 1,
+     "enregistrements": 1
+    }
+   }
+  },
+  "7711900283000933665": {
+   "ep": "054-demolition",
+   "publie": "2026-11-25T01:32",
+   "duree": 90,
+   "legende": "Démolition d'immeuble, le foudroyage : à Loos, vingt-huit étages descendent sur place en quelques secondes, à deux cents mètres de toi. On ouvre la tour : l'exploseur, les lignes de tir, les charges au fond des trous de mine, les détonateurs à retard. Le jour du tir : tu regardes… ou tu pars ? #apprendresurtiktok #commentcamarche #demolition #foudroyage #btp",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 901,
+     "likes": 24,
+     "commentaires": 2,
+     "partages": 0,
+     "enregistrements": 4
+    }
+   }
+  },
+  "7711471425634323744": {
+   "ep": "053-carte-sans-contact",
+   "publie": "2026-11-23T21:47",
+   "duree": 90,
+   "legende": "Carte sans contact, le paiement NFC : elle n'a pas de pile, et pourtant elle répond. Dans un tram bondé, un sac se plaque contre ta poche, et dedans, un vrai terminal de paiement. On a ouvert ta carte : la bobine, la puce, et ce qu'elle répond. Ta carte sans contact : dans un étui… ou nue ? #apprendresurtiktok #commentcamarche #cartebancaire #sanscontact #nfc",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 465,
+     "likes": 33,
+     "commentaires": 1,
+     "partages": 1,
+     "enregistrements": 2
+    }
+   }
+  },
+  "7711115809371786528": {
+   "ep": "CR04-lac-megantic",
+   "publie": "2026-11-22T22:47",
+   "duree": 143,
+   "legende": "Lac-Mégantic, la catastrophe ferroviaire du 6 juillet 2013 : à 0 h 58, un train de 72 wagons de pétrole, garé en haut d'une pente, démarre tout seul. Ses freins à main sont serrés. La nuit minute par minute, d'après l'enquête du BST. Toi : un train de pétrole garé la nuit, seul… tu trouves ça normal, ou pas ? #lacmegantic #train #ferroviaire #comptearebours #apprendresurtiktok",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 1784,
+     "likes": 84,
+     "commentaires": 0,
+     "partages": 2,
+     "enregistrements": 15
+    }
+   }
+  },
+  "7710585003767319840": {
+   "ep": "052-telesiege",
+   "publie": "2026-11-21T12:27",
+   "duree": 90,
+   "legende": "Télésiège débrayable, la pince du télésiège : en gare, ton siège ne tient plus le câble. Le câble, lui, file sans ralentir, et ton siège doit le rattraper en pleine course, puis le serrer assez fort pour la pente. Pour vérifier ta pince : tu fais confiance à la machine… ou au mécanicien ? #apprendresurtiktok #commentcamarche #telesiege #ski #montagne ",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 1752,
+     "likes": 84,
+     "commentaires": 1,
+     "partages": 1,
+     "enregistrements": 6
+    }
+   }
+  },
+  "7710016802188709152": {
+   "ep": "051-brise-glace",
+   "publie": "2026-11-19T23:43",
+   "duree": 96,
+   "legende": "Brise-glace, le navire qui ouvre la banquise : en Antarctique, la glace se referme sur un navire et ses cinquante-deux passagers. Le brise-glace venu le chercher se retrouve coincé à son tour. Pourtant, il casse un mètre de glace sans la frapper. Coincé là-bas, toi : tu attends le brise-glace… ou l'hélico ? #apprendresurtiktok #commentcamarche #briseglace #antarctique #bateau",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 1261,
+     "likes": 61,
+     "commentaires": 0,
+     "partages": 0,
+     "enregistrements": 3
+    }
+   }
+  },
+  "7709587931299712289": {
+   "ep": "050-induction",
+   "publie": "2026-11-18T19:58",
+   "duree": 85,
+   "legende": "Plaque à induction, la table de cuisson à induction : ta main touche le foyer allumé, et tu ne sens rien. À côté, l'eau bout à gros bouillons. Ce n'est pas ta plaque qui chauffe… alors pourquoi son verre peut te brûler ? Sur ta plaque, tu lis un H… ou rien ? #apprendresurtiktok #commentcamarche #induction #cuisine #physique",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 4914,
+     "likes": 103,
+     "commentaires": 6,
+     "partages": 2,
+     "enregistrements": 9
+    }
+   }
+  },
+  "7709563037673409825": {
+   "ep": "CR03-concorde",
+   "publie": "2026-11-18T18:22",
+   "duree": 148,
+   "legende": "Concorde, le crash du 25 juillet 2000  À Roissy, à 16 h 43, ton avion décolle en feu, et il est trop tard pour freiner. Sous l'aile, le réservoir s'est ouvert… de l'intérieur. Le compte à rebours, seconde par seconde.  Toi : le Concorde qui revole en 2026 … tu remontes dedans, ou pas ? #concorde #aviation #avion #comptearebours #apprendresurtiktok",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 834,
+     "likes": 47,
+     "commentaires": 0,
+     "partages": 7,
+     "enregistrements": 2
+    }
+   }
+  },
+  "7709188213885127968": {
+   "ep": "049-gps",
+   "publie": "2026-11-17T18:07",
+   "duree": 94,
+   "legende": "GPS, la géolocalisation du téléphone : de nuit, route inconnue, un carrefour dans cinq secondes… et ton point bleu est dans le champ. Ton téléphone n'envoie rien aux satellites : il écoute des horloges, à vingt mille kilomètres. Et on les règle trop lentes, exprès.  Toi : le point bleu… ou les panneaux ? #apprendresurtiktok #commentcamarche #gps #einstein #science",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 436,
+     "likes": 36,
+     "commentaires": 0,
+     "partages": 1,
+     "enregistrements": 2
+    }
+   }
+  },
+  "7708826196330433825": {
+   "ep": "048-tunnelier",
+   "publie": "2026-11-16T18:42",
+   "duree": 92,
+   "legende": "Tunnelier, la machine qui creuse le métro : sous le Grand Paris, sa roue fait presque dix mètres et passe sous les immeubles. Si la pression lâche derrière elle, la rue au-dessus commence à descendre, et elle ne supporte qu'environ un centimètre.  Sous chez toi, il passe un tunnel… oui, ou non ? #apprendresurtiktok #commentcamarche #tunnelier #grandparisexpress #metro ",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 624,
+     "likes": 23,
+     "commentaires": 0,
+     "partages": 0,
+     "enregistrements": 1
+    }
+   }
+  },
+  "7708504453023911201": {
+   "ep": "047-lave-vaisselle",
+   "publie": "2026-11-15T21:54",
+   "duree": 91,
+   "legende": "Lave-vaisselle, comment il lave vraiment : ni éponge, ni brosse, cinquante degrés au plus et à peu près dix litres d'eau, contre une croûte cuite au four. Et en moyenne, il en use moitié moins que toi à la main.  Toi : tu rinces encore… ou plus jamais ? #apprendresurtiktok #commentcamarche #lavevaisselle #maison #astuce ",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 11100,
+     "likes": 194,
+     "commentaires": 1,
+     "partages": 28,
+     "enregistrements": 30
+    }
+   }
+  },
+  "7707991505159327009": {
+   "ep": "046-torchere",
+   "publie": "2026-11-14T12:43",
+   "duree": 92,
+   "legende": "Torchère, la torche de raffinerie : cette flamme géante, c'est la sortie de secours de toute l'usine. Fos-sur-Mer, 31 août 2017 : un défaut électrique coupe un compresseur, et tout le gaz part vers elle. Une torchère qui fume : bon signe… ou mauvais signe ? #a#apprendresurtiktokpetrole #r#raffineriei#industriesecurite ",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 6830,
+     "likes": 290,
+     "commentaires": 1,
+     "partages": 15,
+     "enregistrements": 36
+    }
+   }
+  },
+  "7707698957631147296": {
+   "ep": "045-autodestruction-fusee",
+   "publie": "2026-11-13T17:48",
+   "duree": 92,
+   "legende": "Autodestruction de fusée, la sauvegarde d'Ariane 5 à Kourou : à trente-six secondes, son guidage s'arrête. Elle bascule, ses boosters s'arrachent, à quatre kilomètres au-dessus du sol. Toute fusée emporte une charge pour se détruire. Ce jour-là, quelque chose l'a déclenchée. Une fusée qui dévie : un humain décide… ou la machine ? #apprendresurtiktok #commentcamarche #fusee #ariane5 #espace ",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 516,
+     "likes": 31,
+     "commentaires": 0,
+     "partages": 2,
+     "enregistrements": 2
+    }
+   }
+  },
+  "7707348360054738208": {
+   "ep": "044-gilet-pare-balles",
+   "publie": "2026-11-12T19:08",
+   "duree": 90,
+   "legende": "Gilet pare-balles, le gilet souple : entre la balle et toi, pas d'acier. Des dizaines de couches de fils, et une fraction de seconde pour l'attraper. Un policier de Nîmes a cru prendre une pierre. Un gilet pare-balles arrête aussi un couteau : vrai… ou faux ? #apprendresurtiktok #commentcamarche #giletpareballes #police #science",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 5306,
+     "likes": 181,
+     "commentaires": 3,
+     "partages": 5,
+     "enregistrements": 17
+    }
+   }
+  },
+  "7706922832260795670": {
+   "ep": "043-faisceau-cern",
+   "publie": "2026-11-11T18:00",
+   "duree": 90,
+   "legende": "CERN, le grand collisionneur LHC : dans son anneau, un faisceau de protons file presque à la vitesse de la lumière. Un grain de poussière tombe dedans… et la machine n'a qu'une sortie de secours, vers un bloc de graphite de six tonnes. Couper pour un grain : trop prudent… ou juste assez ? #scienceathome #commentcamarche #cern #labo #science",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 548,
+     "likes": 18,
+     "commentaires": 0,
+     "partages": 0,
+     "enregistrements": 0
+    }
+   }
+  },
+  "7706842988458085665": {
+   "ep": "CR02-deepwater",
+   "publie": "2026-11-11T10:27",
+   "duree": 154,
+   "legende": "Deepwater Horizon, 20 avril 2010, 21 h 40 : la boue jaillit du derrick. Au fond de la mer, la dernière sécurité va se fermer… sans sceller le puits. Le compte à rebours, minute par minute. Toi : 1 400 d'un côté, zéro de l'autre… tu valides, ou tu arrêtes tout ? #deepwaterhorizon #petrole #plateformepetroliere #comptearebours #apprendresurtiktok ",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 3168,
+     "likes": 116,
+     "commentaires": 2,
+     "partages": 0,
+     "enregistrements": 14
+    }
+   }
+  },
+  "7706584966250990881": {
+   "ep": "042-toit-du-char",
+   "publie": "2026-11-10T17:45",
+   "duree": 85,
+   "legende": "Dossier 042 : le char d'assaut, le compartiment à obus : tes obus brûlent à l'arrière de la tourelle, et le toit de ton char est fait pour céder le premier.  Entre ce feu de poudre et toi, il n'y a que deux portes blindées qui coulissent. À cette porte : un homme… ou une machine ? #apprendresurtiktok #commentcamarche #char #ingenierie #physique",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 500,
+     "likes": 40,
+     "commentaires": 1,
+     "partages": 0,
+     "enregistrements": 2
+    }
+   }
+  },
+  "7706275576289447200": {
+   "ep": "041-bouclier-iss",
+   "publie": "2026-11-09T21:45",
+   "duree": 92,
+   "legende": "ISS, la Station spatiale internationale : un débris d'un centimètre fonce sur ta tête à dix kilomètres par seconde, quinze fois plus vite qu'une balle, et personne ne l'a vu venir.  Entre lui et toi : une tôle d'un ou deux millimètres. Le plus dangereux là-haut : le gros… ou le petit ? #apprendresurtiktok #commentcestfait #espace #iss #astronaute ",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 2134,
+     "likes": 49,
+     "commentaires": 1,
+     "partages": 0,
+     "enregistrements": 3
+    }
+   }
+  },
+  "7705910717190278433": {
+   "ep": "040-abri-anti-feu",
+   "publie": "2026-11-08T22:09",
+   "duree": 88,
+   "legende": "Abri anti-feu, le « fire shelter » des pompiers forestiers : le front de flammes te passe dessus, et entre lui et toi il n'y a qu'une feuille d'aluminium qui fond bien avant le feu. Soixante-treize pompiers s'y sont couchés, encerclés sur une crête de l'Idaho. Pour ne pas griller : tu te couches pieds vers le feu… ou tête vers le feu ? #apprendresurtiktok #commentcamarche #pompier #feudeforet #incendie ",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 6424,
+     "likes": 191,
+     "commentaires": 4,
+     "partages": 2,
+     "enregistrements": 25
+    }
+   }
+  },
+  "7705541786466372896": {
+   "ep": "039-cendrier-reacteur",
+   "publie": "2026-11-07T22:17",
+   "duree": 93,
+   "legende": "Récupérateur de corium, le « core catcher » de l'EPR : quand le cœur d'un réacteur fond et perce sa cuve, on ne l'arrête pas. On le laisse couler, par une porte qui fond, vers une salle vide de 170 m². Et pour l'eau : ni pompe, ni courant. Le réacteur près de chez toi : chambre d'étalement… ou pas ? #apprendresurtiktok #commentcamarche #nucleaire #reacteur #science ",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 13300,
+     "likes": 349,
+     "commentaires": 9,
+     "partages": 11,
+     "enregistrements": 57
+    }
+   }
+  },
+  "7705404135784402208": {
+   "ep": "CR01-tchernobyl",
+   "publie": "2026-11-07T13:23",
+   "duree": 150,
+   "legende": "Tchernobyl, le bouton d'arrêt d'urgence AZ-5 :  la nuit du 26 avril 1986, à la seconde près. La sécurité devait tout arrêter, et ce qu'elle a fait d'abord est la pire surprise de l'histoire du nucléaire.  Pour toi : les hommes… ou la machine ? #tchernobyl #chernobyl #nucleaire #comptearebours #apprendresurtiktok",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 1170,
+     "likes": 52,
+     "commentaires": 1,
+     "partages": 22,
+     "enregistrements": 9
+    }
+   }
+  },
+  "7705089580382326048": {
+   "ep": "038-sous-marin",
+   "publie": "2026-11-06T17:02",
+   "duree": 92,
+   "legende": "Sous-marin, la chasse d'urgence aux ballasts :  à cent soixante mètres et à pleine vitesse, ta proue s'écrase comme une canette contre une montagne qui n'est pas sur ta carte.  Pour remonter, il ne te reste que de l'air comprimé. Contre sept mille tonnes.  La faute : à la carte… ou à ceux qui la lisent ? #apprendresurtiktok #commentcamarche #sousmarin #marine #ocean",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 8814,
+     "likes": 190,
+     "commentaires": 3,
+     "partages": 1,
+     "enregistrements": 13
+    }
+   }
+  },
+  "7704739045372431649": {
+   "ep": "037-parachute",
+   "publie": "2026-11-05T18:22",
+   "duree": 87,
+   "legende": "Parachute de secours, le déclencheur automatique (AAD) : tu tombes à deux cents à l'heure, inconscient, et personne ne tirera ta poignée. Dans ton sac, un boîtier de 198 grammes compte l'air depuis le matin… s'il est allumé. Un boîtier qui agit à ta place : tu lui fais confiance… ou à ta main ? #apprendresurtiktok #commentcamarche #parachutisme #parachute #skydiving",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 3084,
+     "likes": 96,
+     "commentaires": 0,
+     "partages": 2,
+     "enregistrements": 11
+    }
+   }
+  },
+  "7704411551922392353": {
+   "ep": "036-eolienne",
+   "publie": "2026-11-04T21:11",
+   "duree": 88,
+   "legende": "Éolienne, la mise en drapeau : en pleine tempête, le réseau coupe et le rotor accélère juste au-dessus de la route. Pour faire pivoter ces pales géantes, il ne reste qu'une batterie par pale… si elle n'a pas vieilli. Une éolienne à l'arrêt par grand vent : panne… ou sécurité ? #apprendresurtiktok #commentcamarche #eolienne #energie #tempete",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 2736,
+     "likes": 88,
+     "commentaires": 1,
+     "partages": 0,
+     "enregistrements": 14
+    }
+   }
+  },
+  "7704006608698854688": {
+   "ep": "HS05-hudson",
+   "publie": "2026-11-03T20:45",
+   "duree": 70,
+   "legende": "Avion de l'Hudson : deux moteurs qui avalent des oies, à 860 m au-dessus de New York. Demi-tour vers l'aéroport… ou fleuve ? #avionhudson #sully #aviation #amerrissage #apprendresurtiktok ",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 1579,
+     "likes": 89,
+     "commentaires": 5,
+     "partages": 1,
+     "enregistrements": 9
+    }
+   }
+  },
+  "7703989003195895073": {
+   "ep": "035-passage-a-niveau",
+   "publie": "2026-11-03T17:52",
+   "duree": 83,
+   "legende": "Passage à niveau, la barrière automatique : les feux clignotent, la file ne bouge plus, et tu es enfermé entre deux barrières, sur les rails. Celle devant ton capot est faite pour casser. Le passage à niveau près de chez toi : un téléphone… ou une pancarte ? #apprendresurtiktok #commentcamarche #passageaniveau #securiteroutiere #train ",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 5713,
+     "likes": 147,
+     "commentaires": 1,
+     "partages": 4,
+     "enregistrements": 9
+    }
+   }
+  },
+  "7703629410930298145": {
+   "ep": "034-boite-noire",
+   "publie": "2026-11-02T18:36",
+   "duree": 89,
+   "legende": "Boîte noire, l'enregistreur de vol : elle coule au fond de l'Atlantique, sa balise ne tient que trente jours… et on va la chercher presque deux ans. Et dans ton avion, elle n'écoute peut-être que deux heures. Ton prochain avion : d'avant 2021… ou d'après ? #apprendresurtiktok #commentcamarche #boitenoire #avion #aviation ",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 1821,
+     "likes": 89,
+     "commentaires": 0,
+     "partages": 0,
+     "enregistrements": 8
+    }
+   }
+  },
+  "7703318407835438369": {
+   "ep": "033-porte-avion",
+   "publie": "2026-11-01T22:29",
+   "duree": 86,
+   "legende": "Porte d'avion, la porte de cabine en vol : ton voisin la force à plus de dix kilomètres du sol, et elle ne bouge pas. En croisière, personne ne peut l'ouvrir. Pourtant, en Corée, un passager en a ouvert une.  Toi, la place près de la porte : tu la prends… ou jamais ? #apprendresurtiktok #commentcamarche #avion #aviation #securite",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 1743,
+     "likes": 63,
+     "commentaires": 1,
+     "partages": 1,
+     "enregistrements": 4
+    }
+   }
+  },
+  "7702931606444592416": {
+   "ep": "032-barre-anti-panique",
+   "publie": "2026-10-31T21:28",
+   "duree": 88,
+   "legende": "Barre anti-panique, la barre des portes de secours : elle doit lâcher même quand toute une salle pousse dessus. En 1883, une porte sans elle a coûté la vie à 183 enfants. Ta porte de secours, au boulot ou au lycée : barre… ou poignée ? #apprendresurtiktok #commentcamarche #securite #histoire #lesaviezvous",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 8407,
+     "likes": 159,
+     "commentaires": 1,
+     "partages": 0,
+     "enregistrements": 11
+    }
+   }
+  },
+  "7702548692301106465": {
+   "ep": "031-tcas",
+   "publie": "2026-10-30T20:42",
+   "duree": 93,
+   "legende": "TCAS, l'anticollision des avions de ligne : deux voix dans ton cockpit, deux ordres contraires, trente-cinq secondes. Et en face, l'autre avion entend l'inverse. Cinq secondes pour obéir : tu obéis… ou tu hésites ? #apprendresurtiktok #commentcamarche #aviation #avion #pilote ",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 37300,
+     "likes": 2293,
+     "commentaires": 70,
+     "partages": 56,
+     "enregistrements": 219
+    }
+   }
+  },
+  "7702108489442774305": {
+   "ep": "030-prise-de-terre",
+   "publie": "2026-10-29T16:14",
+   "duree": 83,
+   "legende": "Prise de terre, le fil vert-jaune de ta maison : ta machine à laver est sous tension, et rien n'a sauté. Souvent, ce qui manque se voit sur tes prises. Chez toi : avec broche… ou sans ? #apprendresurtiktok #commentcamarche #electricite #electricien #maison ",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 4866,
+     "likes": 160,
+     "commentaires": 4,
+     "partages": 5,
+     "enregistrements": 24
+    }
+   }
+  },
+  "7701770656744033568": {
+   "ep": "029-airbag-avalanche",
+   "publie": "2026-10-28T18:23",
+   "duree": 84,
+   "legende": "Airbag d'avalanche, le sac airbag du hors-piste : la neige casse sous tes skis, et un ballon sort de ton dos en quelques secondes… si ta main tire. Toi, en hors-piste : avec airbag… ou sans ? #WhatToWatch #commentcamarche #avalanche #ski #horspiste",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 1396,
+     "likes": 54,
+     "commentaires": 8,
+     "partages": 2,
+     "enregistrements": 2
+    }
+   }
+  },
+  "7701407289466555681": {
+   "ep": "HS04-porte-avions",
+   "publie": "2026-10-27T18:53",
+   "duree": 69,
+   "legende": "Porte-avions Charles de Gaulle : 0 à 240 km/h en 75 mètres. Et ce soir, de nuit, quel câble t'attrape : Athéna… ou Andromède ? #porteavions #charlesdegaulle #rafale #marinenationale #apprendresurtiktok ",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 3083,
+     "likes": 168,
+     "commentaires": 0,
+     "partages": 3,
+     "enregistrements": 17
+    }
+   }
+  },
+  "7701002699604512033": {
+   "ep": "028-detecteur-co",
+   "publie": "2026-10-26T16:43",
+   "duree": 85,
+   "legende": "Détecteur de monoxyde de carbone (CO) : ta chaudière t'empoisonne, et le boîtier au mur a le droit d'attendre une heure avant de sonner.  Toi, au plafond : fumée… ou CO ? #apprendresurtiktok #commentcamarche #monoxydedecarbone #chauffage #maison ",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 2562,
+     "likes": 84,
+     "commentaires": 3,
+     "partages": 5,
+     "enregistrements": 9
+    }
+   }
+  },
+  "7699947984955510049": {
+   "ep": "HS03-evacuation-avion",
+   "publie": "2026-10-23T21:30",
+   "duree": 62,
+   "legende": "Évacuation d'un avion en feu : cinq portes sur huit fermées, trois toboggans, 379 personnes, et une fumée qui descend du plafond. Le toboggan, lui, se gonfle en avalant l'air. Le film complet est sur notre chaîne YouTube, lien en bio. Et toi : ton sac… tu le laisses, ou tu le prends ? #evacuation #avion #aviation #securite #apprendresurtiktok ",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 623,
+     "likes": 42,
+     "commentaires": 1,
+     "partages": 2,
+     "enregistrements": 5
+    }
+   }
+  },
+  "7699910821505240353": {
+   "ep": "027-voie-de-detresse",
+   "publie": "2026-10-23T19:06",
+   "duree": 86,
+   "legende": "Voie de détresse, le lit d'arrêt des poids lourds : ton camion n'a plus de freins, et ce qui va t'arrêter, ce sont des cailloux. Toi, en descente… frein, ou moteur ? #apprendresurtiktok #commentcamarche #poidslourd #camion #securiteroutiere ",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 22000,
+     "likes": 1012,
+     "commentaires": 23,
+     "partages": 20,
+     "enregistrements": 89
+    }
+   }
+  },
+  "7699520821437517089": {
+   "ep": "026-soyouz-ms10",
+   "publie": "2026-10-22T17:53",
+   "duree": 91,
+   "legende": "Soyouz MS-10, la fusée qui lâche en pleine montée : ta tour de sauvetage vient de partir, et il te reste quatre petits moteurs. Toi, tu remontes… ou plus jamais ? #apprendresurtiktok #commentcamarche #soyouz #espace #fusee ",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 1583,
+     "likes": 73,
+     "commentaires": 1,
+     "partages": 2,
+     "enregistrements": 9
+    }
+   }
+  },
+  "7699145451496328480": {
+   "ep": "025-esp",
+   "publie": "2026-10-21T17:36",
+   "duree": 91,
+   "legende": "ESP, le contrôle de trajectoire : quand l'arrière décroche, ta voiture freine une seule roue pour te remettre dans l'axe. Et ce réflexe, elle le doit à un élan. La tienne : d'avant ou d'après 2014 ? #apprendresurtiktok #commentcamarche #esp #voiture #securiteroutiere",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 7137,
+     "likes": 309,
+     "commentaires": 0,
+     "partages": 15,
+     "enregistrements": 27
+    }
+   }
+  },
+  "7698835296271568161": {
+   "ep": "024-bloc-operatoire",
+   "publie": "2026-10-20T21:33",
+   "duree": 93,
+   "legende": "Bloc opératoire : ici, un défaut d'isolement ne fait rien sauter. C'est voulu, et ça porte un nom : le schéma IT médical. Électriciens : qu'est-ce qu'on a simplifié ? #apprendresurtiktok #commentcamarche #electricite #electricien #hopital ",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 12600,
+     "likes": 604,
+     "commentaires": 15,
+     "partages": 29,
+     "enregistrements": 106
+    }
+   }
+  },
+  "7698416869476207905": {
+   "ep": "023-eolienne-de-secours",
+   "publie": "2026-10-19T18:29",
+   "duree": 93,
+   "legende": "Avion de ligne : quand tous les moteurs s'arrêtent, une petite hélice sort du fuselage. Voilà à quoi elle sert, et ce qu'elle ne peut pas faire. En avion, tu as peur ? #apprendresurtiktok #commentcamarche #avion #aviation #airbus ",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 4989,
+     "likes": 246,
+     "commentaires": 1,
+     "partages": 7,
+     "enregistrements": 26
+    }
+   }
+  },
+  "7698011561092320544": {
+   "ep": "022-batterie-telephone",
+   "publie": "2026-10-18T16:16",
+   "duree": 97,
+   "legende": "Batterie de téléphone : entre ses deux électrodes, un film de plastique plus fin qu'un cheveu. Voilà ce qu'il fait quand ça chauffe. Tu le charges où, la nuit ? #apprendresurtiktok #commentcamarche #batterie #telephone #lithium",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 6440,
+     "likes": 183,
+     "commentaires": 2,
+     "partages": 6,
+     "enregistrements": 15
+    }
+   }
+  },
+  "7697745142135983392": {
+   "ep": "021-veille-tgv",
+   "publie": "2026-10-17T23:02",
+   "duree": 93,
+   "legende": "TGV : dans la cabine, une pédale que le conducteur doit relâcher sans arrêt. Voilà ce qui se passe quand plus personne ne le fait. Cette pédale, tu connaissais ? #apprendresurtiktok #commentcamarche #tgv #sncf #train ",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 40000,
+     "likes": 2121,
+     "commentaires": 29,
+     "partages": 111,
+     "enregistrements": 289
+    }
+   }
+  },
+  "7697289346243628310": {
+   "ep": "HS01-pare-brise",
+   "publie": "2026-10-16T18:14",
+   "duree": 64,
+   "legende": "Ton pare-brise doit casser pour réussir son test. Pourquoi ? On l'a suivi du sable jusqu'au crash-test. Notre premier grand film est sur notre chaîne YouTube : lien en bio. #parebrise #commentcestfait #voiture #securiteroutiere #apprendresurtiktok ",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:32",
+     "vues": 1821,
+     "likes": 110,
+     "commentaires": 2,
+     "partages": 0,
+     "enregistrements": 14
+    }
+   }
+  },
+  "7697280044737072417": {
+   "ep": "020-taipei-101",
+   "publie": "2026-10-16T16:57",
+   "duree": 96,
+   "legende": "Taipei 101 : une boule d'acier de 660 tonnes est suspendue tout en haut de la tour. Regarde ce qu'un typhon lui fait. Un jour de typhon… tu montes ? #apprendresurtiktok #commentcamarche #taipei101 #architecture #ingenierie",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:33",
+     "vues": 1806,
+     "likes": 80,
+     "commentaires": 1,
+     "partages": 0,
+     "enregistrements": 7
+    }
+   }
+  },
+  "7696890568902741280": {
+   "ep": "019-pretensionneur",
+   "publie": "2026-10-15T15:46",
+   "duree": 99,
+   "legende": "Ceinture de sécurité : au choc, une charge explosive la retend avant même que ton corps parte. Et juste après, elle fait l'inverse. Ta voiture… elle a déjà tapé ? #apprendresurtiktok #commentcamarche #ceinturedesecurite #voiture #securiteroutiere",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:33",
+     "vues": 21600,
+     "likes": 1235,
+     "commentaires": 15,
+     "partages": 77,
+     "enregistrements": 120
+    }
+   }
+  },
+  "7696569982351691040": {
+   "ep": "018-cocotte-minute",
+   "publie": "2026-10-14T19:02",
+   "duree": 100,
+   "legende": "Cocotte-minute : pourquoi elle siffle, et ce qu'elle fait le jour où elle ne siffle plus. Elle te fait peur, la tienne ? #apprendresurtiktok #commentcamarche #cocotteminute #cuisine #securite ",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:33",
+     "vues": 22400,
+     "likes": 662,
+     "commentaires": 11,
+     "partages": 37,
+     "enregistrements": 112
+    }
+   }
+  },
+  "7696153171663572256": {
+   "ep": "017-irm",
+   "publie": "2026-10-13T16:05",
+   "duree": 95,
+   "legende": "IRM : la machine se tait, mais son aimant ne dort pas. Et le bouton qui l'éteint vraiment n'est pas celui que tu crois. Tu as déjà passé une IRM ? #apprendresurtiktok #commentcamarche #irm #hopital #science ",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:33",
+     "vues": 8001,
+     "likes": 235,
+     "commentaires": 3,
+     "partages": 11,
+     "enregistrements": 27
+    }
+   }
+  },
+  "7695719926157364512": {
+   "ep": "016-disjoncteur",
+   "publie": "2026-10-12T12:03",
+   "duree": 98,
+   "legende": "Disjoncteur : il laisse passer plus que son calibre, exprès — et il sait pourquoi. Ce qu'il surveille n'est pas ce que tu crois. Le tien, il saute sur quoi ? #apprendresurtiktok #commentcamarche #disjoncteur #electricite #electricien",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:33",
+     "vues": 15800,
+     "likes": 683,
+     "commentaires": 6,
+     "partages": 54,
+     "enregistrements": 135
+    }
+   }
+  },
+  "7695518710588558624": {
+   "ep": "015-brin-arret",
+   "publie": "2026-10-11T23:02",
+   "duree": 92,
+   "legende": "Rafale, porte-avions Charles de Gaulle : cent mètres pour s'arrêter, et un câble d'acier en travers du pont. Ce qui le freine vraiment est caché dessous. Toi, cet appontage, tu le tentes ? #apprendresurtiktok #commentcamarche #rafale #porteavions #marinenationale",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:31",
+     "vues": 168200,
+     "likes": 5245,
+     "commentaires": 6,
+     "partages": 93,
+     "enregistrements": 429
+    }
+   }
+  },
+  "7695493002143272224": {
+   "ep": "014-abs",
+   "publie": "2026-10-11T21:23",
+   "duree": 87,
+   "legende": "ABS : sous la pluie, tu écrases le frein et la pédale tremble. Ce tremblement, c'est ta voiture qui travaille pour toi. La tienne, elle a déjà tremblé ? #apprendresurtiktok #commentcamarche #abs #voiture #securiteroutiere ",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:33",
+     "vues": 20500,
+     "likes": 726,
+     "commentaires": 1,
+     "partages": 33,
+     "enregistrements": 76
+    }
+   }
+  },
+  "7695040070977441056": {
+   "ep": "013-halo",
+   "publie": "2026-10-10T16:05",
+   "duree": 90,
+   "legende": "Halo de Formule 1 : 192 km/h, un rail d'acier, le feu… et un arceau de titane au-dessus du casque. Toi, ce Halo, tu étais pour ou contre ? #apprendresurtiktok #commentcamarche #f1 #formule1 #halo ",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:33",
+     "vues": 7256,
+     "likes": 368,
+     "commentaires": 7,
+     "partages": 6,
+     "enregistrements": 31
+    }
+   }
+  },
+  "7694680477218786592": {
+   "ep": "012-gaziniere",
+   "publie": "2026-10-09T16:50",
+   "duree": 88,
+   "legende": "Gazinière : la flamme s'éteint, le gaz continue… et ce qui le coupe n'a ni prise, ni pile, ni détecteur de gaz. La tienne, elle a la petite pointe à côté de la flamme ? #apprendresurtiktok #commentcamarche #gaziniere #cuisine #securite ",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:33",
+     "vues": 17500,
+     "likes": 487,
+     "commentaires": 9,
+     "partages": 36,
+     "enregistrements": 86
+    }
+   }
+  },
+  "7694646654414228768": {
+   "ep": "011-fusible-pyro",
+   "publie": "2026-10-09T14:38",
+   "duree": 87,
+   "legende": "Voiture électrique : ce qui explose sous le plancher à l'instant du choc, et pourquoi c'est une bonne nouvelle. Les câbles orange, tu savais ? #apprendresurtiktok #commentcamarche #voitureelectrique #tesla #securiteroutiere ",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:33",
+     "vues": 15900,
+     "likes": 638,
+     "commentaires": 13,
+     "partages": 46,
+     "enregistrements": 73
+    }
+   }
+  },
+  "7694394895137656097": {
+   "ep": "010-scie",
+   "publie": "2026-10-08T22:22",
+   "duree": 83,
+   "legende": "Scie sur table : ce qui se passe en moins de cinq millisecondes, quand ton doigt touche la lame. Son inventeur l'a essayée sur le sien. Et toi, tu poserais ton doigt ? #apprendresurtiktok #commentcamarche #bricolage #menuiserie #sawstop",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:33",
+     "vues": 34200,
+     "likes": 1695,
+     "commentaires": 24,
+     "partages": 45,
+     "enregistrements": 127
+    }
+   }
+  },
+  "7694345387687169312": {
+   "ep": "009-micro-ondes",
+   "publie": "2026-10-08T19:09",
+   "duree": 78,
+   "legende": "Micro-ondes : pourquoi tu vois ton plat à travers la porte alors que presque toutes les ondes restent dedans. Et ce qui se passe si tu l'ouvres en plein chauffage. Le tien, il a quel âge ? #apprendresurtiktok #commentcamarche #microondes #cuisine #physique ",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:33",
+     "vues": 50500,
+     "likes": 1496,
+     "commentaires": 15,
+     "partages": 79,
+     "enregistrements": 216
+    }
+   }
+  },
+  "7694307743804460321": {
+   "ep": "008-paratonnerre",
+   "publie": "2026-10-08T16:43",
+   "duree": 86,
+   "legende": "Paratonnerre : ce qui se passe sur ton toit dans le dernier millième de seconde avant la foudre. Et toi, si l'orage te surprend dehors : tu vas où ? #apprendresurtiktok #commentcamarche #paratonnerre #foudre #orage",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:33",
+     "vues": 10000,
+     "likes": 658,
+     "commentaires": 3,
+     "partages": 31,
+     "enregistrements": 87
+    }
+   }
+  },
+  "7694083348515294496": {
+   "ep": "007-siege-ejectable",
+   "publie": "2026-10-08T02:13",
+   "duree": 85,
+   "legende": "Siège éjectable du Rafale : deux secondes entre la poignée et le parachute. En 2019, un passager de 64 ans l'a déclenché sans le vouloir. Ce vol, on te l'offre : tu y vas ? #apprendresurtiktok #commentcamarche #rafale #siegeejectable #aviation ",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:33",
+     "vues": 3595,
+     "likes": 119,
+     "commentaires": 5,
+     "partages": 4,
+     "enregistrements": 7
+    }
+   }
+  },
+  "7693945279971609888": {
+   "ep": null,
+   "publie": "2026-10-07T17:17",
+   "duree": 85,
+   "legende": "Tu passes devant sans la regarder. Elle se teste toute seule, elle te parle, et elle refuse de choquer un cœur qui bat. La plus proche de chez toi, elle est où ? #apprendresurtiktok #commentcamarche #premierssecours #defibrillateur #sante",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:33",
+     "vues": 5004,
+     "likes": 393,
+     "commentaires": 6,
+     "partages": 24,
+     "enregistrements": 61
+    }
+   }
+  },
+  "7693769917799091489": {
+   "ep": null,
+   "publie": "2026-10-07T05:57",
+   "duree": 84,
+   "legende": "☢️ Comment une centrale nucléaire évite la catastrophe… même quand tout lâche ? #apprendresurtiktok #commentcamarche #nucleaire ",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:33",
+     "vues": 1506,
+     "likes": 82,
+     "commentaires": 2,
+     "partages": 2,
+     "enregistrements": 5
+    }
+   }
+  },
+  "7693567298442972449": {
+   "ep": "004-differentiel",
+   "publie": "2026-10-06T16:50",
+   "duree": 85,
+   "legende": "Ta main se referme sur le fil et ne lâche plus. Ce qui coupe le courant à ta place, ce n'est pas ton disjoncteur. Sur ton tableau, tu lis 30 mA… ou rien ? #apprendresurtiktok #commentcamarche #electricite #securite #bricolage",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:33",
+     "vues": 5363,
+     "likes": 390,
+     "commentaires": 12,
+     "partages": 51,
+     "enregistrements": 75
+    }
+   }
+  },
+  "7693382822731451681": {
+   "ep": "003-ascenseur",
+   "publie": "2026-10-06T04:55",
+   "duree": 82,
+   "legende": "Le câble casse. Tu ne tombes pas. Et ce n'est pas un câble qui te retient. Toi, tu sauterais au dernier moment ? #apprendresurtiktok #commentcamarche #ascenseur #securite #ingenierie",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:33",
+     "vues": 3592,
+     "likes": 262,
+     "commentaires": 7,
+     "partages": 32,
+     "enregistrements": 36
+    }
+   }
+  },
+  "7693315493855300896": {
+   "ep": "002-airbag",
+   "publie": "2026-10-06T00:33",
+   "duree": 94,
+   "legende": "Il t'explose au visage à 300 km/h. Et c'est exactement ce qui te sauve. Tes mains, elles sont où sur le volant ? #apprendresurtiktok #commentcamarche #airbag #securiteroutiere #voiture",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:33",
+     "vues": 10200,
+     "likes": 536,
+     "commentaires": 6,
+     "partages": 26,
+     "enregistrements": 48
+    }
+   }
+  },
+  "7693266406443388193": {
+   "ep": "001-detecteur-fumee",
+   "publie": "2026-10-05T21:22",
+   "duree": 78,
+   "legende": "Il n'a jamais vu de fumée de sa vie. C'est pourtant lui qui te réveille. Et toi, ton dernier test, c'était quand ? #apprendresurtiktok #commentcamarche #detecteurdefumee #incendie #pompiers",
+   "releves": {
+    "2026-12-22": {
+     "heure": "02:33",
+     "vues": 1307,
+     "likes": 78,
+     "commentaires": 5,
+     "partages": 5,
+     "enregistrements": 9
+    }
+   }
+  }
+ }
+}

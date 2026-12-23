@@ -1,5 +1,5 @@
 {
-  "//": "Le jour de sortie prévu de chaque dossier, fixé sur le bureau (onglet Calendrier). Sans ligne ici, le bureau propose un jour (un court par jour à 20 h, les longs mardi, jeudi et samedi) sans rien écrire.",
+  "//": "Le jour de sortie prévu de chaque dossier, fixé sur le bureau (onglet Calendrier). Sans ligne ici, le bureau propose un jour (un court par jour à 20 h, un « On l'ouvre » par jour à 22 h, les longs mardi, jeudi et samedi) sans rien écrire.",
   "dossiers": {
     "038-sous-marin": "2026-11-06",
     "039-cendrier-reacteur": "2026-11-07",
@@ -32,6 +32,12 @@
     "066-pneus-hiver": "2026-12-07",
     "072-feu-rouge": "2026-12-13",
     "073-siphon": "2026-12-15",
+    "078-essuie-glace-auto": "2026-12-20",
+    "079-groupe-de-securite": "2026-12-21",
+    "080-porte-lave-linge": "2026-12-22",
+    "081-radar-tourelle": "2026-12-23",
+    "082-sapin-qui-s-embrase": "2026-12-24",
+    "087-grille-pain": "2026-12-27",
     "C01-ta-voiture": "2026-11-05",
     "C02-ta-maison": "2026-11-16",
     "C03-dans-le-ciel": "2026-11-24",
@@ -40,6 +46,14 @@
     "CR03-concorde": "2026-11-18",
     "CR04-lac-megantic": "2026-11-22",
     "CR05-air-transat": "2026-11-25",
+    "E02-enrouleur-ceinture": "2026-12-21",
+    "E03-chasse-d-eau": "2026-12-22",
+    "E04-cafetiere-italienne": "2026-12-23",
+    "E05-extincteur": "2026-12-24",
+    "E06-ferme-porte": "2026-12-25",
+    "E07-machine-a-capsules": "2026-12-26",
+    "E08-detendeur-de-gaz": "2026-12-28",
+    "E09-compteur-d-eau": "2026-12-29",
     "L06-blackout": "2026-11-11",
     "L08-lentille-de-contact": "2026-12-01"
   }
