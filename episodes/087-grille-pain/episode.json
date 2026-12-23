@@ -557,5 +557,25 @@
   "hookTitle": [
     "Ton grille-pain",
     "*sous tension* ?"
-  ]
+  ],
+  "courte": {
+    "segments": [
+      {
+        "from": "accroche-0.26",
+        "to": "accroche:coincée$+0.1"
+      },
+      {
+        "from": "promesse:tu-0.1",
+        "to": "scene:rien$+0.1"
+      },
+      {
+        "from": "tobench",
+        "to": "principe$+0.12"
+      },
+      {
+        "from": "zero:l'aimant-0.04",
+        "to": "chute$+0.25"
+      }
+    ]
+  }
 }

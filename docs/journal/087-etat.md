@@ -41,3 +41,8 @@
 - `renders/087-grille-pain.mp4` (63,47 s) : qa ✓, 0 image parasite, voix 0 ms, −13,97 LUFS, oreille ✓. Couverture, copie iPhone et textes faits. Pari écrit dans metrics/iterations.md. Rien publié, rien committé.
 - Reste assumé : première demi-seconde calme (2,9) ; passage rapide ressort → contacts à 21,6 s. Son jamais écouté par une oreille : à Merwan.
 - Publication : 27/12, 22 h ; si l'abonné a demandé sur TikTok, « Répondre avec une vidéo ».
+
+## 23/12, 6 h 45 : deux sorties par film (demande de Merwan via « Analyse performance »)
+- Rendu 1 et ses sources gardés dans `.cache/087-rendu-1/`. Merwan n'a pas encore validé le film ni écouté ses sons.
+- `episode.json → courte` écrit : 4 morceaux, ≈ 31,7 s, « on l'ouvre » à 6,4 s, contacts ouverts vers 24,5 s, « tu débranches » gardé, fin sur « Son aimant le lâche ». Essai : `.cache/087-courte-essai.mp4` (script `.cache/087-courte-essai.mjs`). « Zéro » et le seuil sont retirés : leurs sous-titres débordaient sur la coupe.
+- À 8 h 57 (jauge remise à zéro, 083 et éclatés d'abord) : retoucheur sur la première seconde (fumée, personne entière avec un couteau montré comme l'erreur, ≥ 3,8 au qa, boucle), puis check, camera, rendu, qa, coupe, phone, cover si l'image change.
