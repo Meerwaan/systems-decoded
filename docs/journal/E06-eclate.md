@@ -80,3 +80,13 @@ Couverture : « Ta porte / *claque* ? » sur l'image 0 (plein cadre).
 - Le vantail pousse le sac vers la caméra : le jour de la porte et le sac plié portent la lecture, pas le trajet de la porte.
 - Le boîtier est à y ≈ 233 à l'image 0, au ras de la barre de recherche ; il fait 11 % de la largeur.
 - Aucun film rendu : ni la boucle ni la caméra ne sont mesurées.
+
+## Retouche du 23/12 : l'ouverture et la boucle (avant : `…/scratchpad/e06/eclate-v2-avant-retouche.py`, sorties : `…/scratchpad/e06r/`)
+- **Trop petit** → neuf cadrages en brouillon (K1 à K9, fonction `eye` : position de l'œil, lacet, tangage, focale), retenu **K8** : œil à 5 cm du sol, 49 cm devant, 21° vers le haut, 7,6 mm. Oranges, lait et poireaux vont de x ≈ 80 à 930 (79 % de la largeur), le sac seul fait 49 %, le sol commence à y ≈ 1255. Boîtier visible à y ≈ 75, donc sous la barre de recherche : la caméra y monte juste après, clés inchangées.
+- **Pâte à modeler** → deux filets de Delaunay sur le sac déplié (`BIG` : les plis, rangées décalées qui entrent et sortent ; `fine` : posé pile sur ces facettes, à peine froissé), ombrage plat, papier de 1 mm, bord cranté, fibres mates. Écrasé = accordéon ; dos plat contre le vantail. Toujours fonction de `quash`.
+- **Poireaux dans le papier** → `stand` prend maintenant (pied, bouche) et l'origine de l'objet EST à la bouche du sac : rien ne peut sortir ailleurs que par le haut, quel que soit l'écrasement. Vaut aussi pour les baguettes et la brique.
+- **Entailles** → creusées dans la croûte (`loaf`, attribut `grigne` lu par la matière), mie dorée fondue, croûte bosselée et cuite par taches.
+- **Lait** → une brique LAIT éclatée (`bec` = son ouverture), onze jets balistiques (`jet_verts`, une clé de forme par image) qui s'amincissent et se cassent, 58 gouttes au lieu de 230, dont 13 grosses, étirées dans le sens du vol. Essayé et retiré : une nappe de lait autour du bec (une fleur de lotus, puis du tissu).
+- Oranges et demi-baguette : vitesse verticale inchangée (instants de chute tenus), plus sur les côtés, moins vers l'objectif, qui est tout près.
+- Vérifié à 0 / 0,4 / 0,8 / 18,6 / 21,8 / 22 s ; l'image 660 a la pose de l'image 0 (elle porte le flou du geste, l'image 0 non ; le film s'arrête à 659).
+- **Reste** : à 0,8 s la caméra qui monte brouille beaucoup le sac et la flaque ; les plis du bas du sac gardent un air d'origami ; le tiers bas est toujours du carrelage, sous le titre ; tache de lumière du rebond sur le bas du vantail (0,8 s et 21,8 s) ; mouvement jamais vu en film.
