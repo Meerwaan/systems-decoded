@@ -16,7 +16,7 @@ from sdb import eclate as ENG
 from sdb.eclate import Eclate, CM, VEILLE, SIGNAL, INK, ease_io, ease_out, smooth
 
 # two matters the engine does not have: aluminium (hatched like a body section: the name starts with « laiton ») and ground coffee
-ENG.BASE["laiton_alu"] = dict(color=(0.70, 0.71, 0.72), rough=0.33, metal=1.0, noise=0.05)
+ENG.BASE["laiton_alu"] = dict(color=(0.66, 0.66, 0.655), rough=0.30, metal=1.0, noise=0.05)
 ENG.BASE["cafe"] = dict(color=(0.034, 0.015, 0.007), rough=0.92)
 
 E = Eclate(sys.argv)
@@ -58,6 +58,13 @@ for n in ALU:
             for nd in sl.material.node_tree.nodes:
                 if nd.type == "MATH" and nd.operation == "MULTIPLY_ADD" and abs(nd.inputs[1].default_value - 0.16) < 1e-4:
                     nd.inputs[1].default_value = 0.05; nd.inputs[2].default_value = -0.025
+# cast aluminium: its edges are softer than a machined part's, they catch the light (0.9 mm)
+for n in ALU:
+    for p_ in ("", "dos_", "av_"):
+        if p_ + n not in O: continue
+        for sl in O[p_ + n].material_slots:
+            for nd in sl.material.node_tree.nodes:
+                if nd.type == "BEVEL": nd.inputs["Radius"].default_value = 0.0009
 # ground coffee has a grain: every flat brown gets it, the section too
 for n in ("cafe", "dos_cafe", "av_cafe"):
     for sl in O[n].material_slots:
@@ -79,7 +86,7 @@ L0 = E.rest()
 # ───────── 1 · the opening: the top unscrews one full turn, the stack opens on its axis, the valve on the side ─────────
 UA, UB = 1.45, 2.0
 S_ = sum((smooth((f / FPS - UA) / 0.18) if f / FPS < UB else math.exp(-(f / FPS - UB) / 0.32)) for f in range(F(UA), F(4.7)))
-W0 = FPS / S_                                                  # exactly one turn: the handle comes back where it was
+W0 = FPS / S_ / 20                                             # a twentieth of a turn (23/12): a whole turn made the eight facets flash one after the other in front of the lamps, 40 to 78 levels from one frame to the next
 EXP = {n: ((0, 0, 4.85), 0) for n in HAUT}
 EXP.update({"joint": ((0, 0, 3.75), 1), "filtre": ((0, 0, 3.2), 2), "cafe": ((0, 0, 2.95), 3), "entonnoir": ((0, 0, 1.95), 4),
             "valve_bouton": ((-2.75, 0, 0), 2), "valve_ressort": ((-2.3, 0, 0), 3), "valve_bille": ((-1.95, 0, 0), 4), "valve_corps": ((-0.35, 0, 0), 5)})
@@ -299,8 +306,8 @@ for i in range(34):
 for n, o in O.items():
     if not (n.startswith("dos_") or n in ("pommeau", "anse")): continue
     for f in range(F(16.0), F(T_END) + 1):
-        t = f / FPS; g = 0.03 * smooth((t - 16.0) / 0.7) * (1 - smooth((t - T_END + 0.25) / 0.25))
-        k(o, "location", 0, f, L0[n].x + g * CM * math.sin(2 * math.pi * 11 * t)); k(o, "location", 2, f, L0[n].z + 0.6 * g * CM * math.sin(2 * math.pi * 13 * t + 1))
+        t = f / FPS; g = 0.022 * smooth((t - 16.0) / 0.7) * (1 - smooth((t - T_END + 0.25) / 0.25))
+        k(o, "location", 0, f, L0[n].x + g * CM * math.sin(2 * math.pi * 4.5 * t)); k(o, "location", 2, f, L0[n].z + 0.6 * g * CM * math.sin(2 * math.pi * 5.5 * t + 1))
 
 
 # ───────── the steam: soft cards, a noise that travels ─────────
@@ -348,12 +355,12 @@ for _L in list(bpy.data.lights):
     for f, v in ((0, 0.16 * _e), (E.IN0, 0.16 * _e), (E.IN1, _e), (E.OUT0, _e), (E.OUT1, 0.16 * _e), (N, 0.16 * _e)): k(_L, "energy", 0, f, v)
 
 _bg = next(n for n in E.sc.world.node_tree.nodes if n.type == "BACKGROUND")   # and the HDRI with it: an evening kitchen, not a studio
-for f, v in ((0, 0.26), (E.IN0, 0.26), (E.IN1, 0.24), (E.OUT0, 0.24), (E.OUT1, 0.26), (N, 0.26)): k(E.sc.world.node_tree, _bg.inputs["Strength"].path_from_id() + ".default_value", 0, f, v)
+for f, v in ((0, 0.20), (E.IN0, 0.20), (E.IN1, 0.24), (E.OUT0, 0.24), (E.OUT1, 0.20), (N, 0.20)): k(E.sc.world.node_tree, _bg.inputs["Strength"].path_from_id() + ".default_value", 0, f, v)
 
 # a wide soft light from the lens's left: the flat aluminium facets have something to reflect while the stack is open
 from sdb import lights as Lt
 _fr = Lt.light("face", "AREA", Vector((-0.75, -0.80, 0.42)), aim=Vector((0, 0, 0.09)), energy=0.0, color=(1.0, 0.93, 0.84), size=0.7)
-for t, v in ((0, 0.0), (1.0, 0.0), (1.7, 34.0), (5.4, 34.0), (6.3, 6.0), (20.4, 6.0), (20.9, 0.0), (22.0, 0.0)): k(_fr.data, "energy", 0, F(t), v)
+for t, v in ((0, 5.0), (1.0, 5.0), (1.7, 34.0), (5.4, 34.0), (6.3, 6.0), (20.4, 6.0), (20.9, 5.0), (22.0, 5.0)): k(_fr.data, "energy", 0, F(t), v)
 
 # ───────── 5 · the place: the pot on the gas, in a kitchen, under the hood's warm light ─────────
 ev("lieu_s_efface", E.IN0 / FPS, fin=E.IN1 / FPS, note="la cuisine passe en transparent")
@@ -444,7 +451,7 @@ for i in range(26):
     E.khide(o, 0, False); E.khide(o, E.IN1, True); E.khide(o, E.OUT0, False)
 # steam at the spout: something is already happening at image 0
 o = steam("fumet", (-4.6, 0, 13.3), (-0.22, 0.05, 1), (-0.55, -0.83, 0.05), 11.0, 0.5, 2.6,
-          ((0, 0.75), (0.95, 0.75), (1.5, 0.0), (20.5, 0.0), (21.3, 0.75), (22.0, 0.75)), 0.75, 2.4, 0.9, loop=True)
+          ((0, 0.4), (0.95, 0.4), (1.5, 0.0), (20.5, 0.0), (21.3, 0.4), (22.0, 0.4)), 0.75, 2.4, 0.9, loop=True)
 E.khide(o, 0, False); E.khide(o, E.IN1, True); E.khide(o, E.OUT0, False)
 
 # ───────── 5 bis · the accident (23/12): the way out is blocked and the button is stuck — the pot lets go at its seam ─────────
@@ -457,11 +464,11 @@ T_FAR = [n for n in O if not n.startswith(("dos_", "av_"))]
 def rage(t):
     return max(1 - smooth((t - 0.95) / 0.35), smooth((t - 20.75) / 0.45))
 for f in [*range(0, F(1.35)), *range(F(20.72), N + 1)]:
-    t = f / FPS; g = 0.075 * rage(t); w = lambda n_, p_: math.sin(2 * math.pi * n_ * t / D + p_)
-    dx, dy, dz = g * (w(242, 0) + 0.5 * w(154, 1)) * 0.7, g * w(198, 2) * 0.4, g * abs(w(176, 0.5)) * 0.9
+    t = f / FPS; g = 0.040 * rage(t); w = lambda n_, p_: math.sin(2 * math.pi * n_ * t / D + p_)
+    dx, dy, dz = g * (w(99, 0) + 0.5 * w(66, 1)) * 0.7, g * w(88, 2) * 0.4, g * (0.5 + 0.5 * w(77, 0.5)) * 0.9   # under 5 Hz: faster, it beats against the 30 images a second
     for n in T_FAR: kvec(O[n], "location", f, L0[n] + Vector((dx, dy, dz)) * CM)
-    kvec(O["couvercle"], "location", f, L0["couvercle"] + Vector((dx, dy, dz + 0.16 * rage(t) * abs(w(110, 0)))) * CM)
-    kvec(O["pommeau"], "location", f, L0["pommeau"] + Vector((dx, dy, dz + 0.16 * rage(t) * abs(w(110, 0)))) * CM)
+    kvec(O["couvercle"], "location", f, L0["couvercle"] + Vector((dx, dy, dz + 0.16 * rage(t) * (0.5 + 0.5 * w(66, 0)))) * CM)
+    kvec(O["pommeau"], "location", f, L0["pommeau"] + Vector((dx, dy, dz + 0.16 * rage(t) * (0.5 + 0.5 * w(66, 0)))) * CM)
 moka = E.place_mat("P_coule", (0.030, 0.010, 0.004), 0.05, coat=1.0)
 _dg = bpy.context.evaluated_depsgraph_get(); _dg.update()
 _o = O["chaudiere"]; _mw = Matrix.LocRotScale(L0["chaudiere"], _o.rotation_euler, _o.scale)
@@ -472,7 +479,7 @@ def skin(a, z):
     return (h[0] / CM if h[0] else d * 4.2 + Vector((0, 0, z))), d
 random.seed(11)
 ZJ = 6.52                                                      # just under the ring
-RUNS = [(-161, 0.24, 0.0), (-147, 0.52, 0.0), (-138, 0.22, 3.4), (-118, 0.60, 0.1), (-107, 0.24, 2.3), (-82, 0.46, 0.0), (-62, 0.26, 1.6)]
+RUNS = [(-151, 0.24, 0.0), (-121, 0.42, 0.0), (-97, 0.18, 3.7), (-66, 0.36, 0.1), (-40, 0.21, 2.2)]
 for i, (deg, r, zend) in enumerate(RUNS):
     a0 = math.radians(deg); ph = random.uniform(0, 6.28); pts = []
     for j in range(118):
@@ -511,31 +518,64 @@ for i in range(11):
         k(o, "scale", 2, f, s0 * max(0.25, w) * 1.5, "LINEAR")
         for c in (0, 1): k(o, "scale", c, f, 1.25, "LINEAR")
     E.khide(o, 0, False); E.khide(o, E.IN1, True); E.khide(o, E.OUT0, False)
+# the coffee spurts out of the joint: four streams that arch and fall on the hob, made of drops close together at the mouth
+gicle = E.place_mat("P_gicle", (0.050, 0.017, 0.005), 0.22, coat=0.35)
+_prim = None
+for i, (deg, R_, H_, r0) in enumerate(((-176, 6.2, 1.5, 0.20), (-143, 4.4, 1.0, 0.15), (-58, 4.6, 1.2, 0.16), (-6, 6.4, 1.7, 0.21))):
+    a = math.radians(deg); d = Vector((math.cos(a), math.sin(a), 0)); b0, _ = skin(a, ZJ + 0.05); b0 = b0 + d * 0.05
+    n_ = 64; per = D / 40                                          # one drop's life; 40 in the loop
+    cu = bpy.data.curves.new(f"gicle_corps{i}", "CURVE"); cu.dimensions = "3D"; cu.bevel_depth = 1.0; cu.bevel_resolution = 8     # the body of the stream; the drops run in it, then leave it
+    sp = cu.splines.new("POLY"); sp.points.add(47); sp.use_smooth = True
+    for j, q in enumerate(sp.points):
+        u = 0.66 * j / 47; q.co = (*(b0 + d * R_ * u + Vector((0, 0, 4 * H_ * u * (1 - u) - 6.6 * u * u))), 1); q.radius = r0 * (1.10 - 0.45 * u) * (1 - 0.8 * smooth((u - 0.40) / 0.26))
+    o = bpy.data.objects.new(f"gicle_corps{i}", cu); E.sc.collection.objects.link(o); o.scale = (CM,) * 3; cu.materials.append(gicle); E.PLACE.append(o)
+    for j in range(n_):
+        if _prim is None:
+            bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=12, radius=CM); _prim = bpy.context.object.data
+            for pg in _prim.polygons: pg.use_smooth = True
+            q = bpy.context.object
+        else:
+            q = bpy.data.objects.new(f"gicle{i}_{j}", _prim); E.sc.collection.objects.link(q)
+        if not _prim.materials: _prim.materials.append(gicle)
+        E.PLACE.append(q); q.name = f"gicle{i}_{j}"
+        sp_ = random.uniform(-1, 1); up_ = random.uniform(-1, 1); sz = random.uniform(0.7, 1.15); off = (j + random.uniform(-0.3, 0.3)) / n_
+        q.rotation_euler = (0, 0, a)
+        for f in [-1, *SEEN]:                                          # image -1: the first image has its motion blur
+            t = f / FPS; u = (t / per + off) % 1.0
+            wob = 0.22 * max(0.0, u - 0.55) * math.sin(2 * math.pi * 44 * t / D + i * 1.7 - 5 * u)                       # the stream sways
+            P = b0 + d * (R_ * u * (1 + 0.12 * sp_ * u * u)) + Vector((-d.y, d.x, 0)) * ((0.62 * sp_ * u * u + wob) * u) + Vector((0, 0, 1)) * (4 * H_ * u * (1 - u) - 6.6 * u * u + 0.6 * up_ * u ** 3)
+            for c in range(3): k(q, "location", c, f, P[c] * CM, "LINEAR")
+            rr = r0 * sz * (0.82 + 0.18 * smooth((u - 0.38) / 0.2)) * (1.0 - 0.45 * u) * min(1, u / 0.03) * min(1, (1 - u) / 0.05)
+            k(q, "rotation_euler", 1, f, -math.atan2(4 * H_ * (1 - 2 * u) - 13.2 * u, R_), "LINEAR")
+            for c, m_ in ((0, 4.6 - 3.0 * smooth((u - 0.35) / 0.4)), (1, 0.95), (2, 0.95)): k(q, "scale", c, f, max(rr * m_, 1e-3), "LINEAR")
 # the jets at the seam
 FUITE = ((0, 1.0), (0.95, 1.0), (1.4, 0.0), (20.6, 0.0), (21.15, 1.0), (22.0, 1.0))
-for i, (deg, ln, up, w1) in enumerate(((176, 11.0, 0.22, 1.9), (-160, 8.0, 0.50, 1.6), (-100, 7.5, 0.55, 1.7), (-62, 9.0, 0.42, 1.8), (-20, 9.5, 0.3, 1.8))):
+for i, (deg, ln, up, w1) in enumerate(((178, 7.5, 0.75, 1.5), (-8, 7.0, 0.8, 1.5))):
     a = math.radians(deg); d = Vector((math.cos(a), math.sin(a), 0)); b = d * 4.25 + Vector((0, 0, 6.72))
     for h in range(2):
-        o = steam(f"fuite{i}{h}", b, d + Vector((0, 0, up + 0.12 * h)), (-0.64, -0.77, 0.03), ln * (1 - 0.3 * h), 0.12, w1 * (1 - 0.3 * h), FUITE, 2.1, 2.6 - 0.3 * h, 5.0 + h, loop=True, col=(1.0, 0.97, 0.93))
+        o = steam(f"fuite{i}{h}", b, d + Vector((0, 0, up + 0.12 * h)), (-0.20, -0.96, 0.16), ln * (1 - 0.3 * h), 0.12, w1 * (1 - 0.3 * h), FUITE, 1.3, 2.6 - 0.3 * h, 5.0 + h, loop=True, col=(1.0, 0.97, 0.93))
         E.khide(o, 0, False); E.khide(o, E.IN1, True); E.khide(o, E.OUT0, False)
 # the lights of the kitchen: the hood's lamps (warm, on the pot and the tiles), a window on the left, the flames' blue
 E.place_done()
-E.place_light("hotte", "AREA", (0.10, 0.02, 0.62), (0.0, 0.05, 0.0), 2.4, (1.0, 0.86, 0.68), 0.22)
+E.place_light("hotte", "AREA", (0.10, 0.02, 0.62), (0.0, 0.05, 0.0), 3.2, (1.0, 0.78, 0.52), 0.22)
 E.place_light("mur_l", "AREA", (-0.25, 0.10, 0.55), (-0.12, 0.24, 0.05), 8.0, (1.0, 0.93, 0.82), 0.4)
-E.place_light("fenetre", "AREA", (-0.75, -0.55, 0.45), (0.0, 0.0, 0.07), 11.0, (1.0, 0.97, 0.92), 0.45)
+E.place_light("fenetre", "AREA", (-0.75, -0.55, 0.45), (0.0, 0.0, 0.07), 6.0, (1.0, 0.95, 0.87), 0.55)
+# what the aluminium reflects: a flank of the room, low in front (the upper part leans down), a pale one high (the boiler leans up)
+for nm_, lo_, ai_, e_, co_, si_ in (("reflet_bas", (0.05, -0.42, -0.02), (0.0, 0.0, 0.10), 1.0, (1.0, 0.80, 0.58), 0.30), ("reflet_haut", (0.35, -0.75, 0.70), (0.0, 0.0, 0.04), 4.0, (1.0, 0.88, 0.72), 0.55)):
+    L_ = E.place_light(nm_, "AREA", lo_, ai_, e_, co_, si_); L_.visible_camera = False
 E.place_light("flamme_l", "POINT", (0, 0, -0.012), None, 0.5, (0.25, 0.5, 1.0), 0.03)
 
 # ───────── 6 · the camera: (time s, subject centre cm, direction subject → camera, frame height cm, subject on screen px) ─────────
 # the kitchen is shot with a short lens, low and close; it lengthens to the film's 50 mm as the kitchen fades (as on the E01)
-CANDS = {
-    "A": ((-0.8, 0, 7.2), (-0.64, -0.77, 0.03), 28, (550, 725), 21),
-    "B": ((-1.7, 0, 5.9), (-0.74, -0.67, -0.02), 19, (560, 720), 19),        # tight on the valve and the joint
-    "C": ((-0.6, 0, 5.6), (-0.50, -0.85, -0.16), 23, (540, 720), 16),        # from below, through the flames
-    "D": ((-1.0, 0, 6.4), (-0.66, -0.74, 0.20), 23, (540, 720), 18),         # a little higher, the whole boil
+CANDS = {   # 23/12, second board: the silhouette first (spout, knob, black handle), a natural lens
+    "A": ((0.9, 0, 7.75), (-0.20, -0.96, 0.16), 31, (520, 690), 40),
+    "B": ((0.9, 0, 7.75), (-0.34, -0.92, 0.20), 30, (520, 695), 34),
+    "C": ((0.9, 0, 7.75), (-0.08, -0.97, 0.26), 31, (520, 690), 50),
+    "D": ((0.9, 0, 7.75), (-0.26, -0.96, 0.05), 30, (520, 695), 32),
 }
-C0 = CANDS[os.environ.get("E04_CAND", "A")]; LP = C0[4]
-C00 = (*C0[:3], (C0[3][0], C0[3][1] - 40))                    # a little higher: the grey line of the hook clears the foot
-LENS_K = [(0.0, LP), (1.0, LP + 8), (1.9, 50.0), (20.6, 50.0), (21.1, LP + 8), (22.0, LP)]
+C0 = CANDS[os.environ.get("E04_CAND", "C")]; LP = C0[4]
+C00 = C0[:4]                    # a little higher: the grey line of the hook clears the foot
+LENS_K = [(0.0, LP), (1.0, (LP + 50) / 2), (1.9, 50.0), (20.6, 50.0), (21.1, (LP + 50) / 2), (22.0, LP)]
 
 
 def lens_at(t):
@@ -551,8 +591,8 @@ def pose(t, c, d, hh, sp):
 
 E.camera([
     pose(0.0, *C00),
-    pose(1.0, (-0.5, 0, 7.0), (-0.55, -0.83, 0.05), 26, (540, 790)),
-    pose(1.9, (-0.2, 0, 8.4), (-0.45, -0.89, 0.06), 32.5, (520, 700)),       # the top unscrews
+    pose(1.0, (0.7, 0, 7.8), (-0.25, -0.95, 0.14), 29.5, (520, 705)),
+    pose(1.9, (0.3, 0, 8.4), (-0.31, -0.94, 0.11), 32.5, (520, 700)),       # the top unscrews
     pose(2.9, (-0.3, 0, 10.1), (-0.32, -0.94, 0.13), 39, (510, 712)),      # the stack is open
     pose(3.6, (-0.6, 0, 9.6), (-0.26, -0.95, 0.16), 36.5, (510, 725)),
     pose(4.3, (-2.8, 0, 6.6), (-0.30, -0.93, 0.18), 24, (490, 665)),       # toward the valve: its ball, its spring, its button
@@ -567,7 +607,7 @@ E.camera([
     pose(17.05, (-0.2, 0, 7.0), (-0.24, -0.94, 0.20), 26, (490, 750)),      # locked: back, the whole pot with its red chamber, trembling
     pose(18.15, (-3.4, 0, 4.9), (-0.32, -0.92, 0.16), 14, (520, 600)),      # the answer: the button, the level under it
     pose(19.6, (-2.4, 0, 5.6), (-0.38, -0.91, 0.14), 19, (510, 650)),
-    pose(20.7, (-0.7, 0, 6.8), (-0.52, -0.84, 0.08), 24, (530, 790)),
+    pose(20.7, (0.3, 0, 7.3), (-0.34, -0.93, 0.13), 27.5, (520, 745)),
     pose(22.0, *C00),
 ])
 for f in range(N + 1):                                            # the kitchen stays readable behind the pot
