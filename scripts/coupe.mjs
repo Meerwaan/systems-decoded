@@ -1,6 +1,7 @@
 // La version TikTok et YouTube Shorts d'un court, tirée du MP4 rendu : aucune voix, aucun rendu de plus.
 //   1. Avec `courte` dans episode.json (23/12) : les passages choisis, bout à bout (scripts/lib/courte.mjs). Chaque
-//      raccord tombe dans un silence, sur la coupe de l'image quand il y en a une ; 30 ms de fondu de chaque côté.
+//      raccord tombe dans un silence, sur la coupe de l'image quand il y en a une. Le décor sonore est remonté sur le
+//      temps de la courte (scripts/lib/bande.mjs) : aucun son tranché ; sans les deux pistes, 30 ms de fondu au raccord.
 //      La planche des raccords (.cache/coupe/<ep>-raccords-N.jpg) se REGARDE : un bandeau ou un sous-titre d'une
 //      phrase retirée ne se voit que là.
 //   2. Sans : l'ancien pilote du 26/11, le film arrêté net sur la question du commentaire.
@@ -16,6 +17,8 @@ import { ROOT } from "./lib/env.mjs";
 import { tool, loudness, ceiling } from "./lib/ffmpeg.mjs";
 import { loadEpisode, schedule } from "./lib/episode.mjs";
 import { courtePlan, printCourte } from "./lib/courte.mjs";
+import { courteSon, hasStems, mixStems, swapSound, garantie } from "./lib/bande.mjs";
+import { oreille, printOreille } from "./lib/oreille.mjs";
 import { phone } from "./phone.mjs";
 
 /** Where the cut lands (shared with reel-essai.mjs): the end frame, the audio fade, the last words. */
@@ -70,7 +73,7 @@ async function planche(file, plan, name) {
   for (const f of fs.readdirSync(folder)) if (f.startsWith(`${name}-raccords-`)) fs.rmSync(path.join(folder, f));
   const f = 1 / plan.fps;
   const joins = plan.segments.slice(1).map((s) => s.at);
-  const rows = [...joins.map((t) => [t - 0.15, t - f, t, t + 0.15]), [plan.duration - 0.4, plan.duration - f, 0, 0.15]]; // the last row is the loop
+  const rows = [...joins.map((t) => [t - 0.15, t - f, t, t + 0.15]), [plan.duration - 0.15, plan.duration - f, 0, 0.15]]; // the last row is the loop
   const out = [];
   for (let i = 0; i < rows.length; i += 2) {
     const times = rows.slice(i, i + 2).flat();
@@ -103,7 +106,7 @@ export async function courte(dir, { plan: only = false, out: elsewhere } = {}) {
   fs.mkdirSync(work, { recursive: true });
   const out = elsewhere ? path.resolve(elsewhere) : path.join(ROOT, "renders", `${name}-tiktok.mp4`);
   // (2 ms early: a seek rounded past a frame's own instant would skip that frame)
-  const inputs = plan.segments.flatMap((s) => ["-ss", Math.max(0, s.a - 0.002).toFixed(4), "-t", (s.b - s.a).toFixed(4), "-i", src]);
+  const inputs = plan.segments.flatMap((s) => ["-ss", Math.max(0, s.a - 0.002).toFixed(4), "-t", ((s.catchUp?.end ?? s.b) - s.a).toFixed(4), "-i", src]);
   const n = plan.segments.length;
   const lastWord = plan.words.at(-1).e;
   const sound = plan.segments
@@ -117,12 +120,17 @@ export async function courte(dir, { plan: only = false, out: elsewhere } = {}) {
 
   // the sound first (a second of work): its level decides the one plain gain of the whole cut, as in master()
   const wav = path.join(work, `${name}-courte.wav`);
-  await ff([...inputs, "-filter_complex", `${chain}[a]`, "-map", "[a]", "-ar", "48000", wav]);
-  const before = loudness(wav);
+  const own = hasStems(dir) && ep.sfx?.length ? courteSon(dir, ep, sched, plan) : null; // its own bed, already at level
+  if (own) {
+    fs.copyFileSync(own.wav, wav);
+    if (own.left.length) console.log(`  sons du film absents de la courte (plan retiré) : ${own.left.join(" · ")}`);
+    printOreille(oreille(own.dir, own.ep));
+  } else await ff([...inputs, "-filter_complex", `${chain}[a]`, "-map", "[a]", "-ar", "48000", wav]);
+  const before = own ? null : loudness(wav);
   const gain = before ? -14 - before.i : 0;
   const level = Math.abs(gain) > 0.2 ? `volume=${gain.toFixed(2)}dB,${ceiling(-1.8)}` : "anull";
   const tmp = path.join(work, `${name}-courte.mp4`);
-  const video = plan.segments.map((s, i) => `[${i}:v]trim=end_frame=${Math.round((s.b - s.a) * plan.fps)},setpts=PTS-STARTPTS${s.hold ? `,tpad=stop_mode=clone:stop=${Math.round(s.hold * plan.fps)}` : ""}[v${i}]`).join(";") + `;${plan.segments.map((_, i) => `[v${i}]`).join("")}concat=n=${n}:v=1:a=0[v]`;
+  const video = plan.segments.map((s, i) => `[${i}:v]${s.catchUp ? `select='lt(n,${s.catchUp.keep})+${s.catchUp.picks.map((n) => `eq(n,${n})`).join("+")}',setpts=N/(${plan.fps}*TB)` : `trim=end_frame=${Math.round((s.b - s.a) * plan.fps)},setpts=PTS-STARTPTS`}${s.hold ? `,tpad=stop_mode=clone:stop=${Math.round(s.hold * plan.fps)}` : ""}[v${i}]`).join(";") + `;${plan.segments.map((_, i) => `[v${i}]`).join("")}concat=n=${n}:v=1:a=0[v]`;
   await ff([
     ...inputs, "-i", wav, "-filter_complex", `${video};[${n}:a]${level}[a]`, "-map", "[v]", "-map", "[a]",
     "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", "-r", String(plan.fps),
@@ -140,6 +148,36 @@ export async function courte(dir, { plan: only = false, out: elsewhere } = {}) {
   console.log(`  à regarder avant de livrer (avant | avant | après | après, dernière ligne = la boucle) :\n${sheets.map((s) => `    ${s}`).join("\n")}\n`);
   if (!elsewhere) phone(dir, { suffix: "-tiktok" });
   return out;
+}
+
+/** A new soundtrack under the films already rendered: the long one, the short one, their phone copies. The picture is
+ *  copied; the files as they were are kept in .cache/garantie/son/. */
+export async function resound(dir) {
+  const name = path.basename(dir);
+  const ep = loadEpisode(dir);
+  const sched = schedule(ep);
+  const film = path.join(ROOT, "renders", `${name}.mp4`);
+  if (!hasStems(dir) || sched.estimated) throw new Error("Il faut la voix (audio/voix.wav) et le décor (audio/bed.wav) à jour");
+  const length = (f) => Number(spawnSync(tool("ffprobe"), ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=duration", "-of", "csv=p=0", f], { encoding: "utf8" }).stdout);
+  const put = (file, wav, seconds, rate) => {
+    if (!fs.existsSync(file)) return;
+    if (Math.abs(length(file) - seconds) > 0.05) throw new Error(`${path.basename(file)} : ${length(file).toFixed(2)} s d'image pour ${seconds.toFixed(2)} s de son — à refaire (render ou coupe)`);
+    garantie(file);
+    swapSound(file, wav, { rate });
+    console.log(`  → ${path.basename(file)} : son remplacé, image intacte`);
+  };
+  const work = path.join(ROOT, ".cache", "coupe");
+  fs.mkdirSync(work, { recursive: true });
+  const wav = path.join(work, `${name}-longue.wav`);
+  const l = mixStems({ voix: path.join(dir, "audio", "voix.wav"), bed: path.join(dir, "audio", "bed.wav"), volume: ep.bedVolume ?? 0.7, out: wav, duration: sched.duration });
+  console.log(`\n  ${name} · longue : ${l.i.toFixed(1)} LUFS · crête ${l.tp.toFixed(1)} dBTP`);
+  for (const f of [film, film.replace(/\.mp4$/, "-iphone.mp4")]) put(f, wav, length(film), "192k");
+  if (!ep.courte?.segments?.length) return;
+  const plan = courtePlan(ep, sched, await pictureCuts(film, courtePlan(ep, sched)));
+  const own = courteSon(dir, ep, sched, plan);
+  console.log(`  courte : ${own.loud.i.toFixed(1)} LUFS · crête ${own.loud.tp.toFixed(1)} dBTP${own.left.length ? ` · absents (plan retiré) : ${own.left.join(" · ")}` : ""}`);
+  if (!printOreille(oreille(own.dir, own.ep))) throw new Error("✗ « oreille » sur la courte : son non remplacé");
+  for (const s of ["-tiktok", "-tiktok-iphone"]) put(film.replace(/\.mp4$/, `${s}.mp4`), own.wav, plan.duration, "256k");
 }
 
 export async function coupe(dir, opts = {}) {

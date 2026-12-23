@@ -1204,7 +1204,7 @@ export function sfx(dir, { ep = loadEpisode(dir), sched = schedule(ep), force = 
     // `bus`: "fx" (steps back under a phrase, the default for a shot), "under" (under the voice, the default for a
     // loop) or "main" (never ducked). `offset`: start that many seconds into the file (a generated sound often opens
     // on a silence).
-    sample({ file, at: ref, from, to, dur, loop = false, gain = -18, pan = 0, fade, curve, bus, offset = 0, passe_bas, passe_haut, demi_tons }) {
+    sample({ file, at: ref, from, to, dur, loop = false, gain = -18, pan = 0, fade, curve, bus, offset = 0, passe_bas, passe_haut, demi_tons, entree }) {
       const whole = loadSample(filtered(file, { passe_bas, passe_haut, demi_tons }));
       const skip = Math.min(whole.L.length - 1, Math.max(0, Math.round(offset * SR)));
       const src = skip ? { L: whole.L.subarray(skip), R: whole.R.subarray(skip) } : whole;
@@ -1218,7 +1218,7 @@ export function sfx(dir, { ep = loadEpisode(dir), sched = schedule(ep), force = 
         const t0 = at(ref);
         const len = Math.max(0, Math.min(to != null ? at(to) - t0 : dur ?? M / SR, M / SR));
         if (!len) return;
-        const fi = 0.004;
+        const fi = entree ?? 0.004; // `entree` (s): a sound already under way when the short cut comes in (lib/bande.mjs)
         const fo = Math.min(fade ?? 0.03, len / 2);
         // a one-shot on the main bus rings in the shared room ("space", recette-son § 10), like the synthesized punctuation
         const toSend = send && target === main && SPACE.all !== false ? 1 : 0;

@@ -117,6 +117,7 @@ const HELP = `
                      --ref <ep>                                   …un film sans voix encore : mesuré contre le narrateur d'un autre film
                      --garder <essai>                             …l'essai retenu à l'oreille entre dans le film : sa direction dans le script, son enregistrement en reprise (gratuit)
   npm run sfx     -- <ep>                        régénère l'habillage sonore (audio/bed.wav) — le build le fait seul quand le timing bouge
+                                                 --film : remplace aussi le son des MP4 déjà rendus (longue, courte, copies), image intacte
   npm run script  -- <ep>                        affiche le script, le minutage et les cues
   npm run salle   -- <ep> [<ep>…]                salle d'écriture : chaque accroche, ses mots, ses ⚠/✗ d'écriture et le devis voix (rien n'est enregistré)
   npm run accroches [-- <ep> …] [--top 12]       banque d'accroches : chaque accroche publiée et sa tenue TikTok à 1, 3 et 10 s, puis celles du lot (agent accroche)
@@ -215,7 +216,12 @@ try {
       // l'oreille (2026-12-04) : ce que le décor fait à la voix, avant même le rendu
       const { oreille, printOreille } = await import("./lib/oreille.mjs");
       const { loadEpisode } = await import("./lib/episode.mjs");
-      printOreille(oreille(dir, loadEpisode(dir)));
+      const okOreille = printOreille(oreille(dir, loadEpisode(dir)));
+      if (flags.film) {
+        if (!okOreille) throw new Error("✗ « oreille » : le son des films n'est pas remplacé");
+        const { resound } = await import("./coupe.mjs");
+        await resound(dir);
+      }
       break;
     }
     case "script": {

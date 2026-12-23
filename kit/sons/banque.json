@@ -1819,6 +1819,20 @@
       "famille": "sujet",
       "sujet": "087",
       "image": "cycle normal : le ressort remonte le chariot et le pain (repos, chute)"
+    },
+    {
+      "id": "doux-crepite",
+      "duree": 4,
+      "prompt": "synthétisé (scripts/sons-doux.mjs) : un feu, sans son souffle : de petits « poc » de bois, espacés, jamais un grésillement",
+      "famille": "doux",
+      "image": "un feu, sans son souffle : de petits « poc » de bois, espacés, jamais un grésillement"
+    },
+    {
+      "id": "doux-pousse",
+      "duree": 1.3,
+      "prompt": "synthétisé (scripts/sons-doux.mjs) : une pression pousse : une note ronde et grave qui enfle et descend, jamais de l'air",
+      "famille": "doux",
+      "image": "une pression pousse : une note ronde et grave qui enfle et descend, jamais de l'air"
     }
   ]
 }

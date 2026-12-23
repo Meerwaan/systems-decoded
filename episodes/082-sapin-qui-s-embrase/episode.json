@@ -215,7 +215,8 @@
     "segments": [
       { "from": "accroche", "to": "promesse$" },
       { "from": "ouvre", "to": "principe$" },
-      { "from": "zero:un", "to": "chute$" }
+      { "from": "seuil", "to": "chute$+0.33" },
+      { "from": "boucle", "to": "boucle$" }
     ]
   },
   "cues": {
@@ -318,7 +319,7 @@
       "to": 3.27,
       "offset": 0.8,
       "fade": 0.04,
-      "gain": -21,
+      "gain": -19,
       "passe_bas": 2500,
       "curve": [
         [
@@ -340,6 +341,16 @@
       "fade": 0.7,
       "gain": -16,
       "passe_bas": 3500
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "feu.wav",
+      "at": 0.72,
+      "dur": 1.5,
+      "fade": 0.8,
+      "gain": -16,
+      "passe_bas": 2800
     },
     {
       "type": "sample",
@@ -423,11 +434,12 @@
       "type": "sample",
       "bus": "fx",
       "file": "feu.wav",
-      "at": 24.4,
+      "loop": true,
+      "from": 24.4,
+      "to": 26.9,
       "offset": 0.8,
-      "dur": 2.2,
-      "fade": 1,
-      "gain": -27,
+      "fade": 0.6,
+      "gain": -25,
       "passe_bas": 2500
     },
     {
@@ -436,6 +448,44 @@
       "file": "doux-toc-grave.wav",
       "at": "tozero",
       "gain": -16
+    },
+    {
+      "type": "sample",
+      "bus": "fx",
+      "file": "feu.wav",
+      "loop": true,
+      "from": "tozero",
+      "to": 39.65,
+      "offset": 0.8,
+      "fade": 0.25,
+      "gain": -12,
+      "passe_bas": 2500,
+      "curve": [
+        [
+          "tozero",
+          0.14
+        ],
+        [
+          35.9,
+          0.25
+        ],
+        [
+          36.5,
+          0.6
+        ],
+        [
+          37.6,
+          1
+        ],
+        [
+          38.8,
+          0.9
+        ],
+        [
+          39.6,
+          0.35
+        ]
+      ]
     },
     {
       "type": "sample",
@@ -461,10 +511,10 @@
       "type": "sample",
       "bus": "fx",
       "file": "082-flamme-meurt.wav",
-      "at": 41.24,
-      "dur": 1.3,
-      "fade": 0.7,
-      "gain": -13,
+      "at": 40,
+      "dur": 1.6,
+      "fade": 0.5,
+      "gain": -15,
       "passe_bas": 4000
     },
     {

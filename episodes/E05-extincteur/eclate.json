@@ -322,7 +322,7 @@
       ]
     }
   },
-  "loudness": -27.2,
+  "loudness": -26.6,
   "habillage": "textes",
   "crete_vraie": -3,
   "ton": "lowshelf=f=160:g=2:t=s:w=0.7,highshelf=f=3000:g=-7:t=s:w=0.7,lowpass=f=8500:p=2",
@@ -337,7 +337,7 @@
       "ev": "goupille_tiree",
       "at": "fin",
       "id": "doux-tic",
-      "db": -15,
+      "db": -12,
       "passe_bas": 4500,
       "raison": "la goupille finit de sortir : clic, et rien ne part"
     },
@@ -503,6 +503,50 @@
       "passe_haut": 150,
       "fondu_ms": 40,
       "raison": "la pièce : son air monte et retombe avec elle, à travers la boucle"
+    },
+    {
+      "ev": "lieu_revient",
+      "id": "doux-crepite",
+      "cale": "debut",
+      "jusqua": "lieu_s_efface.fin+D",
+      "enveloppe": [
+        [
+          ".",
+          -30
+        ],
+        [
+          ".fin",
+          0
+        ],
+        [
+          "lieu_s_efface+D",
+          0
+        ],
+        [
+          "lieu_s_efface.fin+D",
+          -40
+        ]
+      ],
+      "db": -17,
+      "fondu_ms": 40,
+      "raison": "le fauteuil brûle à l'image 0 : le feu s'entend avec la pièce, à travers la boucle (des petits poc de bois, aucun souffle)"
+    },
+    {
+      "ev": "gaz_pousse",
+      "id": "doux-pousse",
+      "cale": "debut",
+      "db": -25,
+      "raison": "le gaz pousse sur l'eau : une note ronde qui descend avec la vague"
+    },
+    {
+      "ev": "filet_lache",
+      "id": "doux-tic",
+      "db": -18,
+      "piece": [
+        "cadran",
+        "bouchon"
+      ],
+      "raison": "le dernier filet lâche, la pièce s'envole"
     }
   ],
   "cover": {

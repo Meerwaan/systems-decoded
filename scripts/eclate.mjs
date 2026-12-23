@@ -1172,7 +1172,15 @@ async function check() {
 const atList = (flag("--at") || "").split(",").filter(Boolean).map(Number);
 if (cmd === "blender") { blender("anchors"); blender(atList.length ? atList.map((t) => Math.round(t * SPEC.fps)).join(",") : "all"); }
 else if (cmd === "labels") { await labels([...Array(N).keys()]); }
-else if (cmd === "son") { console.log(soundtrack()); }
+else if (cmd === "son") {
+  const wav = has("--film") && VX ? await avecVoix(soundtrack()) : soundtrack();
+  if (has("--film")) {
+    // the sound alone replaced under the rendered film, its picture copied (the one before: .cache/garantie/son/)
+    const { swapSound, garantie } = await import("./lib/bande.mjs"), film = path.join(ROOT, "renders", `${epDir}.mp4`);
+    garantie(film); swapSound(film, wav, { rate: "256k" });
+    console.log(`  → ${film} : son remplacé, image intacte`);
+  } else console.log(wav);
+}
 else if (cmd === "voix") { await voix(); }
 else if (cmd === "planche") {
   const frames = atList.map((t) => Math.round(t * SPEC.fps) % N);

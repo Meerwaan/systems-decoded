@@ -2,7 +2,7 @@
 // sans chercher le réalisme — un toc quand ça se pose, un cliquet quand ça se dévisse, un whoosh quand ça s'envole,
 // une découpe, un plic, des bulles. Doux par construction : rien au-dessus de 5 kHz, aucune attaque sèche, aucun
 // frottement, aucun volume qui bat. Né le 18/12 sur le pilote des éclatés (E90) (« faut basique… faut juste que ce soit agréable »).
-//   node scripts/sons-doux.mjs        écrit les fichiers et les inscrit dans kit/sons/banque.json (famille "doux")
+//   node scripts/sons-doux.mjs [--only doux-crepite,doux-pousse]   écrit les fichiers et les inscrit dans kit/sons/banque.json (famille "doux")
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -136,6 +136,31 @@ function ressort() {                 // a spring set free: a small, low "doing" 
   }
   return finish([L, R]);
 }
+function crepite(dur = 4.0) {        // a fire, without its breath (23/12): soft woody pops, sparse and uneven — no hiss, no roar, nothing held
+  const [L, R] = buf(dur);
+  let t = 0.03;
+  while (t < dur - 0.12) {
+    const f0 = 260 + 620 * rnd() ** 1.6, a = 0.22 + 0.78 * rnd() ** 2.2, pan = rnd() * 1.2 - 0.6, d = 0.008 + 0.02 * rnd(); let ph = 0;
+    for (let i = 0; i < Math.round(0.1 * SR); i++) {
+      const n = Math.round(t * SR) + i; if (n >= L.length) break;
+      const tt = i / SR; ph += 2 * Math.PI * f0 * (1 + 0.7 * Math.exp(-tt / 0.004)) / SR;
+      const v = a * (Math.sin(ph) + 0.3 * Math.sin(2.3 * ph)) * (1 - Math.exp(-tt / 0.0009)) * Math.exp(-tt / d);
+      L[n] += v * (1 - Math.max(0, pan)); R[n] += v * (1 + Math.min(0, pan));
+    }
+    t += rnd() < 0.35 ? 0.03 + 0.05 * rnd() : 0.09 + 0.24 * rnd(); // little bursts, then a gap
+  }
+  return finish([L, R], 0.5, 40);
+}
+function pousse() {                  // a pressure pushes: a round, low tone that swells and leans down — a tone, never air
+  const [L, R] = buf(1.3); let ph = 0;
+  for (let i = 0; i < L.length; i++) {
+    const t = i / SR, x = t / 1.3, f = 250 - 70 * x;
+    ph += 2 * Math.PI * f / SR;
+    const e = Math.sin(Math.PI * x ** 0.7) ** 2;
+    L[i] = R[i] = (Math.sin(ph) + 0.35 * Math.sin(2 * ph) + 0.12 * Math.sin(3 * ph)) * e;
+  }
+  return finish([L, R], 0.5, 30);
+}
 
 const SET = {
   "doux-toc": [toc(), "quelque chose se pose ou se serre : un toc rond, boisé, sans résonance"],
@@ -151,10 +176,14 @@ const SET = {
   "doux-pssh": [pssh(), "la soupape cède : un souffle d'eau doux, jamais un sifflement"],
   "doux-souffle": [souffle(), "le lieu s'efface ou revient : une houle d'air lente et grave"],
   "doux-ressort": [ressort(), "un ressort libéré : un petit « doing » grave qui se pose"],
+  "doux-crepite": [crepite(), "un feu, sans son souffle : de petits « poc » de bois, espacés, jamais un grésillement"],
+  "doux-pousse": [pousse(), "une pression pousse : une note ronde et grave qui enfle et descend, jamais de l'air"],
 };
 
 const bank = JSON.parse(fs.readFileSync(path.join(DIR, "banque.json"), "utf8"));
+const only = process.argv[2] === "--only" ? process.argv[3].split(",") : null; // --only a,b : les autres fichiers ne bougent pas
 for (const [id, [[L, R], desc]] of Object.entries(SET)) {
+  if (only && !only.includes(id)) continue;
   const x = new Float32Array(L.length * 2); for (let i = 0; i < L.length; i++) { x[2 * i] = L[i]; x[2 * i + 1] = R[i]; }
   const r = spawnSync("ffmpeg", ["-v", "error", "-y", "-f", "f32le", "-ar", String(SR), "-ac", "2", "-i", "-", "-c:a", "pcm_s24le", path.join(DIR, `${id}.wav`)], { input: Buffer.from(x.buffer) });
   if (r.status !== 0) { console.error(`✗ ${id} : ${r.stderr}`); process.exit(1); }
@@ -163,4 +192,4 @@ for (const [id, [[L, R], desc]] of Object.entries(SET)) {
   if (k >= 0) bank.sons[k] = row; else bank.sons.push(row);
 }
 fs.writeFileSync(path.join(DIR, "banque.json"), JSON.stringify(bank, null, 2) + "\n");
-console.log(`✓ ${Object.keys(SET).length} sons doux → kit/sons/doux-*.wav, inscrits dans la banque`);
+console.log(`✓ ${only?.length ?? Object.keys(SET).length} sons doux → kit/sons/doux-*.wav, inscrits dans la banque`);

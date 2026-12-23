@@ -68,7 +68,8 @@ Chaque son du film a sa ligne dans le journal du monteur son : **l'instant · ce
 ## 6. Les outils
 
 - `npm run sons` : ce qui manque à la banque et le devis ; `--budget N` fabrique (plafond sur ce qui est facturé) ; `--only a,b --force` refait des sons. Rien sans l'accord de Merwan sur le devis du jour.
-- `npm run sfx -- <ep>` : refait `audio/bed.wav` seul.
+- `npm run sfx -- <ep>` : refait `audio/bed.wav` seul. `--film` remplace aussi le son des MP4 déjà rendus (longue, courte, copies), image intacte.
+- `npm run coupe -- <ep>` : la courte a son propre décor, les mêmes sons reposés sur son temps (`scripts/lib/bande.mjs`) ; `"courte": false` sur un son l’en retire, `courte.sfx` en ajoute.
 - `npm run script -- <ep>` : compte les sons ponctuels, signale un synthé de l'ancienne recette.
 
 ## Le modèle doux, aussi pour les courts (18/12, sur le 077 : « le son derrière la voix est vraiment éclaté au sol »)
