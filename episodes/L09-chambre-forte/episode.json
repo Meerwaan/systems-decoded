@@ -1,0 +1,918 @@
+{
+  "id": "L09",
+  "slug": "chambre-forte",
+  "title": "Chambre forte",
+  "format": "long",
+  "fps": 30,
+  "lead": 0.2,
+  "tail": 0.45,
+  "voice": {
+    "name": "Eric",
+    "voiceId": "9osbeK6KzhDRV0yX4rTq",
+    "model": "eleven_v4_turbo",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "speed": 1,
+    "seed": 21,
+    "language": "fr",
+    "parts": [
+      "ouvre",
+      "principe",
+      "etape1",
+      "serrure",
+      "north",
+      "horloge",
+      "chubb",
+      "murs",
+      "nice",
+      "fort",
+      "sism",
+      "anv",
+      "vitre",
+      "lond",
+      "tableau",
+      "note",
+      "test",
+      "gel",
+      "chute"
+    ]
+  },
+  "post": {
+    "youtube": {
+      "title": "Ils ont forcé plus de 3 000 coffres à Noël : comment fonctionne une chambre forte",
+      "titleNote": "Un seul titre (règle du 12/11). Le fait le plus fou du film, dit à la deuxième phrase, puis ce que les gens cherchent. Aucun mot de la miniature.",
+      "keyword": "comment fonctionne une chambre forte",
+      "descriptionTemplate": "Comment fonctionne une chambre forte de banque, et comment de vrais voleurs sont passés : Nice, Anvers, Londres, Fortaleza, Gelsenkirchen.\nOn en construit une de A à Z, couche par couche. À chaque couche, un casse. À la fin, on attaque la porte.\n\nChapitres\n__CHAPITRES__\n\nOn raconte ce qui protège et ce qui a cédé, jamais comment faire.\n\nSources : police de Gelsenkirchen (communiqués de 2026) ; juge Kinch, Woolwich Crown Court (2016) ; FBI, Bank Crime Statistics 2005 ; norme EN 1143-1 (aperçu de l'édition 2012) ; M. Blaze, Safecracking for the computer scientist ; Gunnebo ; Honeywell ; contrats de coffre de deux Banques Populaires ; France 3, O Povo, Diário do Nordeste, Mass Moments, Invention & Technology, procès-verbal du Landtag de Rhénanie-du-Nord-Westphalie (13/01/2026).\n\nSystème Décodé : on ouvre ce que tu ne vois jamais. Abonne-toi : on se retrouve très vite.\n\nTes objets de valeur : au coffre de la banque… ou chez toi ?",
+      "hashtags": [
+        "#chambreforte",
+        "#casse",
+        "#commentcestfait"
+      ],
+      "pinned": "Tes objets de valeur : au coffre de la banque… ou chez toi ? Un mot suffit, et surtout, ne dis pas où.",
+      "endScreen": "Les 15 dernières secondes laissent la moitié droite de l'image libre pour l'écran de fin."
+    }
+  },
+  "thumb": {
+    "at": "gel:trou+0.2",
+    "title": [
+      "ILS SONT PASSÉS",
+      "À CÔTÉ"
+    ],
+    "tone": "signal",
+    "tag": "PAR LE MUR",
+    "tagStyle": "solid"
+  },
+  "sources": [
+    "docs/faits/L09-braquages.md : les six casses, avec niveaux de source et statut judiciaire.",
+    "docs/faits/L09-chambre-forte.md : fabrication, organes, norme, contrats.",
+    "Police de Gelsenkirchen, communiqués de début 2026 et du 6/12/2026 : 3 256 coffres, 10 h 45, 14 h 44, 3 116 victimes, plus de 150 M€ déclarés, environ 50 000 objets.",
+    "Juge Kinch, sentencing remarks, Woolwich, 9/03/2016 : Hatton Garden.",
+    "FBI, Bank Crime Statistics 2005.",
+    "EN 1143-1:2012, aperçu : grades, unités de résistance, relocking device.",
+    "M. Blaze, Safecracking for the computer scientist : serrure à disques, plaque de verre, relockers.",
+    "Gunnebo Centurion SR ; Honeywell SC100 ; contrats de coffre Banque Populaire.",
+    "Le test est une reconstitution : la norme lue décrit l'essai et sa notation, pas le déroulé seconde par seconde montré à l'image.",
+    "Landtag de Rhénanie-du-Nord-Westphalie, procès-verbal APr 18/1110 (13/01/2026) : alarme incendie à 6 h 09, trou depuis l'archive, « le véritable accès à la chambre forte » non utilisé. https://www.landtag.nrw.de/portal/WWW/dokumentenarchiv/Dokument/MMA18-1110.pdf",
+    "Berkshire Edge : Great Barrington, mai 1875, d'après la lettre de Fred Deland.",
+    "docs/faits/L09-contre-verification-casses.md et L09-contre-verification-porte.md : 34 phrases corrigées le 23/12/2026."
+  ],
+  "beats": [
+    {
+      "id": "accroche",
+      "chap": "10 h 45 : quelqu'un ouvre ton coffre",
+      "text": "Samedi, [10 h 45|dix heures quarante-cinq]. Ta banque est fermée. Quelqu'un est en train d'ouvrir ton *coffre*.",
+      "vo": "[tense] Samedi, dix heures quarante-cinq. Ta banque est fermée. Quelqu'un est en train d'ouvrir ton coffre."
+    },
+    {
+      "id": "promesse",
+      "text": "Quatre heures plus tard, ils en ont forcé plus de *trois mille*. Presque tous ceux de la salle. C'est arrivé en Allemagne, juste après Noël.",
+      "vo": "[conversational, curious] Quatre heures plus tard, ils en ont forcé plus de trois mille. Presque tous ceux de la salle. C'est arrivé en Allemagne, juste après Noël."
+    },
+    {
+      "id": "curiosite",
+      "fil": [
+        "passage",
+        "du"
+      ],
+      "hold": 0.3,
+      "text": "Ces coffres étaient pourtant dans une salle faite pour ça. Alors par où sont-ils passés ? Et si c'était ton coffre… qui te *rembourse* ?",
+      "vo": "[curious] Ces coffres étaient pourtant dans une salle faite pour ça. Alors par où sont-ils passés ? Et si c'était ton coffre... qui te rembourse ?"
+    },
+    {
+      "id": "defi",
+      "fil": "test",
+      "hold": 1.2,
+      "text": "On va construire une chambre forte, couche par couche. Et presque à chaque couche, de vrais voleurs vont essayer de passer. On compte les points. Et à la fin… on *attaque* la porte.",
+      "vo": "[warm, conversational] On va construire une chambre forte, couche par couche. Et presque à chaque couche, de vrais voleurs vont essayer de passer. On compte les points. Et à la fin... on attaque la porte."
+    },
+    {
+      "id": "ouvre",
+      "chap": "On l'ouvre",
+      "hold": 0.4,
+      "text": "Alors… on l'ouvre.",
+      "vo": "[calm] Alors... on l'ouvre."
+    },
+    {
+      "id": "eclate",
+      "text": "Une chambre forte, c'est une boîte. Quatre murs, un sol, un plafond. Et une porte. Chaque côté doit résister autant que les autres. Un seul plus faible… et c'est par là qu'ils passent.",
+      "vo": "[conversational, curious] Une chambre forte, c'est une boîte. Quatre murs, un sol, un plafond. Et une porte. Chaque côté doit résister autant que les autres. Un seul plus faible... et c'est par là qu'ils passent."
+    },
+    {
+      "id": "eclate2",
+      "fil": "vitre",
+      "text": "Dans la porte : de gros barreaux d'acier, une serrure, une horloge. Et parfois, une *vitre*. Oui, une vitre, dans une porte blindée. Garde-la en tête.",
+      "vo": "[amused] Dans la porte : de gros barreaux d'acier, une serrure, une horloge. Et parfois, une vitre. Oui, une vitre, dans une porte blindée. Garde-la en tête."
+    },
+    {
+      "id": "eclate3",
+      "hold": 0.8,
+      "text": "Dans les murs : des capteurs, qui écoutent. Et un fil, qui sort du bâtiment. C'est la pièce la plus fine de toutes. C'est aussi celle dont dépend tout le reste. Pourquoi ? Tu vas voir.",
+      "vo": "[warm, conversational] Dans les murs : des capteurs, qui écoutent. Et un fil, qui sort du bâtiment. C'est la pièce la plus fine de toutes. C'est aussi celle dont dépend tout le reste. Pourquoi ? Tu vas voir."
+    },
+    {
+      "id": "principe",
+      "chap": "Ce qu'une chambre forte vend vraiment",
+      "text": "Première surprise : aucune note officielle ne veut dire « *inviolable* ». Avec assez de temps, tout finit par s'ouvrir. Et une chambre forte vend exactement ça. Du +temps+.",
+      "vo": "[conversational, curious] Première surprise : aucune note officielle ne veut dire « inviolable ». Avec assez de temps, tout finit par s'ouvrir. Et une chambre forte vend exactement ça. Du temps."
+    },
+    {
+      "id": "principe2",
+      "text": "Elle oblige à rester longtemps. À faire du bruit, de la fumée, de la poussière. Pendant ce temps, quelque chose doit prévenir quelqu'un. Résister, détecter, intervenir. Il faut les trois.",
+      "vo": "[warm, conversational] Elle oblige à rester longtemps. À faire du bruit, de la fumée, de la poussière. Pendant ce temps, quelque chose doit prévenir quelqu'un. Résister, détecter, intervenir. Il faut les trois."
+    },
+    {
+      "id": "principe3",
+      "fil": "test",
+      "hold": 0.8,
+      "text": "Dans chaque casse réussi que tu vas voir, il en manque au moins un. On commence par ce que tout le monde regarde en premier : la *porte*.",
+      "vo": "[curious] Dans chaque casse réussi que tu vas voir, il en manque au moins un. On commence par ce que tout le monde regarde en premier : la porte."
+    },
+    {
+      "id": "etape1",
+      "chap": "Étape 1 : une porte de sept tonnes",
+      "text": "Dans l'atelier, une porte de chambre forte commence par de la tôle. On la découpe, on la plie, on la soude. Dans une usine française de coffres-forts, plus de la moitié des ouvriers de production sont soudeurs.",
+      "vo": "[warm, conversational] Dans l'atelier, une porte de chambre forte commence par de la tôle. On la découpe, on la plie, on la soude. Dans une usine française de coffres-forts, plus de la moitié des ouvriers de production sont soudeurs."
+    },
+    {
+      "id": "coeur",
+      "text": "Mais une porte creuse ne vaut rien. Dans cette coque d'acier, on enferme un cœur : du béton spécial, ou un matériau composite. Celui qui traverse l'acier n'a pas fini. Il vient de changer d'*adversaire*.",
+      "vo": "[conversational, curious] Mais une porte creuse ne vaut rien. Dans cette coque d'acier, on enferme un cœur : du béton spécial, ou un matériau composite. Celui qui traverse l'acier n'a pas fini. Il vient de changer d'adversaire."
+    },
+    {
+      "id": "penes",
+      "text": "Puis viennent les pênes. Des barreaux d'acier qui sortent de la porte et s'enfoncent dans le cadre. Chez un grand fabricant, les plus lourdes en ont dix.",
+      "vo": "[curious] Puis viennent les pênes. Des barreaux d'acier qui sortent de la porte et s'enfoncent dans le cadre. Chez un grand fabricant, les plus lourdes en ont dix."
+    },
+    {
+      "id": "poids",
+      "text": "Chez l'un des grands fabricants d'aujourd'hui, la plus lourde fait cinquante centimètres d'épaisseur. Et *sept tonnes*. Le poids d'un gros éléphant, monté sur des gonds.",
+      "vo": "[conversational, curious] Chez l'un des grands fabricants d'aujourd'hui, la plus lourde fait cinquante centimètres d'épaisseur. Et sept tonnes. Le poids d'un gros éléphant, monté sur des gonds."
+    },
+    {
+      "id": "poids2",
+      "hold": 0.8,
+      "text": "Sept tonnes… qui obéissent à quelques chiffres. Ça, les voleurs l'ont compris très *vite*.",
+      "vo": "[serious] Sept tonnes... qui obéissent à quelques chiffres. Ça, les voleurs l'ont compris très vite."
+    },
+    {
+      "id": "serrure",
+      "chap": "La serrure : une seule position laisse passer",
+      "text": "Derrière le cadran, il y a des disques. Un par nombre de la combinaison. Et chaque disque a une seule encoche. Tourne le cadran comme il faut : les encoches s'alignent. Une petite barre tombe dedans… et libère la porte.",
+      "vo": "[conversational, curious] Derrière le cadran, il y a des disques. Un par nombre de la combinaison. Et chaque disque a une seule encoche. Tourne le cadran comme il faut : les encoches s'alignent. Une petite barre tombe dedans... et libère la porte."
+    },
+    {
+      "id": "serrure2",
+      "text": "Un seul nombre faux, et une encoche n'est pas en face. La barre reste en l'air. La porte ne sait pas qui tu es. Elle sait seulement si tu connais les chiffres.",
+      "vo": "[warm, conversational] Un seul nombre faux, et une encoche n'est pas en face. La barre reste en l'air. La porte ne sait pas qui tu es. Elle sait seulement si tu connais les chiffres."
+    },
+    {
+      "id": "serrure3",
+      "hold": 0.8,
+      "text": "Des clés, puis des cadrans : les serrures ont fait des progrès. Mais il restait un problème, qu'aucune serrure ne règle. Quelque part, il y a un *homme* qui connaît les chiffres.",
+      "vo": "[serious] Des clés, puis des cadrans : les serrures ont fait des progrès. Mais il restait un problème, qu'aucune serrure ne règle. Quelque part, il y a un homme qui connaît les chiffres."
+    },
+    {
+      "id": "north",
+      "chap": "Northampton, 1876 : ils ne touchent pas la porte",
+      "text": "Northampton, dans le Massachusetts. Une nuit de janvier mille huit cent soixante-seize. Des hommes masqués entrent chez le caissier de la banque. Leurs masques : des jambes de *caleçon*, percées pour les yeux.",
+      "vo": "[conversational, curious] Northampton, dans le Massachusetts. Une nuit de janvier mille huit cent soixante-seize. Des hommes masqués entrent chez le caissier de la banque. Leurs masques : des jambes de caleçon, percées pour les yeux."
+    },
+    {
+      "id": "north2",
+      "text": "Entre eux, pas de noms. Des numéros. Ils attachent les sept personnes de la maison. Et ils demandent la combinaison.",
+      "vo": "[curious] Entre eux, pas de noms. Des numéros. Ils attachent les sept personnes de la maison. Et ils demandent la combinaison."
+    },
+    {
+      "id": "north3",
+      "text": "Le caissier en donne une fausse. Alors ils lui demandent de la répéter. Il n'y arrive *pas*.",
+      "vo": "[serious] Le caissier en donne une fausse. Alors ils lui demandent de la répéter. Il n'y arrive pas."
+    },
+    {
+      "id": "north4",
+      "text": "Il finit par donner la vraie. Ils repartent avec un million six cent mille dollars, en argent et en titres. La porte avait les bons chiffres. Elle a obéi.",
+      "vo": "[conversational, curious] Il finit par donner la vraie. Ils repartent avec un million six cent mille dollars, en argent et en titres. La porte avait les bons chiffres. Elle a obéi."
+    },
+    {
+      "id": "north5",
+      "hold": 1.4,
+      "midroll": true,
+      "text": "Voleurs, un. Banque, *zéro*. Et l'acier n'y pouvait rien : le problème, c'était la peur. Il fallait une porte capable de dire non… même à celui qui a le *bon code*.",
+      "vo": "[curious] Voleurs, un. Banque, zéro. Et l'acier n'y pouvait rien : le problème, c'était la peur. Il fallait une porte capable de dire non... même à celui qui a le bon code."
+    },
+    {
+      "id": "horloge",
+      "chap": "L'horloge qui refuse d'ouvrir",
+      "text": "La réponse, c'est une horloge. Elle est montée à l'intérieur de la porte, là où personne ne peut la toucher. Le soir, le banquier règle l'heure d'ouverture. Et il ferme.",
+      "vo": "[warm, conversational] La réponse, c'est une horloge. Elle est montée à l'intérieur de la porte, là où personne ne peut la toucher. Le soir, le banquier règle l'heure d'ouverture. Et il ferme."
+    },
+    {
+      "id": "horloge2",
+      "text": "À partir de là, les bons chiffres ne suffisent plus. Tant que l'heure n'est pas venue, un verrou retient les pênes. Le patron de la banque est dehors. Comme tout le monde.",
+      "vo": "[conversational, curious] À partir de là, les bons chiffres ne suffisent plus. Tant que l'heure n'est pas venue, un verrou retient les pênes. Le patron de la banque est dehors. Comme tout le monde."
+    },
+    {
+      "id": "barr",
+      "text": "Et ça marche. Great Barrington, quelques mois avant Northampton. Des voleurs retiennent la famille d'un employé de banque. Ils exigent qu'il ouvre la chambre forte.",
+      "vo": "[curious] Et ça marche. Great Barrington, quelques mois avant Northampton. Des voleurs retiennent la famille d'un employé de banque. Ils exigent qu'il ouvre la chambre forte."
+    },
+    {
+      "id": "barr2",
+      "text": "Il ne peut *pas*. Quelques jours plus tôt, la banque avait fait poser une horloge. La chambre forte reste fermée. Les voleurs ont menacé pour rien. Un partout.",
+      "vo": "[conversational, curious] Il ne peut pas. Quelques jours plus tôt, la banque avait fait poser une horloge. La chambre forte reste fermée. Les voleurs ont menacé pour rien. Un partout."
+    },
+    {
+      "id": "barr3",
+      "text": "C'est peut-être l'idée la plus maligne de toute cette histoire. Cette horloge ne combat pas le voleur. Elle empêche le banquier d'+obéir+. Et si tu ne peux pas obéir… te menacer ne sert plus à grand-chose.",
+      "vo": "[warm, conversational] C'est peut-être l'idée la plus maligne de toute cette histoire. Cette horloge ne combat pas le voleur. Elle empêche le banquier d'obéir. Et si tu ne peux pas obéir... te menacer ne sert plus à grand-chose."
+    },
+    {
+      "id": "chubb",
+      "chap": "Deux siècles de coups contre une porte",
+      "text": "Et ce duel dure depuis deux siècles. En mille huit cent dix-huit, un Anglais invente une serrure qui *dénonce*. Si tu la tripotes, elle se bloque. Et le propriétaire sait que quelqu'un a essayé.",
+      "vo": "[conversational, curious] Et ce duel dure depuis deux siècles. En mille huit cent dix-huit, un Anglais invente une serrure qui dénonce. Si tu la tripotes, elle se bloque. Et le propriétaire sait que quelqu'un a essayé."
+    },
+    {
+      "id": "chubb2",
+      "text": "Pendant plus de trente ans, elle passe pour impossible à ouvrir. Puis un Américain débarque à Londres… et l'ouvre.",
+      "vo": "[amused] Pendant plus de trente ans, elle passe pour impossible à ouvrir. Puis un Américain débarque à Londres... et l'ouvre."
+    },
+    {
+      "id": "siecle",
+      "text": "Les coffres, eux, étaient petits. Alors des voleurs ont trouvé plus simple que de les ouvrir : les emporter. Par la *fenêtre*.",
+      "vo": "[curious] Les coffres, eux, étaient petits. Alors des voleurs ont trouvé plus simple que de les ouvrir : les emporter. Par la fenêtre."
+    },
+    {
+      "id": "siecle2",
+      "text": "On les a faits plus lourds. Les voleurs ont forcé la fente au levier, ou y ont glissé de la poudre. Regarde le bord de la porte : il est en escalier. La fente n'est plus jamais droite.",
+      "vo": "[conversational, curious] On les a faits plus lourds. Les voleurs ont forcé la fente au levier, ou y ont glissé de la poudre. Regarde le bord de la porte : il est en escalier. La fente n'est plus jamais droite."
+    },
+    {
+      "id": "siecle3",
+      "text": "Alors ils ont essayé un explosif liquide, qui coule dans la fente. Et des fabricants ont dessiné des portes en forme de bouchon, qui se referment sans laisser de vide. Un coup, une réponse. Un coup, une réponse.",
+      "vo": "[warm, conversational] Alors ils ont essayé un explosif liquide, qui coule dans la fente. Et des fabricants ont dessiné des portes en forme de bouchon, qui se referment sans laisser de vide. Un coup, une réponse. Un coup, une réponse."
+    },
+    {
+      "id": "gonds",
+      "fil": "vitre",
+      "text": "Et si on arrache les gonds ? Souvent, une barre, sur toute la hauteur, s'accroche elle aussi dans le cadre. La porte reste +en place+. Et la vitre, dans tout ça ? Patience.",
+      "vo": "[warm, conversational] Et si on arrache les gonds ? Souvent, une barre, sur toute la hauteur, s'accroche elle aussi dans le cadre. La porte reste en place. Et la vitre, dans tout ça ? Patience."
+    },
+    {
+      "id": "acote",
+      "fil": "passage",
+      "hold": 0.8,
+      "text": "La porte résiste. Elle ne cède plus à la peur. Alors certains voleurs ont arrêté de regarder la porte. Ils ont regardé juste… *à côté*.",
+      "vo": "[serious] La porte résiste. Elle ne cède plus à la peur. Alors certains voleurs ont arrêté de regarder la porte. Ils ont regardé juste... à côté."
+    },
+    {
+      "id": "murs",
+      "chap": "Étape 2 : des murs qui arrivent en camion",
+      "text": "À côté, il y a les murs. Et souvent, ils n'ont pas été construits dans la banque. On les moule en usine. Un béton très raide, qui ne s'étale presque pas, qu'on dépose dans un moule.",
+      "vo": "[conversational, curious] À côté, il y a les murs. Et souvent, ils n'ont pas été construits dans la banque. On les moule en usine. Un béton très raide, qui ne s'étale presque pas, qu'on dépose dans un moule."
+    },
+    {
+      "id": "murs2",
+      "text": "Dedans, on couche des barres d'acier. Parfois, on ajoute des éclats de métal, ou des grains très durs. Pour que l'outil qui entre dans ce mur s'use *avant* lui.",
+      "vo": "[warm, conversational] Dedans, on couche des barres d'acier. Parfois, on ajoute des éclats de métal, ou des grains très durs. Pour que l'outil qui entre dans ce mur s'use avant lui."
+    },
+    {
+      "id": "murs3",
+      "text": "Et puis on secoue. Longtemps. Le moule vibre, l'air remonte. Parce qu'une bulle, dans un mur comme celui-là… c'est un endroit où il n'y a pas de mur.",
+      "vo": "[warm, conversational] Et puis on secoue. Longtemps. Le moule vibre, l'air remonte. Parce qu'une bulle, dans un mur comme celui-là... c'est un endroit où il n'y a pas de mur."
+    },
+    {
+      "id": "murs4",
+      "text": "Quelques heures plus tard, on démoule. Chez un grand fabricant, un panneau de huit centimètres pèse déjà deux cent soixante-cinq kilos par mètre carré.",
+      "vo": "[conversational, curious] Quelques heures plus tard, on démoule. Chez un grand fabricant, un panneau de huit centimètres pèse déjà deux cent soixante-cinq kilos par mètre carré."
+    },
+    {
+      "id": "murs5",
+      "text": "Chez lui, les plus épais font vingt-huit centimètres. Huit cent trente kilos par mètre carré. Presque une petite voiture, sur la surface d'une table de salon.",
+      "vo": "[curious] Chez lui, les plus épais font vingt-huit centimètres. Huit cent trente kilos par mètre carré. Presque une petite voiture, sur la surface d'une table de salon."
+    },
+    {
+      "id": "murs6",
+      "fil": "test",
+      "text": "Tout part en camion. Dans la banque, on assemble : les murs, le sol, le plafond. On soude les panneaux entre eux. Notre boîte est fermée. Elle prendra des coups, tout à l'heure. Pour l'instant, elle est +solide+.",
+      "vo": "[warm, conversational] Tout part en camion. Dans la banque, on assemble : les murs, le sol, le plafond. On soude les panneaux entre eux. Notre boîte est fermée. Elle prendra des coups, tout à l'heure. Pour l'instant, elle est solide."
+    },
+    {
+      "id": "murs7",
+      "hold": 1.3,
+      "text": "Solide… et muette. Alors, à toi de jouer. Tu es le voleur. La porte est imprenable, le mur est épais. Tu passes par *où* ?",
+      "vo": "[curious] Solide... et muette. Alors, à toi de jouer. Tu es le voleur. La porte est imprenable, le mur est épais. Tu passes par où ?"
+    },
+    {
+      "id": "nice",
+      "chap": "Nice, 1976 : la salle sans alarme",
+      "text": "Avenue Jean-Médecin, sous la Société générale. La salle des coffres a des murs d'un mètre quatre-vingts. La banque leur fait tellement confiance qu'elle n'a pas mis d'*alarme*. Et de l'autre côté… il y a les égouts de la ville.",
+      "vo": "[conversational, curious] Avenue Jean-Médecin, sous la Société générale. La salle des coffres a des murs d'un mètre quatre-vingts. La banque leur fait tellement confiance qu'elle n'a pas mis d'alarme. Et de l'autre côté... il y a les égouts de la ville."
+    },
+    {
+      "id": "nice2",
+      "text": "Pendant environ trois mois, la nuit, des hommes creusent un tunnel. Huit mètres. Le jour, au-dessus, la banque travaille. Personne n'entend. Parce que personne n'*écoute*.",
+      "vo": "[curious] Pendant environ trois mois, la nuit, des hommes creusent un tunnel. Huit mètres. Le jour, au-dessus, la banque travaille. Personne n'entend. Parce que personne n'écoute."
+    },
+    {
+      "id": "nice3",
+      "text": "Vendredi seize juillet, vingt et une heures trente. Le dernier morceau de mur tombe. Ils ont tout le week-end. D'après des témoins, il y aura même du vin et du pâté.",
+      "vo": "[warm, conversational] Vendredi seize juillet, vingt et une heures trente. Le dernier morceau de mur tombe. Ils ont tout le week-end. D'après des témoins, il y aura même du vin et du pâté."
+    },
+    {
+      "id": "nice4",
+      "text": "Pour ne pas être dérangés, ils soudent la porte de la salle. De l'*intérieur*. La plus belle protection de la banque travaille maintenant pour eux.",
+      "vo": "[amused] Pour ne pas être dérangés, ils soudent la porte de la salle. De l'intérieur. La plus belle protection de la banque travaille maintenant pour eux."
+    },
+    {
+      "id": "nice5",
+      "text": "Puis la pluie. L'eau monte dans les égouts. Ils partent plus tôt que prévu, avec de l'eau jusqu'au cou.",
+      "vo": "[conversational, curious] Puis la pluie. L'eau monte dans les égouts. Ils partent plus tôt que prévu, avec de l'eau jusqu'au cou."
+    },
+    {
+      "id": "nice6",
+      "text": "Lundi matin, la porte refuse de s'ouvrir. Quand on entre enfin, plus de trois cent cinquante coffres ont été forcés. Et sur le mur, une phrase : « Ni armes, ni violence et sans haine. »",
+      "vo": "[curious] Lundi matin, la porte refuse de s'ouvrir. Quand on entre enfin, plus de trois cent cinquante coffres ont été forcés. Et sur le mur, une phrase : « Ni armes, ni violence et sans haine. »"
+    },
+    {
+      "id": "nice6b",
+      "fil": "du",
+      "text": "Environ quarante-six millions de francs. Et derrière chaque coffre, un client, qui doit raconter ce qu'il y avait mis. On y reviendra : ça pourrait être *toi*.",
+      "vo": "[warm, conversational] Environ quarante-six millions de francs. Et derrière chaque coffre, un client, qui doit raconter ce qu'il y avait mis. On y reviendra : ça pourrait être toi."
+    },
+    {
+      "id": "spag",
+      "text": "L'homme qui revendique le coup est un photographe niçois. Il s'en serait vanté auprès de la [CIA|cé-i-a]. Mais ce sont des complices, pris avec des lingots, qui le *dénoncent*.",
+      "vo": "[conversational, curious] L'homme qui revendique le coup est un photographe niçois. Il s'en serait vanté auprès de la cé-i-a. Mais ce sont des complices, pris avec des lingots, qui le dénoncent."
+    },
+    {
+      "id": "spag2",
+      "text": "On l'arrête. On l'amène devant le juge. Et là, il saute par la fenêtre. Il ne sera jamais repris. L'essentiel du butin non plus.",
+      "vo": "[amused] On l'arrête. On l'amène devant le juge. Et là, il saute par la fenêtre. Il ne sera jamais repris. L'essentiel du butin non plus."
+    },
+    {
+      "id": "nice7",
+      "hold": 1.4,
+      "midroll": true,
+      "text": "Deux à un pour les voleurs. Des murs énormes, dans un bâtiment sourd : ils ont eu tout leur temps. Alors, il suffit de surveiller les murs ? Pas tout à fait. Il reste… le *sol*.",
+      "vo": "[serious] Deux à un pour les voleurs. Des murs énormes, dans un bâtiment sourd : ils ont eu tout leur temps. Alors, il suffit de surveiller les murs ? Pas tout à fait. Il reste... le sol."
+    },
+    {
+      "id": "fort",
+      "chap": "Fortaleza, 2005 : quatre-vingts mètres sous la rue",
+      "text": "Fortaleza, au Brésil. Deux mille cinq. Tout près de la Banque centrale, une nouvelle entreprise s'installe dans une maison. Elle vend du gazon *synthétique*.",
+      "vo": "[conversational, curious] Fortaleza, au Brésil. Deux mille cinq. Tout près de la Banque centrale, une nouvelle entreprise s'installe dans une maison. Elle vend du gazon synthétique."
+    },
+    {
+      "id": "fort2",
+      "text": "D'après celui qui se disait le patron, même des policiers y sont passés. Sans rien remarquer. Sous la maison, pourtant, un tunnel avance. Quatre-vingts mètres. Avec sa propre ventilation.",
+      "vo": "[curious] D'après celui qui se disait le patron, même des policiers y sont passés. Sans rien remarquer. Sous la maison, pourtant, un tunnel avance. Quatre-vingts mètres. Avec sa propre ventilation."
+    },
+    {
+      "id": "fort3",
+      "text": "Près de trois mois de travail. Et un week-end d'août, ils remontent. Dans la chambre forte. Par le sol.",
+      "vo": "[warm, conversational] Près de trois mois de travail. Et un week-end d'août, ils remontent. Dans la chambre forte. Par le sol."
+    },
+    {
+      "id": "fort4",
+      "text": "Dedans, des billets usagés. Cent soixante-quatre millions de reais. Pense au poids : trois tonnes et demie de papier.",
+      "vo": "[conversational, curious] Dedans, des billets usagés. Cent soixante-quatre millions de reais. Pense au poids : trois tonnes et demie de papier."
+    },
+    {
+      "id": "fort4b",
+      "text": "Trois tonnes et demie, à sortir par un tunnel de soixante-quinze centimètres de large.",
+      "vo": "[curious] Trois tonnes et demie, à sortir par un tunnel de soixante-quinze centimètres de large."
+    },
+    {
+      "id": "fort5",
+      "text": "Et les caméras ? Il y en avait. Elles filmaient. Mais elles n'enregistraient *rien*. Et le week-end, personne ne regardait l'écran.",
+      "vo": "[serious] Et les caméras ? Il y en avait. Elles filmaient. Mais elles n'enregistraient rien. Et le week-end, personne ne regardait l'écran."
+    },
+    {
+      "id": "fort6",
+      "text": "Avant de partir, ils répandent de la chaux dans la maison, pour effacer les empreintes. Quatre jours plus tard, la police arrête un camion chargé de voitures. Dans les voitures : des millions, cachés.",
+      "vo": "[conversational, curious] Avant de partir, ils répandent de la chaux dans la maison, pour effacer les empreintes. Quatre jours plus tard, la police arrête un camion chargé de voitures. Dans les voitures : des millions, cachés."
+    },
+    {
+      "id": "fort7",
+      "hold": 0.8,
+      "text": "Trois à un. Après ça, la Banque centrale crée un service entier pour coordonner sa sécurité. À Nice, la banque n'écoutait pas. Ici, elle regardait sans voir. Il fallait une chambre forte qui *sente* qu'on la touche.",
+      "vo": "[warm, conversational] Trois à un. Après ça, la Banque centrale crée un service entier pour coordonner sa sécurité. À Nice, la banque n'écoutait pas. Ici, elle regardait sans voir. Il fallait une chambre forte qui sente qu'on la touche."
+    },
+    {
+      "id": "sism",
+      "chap": "Étape 3 : le mur qui entend",
+      "text": "Pose ta main à plat sur une table, et demande à quelqu'un de frapper à l'autre bout. Tu le sens. Un choc, dans un solide, ça voyage.",
+      "vo": "[warm, conversational] Pose ta main à plat sur une table, et demande à quelqu'un de frapper à l'autre bout. Tu le sens. Un choc, dans un solide, ça voyage."
+    },
+    {
+      "id": "sism2",
+      "text": "Alors, contre le mur, on fixe un petit boîtier. Celui-ci pèse deux cent vingt-huit grammes. Dedans, souvent, un cristal : quand le béton vibre, il est pressé, et fabrique un peu d'+électricité+.",
+      "vo": "[conversational, curious] Alors, contre le mur, on fixe un petit boîtier. Celui-ci pèse deux cent vingt-huit grammes. Dedans, souvent, un cristal : quand le béton vibre, il est pressé, et fabrique un peu d'électricité."
+    },
+    {
+      "id": "sism3",
+      "fil": "passage",
+      "text": "Un choc, un perçage, une découpe, une explosion : tout ça fait vibrer le mur. Et le boîtier l'entend. Le voleur attaque le béton… et le béton le *dénonce*. Si on l'écoute. En Allemagne, tu verras pourquoi ça compte.",
+      "vo": "[curious] Un choc, un perçage, une découpe, une explosion : tout ça fait vibrer le mur. Et le boîtier l'entend. Le voleur attaque le béton... et le béton le dénonce. Si on l'écoute. En Allemagne, tu verras pourquoi ça compte."
+    },
+    {
+      "id": "infra",
+      "text": "Dans la pièce, un deuxième gardien. Lui regarde la chaleur. Ton corps en rayonne, même dans le noir complet. Si une forme chaude bouge, il appelle.",
+      "vo": "[warm, conversational] Dans la pièce, un deuxième gardien. Lui regarde la chaleur. Ton corps en rayonne, même dans le noir complet. Si une forme chaude bouge, il appelle."
+    },
+    {
+      "id": "aimant",
+      "text": "Et sur la porte, un aimant. S'il s'éloigne de son contact, c'est qu'on a ouvert.",
+      "vo": "[conversational, curious] Et sur la porte, un aimant. S'il s'éloigne de son contact, c'est qu'on a ouvert."
+    },
+    {
+      "id": "seuil",
+      "fil": [
+        "test",
+        "vitre"
+      ],
+      "text": "Une porte, une horloge, des murs, des oreilles : notre chambre forte est presque finie. Il lui manque sa vitre. Si tu veux la voir attaquée pour de bon… +abonne-toi+, on y arrive.",
+      "vo": "[warm, conversational] Une porte, une horloge, des murs, des oreilles : notre chambre forte est presque finie. Il lui manque sa vitre. Si tu veux la voir attaquée pour de bon... abonne-toi, on y arrive."
+    },
+    {
+      "id": "sism4",
+      "hold": 0.8,
+      "text": "Mais avec tous ces capteurs, qui pourrait encore passer ? En deux mille trois, à Anvers, une salle avait presque toute la liste. Et il a suffi d'un *week-end*.",
+      "vo": "[serious] Mais avec tous ces capteurs, qui pourrait encore passer ? En deux mille trois, à Anvers, une salle avait presque toute la liste. Et il a suffi d'un week-end."
+    },
+    {
+      "id": "anv",
+      "chap": "Anvers, 2003 : les capteurs et le sandwich",
+      "text": "Anvers, en Belgique. Le quartier des diamants. La salle est deux étages sous terre. Combinaison, détecteurs de chaleur, capteur sismique, radar, capteur magnétique.",
+      "vo": "[conversational, curious] Anvers, en Belgique. Le quartier des diamants. La salle est deux étages sous terre. Combinaison, détecteurs de chaleur, capteur sismique, radar, capteur magnétique."
+    },
+    {
+      "id": "anv2",
+      "text": "Longtemps avant, un homme loue un bureau dans l'immeuble. Et un coffre, dans la salle. Il a le droit d'être là. C'est un *client*.",
+      "vo": "[curious] Longtemps avant, un homme loue un bureau dans l'immeuble. Et un coffre, dans la salle. Il a le droit d'être là. C'est un client."
+    },
+    {
+      "id": "anv3",
+      "text": "Un week-end de février, plus de la moitié des coffres sont forcés. Cent neuf. Des diamants, de l'or, des bijoux. Plus de cent millions de dollars.",
+      "vo": "[warm, conversational] Un week-end de février, plus de la moitié des coffres sont forcés. Cent neuf. Des diamants, de l'or, des bijoux. Plus de cent millions de dollars."
+    },
+    {
+      "id": "anv4",
+      "text": "Comment ils ont trompé les capteurs ? Ça, je ne te le raconterai pas. Ce n'est pas un mode d'emploi. Le plus beau, c'est ce qui les a *perdus*.",
+      "vo": "[conversational, curious] Comment ils ont trompé les capteurs ? Ça, je ne te le raconterai pas. Ce n'est pas un mode d'emploi. Le plus beau, c'est ce qui les a perdus."
+    },
+    {
+      "id": "anv5",
+      "text": "Un sac-poubelle, abandonné sur un terrain. Le lendemain, le propriétaire du terrain tombe dessus. Et il appelle la police.",
+      "vo": "[conversational, curious] Un sac-poubelle, abandonné sur un terrain. Le lendemain, le propriétaire du terrain tombe dessus. Et il appelle la police."
+    },
+    {
+      "id": "anv6",
+      "text": "Dans le sac, devine. Un sandwich au salami. Entamé. Et sur le sandwich… de l'*[ADN|a-dé-enne]*. L'homme au bureau est arrêté quelques jours plus tard. Il était revenu dans l'immeuble.",
+      "vo": "[curious] Dans le sac, devine. Un sandwich au salami. Entamé. Et sur le sandwich... de l'a-dé-enne. L'homme au bureau est arrêté quelques jours plus tard. Il était revenu dans l'immeuble."
+    },
+    {
+      "id": "anv7",
+      "text": "Dix ans de prison. L'essentiel des diamants, lui, n'a jamais été retrouvé. Quatre à un. Un capteur, ça peut se tromper.",
+      "vo": "[warm, conversational] Dix ans de prison. L'essentiel des diamants, lui, n'a jamais été retrouvé. Quatre à un. Un capteur, ça peut se tromper."
+    },
+    {
+      "id": "anv8",
+      "fil": "vitre",
+      "hold": 1.4,
+      "midroll": true,
+      "text": "Alors il fallait une dernière protection. Sans courant. Sans fil. Sans personne. Quelque chose de bête, et de fragile. Tu te souviens de la *vitre* ?",
+      "vo": "[conversational, curious] Alors il fallait une dernière protection. Sans courant. Sans fil. Sans personne. Quelque chose de bête, et de fragile. Tu te souviens de la vitre ?"
+    },
+    {
+      "id": "vitre",
+      "chap": "La vitre cachée dans la porte",
+      "paie": "vitre",
+      "text": "Dans certaines portes, parmi les plus haut de gamme, on cache une plaque de verre trempé. Quelque part entre l'acier et le mécanisme.",
+      "vo": "[curious] Dans certaines portes, parmi les plus haut de gamme, on cache une plaque de verre trempé. Quelque part entre l'acier et le mécanisme."
+    },
+    {
+      "id": "vitre2",
+      "text": "Cette vitre n'arrête personne. Elle *retient*. Reliés à elle, des verrous à ressort, armés, attendent. Tant que la vitre est entière, ils ne bougent pas.",
+      "vo": "[conversational, curious] Cette vitre n'arrête personne. Elle retient. Reliés à elle, des verrous à ressort, armés, attendent. Tant que la vitre est entière, ils ne bougent pas."
+    },
+    {
+      "id": "vitre3",
+      "text": "Mais si un perçage la touche, elle ne se fend pas. Elle éclate. Tout entière, d'un coup. C'est du verre trempé, comme beaucoup de vitres de portière.",
+      "vo": "[warm, conversational] Mais si un perçage la touche, elle ne se fend pas. Elle éclate. Tout entière, d'un coup. C'est du verre trempé, comme beaucoup de vitres de portière."
+    },
+    {
+      "id": "vitre4",
+      "text": "Plus rien ne retient les ressorts. Les verrous partent. Les pênes sont bloqués. La porte est *condamnée*.",
+      "vo": "[curious] Plus rien ne retient les ressorts. Les verrous partent. Les pênes sont bloqués. La porte est condamnée."
+    },
+    {
+      "id": "vitre5",
+      "text": "Et maintenant, compose le bon code. La serrure l'accepte. Elle s'efface. Et la porte… ne s'ouvre pas. Même pour son propriétaire.",
+      "vo": "[conversational, curious] Et maintenant, compose le bon code. La serrure l'accepte. Elle s'efface. Et la porte... ne s'ouvre pas. Même pour son propriétaire."
+    },
+    {
+      "id": "vitre6",
+      "hold": 0.8,
+      "text": "Une porte de sept tonnes, une horloge, un mur qui entend, une vitre qui condamne tout. Cette fois, tout est là. Il reste pourtant une nuit à te raconter. Celle où l'alarme a parfaitement *fonctionné*.",
+      "vo": "[serious] Une porte de sept tonnes, une horloge, un mur qui entend, une vitre qui condamne tout. Cette fois, tout est là. Il reste pourtant une nuit à te raconter. Celle où l'alarme a parfaitement fonctionné."
+    },
+    {
+      "id": "lond",
+      "chap": "Londres, 2015 : l'alarme a sonné",
+      "text": "Londres, Hatton Garden, le quartier des bijoutiers. Neuf cent quatre-vingt-seize coffres, au sous-sol. C'est le week-end de *Pâques*. Tout est fermé.",
+      "vo": "[conversational, curious] Londres, Hatton Garden, le quartier des bijoutiers. Neuf cent quatre-vingt-seize coffres, au sous-sol. C'est le week-end de Pâques. Tout est fermé."
+    },
+    {
+      "id": "lond2",
+      "text": "Le plus vieux de la bande a soixante-seize ans. D'après la presse, il est venu en bus. Avec une carte senior. Au nom d'un autre.",
+      "vo": "[conversational, curious] Le plus vieux de la bande a soixante-seize ans. D'après la presse, il est venu en bus. Avec une carte senior. Au nom d'un autre."
+    },
+    {
+      "id": "lond3",
+      "hold": 1.2,
+      "text": "Minuit vingt et une. L'alarme *se déclenche*. Le signal part, comme prévu. À ton avis, la police met combien de temps à arriver ?",
+      "vo": "[serious] Minuit vingt et une. L'alarme se déclenche. Le signal part, comme prévu. À ton avis, la police met combien de temps à arriver ?"
+    },
+    {
+      "id": "lond3b",
+      "text": "Elle n'arrive *pas*. L'appel est classé… sans intervention.",
+      "vo": "[conversational, curious] Elle n'arrive pas. L'appel est classé... sans intervention."
+    },
+    {
+      "id": "lond4",
+      "text": "Un agent de sécurité va voir. De l'extérieur, l'immeuble a l'air fermé. Il ne trouve rien d'anormal. En bas, dans le sous-sol, la bande est déjà là.",
+      "vo": "[curious] Un agent de sécurité va voir. De l'extérieur, l'immeuble a l'air fermé. Il ne trouve rien d'anormal. En bas, dans le sous-sol, la bande est déjà là."
+    },
+    {
+      "id": "lond5",
+      "text": "Mais derrière ce mur, les armoires à coffres résistent. Première nuit : échec. Le doyen abandonne. Les autres rentrent chez eux.",
+      "vo": "[conversational, curious] Mais derrière ce mur, les armoires à coffres résistent. Première nuit : échec. Le doyen abandonne. Les autres rentrent chez eux."
+    },
+    {
+      "id": "lond6",
+      "text": "Et le samedi soir… ils *reviennent*. Soixante-treize coffres. Un peu moins de quatorze millions de livres. Une partie du butin sort dans deux poubelles à roulettes.",
+      "vo": "[warm, conversational] Et le samedi soir... ils reviennent. Soixante-treize coffres. Un peu moins de quatorze millions de livres. Une partie du butin sort dans deux poubelles à roulettes."
+    },
+    {
+      "id": "lond7",
+      "text": "Ce qui les perd, entre autres : une voiture trop voyante, filmée dans la rue d'à côté. Ensuite, la police les écoute. Dans leurs propres voitures.",
+      "vo": "[conversational, curious] Ce qui les perd, entre autres : une voiture trop voyante, filmée dans la rue d'à côté. Ensuite, la police les écoute. Dans leurs propres voitures."
+    },
+    {
+      "id": "lond7b",
+      "text": "Et chez l'un d'eux, elle trouve un livre. « La police scientifique pour les *nuls* ».",
+      "vo": "[curious] Et chez l'un d'eux, elle trouve un livre. « La police scientifique pour les nuls »."
+    },
+    {
+      "id": "lond8",
+      "hold": 1.4,
+      "midroll": true,
+      "text": "Cinq à un. Et pourtant, les armoires avaient tenu une nuit. L'alarme avait prévenu. Il manquait une seule chose : quelqu'un qui *descende* voir.",
+      "vo": "[serious] Cinq à un. Et pourtant, les armoires avaient tenu une nuit. L'alarme avait prévenu. Il manquait une seule chose : quelqu'un qui descende voir."
+    },
+    {
+      "id": "tableau",
+      "chap": "Voleurs 5, banque 1 : le vrai score",
+      "text": "Regarde le tableau. Voleurs, cinq. Banque, un. On se croirait dans un *jeu vidéo* : tu entres, tu prends les billets, tu files. En vrai, c'est assez différent.",
+      "vo": "[conversational, curious] Regarde le tableau. Voleurs, cinq. Banque, un. On se croirait dans un jeu vidéo : tu entres, tu prends les billets, tu files. En vrai, c'est assez différent."
+    },
+    {
+      "id": "jeu2",
+      "text": "Aux États-Unis, en deux mille cinq, le [FBI|effe-bé-i] a compté plus de six mille vols de banque sous la menace.",
+      "vo": "[curious] Aux États-Unis, en deux mille cinq, le effe-bé-i a compté plus de six mille vols de banque sous la menace."
+    },
+    {
+      "id": "jeu2b",
+      "text": "Et les casses sans personne en face, comme à Nice ou à Londres ? Cent cinquante-huit.",
+      "vo": "[conversational, curious] Et les casses sans personne en face, comme à Nice ou à Londres ? Cent cinquante-huit."
+    },
+    {
+      "id": "jeu3",
+      "text": "Le butin, tous ces faits confondus ? Environ dix mille dollars en liquide, en moyenne. Voilà pour la montagne de billets.",
+      "vo": "[warm, conversational] Le butin, tous ces faits confondus ? Environ dix mille dollars en liquide, en moyenne. Voilà pour la montagne de billets."
+    },
+    {
+      "id": "prolong",
+      "text": "Et surtout, le match ne s'arrête pas à la sortie. Un camion, des millions cachés. Un sandwich. Une voiture trop voyante. Dans ces cinq casses, à chaque fois, des voleurs se sont fait *prendre*.",
+      "vo": "[curious] Et surtout, le match ne s'arrête pas à la sortie. Un camion, des millions cachés. Un sandwich. Une voiture trop voyante. Dans ces cinq casses, à chaque fois, des voleurs se sont fait prendre."
+    },
+    {
+      "id": "client",
+      "fil": "du",
+      "hold": 0.5,
+      "text": "Et le client, dans tout ça ? Patience. Il arrive *bientôt*.",
+      "vo": "[warm, conversational] Et le client, dans tout ça ? Patience. Il arrive bientôt."
+    },
+    {
+      "id": "note",
+      "chap": "La note : de zéro à treize",
+      "text": "Mais notre porte, elle, vaut combien ? En Europe, on ne croit pas le fabricant sur parole. Sa chambre forte est attaquée, puis +notée+. De zéro à treize.",
+      "vo": "[conversational, curious] Mais notre porte, elle, vaut combien ? En Europe, on ne croit pas le fabricant sur parole. Sa chambre forte est attaquée, puis notée. De zéro à treize."
+    },
+    {
+      "id": "note2",
+      "text": "Et on ne compte pas juste les minutes. Avec un outil puissant, les points montent bien plus vite qu'avec un petit. Même le bruit et la fumée comptent, parce qu'ils font repérer.",
+      "vo": "[warm, conversational] Et on ne compte pas juste les minutes. Avec un outil puissant, les points montent bien plus vite qu'avec un petit. Même le bruit et la fumée comptent, parce qu'ils font repérer."
+    },
+    {
+      "id": "note3",
+      "fil": "test",
+      "hold": 0.8,
+      "text": "La norme le dit elle-même : dans un vrai casse, ce serait sans doute bien plus long que pendant l'essai. Tout dépend du lieu, et des outils qu'on a pu apporter. La nôtre est prête. On *attaque*.",
+      "vo": "[curious] La norme le dit elle-même : dans un vrai casse, ce serait sans doute bien plus long que pendant l'essai. Tout dépend du lieu, et des outils qu'on a pu apporter. La nôtre est prête. On attaque."
+    },
+    {
+      "id": "test",
+      "chap": "Le test : on attaque la porte",
+      "paie": "test",
+      "text": "Premier coup. La porte ne bouge pas. Le mur, lui, a déjà *entendu*.",
+      "vo": "[conversational, curious] Premier coup. La porte ne bouge pas. Le mur, lui, a déjà entendu."
+    },
+    {
+      "id": "test2",
+      "text": "L'acier chauffe. Il rougit. Il s'ouvre, enfin. Derrière : le béton.",
+      "vo": "[curious] L'acier chauffe. Il rougit. Il s'ouvre, enfin. Derrière : le béton."
+    },
+    {
+      "id": "test3",
+      "text": "L'outil mord. L'outil s'use. On en change. Le temps passe.",
+      "vo": "[conversational, curious] L'outil mord. L'outil s'use. On en change. Le temps passe."
+    },
+    {
+      "id": "test4",
+      "text": "Plus profond. Encore. Dans le noir, quelque chose attend. Une vitre.",
+      "vo": "[curious] Plus profond. Encore. Dans le noir, quelque chose attend. Une vitre."
+    },
+    {
+      "id": "test5",
+      "hold": 1,
+      "text": "Elle *éclate*.",
+      "vo": "[conversational, curious] Elle éclate."
+    },
+    {
+      "id": "test6",
+      "text": "Les ressorts partent. Les dix pênes sont bloqués.",
+      "vo": "[curious] Les ressorts partent. Les dix pênes sont bloqués."
+    },
+    {
+      "id": "test7",
+      "text": "On essaie le bon code. La serrure dit oui. La porte dit *non*.",
+      "vo": "[conversational, curious] On essaie le bon code. La serrure dit oui. La porte dit non."
+    },
+    {
+      "id": "test8",
+      "text": "Il ne reste que la force. Encore du bruit. Encore de la fumée. Et dehors, l'alarme appelle depuis le premier coup.",
+      "vo": "[curious] Il ne reste que la force. Encore du bruit. Encore de la fumée. Et dehors, l'alarme appelle depuis le premier coup."
+    },
+    {
+      "id": "test9",
+      "text": "Voilà ce que vaut une bonne chambre forte. Pas un mur que rien ne traverse. Une montagne de temps… et quelqu'un qui arrive +avant+ le sommet. Cinq à deux.",
+      "vo": "[warm, conversational] Voilà ce que vaut une bonne chambre forte. Pas un mur que rien ne traverse. Une montagne de temps... et quelqu'un qui arrive avant le sommet. Cinq à deux."
+    },
+    {
+      "id": "test10",
+      "fil": [
+        "passage",
+        "du"
+      ],
+      "hold": 1.2,
+      "text": "La porte a gagné. Alors retournons en Allemagne. Samedi, dix heures quarante-cinq. Parce que là-bas, la porte… ils ne sont même pas passés *par elle*.",
+      "vo": "[serious] La porte a gagné. Alors retournons en Allemagne. Samedi, dix heures quarante-cinq. Parce que là-bas, la porte... ils ne sont même pas passés par elle."
+    },
+    {
+      "id": "gel",
+      "chap": "Gelsenkirchen : quatre heures sans personne",
+      "paie": "passage",
+      "text": "Gelsenkirchen, vingt-sept décembre deux mille vingt-cinq. Les voleurs passent par le parking voisin, puis par une porte de secours. De là, ils atteignent une salle d'archives. Et dans le mur des archives, ils font un *trou*.",
+      "vo": "[conversational, curious] Gelsenkirchen, vingt-sept décembre deux mille vingt-cinq. Les voleurs passent par le parking voisin, puis par une porte de secours. De là, ils atteignent une salle d'archives. Et dans le mur des archives, ils font un trou."
+    },
+    {
+      "id": "gel2",
+      "text": "De l'autre côté, il y a trois mille deux cent cinquante-six coffres. Le premier s'ouvre à dix heures quarante-cinq.",
+      "vo": "[curious] De l'autre côté, il y a trois mille deux cent cinquante-six coffres. Le premier s'ouvre à dix heures quarante-cinq."
+    },
+    {
+      "id": "gel2b",
+      "text": "Le dernier relevé tombe à quatorze heures quarante-quatre. Les heures ont été enregistrées, à la minute près. Et pendant ces quatre heures… aucune alarme d'intrusion n'a *sonné*.",
+      "vo": "[conversational, curious] Le dernier relevé tombe à quatorze heures quarante-quatre. Les heures ont été enregistrées, à la minute près. Et pendant ces quatre heures... aucune alarme d'intrusion n'a sonné."
+    },
+    {
+      "id": "gel3",
+      "text": "Et ce n'est pas le pire. Le matin même, à six heures neuf, une alarme incendie avait sonné. Pompiers et police sont venus, sans rien voir. Les voleurs étaient peut-être déjà… derrière la porte *d'à côté*.",
+      "vo": "[serious] Et ce n'est pas le pire. Le matin même, à six heures neuf, une alarme incendie avait sonné. Pompiers et police sont venus, sans rien voir. Les voleurs étaient peut-être déjà... derrière la porte d'à côté."
+    },
+    {
+      "id": "gel4",
+      "text": "On ne découvre tout que deux jours plus tard. Et là, on ne compte plus les points. Plus de trois mille victimes. Plus de cent cinquante millions d'euros de dommages déclarés.",
+      "vo": "[conversational, curious] On ne découvre tout que deux jours plus tard. Et là, on ne compte plus les points. Plus de trois mille victimes. Plus de cent cinquante millions d'euros de dommages déclarés."
+    },
+    {
+      "id": "gel5",
+      "hold": 0.6,
+      "text": "Un an après, la police a répertorié environ cinquante mille objets laissés derrière. L'enquête est toujours ouverte. Et à la question « qui ? »… personne n'a encore de +réponse+.",
+      "vo": "[warm, conversational] Un an après, la police a répertorié environ cinquante mille objets laissés derrière. L'enquête est toujours ouverte. Et à la question « qui ? »... personne n'a encore de réponse."
+    },
+    {
+      "id": "chute",
+      "chap": "Et si c'était ton coffre : qui rembourse ?",
+      "hold": 0.5,
+      "text": "Alors non, une chambre forte n'est pas faite pour être inviolable. Elle est faite pour être trop +longue+. Et même derrière une porte de sept tonnes… si personne ne vient, les voleurs ont tout le *week-end*.",
+      "vo": "[conversational, curious] Alors non, une chambre forte n'est pas faite pour être inviolable. Elle est faite pour être trop longue. Et même derrière une porte de sept tonnes... si personne ne vient, les voleurs ont tout le week-end."
+    },
+    {
+      "id": "du",
+      "paie": "du",
+      "text": "Et ton coffre à toi ? La banque surveille la salle, sans savoir ce que tu y as mis. Dans deux contrats français qu'on a lus, le vol par effraction est couvert… jusqu'au plafond que tu as signé.",
+      "vo": "[warm, conversational] Et ton coffre à toi ? La banque surveille la salle, sans savoir ce que tu y as mis. Dans deux contrats français qu'on a lus, le vol par effraction est couvert... jusqu'au plafond que tu as signé."
+    },
+    {
+      "id": "du2",
+      "text": "Et c'est à toi de *prouver* ce qu'il contenait, et ce que ça valait. Pas de photo ? Pas de facture ? Alors, pour l'assurance, ton trésor n'a peut-être jamais existé.",
+      "vo": "[serious] Et c'est à toi de prouver ce qu'il contenait, et ce que ça valait. Pas de photo ? Pas de facture ? Alors, pour l'assurance, ton trésor n'a peut-être jamais existé."
+    },
+    {
+      "id": "du3",
+      "text": "Donc si tu as un coffre : fais la liste. Prends des photos. Relis ton plafond. Et garde tout ça… +ailleurs+ que dans le coffre.",
+      "vo": "[curious] Donc si tu as un coffre : fais la liste. Prends des photos. Relis ton plafond. Et garde tout ça... ailleurs que dans le coffre."
+    },
+    {
+      "id": "comment",
+      "hold": 0.3,
+      "text": "Dis-moi en +commentaire+ : tes objets de valeur, ils sont mieux au coffre de la banque… ou chez toi ? Un mot suffit. Et surtout, ne dis pas *où*.",
+      "vo": "[conversational, curious] Dis-moi en commentaire : [short pause] tes objets de valeur, ils sont mieux au coffre de la banque... ou chez toi ? Un mot suffit. Et surtout, ne dis pas où."
+    },
+    {
+      "id": "like",
+      "text": "Envoie cette vidéo à quelqu'un qui a un coffre à la banque… et aucune photo de ce qu'il y a dedans. Et si tu as appris quelque chose, un petit +like+.",
+      "vo": "[warm] Envoie cette vidéo à quelqu'un qui a un coffre à la banque... et aucune photo de ce qu'il y a dedans. Et si tu as appris quelque chose, un petit like."
+    },
+    {
+      "id": "abo",
+      "text": "On se retrouve très vite, devant une autre porte que tu n'as pas le droit d'ouvrir.",
+      "vo": "[warm] On se retrouve très vite, devant une autre porte que tu n'as pas le droit d'ouvrir."
+    },
+    {
+      "id": "boucle",
+      "text": "En attendant, ton coffre est bien fermé. Jusqu'à un certain…",
+      "vo": "[calm] En attendant, ton coffre est bien fermé. Jusqu'à un certain,"
+    }
+  ],
+  "cues": {
+    "titre": "promesse:trois",
+    "miniature": "curiosite:passés",
+    "tobench": "ouvre:on-0.14",
+    "explode": "ouvre:on",
+    "toloop": "boucle-0.12",
+    "rewind": "boucle:certain"
+  },
+  "bedVolume": 0.8,
+  "sfx": [
+    {
+      "type": "space",
+      "mix": 0.22,
+      "size": 0.84,
+      "damp": 0.35
+    },
+    {
+      "type": "music",
+      "width": 0.7,
+      "sections": "chapters",
+      "skip": [
+        "ouvre"
+      ],
+      "drop": 0.5,
+      "gain": -21,
+      "phone": 0.25,
+      "curve": [
+        [
+          0,
+          0.9,
+          0.5
+        ],
+        [
+          "ouvre-0.4",
+          0.55,
+          0
+        ],
+        [
+          "etape1-1",
+          0.9,
+          0.5
+        ],
+        [
+          "test-1",
+          1,
+          0.85
+        ],
+        [
+          "chute",
+          0.7,
+          0
+        ],
+        [
+          "boucle",
+          0.8,
+          0.5
+        ]
+      ]
+    },
+    {
+      "type": "chapters",
+      "style": "film",
+      "skip": [
+        "ouvre"
+      ]
+    }
+  ],
+  "sons": [
+    {
+      "id": "L09-porte-ferme",
+      "image": "la porte de sept tonnes se referme dans son cadre (étape 1, vitre6)",
+      "duree": 2.5,
+      "prompt": "A very heavy bank vault door swinging slowly and closing into its steel frame: deep soft air compression, then one low solid padded thud, enormous mass, close-mic, dry room, isolated, no music"
+    },
+    {
+      "id": "L09-penes",
+      "image": "les dix pênes sortent et s'enfoncent dans le cadre (penes, test6)",
+      "duree": 1.5,
+      "prompt": "A set of thick steel bolts sliding together out of a vault door and seating in their sockets: smooth oiled metal slide, then a tight cluster of low clunks, close-mic, isolated, no reverb, no music"
+    },
+    {
+      "id": "L09-cadran",
+      "image": "le cadran tourne, les encoches s'alignent, la barre tombe (serrure)",
+      "duree": 2,
+      "prompt": "A mechanical combination dial being turned slowly, fine soft ticking of the wheels, then a small lever dropping into a notch with one quiet metallic click, very close-mic, silent room, isolated, no music"
+    },
+    {
+      "id": "L09-horloge",
+      "image": "l'horloge derrière l'acier continue son tic-tac (horloge, barr2)",
+      "duree": 4,
+      "prompt": "An old precision clock movement ticking steadily behind a steel plate, small muffled ticks, calm, very close-mic, quiet room, isolated, no music"
+    },
+    {
+      "id": "L09-moule-vibre",
+      "image": "le moule de béton vibre, l'air remonte (murs3)",
+      "duree": 2.5,
+      "prompt": "A steel mould full of thick wet concrete on a vibrating table: low soft mechanical hum with small wet bubbling as air rises, medium distance, factory, not harsh, isolated, no music"
+    },
+    {
+      "id": "L09-tunnel",
+      "image": "des hommes creusent dans la terre humide, loin derrière le mur (nice2, fort2)",
+      "duree": 3,
+      "prompt": "Two or three muffled pick strikes in damp earth inside a narrow tunnel, small falling dirt, distant dripping water, heard through a thick wall, dark and quiet, isolated, no voices, no music"
+    },
+    {
+      "id": "L09-trempe-eclate",
+      "image": "la plaque de verre trempé éclate d'un coup (vitre3, test5)",
+      "duree": 1.5,
+      "prompt": "A small plate of tempered glass shattering all at once inside a closed steel box: one short crisp burst, then a brief soft shower of tiny glass cubes on metal, close-mic, not harsh, isolated, no music"
+    },
+    {
+      "id": "L09-tiroir",
+      "image": "un tiroir de coffre métallique glisse et s'ouvre (accroche, gel2)",
+      "duree": 1.2,
+      "prompt": "A long metal safe deposit box drawer sliding out of its slot in a quiet vault: thin steel friction, a small stop at the end, close-mic, isolated, no music"
+    },
+    {
+      "id": "L09-ressorts",
+      "image": "les verrous à ressort se détendent (vitre4, test6)",
+      "reprend": "ressort"
+    },
+    {
+      "id": "L09-police-nuit",
+      "image": "la rue devant l'immeuble de Londres, la nuit (lond4)",
+      "reprend": "amb-rue"
+    },
+    {
+      "id": "L09-usine",
+      "image": "l'atelier de la porte et des panneaux (étapes 1 et 2)",
+      "reprend": "amb-usine"
+    },
+    {
+      "id": "L09-pluie",
+      "image": "la pluie fait monter les égouts (nice5)",
+      "reprend": "amb-pluie"
+    }
+  ]
+}
