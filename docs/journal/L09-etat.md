@@ -80,3 +80,12 @@ Une porte énorme, fermée, impeccable, **en pleine lumière**, sur les deux tie
 - 19:48 — **IMAGE 1 CHOISIE : A, depuis l'intérieur de ton coffre** (`VIEW.ton` = `POSE0`, `ton` 0,5 → 1, `sLampes` 1). Planches : `.cache/planches/L09/chef/m1.jpg` (chambre forte) et `m2.jpg` (image 1, miniature). Corrigé par le chef : fers du trou bruns et courts, intérieur du trou plus sombre. `docs/L09-actes-maj.md` écrit. `check` passe.
 - 19:48 — jauge 82 % / hebdo 54 %. EN FILE : vague 2 (usine, nice, fortaleza, histoire) à 20 h 21, puis vague 3 (londres, anvers, traces + c01 ou c02).
 - Photos de la police : non commitées (droits à trancher), présentes sur le disque.
+- 19:55 — **session (relecture des planches m1, m2 et des mêmes images en 960 px)** : la barre est tenue sur la porte éclatée, la serrure, la boîte en coupe et la salle dévastée. À reprendre avant les chapitres, par ordre d'importance :
+  1. **Image 1** : à `ton` 0,5–0,6 la petite porte cache presque toute la silhouette, et la capuche se confond avec elle (sombre sur sombre). À l'image 1, la capuche doit être détachée sur la salle claire (porte ouverte au-delà de la moitié, ou liseré de lumière froide sur le bord de la capuche), et la porte continue de bouger. Les rayures en étoile sur les parois du coffre font « flou de zoom » : les baisser de moitié. La main qui sort seule à `ton` 1 est à éviter en gros plan (jamais un membre sans corps lisible).
+  2. **Traversée du mur** : barres en ovales blancs, déjà noté.
+  3. **Homme chaud (infra)** : garder la tache de chaleur, enlever les traits du visage ; plus grand dans le cadre.
+  4. **Hangar** : le sol gris prend la moitié du cadre. Cadrer plus serré sur l'objet, un peu plus de soleil chaud au sol ; jamais un plan où le décor vide occupe plus que l'objet.
+  5. **Miniature** : le trou est trop petit et trop brun. Il doit se lire à 170 px : plus grand, bord cassé net, lumière qui en sort.
+  6. En-tête : le dégradé noir du haut salit les scènes claires ; l'alléger dans l'usine et le hangar si `check` (contraste) le permet.
+- Reprise après 20 h 20 par un **chef de production neuf** (celui-ci est à 248 k jetons ; tout est dans ce journal, `docs/L09-direction.md`, `docs/L09-actes-maj.md`).
+- Photos de la police : la décision est posée à Merwan le 23/12 à 19 h 55. Tant qu'il n'a pas répondu, le film se monte avec elles **et** avec leur repli 3D prêt.
