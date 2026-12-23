@@ -8,9 +8,50 @@
     <link rel="stylesheet" href="gen/long.css" />
     <script src="gen/gsap.min.js"></script>
     <style>
-      /* The recurring devices of the long format are styled in kit/long.css (header, chapter cards, keywords,
-         facts). The chapters create their facts and chips from script (kit/lib/long.js: fact, chipEl): this page
-         does not change from one chapter to the next, so several hands can stage chapters at the same time. */
+      /* L09 is a film of daylight: the veils of the long format step back, the header alone keeps its shade */
+      .long #vignette { background: linear-gradient(to bottom, rgba(7, 10, 12, 0.5) 0, rgba(7, 10, 12, 0) 17%, rgba(7, 10, 12, 0) 82%, rgba(7, 10, 12, 0.34) 100%); }
+      .long #hud-shade { height: 220px; background: linear-gradient(to bottom, rgba(7, 10, 12, 0.76) 0, rgba(7, 10, 12, 0.66) 70%, rgba(7, 10, 12, 0) 100%); }
+      .long .hud__tag, .long .hud__brand { color: var(--ink); }
+      .hud__lieu { position: absolute; right: 0; top: 0; text-align: right; }
+      .hud__lieu-k { font: 500 18px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
+      .hud__lieu-v { margin-top: 10px; font: 800 44px/1 var(--display); letter-spacing: 0.03em; text-transform: uppercase; color: var(--ink); }
+
+      /* the scoreboard: a stadium's, always at the same place */
+      #score { position: absolute; left: 50%; top: 30px; width: 560px; margin-left: -280px; height: 84px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; box-sizing: border-box; border-radius: 10px; background: #14181a; box-shadow: 0 0 0 2px rgba(233, 228, 216, 0.28), 0 10px 30px rgba(0, 0, 0, 0.45); opacity: 0; transform-origin: 50% 40%; z-index: 6; }
+      #score span { width: 172px; font: 700 34px/1 var(--display); letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink); }
+      #score span:first-child { text-align: left; } #score span:last-child { text-align: right; }
+      #score em { font: 700 34px/1 var(--display); font-style: normal; color: var(--ink-dim); }
+      .volet { position: relative; display: block; width: 52px; height: 66px; perspective: 300px; }
+      .vol { position: absolute; left: 0; width: 52px; height: 33px; overflow: hidden; background: #232a2d; backface-visibility: hidden; }
+      .vol::before { content: attr(data-v); position: absolute; left: 0; width: 52px; text-align: center; font: 800 60px/66px var(--display); color: var(--ink); }
+      .vol--haut { top: 0; border-radius: 6px 6px 0 0; transform-origin: 50% 100%; box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.6); } .vol--haut::before { top: 0; }
+      .vol--bas { top: 33px; border-radius: 0 0 6px 6px; transform-origin: 50% 0; background: #1d2326; } .vol--bas::before { top: -33px; }
+
+      /* a chapter is a box of the vault: its plate */
+      .long .chap { left: 72px; right: auto; top: auto; bottom: 150px; width: auto; background: none; }
+      .long .chap__in { position: relative; left: 0; top: 0; transform: none; display: grid; grid-template-columns: auto auto; column-gap: 30px; align-items: center; padding: 24px 46px 24px 40px; border-radius: 12px; background: linear-gradient(170deg, #f3efe5 0, #ddd6c6 100%); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.42), inset 0 0 0 2px rgba(20, 24, 26, 0.16); }
+      .long .chap__in::before, .long .chap__in::after { content: ""; position: absolute; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: rgba(20, 24, 26, 0.36); } .long .chap__in::before { left: 14px; } .long .chap__in::after { right: 14px; }
+      .long .chap__n { grid-row: 1 / span 3; margin: 0; font-size: 118px; line-height: 0.86; color: #c93a13; }
+      .long .chap__k { font-size: 19px; color: rgba(20, 24, 26, 0.66); } .long .chap__k i { display: none; }
+      .long .chap__t { margin-top: 10px; font-size: 62px; line-height: 0.98; color: #14181a; }
+      .long .chap__rule { margin-top: 12px; height: 3px; width: 100%; background: rgba(20, 24, 26, 0.7); }
+
+      /* a label tied to a thing */
+      .etq { position: absolute; left: 0; top: 0; padding: 9px 16px 10px; border-radius: 6px; background: rgba(16, 20, 22, 0.84); font: 700 40px/1 var(--display); letter-spacing: 0.03em; text-transform: uppercase; white-space: nowrap; opacity: 0; }
+      .long #leaders line { stroke: var(--ink); stroke-width: 3; opacity: 0; filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.95)); } .long #leaders circle { stroke: rgba(16, 20, 22, 0.9); stroke-width: 3; opacity: 0; }
+      /* the note, 0 → 13 */
+      .ech { position: absolute; left: 260px; right: 260px; bottom: 190px; display: flex; gap: 8px; opacity: 0; }
+      .ech i { flex: 1; height: 92px; border-radius: 6px; background: rgba(16, 20, 22, 0.8); color: var(--ink); font: 800 48px/92px var(--display); font-style: normal; text-align: center; transform-origin: 50% 100%; }
+      /* an exhibit: a print thrown on the desk, its number, its source */
+      .pc { position: absolute; left: 400px; top: 210px; width: 1120px; opacity: 0; } .pc__p { position: relative; box-sizing: border-box; width: 1120px; height: 630px; overflow: hidden; border: 14px solid #f6f2e8; background: #f6f2e8; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 4px 12px rgba(0, 0, 0, 0.4); }
+      .pc__i { width: 100%; height: 100%; object-fit: cover; display: block; } .pc__m { position: absolute; box-sizing: border-box; border: 7px solid var(--signal); border-radius: 10px; opacity: 0; }
+      .pc__l { display: flex; margin-top: -1px; background: #14181a; width: 1120px; align-items: center; } .pc__l b { padding: 14px 20px; background: #c93a13; color: #ffffff; font: 800 32px/1 var(--display); letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; } .pc__l span { padding: 0 20px; font: 700 32px/1 var(--display); letter-spacing: 0.02em; color: var(--ink); white-space: nowrap; }
+      .pc__c { width: 1120px; box-sizing: border-box; padding: 0 20px 12px; background: #14181a; font: 500 18px/1.2 var(--mono); color: var(--ink); }
+      .pc--doc .pc__p { display: flex; flex-direction: column; justify-content: center; padding: 40px 90px; background: #f6f2e8 repeating-linear-gradient(transparent 0 58px, rgba(20, 24, 26, 0.06) 58px 60px); } .pc--doc p { margin: 0; color: #14181a; } .pc__q { font: 500 46px/1.35 var(--mono); } .pc__t { margin-top: 40px !important; font: 700 54px/1.1 var(--display); }
+      .pc--doc mark { --k: 0; background: linear-gradient(rgba(255, 91, 46, 0.42), rgba(255, 91, 46, 0.42)) no-repeat 0 60% / calc(var(--k) * 100%) 86%; color: inherit; padding: 0 6px; }
+      /* our own game's frame */
+      .jeu { position: absolute; inset: 190px 72px 160px; opacity: 0; } .jeu b { position: absolute; padding: 10px 18px; background: rgba(16, 20, 22, 0.84); font: 800 44px/1 var(--display); letter-spacing: 0.03em; text-transform: uppercase; color: var(--ink); } .jeu u { text-decoration: none; color: var(--veille); }
+      .jeu__n { left: 24px; top: 24px; } .jeu__c { right: 24px; top: 24px; } .jeu__m { left: 24px; bottom: 24px; } .jeu i { position: absolute; width: 60px; height: 60px; border: 5px solid var(--ink); } .jeu i:nth-of-type(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; } .jeu i:nth-of-type(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; } .jeu i:nth-of-type(3) { left: 0; bottom: 0; border-right: 0; border-top: 0; } .jeu i:nth-of-type(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; }
     </style>
   </head>
   <body class="long">
@@ -22,14 +63,13 @@
       <svg id="leaders" viewBox="0 0 1920 1080"></svg>
 
       <header id="hud">
-        <div class="hud__tag"><i class="hud__dot"></i><span>Dossier L09 · Fabriqué pour te sauver</span></div>
-        <div class="hud__title" id="hud-title">Chambre forte</div>
-        <div class="hud__step"><div class="hud__step-n" id="hud-step-n">Hors chaîne</div><div class="hud__step-t" id="hud-step-t"></div></div>
-        <div class="hud__temp"><div class="hud__temp-l">Température du verre</div><div class="hud__temp-v" id="hud-temp-v">—</div></div>
+        <div class="hud__tag"><i class="hud__dot"></i><span>Dossier L09</span></div>
+        <div class="hud__title" id="hud-title">La chambre forte</div>
+        <div class="hud__lieu"><div class="hud__lieu-k" id="lieu-k">Allemagne · 27 déc. 2025</div><div class="hud__lieu-v" id="lieu-v">10:45</div></div>
         <div class="hud__rule"></div>
-        <div class="hud__line" id="hud-line"></div>
         <em class="hud__brand">Système Décodé</em>
       </header>
+      <div id="score"><span>Voleurs</span><i class="volet" id="score-v"></i><em>—</em><i class="volet" id="score-b"></i><span>Banque</span></div>
 
       <!-- the chapters' chips and facts are created here by script -->
       <div id="chips" class="layer"></div>
@@ -37,11 +77,11 @@
 
       <!-- the chute (kit/lib/blocks.js · retitle) -->
       <div id="retitle">
-        <div class="kicker" id="retitle-k">Ce qui te sauve</div>
+        <div class="kicker" id="retitle-k">Une chambre forte est faite pour être</div>
         <div id="retitle-main">
           <span id="retitle-slot">
-            <span id="retitle-a">L'idée reçue<i id="retitle-strike"></i></span>
-            <span id="retitle-b" class="is-veille">La vérité</span>
+            <span id="retitle-a">Inviolable<i id="retitle-strike"></i></span>
+            <span id="retitle-b" class="is-veille">Trop longue</span>
           </span>
         </div>
       </div>

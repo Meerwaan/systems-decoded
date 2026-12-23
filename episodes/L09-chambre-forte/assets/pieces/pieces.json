@@ -1,0 +1,166 @@
+{
+  "//": "Pièces à conviction du L09. Licences lues le 23/12/2026 (docs/faits/L09-pieces.md). Crédit affiché à l'écran ET dans la description. Rien d'autre n'entre dans le film. Les photos de la police : dans le film seulement, jamais en miniature ni en promo.",
+  "images": [
+    {
+      "fichier": "police-salle.jpg",
+      "beats": [
+        "promesse"
+      ],
+      "titre": "La salle des coffres, Gelsenkirchen, 29 décembre 2025",
+      "credit": "Photo : Polizei Gelsenkirchen",
+      "licence": "usage rédactionnel libre (conditions presseportal, lues le 23/12/2026)",
+      "consigne": "plein cadre ; tombe sur « trois mille », 3 s. La première pièce du film."
+    },
+    {
+      "fichier": "police-trou.jpg",
+      "beats": [
+        "gel"
+      ],
+      "titre": "Le trou, vu depuis la salle des coffres",
+      "credit": "Photo : Polizei Gelsenkirchen",
+      "licence": "idem",
+      "consigne": "LE moment du film : sur « trou ». Raccord en deux temps : notre porte intacte en 3D, la caméra glisse à côté, elle entre dans la vraie photo et passe par le trou. 4 s."
+    },
+    {
+      "fichier": "police-salle-2.jpg",
+      "beats": [
+        "gel5"
+      ],
+      "titre": "La salle après le passage des voleurs",
+      "credit": "Photo : Polizei Gelsenkirchen",
+      "licence": "idem",
+      "consigne": "sur « cinquante mille objets », 3 s, sans son drôle"
+    },
+    {
+      "fichier": "police-salle-vide.jpg",
+      "beats": [
+        "gel5"
+      ],
+      "titre": "La salle, une fois tout relevé",
+      "credit": "Photo : Polizei Gelsenkirchen",
+      "licence": "idem",
+      "consigne": "secours : la même salle vidée, en fondu avec la précédente"
+    },
+    {
+      "fichier": "gelsen-rue.jpg",
+      "beats": [
+        "gel"
+      ],
+      "titre": "L'immeuble de la Sparkasse, Gelsenkirchen-Buer, 2023",
+      "credit": "Photo : GeorgDerReisende@Vicuna / Wikimedia Commons, CC BY-SA 4.0 (recadrée)",
+      "licence": "CC BY-SA 4.0",
+      "consigne": "garder la moitié haute : une plaque est lisible en bas"
+    },
+    {
+      "fichier": "horloge.jpg",
+      "beats": [
+        "horloge"
+      ],
+      "titre": "Une serrure horaire Yale, dans une vraie chambre forte",
+      "credit": "Photo : ArnoldReinhold / Wikimedia Commons, CC BY-SA 4.0 (recadrée)",
+      "licence": "CC BY-SA 4.0",
+      "consigne": "superbe : les trois cadrans derrière l'acier ; raccord sur notre horloge 3D"
+    },
+    {
+      "fichier": "brevet-1877.png",
+      "beats": [
+        "horloge2",
+        "barr"
+      ],
+      "titre": "Brevet de James Sargent, 16 janvier 1877",
+      "credit": "Brevet américain n° 186 369 (domaine public)",
+      "licence": "domaine public",
+      "consigne": "le trait se dessine ; ne pas dire que c'est l'horloge de Great Barrington (1875)"
+    },
+    {
+      "fichier": "porte-lisbonne.jpg",
+      "beats": [
+        "penes"
+      ],
+      "titre": "Une porte de coffre, Lisbonne",
+      "credit": "Photo : Alvesgaspar / Wikimedia Commons, CC BY-SA 4.0 (recadrée)",
+      "licence": "CC BY-SA 4.0",
+      "consigne": "les pênes et le mécanisme derrière une vitre ; raccord sur nos pênes 3D"
+    },
+    {
+      "fichier": "casiers.jpg",
+      "beats": [
+        "curiosite",
+        "du"
+      ],
+      "titre": "Une ancienne salle de coffres, en Autriche",
+      "credit": "Photo : Linie29 / Wikimedia Commons, CC BY-SA 4.0 (recadrée)",
+      "licence": "CC BY-SA 4.0",
+      "consigne": "une seule fois dans le film"
+    },
+    {
+      "fichier": "fortaleza-banque.jpg",
+      "beats": [
+        "fort"
+      ],
+      "titre": "La Banque centrale, à Fortaleza, aujourd'hui",
+      "credit": "Photo : Joelkaula / Wikimedia Commons, CC BY-SA 4.0 (recadrée)",
+      "licence": "CC BY-SA 4.0",
+      "consigne": "dire « aujourd'hui » dans l'étiquette"
+    },
+    {
+      "fichier": "anvers-rue.jpg",
+      "beats": [
+        "anv"
+      ],
+      "titre": "La rue des diamantaires, Anvers, aujourd'hui",
+      "credit": "Photo : Silver Dovelet / Wikimedia Commons, CC BY-SA 4.0 (recadrée)",
+      "licence": "CC BY-SA 4.0",
+      "consigne": "couper ou flouter les trois passants"
+    },
+    {
+      "fichier": "londres-rue.jpg",
+      "beats": [
+        "lond"
+      ],
+      "titre": "Hatton Garden, Londres, 2021",
+      "credit": "Photo : Philafrenzy / Wikimedia Commons, CC BY-SA 4.0 (recadrée)",
+      "licence": "CC BY-SA 4.0",
+      "consigne": "la rue, pas l'immeuble du casse ; garder le haut, plaques lisibles en bas"
+    },
+    {
+      "fichier": "fbi-2005.pdf",
+      "beats": [
+        "jeu2",
+        "jeu2b"
+      ],
+      "titre": "FBI, Bank Crime Statistics 2005, page 1",
+      "credit": "FBI (domaine public)",
+      "licence": "domaine public, administration fédérale américaine",
+      "consigne": "la ligne « Total : 6,748   158 » ; entourer un nombre par phrase"
+    }
+  ],
+  "cartons": [
+    {
+      "beats": [
+        "gel3"
+      ],
+      "titre": "Procès-verbal APr 18/1110, parlement régional, 13 janvier 2026, p. 4",
+      "citation": "« um 06:09 Uhr aufgrund einer automatischen Auslösung der Brandmeldeanlage »",
+      "traduction": "« à 6 h 09, par un déclenchement automatique de l'alarme incendie »",
+      "consigne": "carton recomposé, 6 h 09 entouré ; ne pas montrer la ligne qui dit « Donnerstag »"
+    },
+    {
+      "beats": [
+        "lond6"
+      ],
+      "titre": "Le juge, 9 mars 2016, § 10",
+      "citation": "« two wheelie bins »",
+      "traduction": "« deux poubelles à roulettes »",
+      "consigne": "carton recomposé, aucun nom"
+    },
+    {
+      "beats": [
+        "nice6"
+      ],
+      "titre": "Le mur, juillet 1976",
+      "citation": "« Ni armes, ni violence et sans haine »",
+      "consigne": "écrit à la main sur notre mur 3D, étiquette « reconstitution »"
+    }
+  ]
+}

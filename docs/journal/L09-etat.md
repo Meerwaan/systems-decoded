@@ -31,6 +31,34 @@ Un match : **voleurs contre banque**. On construit une chambre forte couche par 
 - Le test est une reconstitution : `sources` le dit.
 - Aucun logo ni image de jeu vidéo. Sur « jeu vidéo » (tableau), un clin d'œil d'interface à nous.
 
+## Les pièces à conviction (Merwan, 23/12 au soir)
+
+Ses mots : « si on cite un article, autant le récupérer et l'afficher, bam, après pièce à conviction… intégrer des trucs de la vraie vie, des images de la banque, des photos du casse… ça met un peu plus de dynamisme, ça intègre la réalité à la 3D, et ça aide à la vulgarisation ».
+
+**La règle : chaque casse a au moins une vraie image ou un vrai document.** Douze à seize pièces sur le film, une toutes les 60 à 90 s, jamais deux de suite.
+
+- **Le geste** : la 3D se fige, la pièce tombe **sur le mot** comme une photo jetée sur un bureau (ombre, léger biais, un `doux-toc-grave`), avec son étiquette « PIÈCE N° 3 », le lieu, la date et la source lisible. Elle reste 2 à 4 s, un trait orange entoure ce que la voix dit. Puis la caméra **entre dans la photo** et on retrouve le même endroit en 3D : c'est le raccord, dans les deux sens.
+- **Toujours commentée** : une pièce prouve la phrase dite à cet instant. Pas de photo d'ambiance.
+- **Ce qu'on a le droit de montrer** : domaine public, licence libre avec son crédit à l'écran et dans la description, documents officiels cités. La liste vérifiée est dans `docs/faits/L09-pieces.md`. Rien d'autre n'entre dans le film.
+- **Un article de presse** : on ne montre pas la page ni sa photo (droits d'auteur, et YouTube peut couper la monétisation). On recompose une coupure à nous : le nom du journal, la date, la phrase exacte, courte.
+- **Jamais** : un visage de suspect ou de victime, une plaque, une image d'une autre chaîne, une image générée présentée comme vraie.
+
+| Beat | Pièce visée |
+| --- | --- |
+| promesse / gel | la banque de Gelsenkirchen vue de la rue ; le communiqué de la police |
+| gel3 | la page du procès-verbal du parlement régional, « 06.09 Uhr » entouré |
+| north à north4 | gravure ou photo de la banque de Northampton, article d'époque |
+| horloge, barr | brevet d'une serrure horaire, dessin d'origine |
+| chubb, siecle2 | brevet ou gravure d'une serrure, d'une porte de chambre forte |
+| nice, nice6 | l'agence de l'avenue Jean-Médecin ; la phrase du mur recomposée |
+| fort3 à fort5 | le tunnel ou la Banque centrale de Fortaleza |
+| anv | l'immeuble du quartier des diamants |
+| lond, lond7 | la façade de Hatton Garden ; une ligne des remarques du juge |
+| jeu2 | la page du FBI, les deux nombres entourés |
+| du, du2 | l'article d'un contrat de coffre, recomposé sans logo |
+
+**23/12, 19 h : les fichiers sont là** — `episodes/L09-chambre-forte/assets/pieces/`, avec `pieces.json` (beat, crédit exact, recadrage). Quatre vraies photos de la police de Gelsenkirchen, dont le trou : dans le film seulement (usage rédactionnel), jamais en miniature ni en promo. Écartées après les avoir regardées : `nice-avenue.jpg` (barrières de chantier), `porte-floride.jpg`, `gelsen-facade.jpg` (double), `anvers-2009.jpg` (fichier invalide). Nice : à chercher une meilleure image, sinon la 3D.
+
 ## La miniature (se juge à 170 px, à côté de vidéos claires et colorées)
 
 Une porte énorme, fermée, impeccable, **en pleine lumière**, sur les deux tiers de l'image. Juste à côté, un trou sombre dans le mur, bords cassés, un rai de lumière. Texte : « ILS SONT PASSÉS / À CÔTÉ ». Étiquette « PAR LE MUR ». Pas de fond noir. Quatre candidates sur une planche, une seule sort.
@@ -39,3 +67,16 @@ Une porte énorme, fermée, impeccable, **en pleine lumière**, sur les deux tie
 
 - Une arrestation ou une annonce de la police de Gelsenkirchen depuis le 6/12/2026 : le beat gel5 et l'annonce en dépendent.
 - La vidéo associée des Shorts et le pont Instagram (`npm run pont -- L09`).
+
+## Journal du chef (3D)
+
+- 23/12 18:15 — chef : `docs/L09-direction.md` écrit (barre = 064 et courts 080-087, pas les longs L01-L08 ; porte bleu pétrole ; pose-carte ; dioramas en coupe ; score). Jauge 50 % / hebdo 50 %.
+- 18:46 — architecte rendu (a9aa9b86f96bb3021, 431 k, 32 min) : contrat posé, `check` passe. 11 décors (`porte`, `boite`, `salle`, `gens` d'abord ; puis `usine`, `nice`, `fortaleza`, `histoire`, `londres`, `anvers`, `traces`), 10 chapitres c01 → c10, 15 pièces à conviction câblées (`panneaux.js` : `piece()`, `carton()`). Candidates : `.cache/planches/L09/architecte/premiere-image.json` (A : depuis ton coffre ; D : par le trou).
+- **À TRANCHER avant la sortie** : photos de la police de Gelsenkirchen (pièces 1, 12, 14) — `docs/faits/L09-pieces.md` l. 30 dit « accord écrit » pour un usage commercial, `pieces.json` dit « usage rédactionnel libre ». Le film garde un repli 3D pour chacune (retirer une pièce = une ligne).
+- 18:52 — jauge 62 % / hebdo 52 %. Vague 1 : `decor` × 3 (`porte`, `boite`, `salle`). `gens` et le reste après 20 h 20.
+- 19:16 — vague 1 rendue : porte (a4d8565df9b5e9085, 292 k, 28 min), boite (a21d8a47d72bf77b8, 266 k, 25 min), salle (ac2b028e8d6d96b4e, 296 k, 29 min). Planches jugées par le chef : bien au-dessus des L01-L08 (pleins, peints, jour). « À changer ailleurs » appliqués (24 poses `VIEW`, `bCote bFaible pGonds` dans `FIRST`, `plan.js` verrous/mur/archives, `boite.js` : panneaux cachés quand `pEclate` > 0,5, ombre serrée sur la porte). Reste aux retouches décor : fers du trou (hangar) trop blancs et en griffes, traversée du mur (barres en ovales blancs).
+- 19:22 — jauge 73 % / hebdo 53 %. `gens` lancé seul ; la vague 2 (usine, nice, fortaleza, histoire puis londres, anvers, traces) après 20 h 20.
+- 19:43 — gens rendu (a9eb655a8f415e81b, 348 k, 26 min) : silhouettes habillées très au-dessus des mannequins. Homme chaud branché dans `boite.js`. Notes de marche pour londres/anvers/histoire : `docs/journal/L09-gens.md` § À changer ailleurs, 2 à 4 (à passer aux agents de ces décors).
+- 19:48 — **IMAGE 1 CHOISIE : A, depuis l'intérieur de ton coffre** (`VIEW.ton` = `POSE0`, `ton` 0,5 → 1, `sLampes` 1). Planches : `.cache/planches/L09/chef/m1.jpg` (chambre forte) et `m2.jpg` (image 1, miniature). Corrigé par le chef : fers du trou bruns et courts, intérieur du trou plus sombre. `docs/L09-actes-maj.md` écrit. `check` passe.
+- 19:48 — jauge 82 % / hebdo 54 %. EN FILE : vague 2 (usine, nice, fortaleza, histoire) à 20 h 21, puis vague 3 (londres, anvers, traces + c01 ou c02).
+- Photos de la police : non commitées (droits à trancher), présentes sur le disque.
