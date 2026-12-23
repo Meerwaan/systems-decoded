@@ -34,7 +34,7 @@
 
 ## Retours de Merwan, 23/12 après-midi : « ça scintille », « au début on comprend pas trop ce que c'est »
 - **Le scintillement, mesuré** (écart de luminance d'une image à la moyenne de ses voisines). Trois causes, toutes des mouvements : le haut à huit facettes faisait un tour complet devant les lampes (sauts de 40 à 78 niveaux par zone à 1,7-2 s et 5-5,7 s) ; la chaudière tremblait à 11-13 Hz (16-17,5 s) ; l'ouverture à 8-11 Hz, trop vite pour 30 images par seconde. Pas de bruit de rendu : les plages calmes sont à 0,05.
-- **Corrigé** : un vingtième de tour au dévissage, tremblements sous 5,5 Hz. Alternances clair/sombre sur le film : 74 → 18. À 5-6 s : 14 → 1 ; à 16-17,5 s : 28 → 6. Un seul reflet passe encore sur une facette à 5,03 s.
+- **Corrigé** : un vingtième de tour au dévissage, tremblements sous 5,5 Hz. Alternances clair/sombre sur le film : 74 → 16. À 5-6 s : 14 → 1 ; à 16-17,5 s : 28 → 6. Un seul reflet passe encore sur une facette à 5,03 s.
 - **L'image 0** : vue de face (bec à gauche, poignée noire à droite, bouton du couvercle), focale 50 au lieu de 21, alu aux arêtes adoucies avec de vrais reflets, quatre jets de café qui sortent du joint. Quatre cadrages comparés, C gardé.
 - À retenir pour les suivants : jamais plus d'un quart de tour d'un corps à facettes devant les lampes ; aucun tremblement au-dessus de 5,5 Hz ; la silhouette de catalogue de l'objet à l'image 0.
 - Film du matin : `.cache/garantie/E04-v2-1600/` ; version d'origine : `.cache/garantie/`.
